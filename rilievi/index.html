@@ -341,6 +341,8 @@ fieldset.r-attiv{border:0;margin:0;padding:0;min-inline-size:0}
 /* --- Rilievi: schermata di scelta --- */
 [hidden]{display:none!important}
 .launcher .choices-grid{display:grid;gap:14px;margin-top:4px}
+.launcher .group-title{font-size:1.05rem;font-weight:800;color:var(--ink);margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:8px}
+.launcher header+.group-title{margin-top:8px}
 .app-card{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;min-height:96px;transition:border-color .15s,box-shadow .15s}
 .app-card:hover,.app-card:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px #0b62b822;outline:none}
 .app-card .ico{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:var(--ink);color:#fff;font-size:1.6rem}
@@ -890,6 +892,14 @@ function buildPdf(R){
  doc.setProperties({title:clean(R.fileName),creator:'Rilievi'});
  return doc;
 }
+
+/* Coordinate scritte a mano: si accettano punto o virgola come decimali e spazio, virgola o punto e virgola
+   come separatore (la tastiera numerica di iPhone ha solo la virgola). Il valore viene riscritto nel formato standard. */
+function normCoord(v){const t=String(v||'').trim().replace(/\s+/g,' ');
+ const m=t.match(/^(-?\d{1,2}[.,]\d+)\s*[,; ]\s*(-?\d{1,3}[.,]\d+)$/);if(!m)return null;
+ return m[1].replace(',','.')+', '+m[2].replace(',','.')}
+document.addEventListener('change',e=>{const el=e.target;if(el&&el.matches&&el.matches('input[data-coord]')){const n=normCoord(el.value);if(n&&n!==el.value)el.value=n}},true);
+document.addEventListener('blur',e=>{const el=e.target;if(el&&el.matches&&el.matches('input[data-coord]')){const n=normCoord(el.value);if(n&&n!==el.value)el.value=n}},true);
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},120000)}
 /* crea il PDF entro i 4 MB e lo scarica; ritorna {name,size} */
 async function makeReportPdf(spec){
@@ -905,12 +915,17 @@ async function makeReportPdf(spec){
 <body>
 <div class="app launcher" id="launcher">
 <header><h1>Rilievi</h1><p>Seleziona il modulo da compilare</p></header>
+<h2 class="group-title"><span aria-hidden="true">👷</span> Squadre in campo</h2>
 <div class="choices-grid">
 <a class="app-card" href="#riscontro"><span class="ico" aria-hidden="true">✅</span><span class="txt"><span class="esito ok">Attivazione completata</span><strong>Riscontro attività</strong><span class="desc">Rapporto di fine lavori con dati tecnici, materiali e fotografie</span></span><span class="arrow" aria-hidden="true">›</span></a>
-<a class="app-card" href="#sopralluogo"><span class="ico" aria-hidden="true">📋</span><span class="txt"><span class="esito ko">Sospensione attivazione</span><strong>Sopralluogo</strong><span class="desc">Verifica tecnica preliminare con soluzioni individuate e fotografie</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="app-card" href="#sopralluogo"><span class="ico" aria-hidden="true">📋</span><span class="txt"><span class="esito ko">Sospensione attivazione</span><strong>Nuova soluzione/sopralluogo</strong><span class="desc">Verifica tecnica preliminare con soluzioni individuate e fotografie</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a class="app-card" href="#blocco"><span class="ico" aria-hidden="true">⚠️</span><span class="txt"><span class="esito ko">Sospensione attivazione</span><strong>Blocco tecnico On Field</strong><span class="desc">Sospensione dell’attivazione per problema ottico, con verifica fibre e foto del ROE</span></span><span class="arrow" aria-hidden="true">›</span></a>
 <a class="app-card" href="#cambio"><span class="ico" aria-hidden="true">🔀</span><span class="txt"><span class="esito ko">Sospensione attivazione</span><strong>Cambio ROE-CNO-Civico</strong><span class="desc">Richiesta di riprogettazione GPON su ROE e CNO diversi da quelli di pratica</span></span><span class="arrow" aria-hidden="true">›</span></a>
+</div>
+<h2 class="group-title"><span aria-hidden="true">🏢</span> Back Office</h2>
+<div class="choices-grid">
 <a class="app-card" href="#istanze"><span class="beta-pin">Beta</span><span class="ico" aria-hidden="true">🚧</span><span class="txt"><strong>Istanze scavo</strong><span class="desc">Comunicazione e ordinanza per scavi inferiori ai 40 m (nuovo decreto) – richiede il file chiave</span></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="app-card" href="#sopralluogo-bo"><span class="ico" aria-hidden="true">📋</span><span class="txt"><strong>Sopralluogo</strong><span class="desc">Verifica tecnica con soluzioni individuate e fotografie</span></span><span class="arrow" aria-hidden="true">›</span></a>
 </div>
 </div>
 <div id="app-riscontro" hidden>
@@ -924,14 +939,9 @@ async function makeReportPdf(spec){
 <div id="rBody" hidden>
 <section><h2><span class="num">2</span>Identificazione attività</h2><div class="grid3">
 <div class="field"><label for="f_data">Data intervento <span class="req">*</span></label><input id="f_data" name="data" required="" type="date"/></div>
-<div class="field"><label for="f_inizio">Ora inizio <span class="req">*</span></label><input id="f_inizio" name="inizio" required="" type="time"/></div>
-<div class="field"><label for="f_fine">Ora fine <span class="req">*</span></label><input id="f_fine" name="fine" required="" type="time"/></div>
 <div class="field"><label for="f_squadra">Squadra / impresa <span class="req">*</span></label><input id="f_squadra" name="squadra" required=""/></div>
 <div class="field"><label for="f_tecnico">Tecnico <span class="req">*</span></label><input id="f_tecnico" name="tecnico" required=""/></div>
 <div class="field"><label for="f_wo">Codice OLO / W.O. / ID attività <span class="req">*</span></label><input id="f_wo" name="wo" required=""/></div>
-<div class="field span2"><label for="f_cliente">ID risorsa <span class="req">*</span></label><input id="f_cliente" name="cliente" required=""/></div>
-<div class="field full"><label for="f_indirizzo">Indirizzo completo <span class="req">*</span></label><input id="f_indirizzo" name="indirizzo" required=""/></div>
-<div class="field"><label for="f_comune">Comune <span class="req">*</span></label><input id="f_comune" name="comune" required=""/></div><div class="field"><label for="f_cantiere">Cantiere <span class="req">*</span></label><select id="f_cantiere" name="cantiere" required=""><option value="">Seleziona</option><option>Milano</option><option>Torino</option><option>Sondrio</option><option>Liguria</option></select></div>
 
 </div></section>
 <fieldset class="r-attiv" id="rAttiv">
@@ -939,27 +949,23 @@ async function makeReportPdf(spec){
 <div class="field"><label>È stato eseguito uno scavo? <span class="req">*</span></label><div class="choice"><label><input name="scavo" required="" type="radio" value="si"/> Sì</label><label><input name="scavo" type="radio" value="no"/> No</label></div></div>
 <div class="grid conditional hidden" id="scavoFields">
 <div class="field"><label for="f_metri_scavo">Metri di scavo eseguiti <span class="cond">**</span></label><input data-cond-required="" min="0.01" id="f_metri_scavo" name="metri_scavo" step="0.01" type="number"/></div>
-<div class="field"><label for="f_superficie">Superficie <span class="cond">**</span></label><select data-cond-required="" id="f_superficie" name="superficie"><option value="">Seleziona</option><option>Asfalto</option><option>Marciapiede</option><option>Sterrato</option><option>Altro</option></select></div>
+<div class="field"><label for="f_superficie">Superficie <span class="cond">**</span></label><select data-cond-required="" id="f_superficie" name="superficie"><option value="">Seleziona</option><option>Asfalto</option><option>Marciapiede</option><option>Sterrato</option><option>Pav. pregiata</option><option>Altro</option></select></div>
 <div class="field"><label for="f_ripristino">Ripristino completato <span class="cond">**</span></label><select data-cond-required="" id="f_ripristino" name="ripristino"><option value="">Seleziona</option><option>Sì</option><option>No</option><option>Non applicabile</option></select></div>
 <div class="field"><label for="f_note_scavo">Note scavo</label><input id="f_note_scavo" name="note_scavo"/></div>
 </div>
 <div class="section-photo-area"><h3 class="photo-area-title">Fotografie scavo</h3><div class="photo-grid"><div class="photo" id="box_scavo"><h3>Foto scavo <span class="cond">** se eseguito</span></h3><small>Panoramica del tratto, contesto riconoscibile.</small><div class="camera-hint no-print">Tocca il pulsante per aprire la fotocamera posteriore del cellulare o scegliere una o più foto già presenti.</div><label class="camera-button no-print" for="foto_scavo">📷 Scatta o carica foto</label><input accept="image/*" aria-label="Apri fotocamera o seleziona una foto" class="photo-input visually-hidden-input" id="foto_scavo" name="foto_scavo" type="file"/><img alt="Foto scavo" class="preview"/></div></div></div></section>
-<section><h2><span class="num">3</span>Cavi utilizzati</h2><div class="field"><label>È stato utilizzato del cavo? <span class="req">*</span></label><div class="choice"><label><input name="cavo_usato" required="" type="radio" value="si"/> Sì</label><label><input name="cavo_usato" type="radio" value="no"/> No</label></div></div>
-<div class="grid conditional hidden" id="caviFields"><div class="field"><label for="f_cavo_principale">Tipologia cavo principale <span class="cond">**</span></label><select data-cond-required="" id="f_cavo_principale" name="cavo_principale"><option value="">Seleziona</option><option>Non applicabile</option><option>Microcavo</option><option>Microcavo CPR</option><option>Multifibra</option></select></div><div class="field"><label for="f_cavo_principale_mt">Metri cavo principale <span class="cond">**</span></label><input data-cond-required="" id="f_cavo_principale_mt" inputmode="decimal" min="0.01" name="cavo_principale_mt" step="0.01" type="number"/></div><div class="field"><label for="f_tipo_monofibra">Tipologia monofibra <span class="cond">**</span></label><select data-cond-required="" id="f_tipo_monofibra" name="tipo_monofibra"><option value="">Seleziona</option><option>Monofibra da interno</option><option>Monofibra da esterno</option></select></div><div class="field"><label for="f_monofibra_mt">Metri monofibra <span class="cond">**</span></label><input data-cond-required="" id="f_monofibra_mt" inputmode="decimal" min="0.01" name="monofibra_mt" step="0.01" type="number"/></div><p class="muted full">Se il cavo principale è “Non applicabile” il campo metri si disattiva; negli altri casi i metri sono obbligatori.</p></div>
+<section><h2><span class="num">3</span>Cavi utilizzati</h2>
+<div class="grid" id="caviFields"><div class="field"><label for="f_cavo_principale">Tipologia cavo principale <span class="req">*</span></label><select required="" id="f_cavo_principale" name="cavo_principale"><option value="">Seleziona</option><option>Non applicabile</option><option>Microcavo</option><option>Microcavo CPR</option><option>Multifibra</option></select></div><div class="field"><label for="f_cavo_principale_mt">Metri cavo principale <span class="req">*</span></label><input required="" id="f_cavo_principale_mt" inputmode="decimal" min="0.01" name="cavo_principale_mt" step="0.01" type="number"/></div><div class="field hidden" id="fld_cavo_ui"><label for="f_cavo_ui">Numero UI <span class="req">*</span></label><input id="f_cavo_ui" name="cavo_ui" inputmode="numeric" min="1" step="1" type="number" placeholder="Unità immobiliari servite dal cavo"/></div><div class="field hidden" id="fld_cavo_pot"><label for="f_cavo_pot">Potenzialità Microcavo <span class="req">*</span></label><select id="f_cavo_pot" name="cavo_pot"><option value="">Seleziona</option><option>12 f.o.</option><option>24 f.o.</option><option>48 f.o.</option></select></div><div class="field full hidden" id="fld_cavo_civici"><label for="f_cavo_civici">Civici rilegabili <span class="req">*</span></label><input id="f_cavo_civici" name="cavo_civici" placeholder="Numeri civici serviti dal cavo, es. 10, 12, 14A"/></div><div class="field"><label for="f_tipo_monofibra">Tipologia monofibra <span class="req">*</span></label><select required="" id="f_tipo_monofibra" name="tipo_monofibra"><option value="">Seleziona</option><option>Monofibra da interno</option><option>Monofibra da esterno</option></select></div><div class="field"><label for="f_monofibra_mt">Metri monofibra <span class="req">*</span></label><input required="" id="f_monofibra_mt" inputmode="decimal" min="0.01" name="monofibra_mt" step="0.01" type="number"/></div><p class="muted full">Se il cavo principale è “Non applicabile” il campo metri si disattiva; negli altri casi i metri sono obbligatori.</p></div>
 </section>
-<section><h2><span class="num">4</span>Elementi di rete: ROE e CNO</h2><div class="subgroup" data-subgroup="ROE"><h3 class="subgroup-title"><span class="sg-badge">ROE</span>Informazioni sul ROE</h3><div class="grid"><div class="field"><label for="f_roe_num">Numero <span class="req">*</span></label><input id="f_roe_num" name="roe_num" required="" autocapitalize="characters" placeholder="es. ROE 121" data-need-digit=""/></div><div class="field"><label>Diverso da quello indicato nella pratica XME? <span class="req">*</span></label><div class="choice"><label><input name="roe_xme_diverso" required="" type="radio" value="si"/> Sì</label><label><input name="roe_xme_diverso" type="radio" value="no"/> No</label></div></div><div class="conditional hidden full" id="roeXmeFields"><div class="field"><label for="f_roe_xme">ROE da pratica XME <span class="cond">**</span></label><input data-cond-required="" id="f_roe_xme" name="roe_xme" autocapitalize="characters" placeholder="es. ROE 111" data-need-digit=""/></div></div><div class="field"><label for="f_roe_pos">Posizione <span class="req">*</span></label><select id="f_roe_pos" name="roe_pos" required=""><option value="">Seleziona</option><option>Palifica</option><option>Facciata edificio</option><option>Pozzetto</option><option>Locali tecnici</option></select></div><div class="field full"><label for="f_roe_coord">Coordinate <span class="req">*</span></label><div class="gps-row"><input id="f_roe_coord" name="roe_coord" inputmode="decimal" placeholder="es. 46.170123, 9.871234" data-coord="" required=""/><button class="secondary no-print gps-btn" data-gps-for="f_roe_coord" type="button">📍 Rileva</button></div><div class="gps-status no-print" data-gps-status="f_roe_coord">Premi “Rileva” davanti al ROE per inserire la posizione GPS, oppure scrivi le coordinate.</div></div><div class="field"><label for="f_roe_fibra">Colore fibra <span class="req">*</span></label><select id="f_roe_fibra" name="roe_fibra" required=""><option value="">Seleziona</option><option>Blu</option><option>Arancio</option><option>Verde</option><option>Marrone</option><option>Grigio</option><option>Bianco</option><option>Rosso</option><option>Nero</option><option>Giallo</option><option>Viola</option><option>Rosa</option><option>Turchese</option></select></div><div class="field"><label for="f_roe_porta">Porta utilizzata <span class="req">*</span></label><input id="f_roe_porta" name="roe_porta" required="" inputmode="numeric" data-need-digit=""/></div><div class="field"><label for="f_roe_stato">Stato <span class="req">*</span></label><select id="f_roe_stato" name="roe_stato" required=""><option value="">Seleziona</option><option>Integro</option><option>Danneggiato</option><option>Non identificabile</option><option>Altro</option></select></div></div><div class="section-photo-area"><h3 class="photo-area-title">Fotografie ROE</h3><div class="photo-grid"><div class="photo"><h3>ROE aperto <span class="req">*</span></h3><small>ROE aperto con fibre e porte visibili.</small><div class="camera-hint no-print">Tocca il pulsante per aprire la fotocamera posteriore del cellulare o scegliere una o più foto già presenti.</div><label class="camera-button no-print" for="foto_roe_aperto">📷 Scatta o carica foto</label><input accept="image/*" aria-label="Apri fotocamera o seleziona una foto" class="photo-input visually-hidden-input" data-photo-required="" id="foto_roe_aperto" name="foto_roe_aperto" type="file"/><img alt="ROE aperto" class="preview"/></div><div class="photo"><h3>ROE chiuso <span class="req">*</span></h3><small>ROE chiuso con etichetta o identificativo leggibile.</small><div class="camera-hint no-print">Tocca il pulsante per aprire la fotocamera posteriore del cellulare o scegliere una o più foto già presenti.</div><label class="camera-button no-print" for="foto_roe_chiuso">📷 Scatta o carica foto</label><input accept="image/*" aria-label="Apri fotocamera o seleziona una foto" class="photo-input visually-hidden-input" data-photo-required="" id="foto_roe_chiuso" name="foto_roe_chiuso" type="file"/><img alt="ROE chiuso" class="preview"/></div></div></div></div><div class="subgroup" data-subgroup="CNO"><h3 class="subgroup-title"><span class="sg-badge">CNO</span>Informazioni sul CNO</h3><div class="grid"><div class="field"><label for="f_cno_num">Numero <span class="req">*</span></label><input id="f_cno_num" name="cno_num" required="" autocapitalize="characters" placeholder="es. CNO2" data-need-digit=""/></div><div class="field"><label for="f_cno_perm">Porta permutatore (P.P.) <span class="req">*</span></label><input id="f_cno_perm" name="cno_perm" required="" data-need-digit=""/></div><div class="field"><label for="f_cno_split">Nome / codice splitter <span class="req">*</span></label><input id="f_cno_split" name="cno_split" required="" autocapitalize="characters"/></div><div class="field"><label for="f_cno_split_porta">Porta splitter <span class="req">*</span></label><input id="f_cno_split_porta" name="cno_split_porta" required="" data-need-digit=""/></div></div><div class="section-photo-area"><h3 class="photo-area-title">Fotografie CNO</h3><div class="photo-grid"><div class="photo"><h3>Porta permutatore <span class="req">*</span></h3><small>Porta e identificazione visibili.</small><div class="camera-hint no-print">Tocca il pulsante per aprire la fotocamera posteriore del cellulare o scegliere una o più foto già presenti.</div><label class="camera-button no-print" for="foto_perm">📷 Scatta o carica foto</label><input accept="image/*" aria-label="Apri fotocamera o seleziona una foto" class="photo-input visually-hidden-input" data-photo-required="" id="foto_perm" name="foto_perm" type="file"/><img alt="Porta permutatore" class="preview"/></div><div class="photo"><h3>Porta splitter <span class="req">*</span></h3><small>Porta e codice splitter visibili.</small><div class="camera-hint no-print">Tocca il pulsante per aprire la fotocamera posteriore del cellulare o scegliere una o più foto già presenti.</div><label class="camera-button no-print" for="foto_split">📷 Scatta o carica foto</label><input accept="image/*" aria-label="Apri fotocamera o seleziona una foto" class="photo-input visually-hidden-input" data-photo-required="" id="foto_split" name="foto_split" type="file"/><img alt="Porta splitter" class="preview"/></div><div class="photo"><h3>ID risorsa installata <span class="req">*</span></h3><small>Etichetta con codice interamente leggibile.</small><div class="camera-hint no-print">Tocca il pulsante per aprire la fotocamera posteriore del cellulare o scegliere una o più foto già presenti.</div><label class="camera-button no-print" for="foto_id">📷 Scatta o carica foto</label><input accept="image/*" aria-label="Apri fotocamera o seleziona una foto" class="photo-input visually-hidden-input" data-photo-required="" id="foto_id" name="foto_id" type="file"/><img alt="ID risorsa CNO" class="preview"/></div></div></div></div><div class="subgroup"><div class="grid"><div class="field"><label for="f_etichette">Etichette verificate <span class="req">*</span></label><select id="f_etichette" name="etichette" required=""><option value="">Seleziona</option><option>Coerenti</option><option>Non coerenti</option><option>Assenti</option></select></div><div class="field"><label for="f_note_rete">Note</label><input id="f_note_rete" name="note_rete"/></div></div></div></section>
-<section><h2><span class="num">5</span>Diramatore</h2><div class="field"><label>Collegamento a diramatore? <span class="req">*</span></label><div class="choice"><label><input name="diramatore" required="" type="radio" value="si"/> Sì</label><label><input name="diramatore" type="radio" value="no"/> No</label><label><input name="diramatore" type="radio" value="na"/> Non applicabile</label></div></div>
-<div class="grid conditional hidden" id="dirFields"><div class="field"><label for="f_cod_dir">Nome / codice diramatore <span class="cond">**</span></label><input data-cond-required="" id="f_cod_dir" name="cod_dir"/></div><div class="field"><label for="f_ubic_dir">Posizione <span class="cond">**</span></label><input data-cond-required="" id="f_ubic_dir" name="ubic_dir"/></div><div class="field full"><label for="f_dir_coord">Coordinate <span class="cond">**</span></label><div class="gps-row"><input id="f_dir_coord" name="dir_coord" inputmode="decimal" placeholder="es. 46.170123, 9.871234" data-coord="" data-cond-required=""/><button class="secondary no-print gps-btn" data-gps-for="f_dir_coord" type="button">📍 Rileva</button></div><div class="gps-status no-print" data-gps-status="f_dir_coord">Premi “Rileva” davanti al diramatore per inserire la posizione GPS, oppure scrivi le coordinate.</div></div><div class="field"><label for="f_io_dir">Ingresso / uscita utilizzata <span class="cond">**</span></label><input data-cond-required="" id="f_io_dir" name="io_dir"/></div><div class="field"><label for="f_note_dir">Note</label><input id="f_note_dir" name="note_dir"/></div></div>
+<section><h2><span class="num">4</span>Elementi di rete: ROE e CNO</h2><div class="subgroup" data-subgroup="ROE"><h3 class="subgroup-title"><span class="sg-badge">ROE</span>Informazioni sul ROE</h3><div class="grid"><div class="field"><label for="f_roe_num">Numero <span class="req">*</span></label><input id="f_roe_num" name="roe_num" required="" autocapitalize="characters" placeholder="es. ROE 121" data-need-digit=""/></div><div class="field"><label>Diverso da quello indicato nella pratica XME? <span class="req">*</span></label><div class="choice"><label><input name="roe_xme_diverso" required="" type="radio" value="si"/> Sì</label><label><input name="roe_xme_diverso" type="radio" value="no"/> No</label></div></div><div class="conditional hidden full" id="roeXmeFields"><div class="field"><label for="f_roe_xme">ROE da pratica XME <span class="cond">**</span></label><input data-cond-required="" id="f_roe_xme" name="roe_xme" autocapitalize="characters" placeholder="es. ROE 111" data-need-digit=""/></div></div><div class="field"><label for="f_roe_pos">Posizione <span class="req">*</span></label><select id="f_roe_pos" name="roe_pos" required=""><option value="">Seleziona</option><option>Palifica</option><option>Facciata edificio</option><option>Pozzetto</option><option>Locali tecnici</option></select></div><div class="field full"><label for="f_roe_coord">Coordinate <span class="req">*</span></label><div class="gps-row"><input id="f_roe_coord" name="roe_coord" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="es. 46.170123, 9.871234" data-coord="" required=""/><button class="secondary no-print gps-btn" data-gps-for="f_roe_coord" type="button">📍 Rileva</button></div><div class="gps-status no-print" data-gps-status="f_roe_coord">Premi “Rileva” davanti al ROE per inserire la posizione GPS, oppure scrivi le coordinate.</div></div><div class="field"><label for="f_roe_fibra">Colore fibra <span class="req">*</span></label><select id="f_roe_fibra" name="roe_fibra" required=""><option value="">Seleziona</option><option>Blu</option><option>Arancio</option><option>Verde</option><option>Marrone</option><option>Grigio</option><option>Bianco</option><option>Rosso</option><option>Nero</option><option>Giallo</option><option>Viola</option><option>Rosa</option><option>Turchese</option></select></div><div class="field"><label for="f_roe_porta">Porta utilizzata <span class="req">*</span></label><input id="f_roe_porta" name="roe_porta" required="" inputmode="numeric" data-need-digit=""/></div><div class="field"><label for="f_roe_stato">Stato <span class="req">*</span></label><select id="f_roe_stato" name="roe_stato" required=""><option value="">Seleziona</option><option>Integro</option><option>Danneggiato</option><option>Non identificabile</option><option>Altro</option></select></div></div><div class="section-photo-area"><h3 class="photo-area-title">Fotografie ROE</h3><div class="photo-grid"><div class="photo"><h3>ROE aperto <span class="req">*</span></h3><small>ROE aperto con fibre e porte visibili.</small><div class="camera-hint no-print">Tocca il pulsante per aprire la fotocamera posteriore del cellulare o scegliere una o più foto già presenti.</div><label class="camera-button no-print" for="foto_roe_aperto">📷 Scatta o carica foto</label><input accept="image/*" aria-label="Apri fotocamera o seleziona una foto" class="photo-input visually-hidden-input" data-photo-required="" id="foto_roe_aperto" name="foto_roe_aperto" type="file"/><img alt="ROE aperto" class="preview"/></div><div class="photo"><h3>ROE chiuso <span class="req">*</span></h3><small>ROE chiuso con etichetta o identificativo leggibile.</small><div class="camera-hint no-print">Tocca il pulsante per aprire la fotocamera posteriore del cellulare o scegliere una o più foto già presenti.</div><label class="camera-button no-print" for="foto_roe_chiuso">📷 Scatta o carica foto</label><input accept="image/*" aria-label="Apri fotocamera o seleziona una foto" class="photo-input visually-hidden-input" data-photo-required="" id="foto_roe_chiuso" name="foto_roe_chiuso" type="file"/><img alt="ROE chiuso" class="preview"/></div></div></div></div><div class="subgroup" data-subgroup="CNO"><h3 class="subgroup-title"><span class="sg-badge">CNO</span>Informazioni sul CNO</h3><div class="grid"><div class="field"><label for="f_cno_num">Numero <span class="req">*</span></label><input id="f_cno_num" name="cno_num" required="" autocapitalize="characters" placeholder="es. CNO2" data-need-digit=""/></div><div class="field"><label for="f_cno_perm">Porta permutatore (P.P.) <span class="req">*</span></label><input id="f_cno_perm" name="cno_perm" required="" data-need-digit=""/></div><div class="field"><label for="f_cno_split">Nome / codice splitter <span class="req">*</span></label><input id="f_cno_split" name="cno_split" required="" autocapitalize="characters"/></div><div class="field"><label for="f_cno_split_porta">Porta splitter <span class="req">*</span></label><input id="f_cno_split_porta" name="cno_split_porta" required="" data-need-digit=""/></div></div><div class="section-photo-area"><h3 class="photo-area-title">Fotografie CNO</h3><div class="photo-grid"><div class="photo"><h3>Porta permutatore <span class="req">*</span></h3><small>Porta e identificazione visibili.</small><div class="camera-hint no-print">Tocca il pulsante per aprire la fotocamera posteriore del cellulare o scegliere una o più foto già presenti.</div><label class="camera-button no-print" for="foto_perm">📷 Scatta o carica foto</label><input accept="image/*" aria-label="Apri fotocamera o seleziona una foto" class="photo-input visually-hidden-input" data-photo-required="" id="foto_perm" name="foto_perm" type="file"/><img alt="Porta permutatore" class="preview"/></div><div class="photo"><h3>Porta splitter <span class="req">*</span></h3><small>Porta e codice splitter visibili.</small><div class="camera-hint no-print">Tocca il pulsante per aprire la fotocamera posteriore del cellulare o scegliere una o più foto già presenti.</div><label class="camera-button no-print" for="foto_split">📷 Scatta o carica foto</label><input accept="image/*" aria-label="Apri fotocamera o seleziona una foto" class="photo-input visually-hidden-input" data-photo-required="" id="foto_split" name="foto_split" type="file"/><img alt="Porta splitter" class="preview"/></div><div class="photo"><h3>ID risorsa installata <span class="req">*</span></h3><small>Etichetta con codice interamente leggibile.</small><div class="camera-hint no-print">Tocca il pulsante per aprire la fotocamera posteriore del cellulare o scegliere una o più foto già presenti.</div><label class="camera-button no-print" for="foto_id">📷 Scatta o carica foto</label><input accept="image/*" aria-label="Apri fotocamera o seleziona una foto" class="photo-input visually-hidden-input" data-photo-required="" id="foto_id" name="foto_id" type="file"/><img alt="ID risorsa CNO" class="preview"/></div><div class="photo"><h3>CNO chiuso <span class="req">*</span></h3><small>CNO chiuso con etichetta o identificativo leggibile.</small><div class="camera-hint no-print">Tocca il pulsante per aprire la fotocamera posteriore del cellulare o scegliere una o più foto già presenti.</div><label class="camera-button no-print" for="foto_cno_chiuso">📷 Scatta o carica foto</label><input accept="image/*" aria-label="Apri fotocamera o seleziona una foto" class="photo-input visually-hidden-input" data-photo-required="" id="foto_cno_chiuso" name="foto_cno_chiuso" type="file"/><img alt="CNO chiuso" class="preview"/></div></div></div></div><div class="subgroup"><div class="grid"><div class="field"><label for="f_etichette">Etichette verificate <span class="req">*</span></label><select id="f_etichette" name="etichette" required=""><option value="">Seleziona</option><option>Coerenti</option><option>Non coerenti</option><option>Assenti</option></select></div><div class="field"><label for="f_note_rete">Note</label><input id="f_note_rete" name="note_rete"/></div></div></div></section>
+<section><h2><span class="num">5</span>Posa diramatore o PTE</h2><div class="field"><label>Collegamento a diramatore? <span class="req">*</span></label><div class="choice"><label><input name="diramatore" required="" type="radio" value="si"/> Sì</label><label><input name="diramatore" type="radio" value="no"/> No</label></div></div>
+<div class="grid conditional hidden" id="dirFields"><div class="field full"><label>Tipo di intervento <span class="cond">**</span></label><div class="choice"><label><input data-cond-required="" name="dir_tipo" type="radio" value="Utilizzo Diramatore/PTE già presente"/> Utilizzo Diramatore/PTE già presente</label><label><input data-cond-required="" name="dir_tipo" type="radio" value="Posa nuovo Diramatore/PTE"/> Posa nuovo Diramatore/PTE</label></div></div><div class="field"><label for="f_cod_dir">Nome / codice diramatore <span class="cond">**</span></label><input data-cond-required="" id="f_cod_dir" name="cod_dir"/></div><div class="field"><label for="f_ubic_dir">Posizione <span class="cond">**</span></label><input data-cond-required="" id="f_ubic_dir" name="ubic_dir"/></div><div class="field full"><label for="f_dir_coord">Coordinate <span class="cond">**</span></label><div class="gps-row"><input id="f_dir_coord" name="dir_coord" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="es. 46.170123, 9.871234" data-coord="" data-cond-required=""/><button class="secondary no-print gps-btn" data-gps-for="f_dir_coord" type="button">📍 Rileva</button></div><div class="gps-status no-print" data-gps-status="f_dir_coord">Premi “Rileva” davanti al diramatore per inserire la posizione GPS, oppure scrivi le coordinate.</div></div><div class="field"><label for="f_io_dir">Ingresso / uscita utilizzata <span class="cond">**</span></label><input data-cond-required="" id="f_io_dir" name="io_dir"/></div><div class="field"><label for="f_note_dir">Note</label><input id="f_note_dir" name="note_dir"/></div></div>
 <div class="section-photo-area"><h3 class="photo-area-title">Fotografia diramatore</h3><div class="photo-grid"><div class="photo" id="box_dir"><h3>Diramatore <span class="cond">** se collegato</span></h3><small>Nome o codice chiaramente leggibile.</small><div class="camera-hint no-print">Tocca il pulsante per aprire la fotocamera posteriore del cellulare o scegliere una o più foto già presenti.</div><label class="camera-button no-print" for="foto_dir">📷 Scatta o carica foto</label><input accept="image/*" aria-label="Apri fotocamera o seleziona una foto" class="photo-input visually-hidden-input" id="foto_dir" name="foto_dir" type="file"/><img alt="Diramatore" class="preview"/></div></div></div></section>
 </fieldset>
 <section id="materialiSection"><h2><span class="num">6</span>Materiali installati e seriali</h2><p class="section-intro">Inserire tutti i materiali installati (es. ONT, borchia, modem). Per ognuno scattare la foto dell’etichetta: il codice a barre viene letto in automatico e il seriale compilato. Verificare sempre il valore letto.</p><div id="materials"></div><button class="secondary add-material no-print" onclick="addMaterial()" type="button">+ Aggiungi materiale</button></section>
-<section><h2><span class="num">7</span>Esito tecnico e firme</h2><div class="grid">
-<div class="field"><label for="f_completata">Attività completata? <span class="req">*</span></label><select id="f_completata" name="completata" required=""><option value="">Seleziona</option><option>Sì</option><option>No</option><option>Parzialmente</option></select></div>
-<div class="field"><label for="f_collaudo">Collaudo / verifica finale <span class="req">*</span></label><select id="f_collaudo" name="collaudo" required=""><option value="">Seleziona</option><option>Positivo</option><option>Negativo</option><option>Non eseguito</option></select></div>
+<section><h2><span class="num">7</span>Esito tecnico</h2><div class="grid">
 <div class="field full"><label for="f_anomalie">Anomalie riscontrate</label><textarea id="f_anomalie" name="anomalie"></textarea></div><div class="field full"><label for="f_azioni">Azioni ancora necessarie</label><textarea id="f_azioni" name="azioni"></textarea></div>
-<div class="field"><label for="f_compilatore">Compilatore <span class="req">*</span></label><input id="f_compilatore" name="compilatore" required=""/></div><div class="field"><label for="f_caposquadra">Caposquadra / responsabile <span class="req">*</span></label><input id="f_caposquadra" name="caposquadra" required=""/></div><div class="field"><label for="f_data_comp">Data compilazione <span class="req">*</span></label><input id="f_data_comp" name="data_comp" required="" type="date"/></div>
 </div></section>
-<section class="validation"><h2>Validazione obbligatoria</h2><p><b>Generando il PDF si dichiara che:</b></p><div class="choice"><label><input name="dichiarazione" required="" type="checkbox"/> I dati corrispondono all’attività svolta e le foto si riferiscono allo stesso Codice OLO / W.O.</label><label><input name="leggibili" required="" type="checkbox"/> Le fotografie sono nitide e gli identificativi sono leggibili.</label></div></section>
 </div>
 </form>
 <div id="rreport" class="report" aria-hidden="true"></div>
@@ -1046,8 +1052,6 @@ async function makeReportPdf(spec){
 <div class="field"><label for="b_data">Data intervento <span class="req">*</span></label><input id="b_data" name="data" type="date"/><div class="err"></div></div>
 <div class="field"><label for="b_squadra">Squadra / impresa <span class="req">*</span></label><input id="b_squadra" name="squadra" data-text data-min-letters="2"/><div class="err"></div></div>
 <div class="field"><label for="b_tecnico">Tecnico <span class="req">*</span></label><input id="b_tecnico" name="tecnico" data-text data-min-letters="2"/><div class="err"></div></div>
-<div class="field full"><label for="b_indirizzo">Indirizzo completo <span class="req">*</span></label><input id="b_indirizzo" name="indirizzo" data-text data-min-letters="3"/><div class="err"></div></div>
-<div class="field"><label for="b_comune">Comune <span class="req">*</span></label><input id="b_comune" name="comune" data-text data-min-letters="2"/><div class="err"></div></div>
 </div>
 </section>
 
@@ -1064,7 +1068,7 @@ async function makeReportPdf(spec){
 </div>
 <div class="qblock" style="margin-top:16px"><div class="field" data-group="roe_diverso"><label>Il ROE è diverso da quello indicato nella pratica XME? <span class="req">*</span></label><div class="choice"><label><input name="roe_diverso" type="radio" value="SI"/> Sì</label><label><input name="roe_diverso" type="radio" value="NO"/> No</label></div><div class="err"></div></div>
 <div class="conditional hidden" data-show-if="roe_diverso=SI"><div class="field"><label for="b_roe_xme">ROE da pratica XME <span class="cond">**</span></label><input id="b_roe_xme" name="roe_xme" autocapitalize="characters" placeholder="es. ROE 111" data-text data-need-digit/><div class="err"></div></div></div></div>
-<div class="qblock"><div class="field"><label for="b_coordinate">Coordinate ROE <span class="req">*</span></label><div class="gps-row"><input id="b_coordinate" name="coordinate" inputmode="decimal" placeholder="es. 46.170123, 9.871234" data-coord/><button class="secondary no-print" id="bbtnGps" type="button">📍 Rileva</button></div><div class="gps-status no-print" id="bgpsStatus">Premi “Rileva” davanti al ROE per inserire la posizione GPS, oppure scrivi le coordinate.</div><div class="err"></div></div></div>
+<div class="qblock"><div class="field"><label for="b_coordinate">Coordinate ROE <span class="req">*</span></label><div class="gps-row"><input id="b_coordinate" name="coordinate" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="es. 46.170123, 9.871234" data-coord/><button class="secondary no-print" id="bbtnGps" type="button">📍 Rileva</button></div><div class="gps-status no-print" id="bgpsStatus">Premi “Rileva” davanti al ROE per inserire la posizione GPS, oppure scrivi le coordinate.</div><div class="err"></div></div></div>
 <div class="qblock"><p class="photo-area-title">Fotografie del ROE</p><div class="photo-grid">
 <div class="field" data-photo-field="roe_aperto"></div>
 <div class="field" data-photo-field="roe_chiuso"></div>
@@ -1126,22 +1130,20 @@ async function makeReportPdf(spec){
 <div class="field"><label for="c_data">Data intervento <span class="req">*</span></label><input id="c_data" name="data" type="date"/><div class="err"></div></div>
 <div class="field"><label for="c_squadra">Squadra / impresa <span class="req">*</span></label><input id="c_squadra" name="squadra" data-text data-min-letters="2"/><div class="err"></div></div>
 <div class="field"><label for="c_tecnico">Tecnico <span class="req">*</span></label><input id="c_tecnico" name="tecnico" data-text data-min-letters="2"/><div class="err"></div></div>
-<div class="field full"><label for="c_indirizzo">Indirizzo completo <span class="req">*</span></label><input id="c_indirizzo" name="indirizzo" data-text data-min-letters="3"/><div class="err"></div></div>
-<div class="field"><label for="c_comune">Comune <span class="req">*</span></label><input id="c_comune" name="comune" data-text data-min-letters="2"/><div class="err"></div></div>
 </div>
 </section>
 
 <section><h2><span class="num">2</span>Verifica civico</h2>
 <div class="qblock"><div class="field" data-group="civico_xme"><label>Il civico è diverso da quello indicato nella pratica XME? <span class="req">*</span></label><div class="choice"><label><input name="civico_xme" type="radio" value="SI"/> Sì</label><label><input name="civico_xme" type="radio" value="NO"/> No</label></div><div class="err"></div></div>
 <div class="conditional hidden" data-show-if="civico_xme=SI"><div class="field"><label for="c_civico_campo">Civico rilevato in campo <span class="cond">**</span></label><input id="c_civico_campo" name="civico_campo" autocapitalize="characters" data-text/><div class="err"></div></div></div></div>
-<div class="qblock"><div class="field"><label for="c_coord_civico">Coordinate civico <span class="req">*</span></label><div class="gps-row"><input id="c_coord_civico" name="coord_civico" inputmode="decimal" placeholder="es. 46.170123, 9.871234" data-coord/><button class="secondary no-print" data-gps-for="c_coord_civico" type="button">📍 Rileva</button></div><div class="gps-status no-print" data-gps-status="c_coord_civico">Premi “Rileva” davanti al civico per inserire la posizione GPS, oppure scrivi le coordinate.</div><div class="err"></div></div></div>
+<div class="qblock"><div class="field"><label for="c_coord_civico">Coordinate civico <span class="req">*</span></label><div class="gps-row"><input id="c_coord_civico" name="coord_civico" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="es. 46.170123, 9.871234" data-coord/><button class="secondary no-print" data-gps-for="c_coord_civico" type="button">📍 Rileva</button></div><div class="gps-status no-print" data-gps-status="c_coord_civico">Premi “Rileva” davanti al civico per inserire la posizione GPS, oppure scrivi le coordinate.</div><div class="err"></div></div></div>
 </section>
 
 <section><h2><span class="num">3</span>ROE e CNO per la riprogettazione GPON</h2>
 <p class="section-intro">Indicare il ROE e il CNO su cui riprogettare la GPON.</p>
 <div class="subgroup" data-subgroup="ROE"><h3 class="subgroup-title"><span class="sg-badge">ROE</span>ROE per la riprogettazione</h3><div class="grid">
 <div class="field"><label for="c_roe">Numero ROE <span class="req">*</span></label><input id="c_roe" name="roe" autocapitalize="characters" placeholder="es. ROE 121" data-text data-need-digit/><div class="err"></div></div>
-<div class="field full"><label for="c_coord_roe">Coordinate ROE <span class="req">*</span></label><div class="gps-row"><input id="c_coord_roe" name="coord_roe" inputmode="decimal" placeholder="es. 46.170123, 9.871234" data-coord/><button class="secondary no-print" data-gps-for="c_coord_roe" type="button">📍 Rileva</button></div><div class="gps-status no-print" data-gps-status="c_coord_roe">Premi “Rileva” davanti al ROE per inserire la posizione GPS, oppure scrivi le coordinate.</div><div class="err"></div></div>
+<div class="field full"><label for="c_coord_roe">Coordinate ROE <span class="req">*</span></label><div class="gps-row"><input id="c_coord_roe" name="coord_roe" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="es. 46.170123, 9.871234" data-coord/><button class="secondary no-print" data-gps-for="c_coord_roe" type="button">📍 Rileva</button></div><div class="gps-status no-print" data-gps-status="c_coord_roe">Premi “Rileva” davanti al ROE per inserire la posizione GPS, oppure scrivi le coordinate.</div><div class="err"></div></div>
 <div class="field full" data-photo-field="roe"></div>
 </div></div>
 <div class="subgroup" data-subgroup="CNO"><h3 class="subgroup-title"><span class="sg-badge">CNO</span>CNO per la riprogettazione</h3><div class="grid">
@@ -1190,7 +1192,7 @@ function rApplyTipo(){const t=rTxt('tipo_att'),body=document.getElementById('rBo
  body.hidden=!t;document.getElementById('rTipoHint').hidden=!!t;att.hidden=att.disabled=t!=='Attivazione';
  let n=0;form.querySelectorAll('section').forEach(sec=>{const num=sec.querySelector(':scope>h2>.num');if(!num)return;if(sec.closest('[hidden]'))return;num.textContent=++n})}
 form.addEventListener('change',rApplyTipo);rApplyTipo();
-form.addEventListener('change',()=>{toggleByRadio('scavo','scavoFields');toggleByRadio('cavo_usato','caviFields');toggleByRadio('diramatore','dirFields');toggleByRadio('roe_xme_diverso','roeXmeFields')});
+form.addEventListener('change',()=>{toggleByRadio('scavo','scavoFields');toggleByRadio('diramatore','dirFields');toggleByRadio('roe_xme_diverso','roeXmeFields')});
 
 /* Controllo qualità foto: scarta immagini nere, uniformi o senza dettagli (obiettivo coperto) */
 function analyzePhoto(image){
@@ -1244,8 +1246,11 @@ document.querySelectorAll('.photo-input').forEach(bindPhoto);
 
 
 /* Cavo principale: metri disattivati se "Non applicabile", altrimenti obbligatori */
-function syncCavo(){const on=val('cavo_usato')==='si',na=val('cavo_principale')==='Non applicabile',mt=form.elements.cavo_principale_mt;
- mt.disabled=!on||na;mt.required=on&&!na;if(na)mt.value=''}
+function syncCavo(){const cp=val('cavo_principale'),na=cp==='Non applicabile',mt=form.elements.cavo_principale_mt;
+ mt.disabled=na;mt.required=!na;if(na)mt.value='';
+ const micro=cp==='Microcavo'||cp==='Microcavo CPR',multi=cp==='Multifibra';
+ const show=(id,on)=>{const f=document.getElementById(id);f.classList.toggle('hidden',!on);f.querySelectorAll('input,select').forEach(e=>e.required=on)};
+ show('fld_cavo_ui',micro||multi);show('fld_cavo_civici',multi);show('fld_cavo_pot',micro)}
 form.addEventListener('change',syncCavo);
 
 /* Materiali installati e seriali */
@@ -1301,14 +1306,11 @@ form.querySelectorAll('[data-gps-for]').forEach(btn=>btn.addEventListener('click
    st.textContent='Posizione rilevata (precisione circa '+Math.round(p.coords.accuracy)+' m).'+(p.coords.accuracy>50?' Precisione bassa: se possibile riprova all’aperto.':'')},
   err=>{st.textContent=err.code===1?'Accesso alla posizione negato: consentilo nelle impostazioni del browser oppure inserisci le coordinate a mano.':'Posizione non disponibile: riprova o inserisci le coordinate a mano.'},
   {enableHighAccuracy:true,timeout:20000,maximumAge:0})}));
-/* Compilatore precompilato con il tecnico della sezione 1 (modificabile) */
-(function(){const t=form.elements.tecnico,c=form.elements.compilatore;let auto='';
- t.addEventListener('input',()=>{if(!c.value.trim()||c.value===auto){c.value=t.value;auto=t.value;clearJunk(c)}});
- c.addEventListener('input',()=>{auto='\u0000'})})();
+
 function error(msg,el){statusBox.className='status err';statusBox.textContent=msg;if(el){try{el.focus({preventScroll:true})}catch(err){}(el.closest('.photo')||el.closest('.field')||el).scrollIntoView({behavior:'smooth',block:'center'})}else statusBox.scrollIntoView({behavior:'smooth',block:'center'});return false}
 
 const JUNK_BLACKLIST=['nd','na','nn','nc','no','si','sì','x','xx','xxx','nessuno','nessuna','niente','boh','nonso','sconosciuto','ignoto','vuoto','null','nullo','test','prova','nondisponibile','nonpresente','mancante','asd','aaa','zzz'];
-const LETTER_FIELDS={squadra:2,tecnico:2,compilatore:2,caposquadra:2,comune:2,indirizzo:3,cantiere:2};
+const LETTER_FIELDS={squadra:2,tecnico:2};
 function junkCore(v){return v.toLowerCase().replace(/[\s.,;:_\-–—\/\\|*#'"`´’~+=()\[\]{}!?°^%&<>@$€]/g,'')}
 function junkReason(el){const s=(el.value||'').trim();if(!s)return 'campo obbligatorio.';const c=junkCore(s);
  if(!c)return 'inserire un valore reale: simboli come . , - _ non sono accettati.';
@@ -1331,7 +1333,7 @@ function validateAll(){statusBox.className='status';statusBox.textContent='';if(
  
  const mats=[...document.querySelectorAll('.material')];if(!mats.length){addMaterial();return error('Inserire almeno un materiale installato.',document.querySelector('.material input'))}
  for(const m of mats){const fi=m.querySelector('.photo-input');if(!fi.files.length)return error('Allegare la foto dell’etichetta per '+m.querySelector('.material-head strong').textContent.toLowerCase()+'.',fi)}
- const reqPhotos=rTxt('tipo_att')==='Migrazione'?[]:[['foto_roe_aperto','la foto del ROE aperto'],['foto_roe_chiuso','la foto del ROE chiuso'],['foto_perm','la foto della porta del permutatore CNO'],['foto_split','la foto della porta dello splitter CNO'],['foto_id','la foto dell’ID risorsa installata al CNO']];if(rTxt('tipo_att')!=='Migrazione'&&val('scavo')==='si')reqPhotos.push(['foto_scavo','la foto dello scavo']);if(rTxt('tipo_att')!=='Migrazione'&&val('diramatore')==='si')reqPhotos.push(['foto_dir','la foto del diramatore']);for(const [n,label] of reqPhotos){if(!form.elements[n].files.length)return error('Allegare '+label+'.',form.elements[n])}return true}
+ const reqPhotos=rTxt('tipo_att')==='Migrazione'?[]:[['foto_roe_aperto','la foto del ROE aperto'],['foto_roe_chiuso','la foto del ROE chiuso'],['foto_perm','la foto della porta del permutatore CNO'],['foto_split','la foto della porta dello splitter CNO'],['foto_id','la foto dell’ID risorsa installata al CNO'],['foto_cno_chiuso','la foto del CNO chiuso']];if(rTxt('tipo_att')!=='Migrazione'&&val('scavo')==='si')reqPhotos.push(['foto_scavo','la foto dello scavo']);if(rTxt('tipo_att')!=='Migrazione'&&val('diramatore')==='si')reqPhotos.push(['foto_dir','la foto del diramatore']);for(const [n,label] of reqPhotos){if(!form.elements[n].files.length)return error('Allegare '+label+'.',form.elements[n])}return true}
 /* ---------- Riscontro: report (PDF) e testo XME ---------- */
 function rTxt(n){const e=form.elements[n];if(!e)return '';if(e instanceof RadioNodeList)return e.value;return String(e.value||'').trim()}
 const rEsc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1339,11 +1341,14 @@ const rYN=v=>({si:'Sì',no:'No',na:'Non applicabile'}[v]||v);
 function rPhoto(id,cap){const i=document.getElementById(id);const box=i&&i.closest('.photo');if(!box)return [];const imgs=[...box.querySelectorAll('.preview')].filter(x=>x.getAttribute('src'));return imgs.map((x,k)=>({cap:imgs.length>1?cap+' '+(k+1):cap,src:x.src}))}
 function rBuildReport(){
  const fd=d=>d?d.split('-').reverse().join('/'):'';const R={alerts:[],tipo:rTxt('tipo_att')};R.mig=R.tipo==='Migrazione';
- R.hero={wo:rTxt('wo'),addr:rTxt('indirizzo')+', '+rTxt('comune'),data:fd(rTxt('data')),orario:rTxt('inizio')+' – '+rTxt('fine'),risorsa:rTxt('cliente'),tecnico:rTxt('tecnico'),squadra:rTxt('squadra'),cantiere:rTxt('cantiere')};
+ R.hero={wo:rTxt('wo'),addr:'',data:fd(rTxt('data')),tecnico:rTxt('tecnico'),squadra:rTxt('squadra')};
  const sc=rTxt('scavo')==='si';R.opere=[{l:'Scavo eseguito',v:sc?'Sì – '+rTxt('metri_scavo').replace('.',',')+' m':'No'}];
  if(sc){R.opere.push({l:'Superficie',v:rTxt('superficie'),lvl:1},{l:'Ripristino completato',v:rTxt('ripristino'),lvl:1});if(rTxt('note_scavo'))R.opere.push({l:'Note scavo',v:rTxt('note_scavo'),lvl:1})}
- const cv=rTxt('cavo_usato')==='si';R.cavi=[{l:'Cavo utilizzato',v:cv?'Sì':'No'}];
- if(cv){const cp=rTxt('cavo_principale');R.cavi.push({l:'Cavo principale',v:cp==='Non applicabile'?cp:cp+' – '+rTxt('cavo_principale_mt').replace('.',',')+' m',lvl:1},{l:'Monofibra',v:rTxt('tipo_monofibra')+' – '+rTxt('monofibra_mt').replace('.',',')+' m',lvl:1})}
+ const cp=rTxt('cavo_principale');R.cavi=[{l:'Cavo principale',v:cp==='Non applicabile'?cp:cp+' – '+rTxt('cavo_principale_mt').replace('.',',')+' m'}];
+ if(cp==='Multifibra'||/^Microcavo/.test(cp))R.cavi.push({l:'Numero UI',v:rTxt('cavo_ui'),lvl:1});
+ if(cp==='Multifibra')R.cavi.push({l:'Civici rilegabili',v:rTxt('cavo_civici'),lvl:1});
+ if(/^Microcavo/.test(cp))R.cavi.push({l:'Potenzialità microcavo',v:rTxt('cavo_pot'),lvl:1});
+ R.cavi.push({l:'Monofibra',v:rTxt('tipo_monofibra')+' – '+rTxt('monofibra_mt').replace('.',',')+' m'});
  const dv=rTxt('roe_xme_diverso')==='si';
  R.roe=[{l:'Numero ROE',v:rTxt('roe_num')},{l:'ROE diverso da pratica XME',v:dv?'Sì':'No',alert:dv}];
  if(dv){R.roe.push({l:'ROE da pratica XME',v:rTxt('roe_xme'),lvl:1,alert:true});R.alerts.push('ROE diverso da quello indicato in pratica XME (pratica: '+rTxt('roe_xme')+' – in campo: '+rTxt('roe_num')+')')}
@@ -1351,15 +1356,14 @@ function rBuildReport(){
  R.cno=[{l:'Numero CNO',v:rTxt('cno_num')},{l:'Porta permutatore (P.P.)',v:rTxt('cno_perm')},{l:'Nome / codice splitter',v:rTxt('cno_split')},{l:'Porta splitter',v:rTxt('cno_split_porta')},{l:'Etichette verificate',v:rTxt('etichette')}];
  if(rTxt('note_rete'))R.cno.push({l:'Note',v:rTxt('note_rete')});
  const dr=rTxt('diramatore');R.dir=[{l:'Collegamento a diramatore',v:rYN(dr)}];
- if(dr==='si'){R.dir.push({l:'Nome / codice diramatore',v:rTxt('cod_dir'),lvl:1},{l:'Posizione diramatore',v:rTxt('ubic_dir'),lvl:1},{l:'Coordinate diramatore',v:rTxt('dir_coord'),lvl:1},{l:'Ingresso / uscita utilizzata',v:rTxt('io_dir'),lvl:1});if(rTxt('note_dir'))R.dir.push({l:'Note',v:rTxt('note_dir'),lvl:1})}
+ if(dr==='si'){R.dir.push({l:'Tipo di intervento',v:rTxt('dir_tipo'),lvl:1},{l:'Nome / codice diramatore',v:rTxt('cod_dir'),lvl:1},{l:'Posizione diramatore',v:rTxt('ubic_dir'),lvl:1},{l:'Coordinate diramatore',v:rTxt('dir_coord'),lvl:1},{l:'Ingresso / uscita utilizzata',v:rTxt('io_dir'),lvl:1});if(rTxt('note_dir'))R.dir.push({l:'Note',v:rTxt('note_dir'),lvl:1})}
  R.mat=[...document.querySelectorAll('.material')].map((m,i)=>({n:i+1,tipo:m.querySelector('[name^=mt_]').value.trim(),ser:m.querySelector('[name^=ms_]').value.trim(),src:m.querySelector('.preview')?.getAttribute('src')?m.querySelector('.preview').src:'',srcs:[...m.querySelectorAll('.preview')].filter(x=>x.getAttribute('src')).map(x=>x.src)}));
- R.esito=[{l:'Attività completata',v:rTxt('completata')},{l:'Collaudo / verifica finale',v:rTxt('collaudo')}];
+ R.esito=[];
  if(rTxt('anomalie'))R.esito.push({l:'Anomalie riscontrate',v:rTxt('anomalie'),long:true});
  if(rTxt('azioni'))R.esito.push({l:'Azioni ancora necessarie',v:rTxt('azioni'),long:true});
- R.esito.push({l:'Compilatore',v:rTxt('compilatore')},{l:'Caposquadra / responsabile',v:rTxt('caposquadra')},{l:'Data compilazione',v:fd(rTxt('data_comp'))});
  R.foto=[{t:'Opere civili',p:sc?rPhoto('foto_scavo','Scavo'):[]},{t:'ROE',p:[...rPhoto('foto_roe_aperto','ROE aperto'),...rPhoto('foto_roe_chiuso','ROE chiuso')]},
-  {t:'CNO',p:[...rPhoto('foto_perm','Porta permutatore'),...rPhoto('foto_split','Porta splitter'),...rPhoto('foto_id','ID risorsa installata')]},
-  {t:'Diramatore',p:dr==='si'?rPhoto('foto_dir','Diramatore'):[]},{t:'Materiali installati',p:R.mat.flatMap(m=>m.srcs.map((src,k,a)=>({cap:'Materiale '+m.n+' – '+m.tipo+' ('+m.ser+')'+(a.length>1?' – foto '+(k+1):''),src})))}];
+  {t:'CNO',p:[...rPhoto('foto_perm','Porta permutatore'),...rPhoto('foto_split','Porta splitter'),...rPhoto('foto_id','ID risorsa installata'),...rPhoto('foto_cno_chiuso','CNO chiuso')]},
+  {t:'Diramatore o PTE',p:dr==='si'?rPhoto('foto_dir','Diramatore / PTE'):[]},{t:'Materiali installati',p:R.mat.flatMap(m=>m.srcs.map((src,k,a)=>({cap:'Materiale '+m.n+' – '+m.tipo+' ('+m.ser+')'+(a.length>1?' – foto '+(k+1):''),src})))}];
  if(R.mig){R.alerts=[];R.foto=R.foto.filter(g=>g.t==='Materiali installati')}
  return R;
 }
@@ -1372,22 +1376,20 @@ function rRenderReport(R){
  const mat=`<table class="rp-table rp-fibre"><thead><tr><th>#</th><th>Tipo materiale</th><th>Barcode / seriale</th></tr></thead><tbody>${R.mat.map(m=>`<tr><td>${m.n}</td><td>${rEsc(m.tipo)}</td><td>${rEsc(m.ser)}</td></tr>`).join('')}</tbody></table>`;
  const H=R.hero;
  document.getElementById('rreport').innerHTML=
-  `<div class="rp-hero"><h1>Riscontro attività – ${rEsc(R.tipo)} – ${rEsc(H.wo)}</h1><p class="rp-addr">${rEsc(H.addr)}</p><p class="rp-meta"><span>Tipo attività <b>${rEsc(R.tipo)}</b></span><span>Data <b>${rEsc(H.data)}</b></span><span>Orario <b>${rEsc(H.orario)}</b></span><span>ID risorsa <b>${rEsc(H.risorsa)}</b></span><span>Tecnico <b>${rEsc(H.tecnico)}</b></span><span>Squadra / impresa <b>${rEsc(H.squadra)}</b></span><span>Cantiere <b>${rEsc(H.cantiere)}</b></span></p></div>`+
+  `<div class="rp-hero"><h1>Riscontro attività – ${rEsc(R.tipo)} – ${rEsc(H.wo)}</h1><p class="rp-meta"><span>Tipo attività <b>${rEsc(R.tipo)}</b></span><span>Data <b>${rEsc(H.data)}</b></span><span>Tecnico <b>${rEsc(H.tecnico)}</b></span><span>Squadra / impresa <b>${rEsc(H.squadra)}</b></span></p></div>`+
   (R.alerts.length?`<div class="rp-alert">⚠ ATTENZIONE${R.alerts.map(a=>`<div>• ${rEsc(a)}</div>`).join('')}</div>`:'')+
-  (R.mig?[['Materiali installati e seriali',mat],['Esito tecnico e firme',table(R.esito)]]
-   :[['Opere civili',table(R.opere)],['Cavi utilizzati',table(R.cavi)],['ROE',table(R.roe)],['CNO',table(R.cno)],['Diramatore',table(R.dir)],['Materiali installati e seriali',mat],['Esito tecnico e firme',table(R.esito)]]).map((x,i)=>sec(i+1,x[0],x[1])).join('')+
+  (R.mig?[['Materiali installati e seriali',mat],['Esito tecnico',table(R.esito)]]
+   :[['Opere civili',table(R.opere)],['Cavi utilizzati',table(R.cavi)],['ROE',table(R.roe)],['CNO',table(R.cno)],['Posa diramatore o PTE',table(R.dir)],['Materiali installati e seriali',mat],['Esito tecnico',table(R.esito)]]).filter(x=>x[0]!=='Esito tecnico'||R.esito.length).map((x,i)=>sec(i+1,x[0],x[1])).join('')+
   `<div class="rp-sec rp-gallery"><h3 class="rp-title"><span>📷</span>Documentazione fotografica</h3>${R.foto.filter(g=>g.p.length).map(g=>`<div class="rp-group"><h4 class="rp-sub">Foto · ${rEsc(g.t)}</h4>${pics(g.p)}</div>`).join('')}</div>`;
 }
 function rReportText(R){
  const L=[],H=R.hero,line=r=>L.push('  '.repeat(r.lvl||0)+r.l+': '+(r.v||'-'));
- L.push('RISCONTRO ATTIVITÀ – '+R.tipo.toUpperCase()+' – '+H.wo+' – '+H.data+' ('+H.orario+')');
- L.push('ID risorsa: '+H.risorsa+' – Cantiere: '+H.cantiere);
+ L.push('RISCONTRO ATTIVITÀ – '+R.tipo.toUpperCase()+' – '+H.wo+' – '+H.data);
  L.push('Squadra: '+H.squadra+' – Tecnico: '+H.tecnico);
- L.push('Indirizzo: '+H.addr);
  const block=(t,rows)=>{L.push('');L.push(t);rows.forEach(line)};
- if(!R.mig){block('OPERE CIVILI',R.opere);block('CAVI UTILIZZATI',R.cavi);block('ROE',R.roe);block('CNO',R.cno);block('DIRAMATORE',R.dir)}
+ if(!R.mig){block('OPERE CIVILI',R.opere);block('CAVI UTILIZZATI',R.cavi);block('ROE',R.roe);block('CNO',R.cno);block('POSA DIRAMATORE O PTE',R.dir)}
  L.push('');L.push('MATERIALI INSTALLATI E SERIALI');R.mat.forEach(m=>L.push('Materiale '+m.n+': '+m.tipo+' – '+m.ser));
- block('ESITO TECNICO E FIRME',R.esito);
+ if(R.esito.length)block('ESITO TECNICO',R.esito);
  return L.join('\n');
 }
 const rXme=document.getElementById('rxme'),rXmeText=document.getElementById('rxmeText'),rXmeMsg=document.getElementById('rxmeMsg');
@@ -1404,12 +1406,12 @@ document.getElementById('rxmeCopy').addEventListener('click',async()=>{
 });
 function rPdfSpec(R){const H=R.hero;
  const mat={head:['#','Tipo materiale','Barcode / seriale'],rows:R.mat.map(m=>[String(m.n),m.tipo,m.ser]),widths:[12,80,90]};
- const secs=R.mig?[{t:'Materiali installati e seriali',grid:mat},{t:'Esito tecnico e firme',rows:R.esito}]
-  :[{t:'Opere civili',rows:R.opere},{t:'Cavi utilizzati',rows:R.cavi},{t:'ROE',rows:R.roe},{t:'CNO',rows:R.cno},{t:'Diramatore',rows:R.dir},{t:'Materiali installati e seriali',grid:mat},{t:'Esito tecnico e firme',rows:R.esito}];
+ const secs=(R.mig?[{t:'Materiali installati e seriali',grid:mat},{t:'Esito tecnico',rows:R.esito}]
+  :[{t:'Opere civili',rows:R.opere},{t:'Cavi utilizzati',rows:R.cavi},{t:'ROE',rows:R.roe},{t:'CNO',rows:R.cno},{t:'Posa diramatore o PTE',rows:R.dir},{t:'Materiali installati e seriali',grid:mat},{t:'Esito tecnico',rows:R.esito}]).filter(x=>!x.rows||x.rows.length);
  const title='Riscontro attività – '+R.tipo+' – '+H.wo;
- return {hero:{title,addr:H.addr,meta:[['Tipo attività',R.tipo],['Data',H.data],['Orario',H.orario],['ID risorsa',H.risorsa],['Tecnico',H.tecnico],['Squadra / impresa',H.squadra],['Cantiere',H.cantiere]]},
+ return {hero:{title,addr:H.addr,meta:[['Tipo attività',R.tipo],['Data',H.data],['Tecnico',H.tecnico],['Squadra / impresa',H.squadra]]},
   alerts:R.alerts,sections:secs,foto:R.foto.filter(g=>g.p.length).map(g=>({t:g.t,p:g.p.map(x=>({cap:x.cap,src:x.src}))})),footer:title+' – '+H.data,
-  fileName:(val('wo')||'').trim()+' - Rapporto attività squadra - '+R.tipo}}
+  fileName:'Riscontro attività - '+(val('wo')||'').trim()}}
 async function rPrintReport(){
  if(!rLastSpec)return;statusBox.className='status';statusBox.textContent='Creazione del PDF in corso…';
  try{const r=await makeReportPdf(rLastSpec);statusBox.className='status ok';statusBox.textContent='PDF creato ('+(r.size/1048576).toFixed(1).replace('.',',')+' MB): '+r.name}
@@ -1419,10 +1421,10 @@ function generatePDF(){if(!validateAll())return;const R=rBuildReport();rRenderRe
 function saveDraft(){const data={};new FormData(form).forEach((v,k)=>{if(!(v instanceof File))data[k]=v});form.querySelectorAll('input[type=checkbox]').forEach(e=>data[e.name]=e.checked);data._materials=[...document.querySelectorAll('.material')].map(m=>+m.dataset.id);try{localStorage.setItem('rapportoSquadra',JSON.stringify(data))}catch(err){return error('Impossibile salvare la bozza su questo dispositivo (memoria del browser non disponibile o piena).')}statusBox.className='status ok';statusBox.textContent='Bozza salvata su questo dispositivo. Le fotografie, per sicurezza, devono essere ricaricate.'}
 function loadDraft(){let raw=null;try{raw=localStorage.getItem('rapportoSquadra')}catch(err){}if(!raw)return error('Nessuna bozza salvata su questo dispositivo.');let data;try{data=JSON.parse(raw)}catch(err){return error('La bozza salvata non è leggibile. Compilare nuovamente il modulo.')}if(Array.isArray(data._materials)&&data._materials.length){materialsBox.innerHTML='';mc=0;data._materials.forEach(id=>addMaterial(id))}
 Object.entries(data).forEach(([k,v])=>{if(k==='_materials')return;const e=form.elements[k];if(!e)return;if(e instanceof RadioNodeList){[...e].forEach(x=>x.checked=x.value===v)}else if(e.type==='checkbox')e.checked=!!v;else e.value=v});form.dispatchEvent(new Event('change'));statusBox.className='status ok';statusBox.textContent='Bozza caricata. Ricaricare le fotografie prima di generare il PDF.'}
-function resetForm(){if(confirm('Reset: cancellare tutti i campi e le fotografie?')){form.reset();document.querySelectorAll('.photo').forEach(b=>{const i=b.querySelector('.preview');if(i)photoReset(b,i)});form.elements.data_comp.value=todayLocal();materialsBox.innerHTML='';mc=0;addMaterial();form.querySelectorAll('.junk').forEach(clearJunk);form.dispatchEvent(new Event('change'));statusBox.className='status';statusBox.textContent=''}}
+function resetForm(){if(confirm('Reset: cancellare tutti i campi e le fotografie?')){form.reset();document.querySelectorAll('.photo').forEach(b=>{const i=b.querySelector('.preview');if(i)photoReset(b,i)});materialsBox.innerHTML='';mc=0;addMaterial();form.querySelectorAll('.junk').forEach(clearJunk);form.dispatchEvent(new Event('change'));statusBox.className='status';statusBox.textContent=''}}
 function todayLocal(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 addMaterial();syncCavo();
-window.addEventListener('load',()=>{form.elements.data_comp.value=todayLocal();form.dispatchEvent(new Event('change'))});
+window.addEventListener('load',()=>{form.dispatchEvent(new Event('change'))});
 </script>
 
 <script>(function(){
@@ -1459,8 +1461,8 @@ const SOL_SECTIONS=[
 ];
 const PHOTO_CFG={};
 function extraHtml(x,suf,q={}){
- if(x==='coordinate')return `<div class="qblock"><div class="field"><label for="s_coordinate">Coordinate civico <span class="req">*</span></label><div class="gps-row"><input id="s_coordinate" name="coordinate" inputmode="decimal" placeholder="es. 46.170123, 9.871234" data-coord/><button class="secondary no-print" data-gps-for="s_coordinate" type="button">📍 Rileva</button></div><div class="gps-status no-print" data-gps-status="s_coordinate">Premi “Rileva” davanti al civico per inserire la posizione GPS, oppure scrivi le coordinate.</div><div class="err"></div></div></div>`;
- if(x==='coordinate_roe')return `<div class="qblock"><div class="field"><label for="s_coordinate_roe">Coordinate ROE <span class="req">*</span></label><div class="gps-row"><input id="s_coordinate_roe" name="coordinate_roe" inputmode="decimal" placeholder="es. 46.170123, 9.871234" data-coord/><button class="secondary no-print" data-gps-for="s_coordinate_roe" type="button">📍 Rileva</button></div><div class="gps-status no-print" data-gps-status="s_coordinate_roe">Premi “Rileva” davanti al ROE per inserire la posizione GPS, oppure scrivi le coordinate.</div><div class="err"></div></div></div>`;
+ if(x==='coordinate')return `<div class="qblock"><div class="field"><label for="s_coordinate">Coordinate civico <span class="req">*</span></label><div class="gps-row"><input id="s_coordinate" name="coordinate" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="es. 46.170123, 9.871234" data-coord/><button class="secondary no-print" data-gps-for="s_coordinate" type="button">📍 Rileva</button></div><div class="gps-status no-print" data-gps-status="s_coordinate">Premi “Rileva” davanti al civico per inserire la posizione GPS, oppure scrivi le coordinate.</div><div class="err"></div></div></div>`;
+ if(x==='coordinate_roe')return `<div class="qblock"><div class="field"><label for="s_coordinate_roe">Coordinate ROE <span class="req">*</span></label><div class="gps-row"><input id="s_coordinate_roe" name="coordinate_roe" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="es. 46.170123, 9.871234" data-coord/><button class="secondary no-print" data-gps-for="s_coordinate_roe" type="button">📍 Rileva</button></div><div class="gps-status no-print" data-gps-status="s_coordinate_roe">Premi “Rileva” davanti al ROE per inserire la posizione GPS, oppure scrivi le coordinate.</div><div class="err"></div></div></div>`;
  if(x==='ui')return `<div class="qblock"><div class="field"><label for="s_ui">Numero di unità immobiliari (UI) <span class="req">*</span></label><input id="s_ui" name="ui" type="number" inputmode="numeric" min="1" step="1" data-int/><div class="err"></div></div></div>`;
  if(x==='ente')return `<div class="qblock"><div class="field" data-group="${(q.key||'ente')+suf}"><label>Ente competente della strada <span class="req">*</span> <span class="cond">(anche più di uno)</span></label><div class="choice multi"><label><input name="${(q.key||'ente')+suf}" type="checkbox" value="Comune"/> Comune</label><label><input name="${(q.key||'ente')+suf}" type="checkbox" value="Provincia"/> Provincia</label><label><input name="${(q.key||'ente')+suf}" type="checkbox" value="ANAS"/> ANAS</label><label><input name="${(q.key||'ente')+suf}" type="checkbox" value="Strada privata"/> Strada privata</label></div><div class="err"></div></div></div>`;
 }
@@ -1690,7 +1692,7 @@ document.getElementById('sxmeCopy').addEventListener('click',async()=>{
 function pdfSpec(R){const h=i=>(R.head[i]||[])[1]||'';const olo=val('wo').trim();
  return {hero:{title:'Sopralluogo – '+h(0),addr:h(4)+(h(5)?', '+h(5):''),meta:[['Data',h(1)],['Tecnico',h(3)],['Squadra / impresa',h(2)]]},alerts:R.alerts,
   sections:[{t:R.civ.title,rows:R.civ.rows},...R.sols.map(o=>o.none?{t:o.title,text:'Non è presente una soluzione secondaria'}:{t:o.title,rows:o.rows})],
-  foto:R.sols.filter(o=>o.photos.length).map(o=>({t:o.title,p:o.photos.map(x=>({cap:x.cap,src:x.src}))})),footer:'Sopralluogo – '+h(0)+' – '+h(1),fileName:olo+' - Sopralluogo'}}
+  foto:R.sols.filter(o=>o.photos.length).map(o=>({t:o.title,p:o.photos.map(x=>({cap:x.cap,src:x.src}))})),footer:'Sopralluogo – '+h(0)+' – '+h(1),fileName:(document.querySelector('#app-sopralluogo header h1').textContent||'Sopralluogo').replace(/\//g,'-')+' - '+olo}}
 async function printReport(){
  if(!lastSpec)return;statusBox.className='status';statusBox.textContent='Creazione del PDF in corso…';
  try{const r=await makeReportPdf(lastSpec);statusBox.className='status ok';statusBox.textContent='PDF creato ('+(r.size/1048576).toFixed(1).replace('.',',')+' MB): '+r.name}
@@ -1892,9 +1894,9 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function buildReport(){
  const fmtDate=d=>d?d.split('-').reverse().join('/'):'';
  const diverso=val('roe_diverso')==='SI';
- const rete=[{l:'Indirizzo',v:txt('indirizzo')+', '+txt('comune')},{l:'Numero ROE',v:txt('roe')},{l:'Numero CNO',v:txt('cno')},
+ const rete=[{l:'Numero ROE',v:txt('roe')},{l:'Numero CNO',v:txt('cno')},
   {l:'ROE diverso da pratica XME',v:diverso?'Sì':'No'}];
- rete[3].alert=diverso;if(diverso)rete.push({l:'ROE da pratica XME',v:txt('roe_xme'),lvl:1,alert:true});
+ rete[2].alert=diverso;if(diverso)rete.push({l:'ROE da pratica XME',v:txt('roe_xme'),lvl:1,alert:true});
  rete.push({l:'Coordinate ROE',v:txt('coordinate')});
  const fibre=[...fibersBox.querySelectorAll('.fiber-row')].map((r,i)=>{const id=r.dataset.id;return {n:i+1,col:txt('fcol_'+id),pp:txt('fpp_'+id),es:txt('fes_'+id)}});
  const pics=k=>(photos[k]||[]).map((p,i,a)=>({cap:PHOTO_CFG[k].label+(a.length>1?' '+(i+1):''),src:p.src}));
@@ -1911,8 +1913,8 @@ function renderReport(R){
  const pics=list=>`<div class="rp-photos">${list.map(p=>`<figure><img src="${p.src}" alt="${esc(p.cap)}"/><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}</div>`;
  const fib=`<table class="rp-table rp-fibre"><thead><tr><th>#</th><th>Colore fibra</th><th>Porta permutatore (P.P.)</th><th>Esito</th></tr></thead><tbody>${R.fibre.map(f=>`<tr><td>${f.n}</td><td>${esc(f.col)}</td><td>${esc(f.pp)}</td><td>${esc(f.es)}</td></tr>`).join('')}</tbody></table>`;
  document.getElementById('breport').innerHTML=
-  `<div class="rp-hero"><h1>Blocco tecnico On Field – ${esc(R.wo)}</h1><p class="rp-addr">${esc(R.rete[0].v)}</p><p class="rp-meta"><span>Data <b>${esc(R.data)}</b></span><span>ID risorsa <b>${esc(R.risorsa)}</b></span><span>Tecnico <b>${esc(R.tecnico)}</b></span><span>Squadra / impresa <b>${esc(R.squadra)}</b></span></p></div>`+(R.alerts.length?`<div class="rp-alert">⚠ ATTENZIONE${R.alerts.map(a=>`<div>• ${esc(a)}</div>`).join('')}</div>`:'')+
-  sec(1,'Indirizzo, ROE e CNO di riferimento',table(R.rete.slice(1)))+
+  `<div class="rp-hero"><h1>Blocco tecnico On Field – ${esc(R.wo)}</h1><p class="rp-meta"><span>Data <b>${esc(R.data)}</b></span><span>ID risorsa <b>${esc(R.risorsa)}</b></span><span>Tecnico <b>${esc(R.tecnico)}</b></span><span>Squadra / impresa <b>${esc(R.squadra)}</b></span></p></div>`+(R.alerts.length?`<div class="rp-alert">⚠ ATTENZIONE${R.alerts.map(a=>`<div>• ${esc(a)}</div>`).join('')}</div>`:'')+
+  sec(1,'ROE e CNO di riferimento',table(R.rete))+
   sec(2,'Problema riscontrato',table([{l:'Causa del blocco',v:R.causa}]))+
   sec(3,'Prove effettuate',fib)+
   sec(4,'Descrizione problema riscontrato',`<p class="rp-text">${esc(R.problema)}</p>`)+
@@ -1926,7 +1928,7 @@ function reportText(R){
  L.push('BLOCCO TECNICO ON FIELD – '+R.wo+' – '+R.data);
  L.push('ID risorsa: '+R.risorsa);
  L.push('Squadra: '+R.squadra+' – Tecnico: '+R.tecnico);
- L.push('');L.push('INDIRIZZO, ROE E CNO DI RIFERIMENTO');R.rete.forEach(r=>L.push('  '.repeat(r.lvl||0)+r.l+': '+r.v));
+ L.push('');L.push('ROE E CNO DI RIFERIMENTO');R.rete.forEach(r=>L.push('  '.repeat(r.lvl||0)+r.l+': '+r.v));
  L.push('');L.push('PROBLEMA RISCONTRATO');L.push('Causa del blocco: '+R.causa);
  L.push('');L.push('PROVE EFFETTUATE');R.fibre.forEach(f=>L.push('Fibra '+f.n+': '+f.col+' – P.P. '+f.pp+' – '+f.es));
  L.push('');L.push('DESCRIZIONE PROBLEMA RISCONTRATO');L.push(R.problema);
@@ -1946,11 +1948,11 @@ document.getElementById('bxmeCopy').addEventListener('click',async()=>{
  xmeMsg.className='xme-msg '+(ok?'ok':'err');xmeMsg.textContent=ok?'✓ Testo copiato: ora puoi incollarlo in XME.':'Copia automatica non riuscita: tieni premuto sul testo, scegli “Seleziona tutto” e poi “Copia”.';
 });
 function pdfSpec(R){const olo=val('wo').trim();
- return {hero:{title:'Blocco tecnico On Field – '+R.wo,addr:R.rete[0].v,meta:[['Data',R.data],['ID risorsa',R.risorsa],['Tecnico',R.tecnico],['Squadra / impresa',R.squadra]]},alerts:R.alerts,
-  sections:[{t:'Indirizzo, ROE e CNO di riferimento',rows:R.rete.slice(1)},{t:'Problema riscontrato',rows:[{l:'Causa del blocco',v:R.causa}]},
+ return {hero:{title:'Blocco tecnico On Field – '+R.wo,addr:'',meta:[['Data',R.data],['ID risorsa',R.risorsa],['Tecnico',R.tecnico],['Squadra / impresa',R.squadra]]},alerts:R.alerts,
+  sections:[{t:'ROE e CNO di riferimento',rows:R.rete},{t:'Problema riscontrato',rows:[{l:'Causa del blocco',v:R.causa}]},
    {t:'Prove effettuate',grid:{head:['#','Colore fibra','Porta permutatore (P.P.)','Esito'],rows:R.fibre.map(f=>[String(f.n),f.col,f.pp,f.es]),widths:[12,55,60,55]}},
    {t:'Descrizione problema riscontrato',text:R.problema},{t:'Stato dell’impianto',rows:[{l:'Impianto predisposto',v:R.stato}]}],
-  foto:[{t:'ROE',p:R.fotoRoe},{t:'Aggiuntive',p:R.fotoAgg}].filter(g=>g.p.length).map(g=>({t:g.t,p:g.p.map(x=>({cap:x.cap,src:x.src}))})),footer:'Blocco tecnico On Field – '+R.wo+' – '+R.data,fileName:olo+' - Blocco tecnico On Field'}}
+  foto:[{t:'ROE',p:R.fotoRoe},{t:'Aggiuntive',p:R.fotoAgg}].filter(g=>g.p.length).map(g=>({t:g.t,p:g.p.map(x=>({cap:x.cap,src:x.src}))})),footer:'Blocco tecnico On Field – '+R.wo+' – '+R.data,fileName:'Blocco tecnico On Field - '+olo}}
 async function printReport(){
  if(!lastSpec)return;statusBox.className='status';statusBox.textContent='Creazione del PDF in corso…';
  try{const r=await makeReportPdf(lastSpec);statusBox.className='status ok';statusBox.textContent='PDF creato ('+(r.size/1048576).toFixed(1).replace('.',',')+' MB): '+r.name}
@@ -2103,7 +2105,7 @@ function buildReport(){
  const civ=[{l:'Civico diverso da pratica XME',v:diverso?'Sì':'No',alert:diverso}];
  if(diverso)civ.push({l:'Civico rilevato in campo',v:txt('civico_campo'),lvl:1,alert:true});
  civ.push({l:'Coordinate civico',v:txt('coord_civico')});
- return {wo:txt('wo'),risorsa:txt('risorsa'),data:fd(txt('data')),squadra:txt('squadra'),tecnico:txt('tecnico'),addr:txt('indirizzo')+', '+txt('comune'),civ,
+ return {wo:txt('wo'),risorsa:txt('risorsa'),data:fd(txt('data')),squadra:txt('squadra'),tecnico:txt('tecnico'),addr:'',civ,
   rete:[{l:'Numero ROE',v:txt('roe')},{l:'Coordinate ROE',v:txt('coord_roe')},{l:'Numero CNO',v:txt('cno')}],
   alerts:diverso?['Civico diverso da quello indicato in pratica XME (rilevato in campo: '+txt('civico_campo')+')']:[]};
 }
@@ -2113,7 +2115,7 @@ function renderReport(R){
  const table=rows=>`<table class="rp-table">${rows.map(r=>`<tr class="lvl${r.lvl||0}${r.alert?' alert':''}"><th>${esc(r.l)}</th><td>${esc(r.v)}</td></tr>`).join('')}</table>`;
  const sec=(n,t,body)=>`<div class="rp-sec"><h3 class="rp-title"><span>${n}</span>${esc(t)}</h3>${body}</div>`;
  document.getElementById('creport').innerHTML=
-  `<div class="rp-hero"><h1>Cambio ROE-CNO-Civico – ${esc(R.wo)}</h1><p class="rp-addr">${esc(R.addr)}</p><p class="rp-meta"><span>Data <b>${esc(R.data)}</b></span><span>ID risorsa <b>${esc(R.risorsa)}</b></span><span>Tecnico <b>${esc(R.tecnico)}</b></span><span>Squadra / impresa <b>${esc(R.squadra)}</b></span></p></div>`+
+  `<div class="rp-hero"><h1>Cambio ROE-CNO-Civico – ${esc(R.wo)}</h1><p class="rp-meta"><span>Data <b>${esc(R.data)}</b></span><span>ID risorsa <b>${esc(R.risorsa)}</b></span><span>Tecnico <b>${esc(R.tecnico)}</b></span><span>Squadra / impresa <b>${esc(R.squadra)}</b></span></p></div>`+
   (R.alerts.length?`<div class="rp-alert">⚠ ATTENZIONE${R.alerts.map(a=>`<div>• ${esc(a)}</div>`).join('')}</div>`:'')+
   sec(1,'Civico',table(R.civ))+sec(2,'ROE e CNO per la riprogettazione GPON',table(R.rete))+
   `<div class="rp-sec rp-gallery"><h3 class="rp-title"><span>📷</span>Documentazione fotografica</h3><div class="rp-group"><h4 class="rp-sub">Foto · ROE</h4><div class="rp-photos">${photos.roe.map(p=>`<figure><img src="${p.src}" alt="Foto del ROE"/><figcaption>Foto del ROE – ${esc(R.rete[0].v)}</figcaption></figure>`).join('')}</div></div></div>`;
@@ -2123,7 +2125,6 @@ function reportText(R){
  L.push('CAMBIO ROE-CNO-CIVICO – '+R.wo+' – '+R.data);
  L.push('ID risorsa: '+R.risorsa);
  L.push('Squadra: '+R.squadra+' – Tecnico: '+R.tecnico);
- L.push('Indirizzo: '+R.addr);
  L.push('');L.push('CIVICO');R.civ.forEach(line);
  L.push('');L.push('ROE E CNO PER LA RIPROGETTAZIONE GPON');R.rete.forEach(line);
  return L.join('\n');
@@ -2143,7 +2144,7 @@ document.getElementById('cxmeCopy').addEventListener('click',async()=>{
 function pdfSpec(R){const olo=txt('wo');
  return {hero:{title:'Cambio ROE-CNO-Civico – '+R.wo,addr:R.addr,meta:[['Data',R.data],['ID risorsa',R.risorsa],['Tecnico',R.tecnico],['Squadra / impresa',R.squadra]]},alerts:R.alerts,
   sections:[{t:'Civico',rows:R.civ},{t:'ROE e CNO per la riprogettazione GPON',rows:R.rete}],
-  foto:photos.roe.length?[{t:'ROE',p:photos.roe.map(p=>({cap:'Foto del ROE – '+R.rete[0].v,src:p.src}))}]:[],footer:'Cambio ROE-CNO-Civico – '+R.wo+' – '+R.data,fileName:olo+' - Cambio ROE-CNO-Civico'}}
+  foto:photos.roe.length?[{t:'ROE',p:photos.roe.map(p=>({cap:'Foto del ROE – '+R.rete[0].v,src:p.src}))}]:[],footer:'Cambio ROE-CNO-Civico – '+R.wo+' – '+R.data,fileName:'Cambio ROE-CNO-Civico - '+olo}}
 async function printReport(){
  if(!lastSpec)return;statusBox.className='status';statusBox.textContent='Creazione del PDF in corso…';
  try{const r=await makeReportPdf(lastSpec);statusBox.className='status ok';statusBox.textContent='PDF creato ('+(r.size/1048576).toFixed(1).replace('.',',')+' MB): '+r.name}
@@ -2187,9 +2188,9 @@ window.__cambio={validate,buildReport,reportText,photos};
 <script>
 (function(){
  const L=document.getElementById('launcher'),R=document.getElementById('app-riscontro'),S=document.getElementById('app-sopralluogo'),B=document.getElementById('app-blocco'),C=document.getElementById('app-cambio'),I=document.getElementById('app-istanze');
- const TITLES={riscontro:'Riscontro attività',sopralluogo:'Sopralluogo',blocco:'Blocco tecnico On Field',cambio:'Cambio ROE-CNO-Civico',istanze:'Istanze scavo'};
- function show(){const k=(location.hash||'').replace('#','');const name=TITLES[k]?k:'';
-  L.hidden=!!name;R.hidden=name!=='riscontro';S.hidden=name!=='sopralluogo';B.hidden=name!=='blocco';C.hidden=name!=='cambio';I.hidden=name!=='istanze';if(name==='istanze')loadIstanze();document.title=name?TITLES[name]:'Rilievi';window.scrollTo(0,0)}
+ const TITLES={riscontro:'Riscontro attività',sopralluogo:'Nuova soluzione/sopralluogo','sopralluogo-bo':'Sopralluogo',blocco:'Blocco tecnico On Field',cambio:'Cambio ROE-CNO-Civico',istanze:'Istanze scavo'};
+ function show(){const k=decodeURIComponent((location.hash||'').replace('#',''));const name=TITLES[k]?k:'';
+  L.hidden=!!name;R.hidden=name!=='riscontro';S.hidden=name!=='sopralluogo'&&name!=='sopralluogo-bo';if(!S.hidden)S.querySelector('header h1').textContent=TITLES[name];B.hidden=name!=='blocco';C.hidden=name!=='cambio';I.hidden=name!=='istanze';if(name==='istanze')loadIstanze();document.title=name?TITLES[name]:'Rilievi';window.scrollTo(0,0)}
  /* Istanze scavo: caricato in un riquadro isolato al primo utilizzo, così stili e codice non interferiscono con gli altri moduli */
  let istanzeLoaded=false;
  function loadIstanze(){
