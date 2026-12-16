@@ -469,7 +469,6 @@ table.rt thead tr:first-child th{box-shadow:none; padding-bottom:2px}
 #mod-perf .pf-kgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-bottom:18px}
 #mod-perf .pf-kbox{border:1px solid var(--line); border-radius:12px; padding:18px 20px}
 #mod-perf .pf-kbox h3.pf-sez{margin:0 0 14px; font-size:12px; font-weight:700; letter-spacing:.06em}
-#mod-perf .pf-kbox.att h3.pf-sez{color:#1D6B3F} #mod-perf .pf-kbox.sos h3.pf-sez{color:#9E1F25}
 #mod-perf .pf-kbox .kpis{grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px 14px; margin:0}
 #mod-perf .pf-kbox .kpi{border:0; padding:0; border-radius:0}
 #mod-perf .kpi .l{text-transform:none; letter-spacing:0; font-size:12px; font-weight:500}
@@ -586,8 +585,6 @@ th .nb::after{left:auto; right:-8px; transform:none}
 /* pagina unica Resa e Performance */
 #mod-perf .pf-filters label.pf-chk{flex-direction:row; align-items:center; gap:7px; min-height:36px; font-size:13px; font-weight:400; color:var(--ink); text-transform:none; letter-spacing:0; cursor:pointer}
 #mod-perf .pf-filters label.pf-chk input{width:17px; height:17px; accent-color:var(--accent)}
-#mod-perf .pf-filters select#rsDal,#mod-perf .pf-filters select#rsAl{min-width:210px}
-.pf-resa-nota{font-size:12.5px; color:var(--muted); margin:2px 0 12px}
 #pfResa > .tabpane{display:block}
 #pfResa #tab-caus{margin-top:24px}
 #pfResa .scroll{overflow:visible; max-height:none}
@@ -600,8 +597,7 @@ th .nb::after{left:auto; right:-8px; transform:none}
 /* ===== palette ridotta: colori di misura (di cosa parla il numero) e di stato (se va bene) ===== */
 #mod-perf{--cT:#0E7C86; --cC:#D9822B; --cD:#7A5EA8; --cB:#6F9AD3; --cN:#475569; --pf-ok:#1D6B3F; --pf-ko:#9E1F25; --pf-wa:#7A5A00}
 #mod-perf .pf-kbox{border-top:4px solid var(--cN)}
-#mod-perf .pf-kbox.att{border-top-color:var(--cT)} #mod-perf .pf-kbox.att h3.pf-sez{color:var(--cT)}
-#mod-perf .pf-kbox.sos h3.pf-sez{color:var(--cN)}
+#mod-perf .pf-kbox.att{border-top-color:var(--cT)}
 #mod-perf .pill.pC{background:#FBEBD9; color:#8A4B10} #mod-perf .pill.pD{background:#EEE9F6; color:#5B4385} #mod-perf .pill.pX,#mod-perf .pill.p\?{background:#EEF0F3; color:#4A5563}
 /* domanda e perimetro in testa a ogni scheda */
 #mod-perf .pf-q{font-size:13px; color:var(--muted); margin:0 0 14px} #mod-perf .pf-q b{font-size:15.5px; color:var(--navy,#0F2238); margin-right:6px}
@@ -616,7 +612,6 @@ th .nb::after{left:auto; right:-8px; transform:none}
 #pfSet.on{border-color:var(--accent); color:var(--accent)}
 
 #mod-perf .pf-filters .pf-br{flex-basis:100%; height:0}
-#pfResa .panel-h{display:none}
 #mod-perf #pfSegP button:disabled{opacity:.4; cursor:not-allowed}
 #mod-perf .pf-em-h .btn{font-size:13px}
 
@@ -1340,6 +1335,29 @@ svg.leaflet-image-layer.leaflet-interactive path {
 /* spazio tra Cosa emerge e grafici */
 #mod-perf .pf-emerge{margin-bottom:22px}
 
+
+/* ===== veste uniforme tra le schede ===== */
+/* titoli di sezione: stesso stile ovunque */
+#mod-perf .pf-page h2,#mod-perf .pf-sez-t{font-size:17px; font-weight:700; color:#0F2238; margin:4px 0 12px}
+#mod-perf .pf-page h2 .muted,#mod-perf .pf-page h2 small{font-size:12.5px; font-weight:500; color:var(--muted)}
+#mod-perf .pf-sez-t{border-top:1px solid var(--line); padding-top:22px; margin-top:30px; font-size:18px}
+#mod-perf .pf-q{padding-bottom:12px; border-bottom:1px solid var(--line); margin-bottom:18px}
+/* intestazioni ATTIVATI / SOSPESI in risalto */
+#mod-perf .pf-kbox{padding-top:0; overflow:hidden}
+#mod-perf .pf-kbox h3.pf-sez{margin:0 -20px 16px; padding:11px 20px; font-size:13.5px; font-weight:800; letter-spacing:.09em; display:flex; align-items:center; gap:9px}
+#mod-perf .pf-kbox h3.pf-sez::before{content:""; width:10px; height:10px; border-radius:3px; background:currentColor}
+#mod-perf .pf-kbox.att h3.pf-sez{background:#E4F1F2; color:#0B5F67}
+#mod-perf .pf-kbox.sos h3.pf-sez{background:#ECEFF3; color:#334155}
+/* riquadri KPI fuori dai blocchi (es. tempi di recupero): come le altre schede */
+#mod-perf .kpi{background:#fff; border:1px solid var(--line); border-top:4px solid var(--cN); border-radius:10px; box-shadow:0 1px 2px rgba(15,34,56,.04)}
+#mod-perf .pf-kbox .kpi{border:0; box-shadow:none; background:none; padding:0}
+/* riquadri e grafici: stesso bordo, raggio e ombra delle card */
+#mod-perf .box{border-radius:12px; box-shadow:0 1px 2px rgba(15,34,56,.04)}
+#mod-perf .pf-ftog{flex:1 1 auto; min-width:0; justify-content:flex-end}
+#mod-perf #pfFiltSum{flex:0 1 auto; min-width:0; max-width:none}
+#mod-perf #pfNav > button{white-space:nowrap; flex:none}
+#mod-perf #pfNav{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin}
+
 </style>
 <script>
 /* @preserve
@@ -1414,20 +1432,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   <div id="app" class="hide">
 
-    <nav class="tabs" id="tabs">
-      <button data-t="resa" class="on">Resa<b id="nResa">0</b></button>
-      <button data-t="sosp">Sospesi<b id="nSosp">0</b></button>
-      <button data-t="caus">Causali<b id="nCaus">0</b></button>
-    </nav>
 
 
 
-    <section id="tab-sosp" class="tabpane hide">
-      <div class="panel">
-        <div class="panel-h"><h3>OL sospesi</h3><p id="sospSub"></p></div>
-        <div class="scroll"><table id="tSosp" class="sticky"></table></div>
-      </div>
-    </section>
 
 
   </div>
@@ -1478,7 +1485,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       
     <section id="tab-resa" class="tabpane">
       <div class="panel">
-        <div class="panel-h"><h3 id="resaTit">Resa</h3><p id="resaSub"></p></div>
+        
         <div class="scroll" id="giorni"></div>
       </div>
     </section>
@@ -1584,7 +1591,6 @@ const CAUSALI_OK = [
 const SQUADRA_DEFAULT = "SERTORI SPA";
 const SENZA_CANTIERE = "(senza cantiere)";
 const SOGLIA = 0.65;   // resa: rosso sotto, giallo uguale, verde sopra (strumento ed Excel)
-const FONT_XLS = {name:"Aptos Narrow", sz:11};
 
 /* ============ utilità ============ */
 const norm = v => v==null ? '' : String(v).replace(/\s+/g,' ').trim();
@@ -1597,7 +1603,6 @@ const LOCALITA_AB = ['COMO','LECCO','SONDRIO'];
 const PREFISSO_CENTRALI_AGF_ESCLUSE = 'MIH';
 // cantieri di riferimento (colonna Desc. CO): gli altri, Torino compreso, non entrano nella resa
 const CANTIERI_OK = ['MILANO','SONDRIO'];
-const CLUSTER_ORD = ['A/B','C/D','AGF'];
 const nomeCantiere = v => norm(v).toUpperCase().replace(/^CANTIERE\s+(DI\s+)?/,'');
 const titolo = v => v.toLowerCase().replace(/(^|\s)\S/g, c=>c.toUpperCase());
 function olAmmesso(cluster, localita, centrale){
@@ -1949,14 +1954,8 @@ function rsVista(){
   if(RS.dal>RS.al){ const t = RS.dal; RS.dal = RS.al; RS.al = t; }
   $r('rsTerr').value = RS.terr; $r('rsDal').value = RS.dal; $r('rsAl').value = RS.al; $r('rsUnisci').checked = RS.unisci;
   const T = TERRITORI[RS.terr], recs = selezione(), cfg = configReport(T, recs), per = periodi(recs);
-  const sosp = recs.filter(r=>r.tipo==='sosp');
-  const caus = new Set(recs.filter(r=>r.stato==='COMPLETATA').map(r=>r.caus));
-  $r('nResa').textContent = per.length; $r('nSosp').textContent = sosp.length; $r('nCaus').textContent = caus.size;
-  $r('resaTit').textContent = T.titolo;
-  $r('resaSub').textContent = `Perimetro: ${RS.terr==='LOM' ? 'tutto il file, tutti i territori' : T.nome+' (parte del file)'}${typeof FILTRI_TXT==='function'?FILTRI_TXT():''} · ${recs.length} OL gestiti · ${per.length} ${RS.unisci?'tabella unica':(per.length===1?'giorno':'giorni')}`;
   $r('giorni').innerHTML = per.length ? per.map(p=>htmlPeriodo(p, cfg)).join('')
     : '<div class="vuoto" style="padding:40px;text-align:center">Nessun OL per il territorio e le date selezionate.</div>';
-  vistaSospesi(sosp);
   vistaCausali(recs);
 }
 function somma(a){ const s = {att:0,sosp:0,attD:0,sospD:0}; a.forEach(x=>{ s.att+=x.att; s.sosp+=x.sosp; s.attD+=x.attD; s.sospD+=x.sospD; }); return s; }
@@ -2090,21 +2089,6 @@ function soCella(r, n){
 }
 const soTesto = c => !c ? '' : (c.w!=null ? c.w : String(c.v));
 const soCaus = r => r.ko ? KO_TESTO : (r.celle["Desc. Causale"] ? String(r.celle["Desc. Causale"].v) : null);
-function vistaSospesi(sosp){
-  const righe = sosp.slice().sort((a,b)=>{ const A = soCaus(a), B = soCaus(b);
-    if(A===null) return B===null ? 0 : 1; if(B===null) return -1; return A<B ? -1 : A>B ? 1 : (a.g<b.g?-1:a.g>b.g?1:0); });
-  const gruppi = [];
-  righe.forEach(r=>{ const c = soCaus(r) || '(senza causale)';
-    if(!gruppi.length || gruppi[gruppi.length-1].c!==c) gruppi.push({c, righe:[]});
-    gruppi[gruppi.length-1].righe.push(r); });
-  const ko = sosp.filter(r=>r.ko).length;
-  $r('sospSub').textContent = `${sosp.length} OL · ${gruppi.length} causali, in ordine alfabetico` + (ko ? ` · ${ko} Espletato KO (stato COMPLETATA con causale non OK)` : '');
-  $r('tSosp').innerHTML = '<thead><tr><th>Data</th>'+SO_TITOLI.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>' +
-    gruppi.map(g=>`<tr class="grp"><td colspan="${SO_ORDINE.length+1}">${esc(g.c)}<small>${g.righe.length} OL</small></td></tr>` +
-      g.righe.map(r=>{ const col = soColore(r); return (col ? `<tr style="color:#${col}">` : '<tr>') + `<td>${ggmmaaaa(r.g)}</td>` +
-        SO_ORDINE.map(n=>{ const t = soTesto(soCella(r,n)); return `<td class="ell" title="${esc(t)}">${esc(t)}</td>`; }).join('')+'</tr>'; }).join('')).join('')
-    + '</tbody>';
-}
 function vistaCausali(recs){
   $r('causNote').innerHTML = 'Contano come <b>OL Attivati</b> solo gli OL in stato COMPLETATA con una di queste causali: ' +
     CAUSALI_OK.map(c=>'<b>'+esc(c)+'</b>').join(', ') + '. Ogni altra causale fa contare l\'OL come sospeso (<b>Espletato KO</b>).';
@@ -2326,7 +2310,6 @@ function rifinisciReport(bytes, cfs){
 
 /* ---- utilità per i file xlsx (zip) ---- */
 const XML_DEC = new TextDecoder(), XML_ENC = new TextEncoder();
-const xmlEsc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const zipTrova = (cfb, p) => XLSX.CFB.find(cfb, '/'+p.replace(/^\/+/,''));
 function zipLeggi(cfb, p){ const f = zipTrova(cfb, p); return f ? XML_DEC.decode(f.content) : null; }
 function zipScrivi(cfb, p, testo){
@@ -2348,11 +2331,6 @@ function scarica(bytes, nome){
   $r('rsUnisci').onchange = e=>{ RS.unisci = e.target.checked; rsVista(); };
   $r('rsUltimo').onclick = ()=>{ RS.dal = RS.al = DB.giorni[DB.giorni.length-1]; rsVista(); };
   $r('btnExport').onclick = ()=>{ try{ esportaRS(); }catch(err){ alert('Esportazione non riuscita.\n\n'+err.message); } };
-  const nav = $r('tabs');
-  nav.querySelectorAll('button').forEach(b=>b.onclick = ()=>{
-    nav.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b));
-    document.querySelectorAll('#mod-resa .tabpane').forEach(p=>p.classList.toggle('hide', p.id!=='tab-'+b.dataset.t));
-  });
   CARTELLA.quandoPronta(rsInit);
 })();
 
@@ -2542,7 +2520,6 @@ const APPX = (()=>{
 (()=>{
 "use strict";
 /* ================= CONFIG ================= */
-const CATS=['Espletato KO','Rete / ottico','Opere civili / scavo / permessi','Cause esterne','Cliente (causale incoerente)','Organizzazione squadra','Nota mancante','Altro'];
 const DEFAULT_RULES=[
   {cat:'Rete / ottico',kw:'pfs, collaud, segnal, attenuaz, ont, allinea, splitter, spliter, roe, saturo, building, cno, armadio, gpon, pta, cablat, riprogett, adm, ottic, potenza, fibra rotta'},
   {cat:'Opere civili / scavo / permessi',kw:'scav, pozzett, nuova soluzione, permess, enel, cestello, infrastruttur, tubazion, ostruit, minitrincea, autorizzaz'},
@@ -2564,8 +2541,6 @@ Object.defineProperty(ST,'dit',{get(){return ditAttivo()&&ST.dits.length===1?ST.
 
 /* volume minimo: sotto la soglia di OL lavorati nel periodo l'impresa resta visibile ma la sua % non viene
    colorata e non entra nei confronti dell'Analisi (con pochi OL una sola sospensione sposta molto la %) */
-const MINVOL_DEF={G:3,W:15,M:50};
-let MINVOL=(()=>{try{const m=JSON.parse(localStorage.getItem('tarsPerfMinVol'));if(m&&m.W>=0&&m.M>=0)return {...MINVOL_DEF,...m};}catch(e){}return {...MINVOL_DEF};})();
 const minVol=()=>0;   // volume minimo non più usato: tutte le imprese entrano in colori e confronti
 const piccolo=lav=>lav<minVol();
 const tagPiccolo=lav=>piccolo(lav)?` <span class="pill pX" title="Meno di ${minVol()} OL lavorati nel periodo: percentuale poco significativa">pochi OL</span>`:'';
@@ -2715,7 +2690,8 @@ function initFilters(){
 function allineaResa(){const gg=DB.giorni.filter(g=>perKey(g,ST.p)===ST.per);if(gg.length){RS.dal=gg[0];RS.al=gg[gg.length-1];rsVista();}}
 const nelTerr=r=>RS.terr==='LOM'||(r.tr&&r.tr[RS.terr]);
 // stessi filtri di impresa, provincia, cluster e cantiere applicati ai record della Resa (scheda ed export)
-window.FILTRI_TXT=()=>[ditAttivo()&&ST.dits.length&&'impresa '+ST.dits.join(' + '),ST.prv.length&&'provincia '+ST.prv.map(x=>x.split(' · ')[0]).join(' + '),ST.clu.length&&'cluster '+ST.clu.join(' + '),ST.can.length&&'cantiere '+ST.can.join(' + ')].filter(Boolean).map(x=>' · '+x).join('');
+const ditTxt=()=>ST.dits.length>2?ST.dits.length+' imprese':ST.dits.join(' + ');
+window.FILTRI_TXT=()=>[ditAttivo()&&ST.dits.length&&'impresa '+ditTxt(),ST.prv.length&&'provincia '+ST.prv.map(x=>x.split(' · ')[0]).join(' + '),ST.clu.length&&'cluster '+ST.clu.join(' + '),ST.can.length&&'cantiere '+ST.can.join(' + ')].filter(Boolean).map(x=>' · '+x).join('');
 window.FILTRO_RESA=r=>ditOk(r.sq)&&(!ST.prv.length||ST.prv.includes(provincia(r.loc)))
   &&(!ST.clu.length||ST.clu.includes(r.cl||'n.d.'))&&(!ST.can.length||ST.can.includes(r.cantNome?titolo(r.cantNome):'n.d.'));
 /* provincia geografica del comune (colonna Località), da elenco ISTAT dei comuni lombardi;
@@ -2801,6 +2777,7 @@ function render(){
   const f={res:()=>'',sin:pgSin,imp:pgImp,dit:pgDit,loc:pgLoc,ol:pgElenco,reg:pgReg}[ST.pg]||pgSin;
   $('#pfSet').classList.toggle('on',ST.pg==='reg');
   $('#pfDitLab').classList.toggle('pf-dis',!ditAttivo());$('#pfDitLab').title=ditAttivo()?'':'Su Andamento Sertori il filtro imprese non si applica';
+  $('#pfFiltSum').title=ST.dits.length&&ditAttivo()?'Imprese: '+ST.dits.join(', '):'';
   $('#pfFiltSum').textContent=[perLabel(ST.per,true),RS.terr==='LOM'?'Tutto il file':RS.terr==='MI'?'Milano e Hinterland':'Como-Lecco-Sondrio'].join(' · ')+FILTRI_TXT();
   // Resa giornaliera: periodo sempre su Giorno (Week e Mese disattivati finché si resta su questa scheda)
   if(ST.pg==='res'&&!isG()){ST.p='G';RS.dal=RS.al=DB.giorni[DB.giorni.length-1];ST.per=null;initFilters();}
@@ -2839,16 +2816,12 @@ function testata1(tw){
   tw.onscroll=()=>{const t=fh.firstChild;if(t)t.style.transform=`translateX(${-tw.scrollLeft}px)`;};
   fh._m=misura;
 }
-window.addEventListener('resize',()=>{const fh=document.querySelector('#pfPage .fh');if(fh&&fh._m)fh._m();});
-function delta(cur,prev,lowerIsBetter,isPct){
-  if(prev==null)return '<span class="flat">—</span>';
-  const d=cur-prev;if(Math.abs(d)<0.05)return '<span class="flat">= '+PRECB()+'</span>';
-  const cls=lowerIsBetter?(d>0?'up':'down'):(d>0?'upg':'downg');
-  return `<span class="${cls}">${d>0?'▲':'▼'} ${isPct?fPP(d):(d>0?'+':'')+fN(Math.round(d*10)/10)}</span> <span class="flat">${VS()}</span>`;
-}
+const ricalcolaTestate=()=>document.querySelectorAll('#pfPage .fh').forEach(f=>f._m&&f._m());
+window.addEventListener('resize',ricalcolaTestate);
+if(window.ResizeObserver)new ResizeObserver(ricalcolaTestate).observe(document.querySelector('#mod-perf .pf-sticky'));
 const zonaTxt=()=>RS.terr==='LOM'?'tutto il file':RS.terr==='MI'?'Milano e Hinterland':'CLS';
 function perimetro(){return 'Perimetro: '+zonaTxt()+(ST.prv.length||ST.clu.length||ST.can.length?' · '+[ST.prv.length&&('provincia '+ST.prv.map(x=>x.split(' · ')[0]).join(' + ')),ST.clu.length&&((ST.clu.length>1?'cluster ':'cluster ')+ST.clu.join(' + ')),ST.can.length&&('cantiere '+ST.can.join(' + '))].filter(Boolean).join(', '):'');}
-function scopeTxt(){return [!ditAttivo()?'Tutte le imprese':ST.dits.length?ST.dits.join(' + '):'Tutte le imprese',perimetro()].filter(Boolean).join(' · ');}
+function scopeTxt(){return [!ditAttivo()||!ST.dits.length?'Tutte le imprese':ditTxt(),perimetro()].filter(Boolean).join(' · ');}
 
 /* Sintesi = KPI + messaggi chiave + analisi completa (apribile) */
 function pgImp(){return pgSin(`<div class="pf-sez-t">Storico per impresa</div>${pgAnd()}<div class="pf-sep"></div>${pgTem()}`);}
@@ -2858,7 +2831,6 @@ function pgSin(extra){
     ${top.map(([c,t])=>`<div class="pf-em ${c}"><span></span><div>${t}</div></div>`).join('')}</section>`:'';
   return pgPan(em)+(extra||'')+`<section class="pf-card pf-ana" id="pfApprof">${pgAna().replace('<h2>Analisi · ','<h2>Approfondimento · ')}</section>`;
 }
-const pgAndamento=()=>pgAnd()+'<div class="pf-sep"></div>'+pgTem();
 function pgElenco(){
   const seg=`<div class="pf-seg pf-olseg" id="pfOlSeg"><button data-v="sos" class="${ST.olv==='sos'?'on':''}">Sospesi</button><button data-v="att" class="${ST.olv==='att'?'on':''}">Attivati</button></div>`;
   return seg+(ST.olv==='att'?pgAtt():pgSos());
@@ -2908,38 +2880,10 @@ function pgPan(emerge){
   ${notaStorico()}`;
 }
 // tabella imprese della panoramica, con selettore Attivati / Sospesi
-function tabPanImprese(cur,tot){
-  const v=ST.pv||'att',d=byDitta(cur);
-  const sg=sogliaPct(),bar=(x,cls)=>`<span class="rbar"><i class="${cls}" style="width:${Math.max(0,Math.min(100,x)).toFixed(0)}%"></i></span>`;
-  let righe,thead,cols;
-  if(v==='att'){
-    righe=Object.entries(d).sort((a,b)=>b[1].comp-a[1].comp||b[1].lav-a[1].lav);
-    cols='<col style="width:24%"><col><col><col><col><col style="width:17%"><col><col>';
-    thead='<th>Impresa</th><th class="n">Lavorati</th><th class="n">Attivati</th><th class="n">Quota</th><th class="n">Att./giorno</th><th class="n">Resa</th><th class="n">Resa DAC</th><th class="n">Primo int.</th>';
-    righe=righe.map(([k,x])=>{const poco=piccolo(x.lav),cr=v2=>poco?'':v2>sg+1e-9?'down':v2<sg-1e-9?'up':'';
-      return `<tr class="${poco?'poco':''}"><td><b class="imp">${esc(k)}</b>${tagPiccolo(x.lav)}</td><td class="n">${x.lav}</td><td class="n">${x.comp}</td><td class="n">${fP(pct(x.comp,tot.comp))}</td><td class="n">${fD(x.attGG)}</td>
-       <td class="n">${poco?'':bar(x.pR,cr(x.pR))}<b class="${cr(x.pR)}">${fP(x.pR)}</b></td><td class="n"><b class="${x.gD?cr(x.pRD):''}">${x.gD?fP(x.pRD):'—'}</b></td><td class="n">${x.comp?fP(x.pPrimo):'—'}</td></tr>`;}).join('');
-  }else{
-    righe=Object.entries(d).sort((a,b)=>b[1].sosp-a[1].sosp||b[1].lav-a[1].lav);
-    cols='<col style="width:24%"><col><col><col style="width:17%"><col><col><col><col>';
-    thead='<th>Impresa</th><th class="n">Lavorati</th><th class="n">Sospesi</th><th class="n">% Sosp.</th><th class="n">Impresa</th><th class="n">OLO/Cliente</th><th class="n">di cui D08${nb()}</th><th class="n">Organizz.</th>';
-    righe=righe.map(([k,x])=>{const poco=piccolo(x.lav),cs=poco?'':x.pS>tot.pS+5?'up':x.pS<tot.pS-5?'down':'';
-      return `<tr class="${poco?'poco':''}"><td><b class="imp">${esc(k)}</b>${tagPiccolo(x.lav)}</td><td class="n">${x.lav}</td><td class="n">${x.sosp}</td>
-       <td class="n">${poco?'':bar(x.pS,cs)}<b class="${cs}">${fP(x.pS)}</b></td><td class="n">${x.sC||''}</td><td class="n">${x.sD||''}</td><td class="n">${x.dk.D08||''}</td><td class="n">${x.org||''}</td></tr>`;}).join('');
-  }
-  return `<section class="pf-card"><div class="pf-card-h"><h3>Imprese · ${perLabel(ST.per,true)} <span class="muted small" style="font-weight:400">· ${fN(tot.lav)} OL lavorati</span></h3>
-   <div class="pf-seg" id="pfPvSeg"><button data-v="att" class="${v==='att'?'on':''}">Attivati</button><button data-v="sos" class="${v==='sos'?'on':''}">Sospesi</button></div></div>
-   <div class="pf-card-b"><table class="pf-imp"><colgroup>${cols}</colgroup><thead><tr>${thead}</tr></thead><tbody>${righe}</tbody></table></div>
-   <div class="pf-card-f muted small">${v==='att'?`Resa in verde dal ${fP(sg)}, in rosso sotto`:'% sospensione in rosso/verde oltre ±5 pp dalla media del periodo'} · dettaglio completo nella scheda Dettaglio imprese</div></section>`;
-}
 function colR(v,lav){const sg=sogliaPct();return lav&&!piccolo(lav)?`<span class="${v>sg+1e-9?'down':v<sg-1e-9?'up':''}">${fP(v)}</span>`:fP(v);}
 function notaStorico(){
   const pg=primoGiorno(),n=pg?giorniTra(pg,ultimoGiorno()):0;
   return `<div class="muted small" style="margin-top:10px">«Al primo intervento» = attivati senza sospensioni precedenti nello storico; «Recuperi» = attivati che erano stati sospesi prima, dalla stessa impresa o da un’altra. Lo storico parte dal ${fDate(pg)}${n<30?` (solo ${n} giorni): un OL sospeso prima di questa data viene contato come primo intervento, quindi i valori diventano affidabili dopo circa un mese di export`:''}.</div>`;
-}
-function tblDitteMiniA(top,tot){
-  if(!top.length)return '<div class="muted small">Nessun dato</div>';
-  return `<table><tr><th>Impresa</th><th class="n">Lavorati</th><th class="n">Attivati</th><th class="n">Quota</th><th class="n">Resa</th></tr>${top.map(([k,s])=>`<tr><td>${esc(k)}</td><td class="n">${s.lav}</td><td class="n">${s.comp}</td><td class="n">${fP(pct(s.comp,tot))}</td><td class="n">${chipR(s.pR,s.lav)}</td></tr>`).join('')}</table>`;
 }
 // resa colorata con la stessa soglia della Resa giornaliera (grigia se pochi OL)
 function chipR(v,lav,gest){
@@ -2949,10 +2893,6 @@ function chipR(v,lav,gest){
   return `<span class="rbar"><i class="${cls}" style="width:${Math.max(0,Math.min(100,v)).toFixed(0)}%"></i></span><b class="${cls}">${fP(v)}</b>`;
 }
 function kpi(l,v,d){return `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;}
-function tblDitteMini(top){
-  if(!top.length)return '<div class="muted small">Nessun dato</div>';
-  return `<table><tr><th>Impresa</th><th class="n">Lavorati</th><th class="n">Sospesi</th><th class="n">%</th></tr>${top.map(([k,s])=>`<tr><td>${esc(k)}</td><td class="n">${s.lav}</td><td class="n">${s.sosp}</td><td class="n">${fP(s.pS)}</td></tr>`).join('')}</table>`;
-}
 
 function segVista(){
   return `<div class="toolbar"><div class="pf-seg" id="pfVdSeg"><button data-v="att" class="${ST.vd==='att'?'on':''}">Attivati</button><button data-v="sos" class="${ST.vd==='sos'?'on':''}">Sospesi</button></div>
@@ -2977,7 +2917,7 @@ function pgDit(){
   const th=(k,l,n)=>`<th class="s ${n?'n':''}" data-sort="${k}">${l}${ST.sort.k===k?(ST.sort.d>0?' ▲':' ▼'):''}</th>`;
   const qs=(n,t)=>n?`${n} <span class="muted small">${fP(pct(n,t))}</span>`:'';
   const elenco=t=>{const m={};cur.filter(r=>r.st==='S'&&r.tipo===t).forEach(r=>{const k=[r.causale||'(codice vuoto)',r.causDesc].filter(Boolean).join(' ');m[k]=(m[k]||0)+1;});return sortObj(m).map(([k,n])=>`${k}: ${n}`).join('\n');};
-  const bList=elenco('B'),xList=elenco('?'),conX=tot.sX>0;
+  const xList=elenco('?'),conX=tot.sX>0;
   const g='style="border-left:2px solid var(--line)"';
   let h=segVista()+`<h2>Imprese · ${perLabel(ST.per)} <span class="muted small">· ${esc(perimetro())} · media periodo ${fP(tot.pS)} (${fN(tot.sosp)} sospesi su ${fN(tot.lav)} OL: ${fN(tot.sC)} Impresa, ${fN(tot.sD)} OLO/Cliente${conX?', '+fN(tot.sX)+' da classificare':''})</span></h2>
   <div class="tw full"><table><thead>
