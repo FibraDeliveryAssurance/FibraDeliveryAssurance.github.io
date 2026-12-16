@@ -628,7 +628,6 @@ th .nb::after{left:auto; right:-8px; transform:none}
 #mod-perf .pf-filters.chiusa{display:none}
 #mod-perf #pfNav{position:relative}
 #mod-perf .pf-ftog{order:99; margin-left:auto; display:flex; align-items:center; gap:12px; padding:0 2px 6px}
-#mod-perf #pfFiltSum{font-size:12.5px; color:var(--muted); max-width:520px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 #mod-perf #pfFiltTog{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 11px; font:inherit; font-size:12.5px; color:var(--ink); cursor:pointer}
 #mod-perf #pfFiltTog:hover{border-color:var(--accent); color:var(--accent)}
 /* filtro imprese disattivato */
@@ -1353,10 +1352,73 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-perf .pf-kbox .kpi{border:0; box-shadow:none; background:none; padding:0}
 /* riquadri e grafici: stesso bordo, raggio e ombra delle card */
 #mod-perf .box{border-radius:12px; box-shadow:0 1px 2px rgba(15,34,56,.04)}
-#mod-perf .pf-ftog{flex:1 1 auto; min-width:0; justify-content:flex-end}
-#mod-perf #pfFiltSum{flex:0 1 auto; min-width:0; max-width:none}
+
 #mod-perf #pfNav > button{white-space:nowrap; flex:none}
-#mod-perf #pfNav{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin}
+#mod-perf #pfNav{flex-wrap:nowrap}
+
+
+/* Confronto imprese: tabella unica */
+#mod-perf table.cu{table-layout:auto; width:100%}
+#mod-perf table.cu th.cu-g{text-align:left; font-size:11.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:9px 10px}
+#mod-perf table.cu th.cu-att{background:#E4F1F2; color:#0B5F67; border-left:2px solid #fff}
+#mod-perf table.cu th.cu-sos{background:#ECEFF3; color:#334155; border-left:2px solid #fff}
+#mod-perf table.cu .cu-l{border-left:2px solid var(--line)}
+#mod-perf table.cu td.cu-nome{max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600}
+#mod-perf .cu-mix{display:flex; align-items:center; gap:8px; min-width:150px}
+#mod-perf .cu-bar{flex:1; display:flex; height:9px; border-radius:5px; overflow:hidden; background:#EEF1F4; min-width:60px}
+#mod-perf .cu-bar i{display:block; height:100%}
+#mod-perf .cu-mix span{font-size:12px; white-space:nowrap}
+#mod-perf .cu-c{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; max-width:260px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#mod-perf .cu-c i{flex:none; width:8px; height:8px; border-radius:2px}
+#mod-perf table.cu tfoot td{border-top:2px solid var(--line); background:#F8FAFC}
+#mod-perf #pfReset{border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 11px; font:inherit; font-size:12.5px; color:var(--ink); cursor:pointer; white-space:nowrap}
+#mod-perf #pfReset:hover{border-color:var(--accent); color:var(--accent)}
+
+
+#mod-perf .cu-chip{display:inline-block; padding:2px 7px; border-radius:6px; font-weight:600; font-variant-numeric:tabular-nums}
+#mod-perf .cu-chip.ok{background:#E5F3EA; color:#1D6B3F} #mod-perf .cu-chip.lim{background:#FFF4D6; color:#7A5A00} #mod-perf .cu-chip.ko{background:#FBE4E4; color:#9E1F25}
+#mod-perf .cu-c{white-space:normal; max-width:none; display:flex; align-items:flex-start; line-height:1.35}
+#mod-perf .cu-c i{margin-top:4px}
+#mod-perf table.cu th,#mod-perf table.cu td{padding-left:8px; padding-right:8px}
+#mod-perf .cu-mix{min-width:120px}
+#mod-perf table.cu td.cu-nome{max-width:200px}
+
+
+#mod-perf table.cu thead th{white-space:nowrap; vertical-align:bottom}
+@media (max-width:1400px){
+  #mod-perf table.cu thead th{white-space:normal; line-height:1.25}
+  #mod-perf table.cu{font-size:12.5px}
+  #mod-perf table.cu th,#mod-perf table.cu td{padding-left:5px; padding-right:5px}
+  #mod-perf table.cu td.cu-nome{max-width:130px}
+  #mod-perf .cu-mix span{font-size:11.5px}
+  #mod-perf .cu-mix{min-width:84px; gap:5px} #mod-perf .cu-bar{min-width:32px}
+  #mod-perf table.cu thead th{font-size:10.5px; letter-spacing:.02em}
+}
+
+
+#mod-perf #pfFiltTog,#mod-perf #pfReset{white-space:nowrap; flex:none}
+#mod-perf #pfReset{background:#FDF1F1; border-color:#EFC4C4; color:#9E1F25}
+#mod-perf #pfReset:hover{background:#FBE4E4; border-color:#9E1F25; color:#9E1F25}
+#mod-perf .pf-ftog{flex:0 0 auto}
+#mod-perf .pf-q span{overflow-wrap:anywhere}
+
+
+/* Elenco OL: niente scorrimento orizzontale */
+#mod-perf .pf-oltab th{white-space:normal}
+#mod-perf .pf-oltab td,#mod-perf .pf-oltab th{padding-left:8px; padding-right:8px}
+#mod-perf .pf-oltab a.olk{word-break:break-all}
+#mod-perf .pf-oltab .pf-note{min-width:150px}
+
+
+/* barra schede su schermi stretti: schede e pulsanti più compatti */
+@media (max-width:1440px){
+  #mod-perf #pfNav{gap:0}
+  #mod-perf #pfNav > button{padding:10px 10px; font-size:13.5px}
+  #mod-perf #pfNav .pf-ftog button{padding:5px 9px; font-size:12.5px}
+}
+@media (max-width:1180px){
+  #mod-perf #pfFiltTog span{display:none}
+}
 
 </style>
 <script>
@@ -1471,7 +1533,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     </div>
     <nav class="tabs" id="pfNav">
-      <div class="pf-ftog"><span id="pfFiltSum"></span><button id="pfFiltTog" aria-expanded="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><span>Nascondi filtri</span></button></div>
+      <div class="pf-ftog"><button id="pfReset" title="Giorno = ultimo giorno, tutto il file, tutte le imprese, province, cluster e cantieri">Reset filtri</button><button id="pfFiltTog" aria-expanded="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><span>Nascondi filtri</span></button></div>
       <button data-pg="res" class="on">Resa giornaliera</button>
       <button data-pg="sin">Andamento Sertori</button>
       <button data-pg="imp">Andamento imprese</button>
@@ -1482,6 +1544,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
     <div class="pf-page hide" id="pfPage"></div>
     <div class="pf-resa" id="pfResa">
+      <div class="pf-q" id="pfResaQ"></div>
       
     <section id="tab-resa" class="tabpane">
       <div class="panel">
@@ -2533,7 +2596,7 @@ const MESI=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Ag
 let RECS=[];          // all records
 let OLHIST={};        // id -> sorted records
 let RULES=loadRules();
-let ST={p:'G',per:null,dits:[],prv:[],clu:[],can:[],pg:'res',olv:'sos',sort:{k:'pS',d:-1},selDit:null,sos:{cat:'',tipo:'',rip:false,q:'',loc:''},tem:'dit',vd:'sos',am:'pS',att:{f:'',dac:false,q:''}};
+let ST={p:'G',per:null,dits:[],prv:[],clu:[],can:[],pg:'res',olv:'sos',sort:{k:'lav',d:-1},selDit:null,sos:{cat:'',tipo:'',rip:false,q:'',loc:''},tem:'dit',am:'pS',att:{f:'',dac:false,q:''}};
 // imprese: scelta multipla. Su «Andamento Sertori» il filtro non si applica.
 const ditAttivo=()=>ST.pg!=='sin';
 const ditOk=d=>!ditAttivo()||!ST.dits.length||ST.dits.includes(d);
@@ -2582,6 +2645,12 @@ const PRECB=()=>isG()?'media rif.':'periodo prec.';
 const DL=()=>isG()?'Δ media':'Δ prec.';
 const ALPREC=()=>isG()?'alla media di riferimento':'al periodo precedente';
 const perFine=()=>isG()?RS.al:ST.per;
+const arcoTxt=ps=>!ps.length?'':ps.length===1?perLabel(ps[0],true):`${ps.length} ${isG()?'giorni':ST.p==='W'?'settimane':'mesi'}: ${perLabel(ps[0],true)} → ${perLabel(ps[ps.length-1],true)}`;
+// periodi mostrati in grafici e storico: con Giorno e più giorni scelti = esattamente quei giorni; altrimenti gli ultimi n fino al periodo scelto
+function periodiGrafico(n=12){
+  const all=periods();
+  if(isG()&&RS.dal<RS.al){const gg=all.filter(g=>g>=RS.dal&&g<=RS.al);if(gg.length>1)return gg.slice(-62);}
+  const i=all.indexOf(perFine()),e=i<0?all.length:i+1;return all.slice(Math.max(0,e-n),e);}
 function nomePer(){return isG()?(RS.dal===RS.al?ggmm(RS.dal):ggmm(RS.dal)+'-'+ggmm(RS.al))+' '+RS.al.slice(0,4):perLabel(ST.per,true)+' '+ST.per.slice(0,4);}
 const CNT=['lav','comp','sosp','sC','sD','sB','sX','org','nm','gD','aD','primo','rec','recAltra'];
 function scala(s,f){const r=v=>Math.round(v*f*10)/10;CNT.forEach(k=>s[k]=r(s[k]));['cat','dc','dk','db','cl'].forEach(o=>{for(const k in s[o])s[o][k]=r(s[o][k]);});return s;}
@@ -2691,7 +2760,7 @@ function allineaResa(){const gg=DB.giorni.filter(g=>perKey(g,ST.p)===ST.per);if(
 const nelTerr=r=>RS.terr==='LOM'||(r.tr&&r.tr[RS.terr]);
 // stessi filtri di impresa, provincia, cluster e cantiere applicati ai record della Resa (scheda ed export)
 const ditTxt=()=>ST.dits.length>2?ST.dits.length+' imprese':ST.dits.join(' + ');
-window.FILTRI_TXT=()=>[ditAttivo()&&ST.dits.length&&'impresa '+ditTxt(),ST.prv.length&&'provincia '+ST.prv.map(x=>x.split(' · ')[0]).join(' + '),ST.clu.length&&'cluster '+ST.clu.join(' + '),ST.can.length&&'cantiere '+ST.can.join(' + ')].filter(Boolean).map(x=>' · '+x).join('');
+window.FILTRI_TXT=()=>[ditAttivo()&&ST.dits.length&&(ST.dits.length===1?'impresa ':'')+ditTxt(),ST.prv.length&&'provincia '+ST.prv.map(x=>x.split(' · ')[0]).join(' + '),ST.clu.length&&'cluster '+ST.clu.join(' + '),ST.can.length&&'cantiere '+ST.can.join(' + ')].filter(Boolean).map(x=>' · '+x).join('');
 window.FILTRO_RESA=r=>ditOk(r.sq)&&(!ST.prv.length||ST.prv.includes(provincia(r.loc)))
   &&(!ST.clu.length||ST.clu.includes(r.cl||'n.d.'))&&(!ST.can.length||ST.can.includes(r.cantNome?titolo(r.cantNome):'n.d.'));
 /* provincia geografica del comune (colonna Località), da elenco ISTAT dei comuni lombardi;
@@ -2777,16 +2846,14 @@ function render(){
   const f={res:()=>'',sin:pgSin,imp:pgImp,dit:pgDit,loc:pgLoc,ol:pgElenco,reg:pgReg}[ST.pg]||pgSin;
   $('#pfSet').classList.toggle('on',ST.pg==='reg');
   $('#pfDitLab').classList.toggle('pf-dis',!ditAttivo());$('#pfDitLab').title=ditAttivo()?'':'Su Andamento Sertori il filtro imprese non si applica';
-  $('#pfFiltSum').title=ST.dits.length&&ditAttivo()?'Imprese: '+ST.dits.join(', '):'';
-  $('#pfFiltSum').textContent=[perLabel(ST.per,true),RS.terr==='LOM'?'Tutto il file':RS.terr==='MI'?'Milano e Hinterland':'Como-Lecco-Sondrio'].join(' · ')+FILTRI_TXT();
   // Resa giornaliera: periodo sempre su Giorno (Week e Mese disattivati finché si resta su questa scheda)
   if(ST.pg==='res'&&!isG()){ST.p='G';RS.dal=RS.al=DB.giorni[DB.giorni.length-1];ST.per=null;initFilters();}
   document.querySelectorAll('#pfSegP button').forEach(b=>{b.disabled=ST.pg==='res'&&b.dataset.p!=='G';b.title=b.disabled?'La Resa giornaliera lavora solo per giorno':'';});
   const pk=prevPer(ST.per),sub=document.querySelector('.hdr[data-app=perf] .ptit small');
   if(sub&&ST.per)sub.textContent='Analisi · '+(RS.terr==='LOM'?'Tutto il file':TERRITORI[RS.terr].nome)+' · '+perLabel(ST.per)+(pk&&ST.pg!=='res'?' · confronto con '+perLabel(pk,true):'');
-  if(ST.pg==='res'&&DB.recs.length)rsVista();
+  if(ST.pg==='res'&&DB.recs.length){rsVista();$('#pfResaQ').innerHTML=`<b>Com’è andata, cantiere per cantiere?</b> <span>${esc(perLabel(ST.per))} · ${esc(RS.terr==='LOM'?'Tutto il file':TERRITORI[RS.terr].nome)}${esc(FILTRI_TXT())}</span>`;}
   $('#pfResa').classList.toggle('hide',ST.pg!=='res');$('#pfPage').classList.toggle('hide',ST.pg==='res');
-  $('#pfPage').classList.toggle('nude',ST.pg==='sin');
+  $('#pfPage').classList.toggle('nude',ST.pg==='sin'||ST.pg==='imp');
   const Q={sin:'Com’è andata Sertori nel periodo e come sta cambiando?',imp:'Come stanno andando le imprese scelte?',dit:'Chi va bene e chi no?',loc:'Dove si concentrano i problemi?',ol:'Quali OL, nel dettaglio?',reg:'Impostazioni: titolari, località e regole delle note'};
   $('#pfPage').innerHTML=`<div class="pf-q"><b>${Q[ST.pg]||''}</b> <span>${esc(perLabel(ST.per))} · ${esc(scopeTxt())}${pk&&ST.pg!=='reg'?' · confronto con '+esc(perLabel(pk,true)):''}</span></div>`+f();
   document.querySelectorAll('#pfPage .tw').forEach(t=>t.classList.add('full'));
@@ -2801,7 +2868,7 @@ function testata1(tw){
   let fh=tw.previousElementSibling;if(!fh||!fh.classList.contains('fh')){fh=document.createElement('div');fh.className='fh';tw.before(fh);}
   const misura=()=>{
     const cl=document.createElement('table');cl.className=tb.className;cl.style.width=tb.offsetWidth+'px';
-    const h=th.cloneNode(true);cl.appendChild(h);
+    const h=th.cloneNode(true);h.style.visibility='visible';cl.appendChild(h);
     const src=[...th.querySelectorAll('th')],dst=[...h.querySelectorAll('th')];
     const leaf=[...(tb.tBodies[0]&&tb.tBodies[0].rows[0]?tb.tBodies[0].rows[0].cells:th.rows[th.rows.length-1].cells)];
     const cg=document.createElement('colgroup');leaf.forEach(c=>{const col=document.createElement('col');col.style.width=c.getBoundingClientRect().width/((tb.getBoundingClientRect().width/tb.offsetWidth)||1)+'px';cg.appendChild(col);});
@@ -2824,23 +2891,23 @@ function perimetro(){return 'Perimetro: '+zonaTxt()+(ST.prv.length||ST.clu.lengt
 function scopeTxt(){return [!ditAttivo()||!ST.dits.length?'Tutte le imprese':ditTxt(),perimetro()].filter(Boolean).join(' · ');}
 
 /* Sintesi = KPI + messaggi chiave + analisi completa (apribile) */
-function pgImp(){return pgSin(`<div class="pf-sez-t">Storico per impresa</div>${pgAnd()}<div class="pf-sep"></div>${pgTem()}`);}
+function pgImp(){return pgSin(`<div class="pf-sez-t">Storico per impresa</div>${pgAnd()}<div class="pf-sep"></div>${pgTem()}<div class="pf-sez-t">Andamento nel tempo</div>`);}
 function pgSin(extra){
   const A=analyze(),top=[...A.neg.slice(0,2).map(x=>['ko',x]),...A.war.slice(0,1).map(x=>['wa',x]),...A.pos.slice(0,1).map(x=>['ok',x])];
   const em=top.length?`<section class="pf-emerge"><div class="pf-em-h"><b>Cosa emerge</b><button class="btn sm" id="pfAnaTog">Approfondisci</button></div>
     ${top.map(([c,t])=>`<div class="pf-em ${c}"><span></span><div>${t}</div></div>`).join('')}</section>`:'';
-  return pgPan(em)+(extra||'')+`<section class="pf-card pf-ana" id="pfApprof">${pgAna().replace('<h2>Analisi · ','<h2>Approfondimento · ')}</section>`;
+  return pgPan(em,extra)+`<section class="pf-card pf-ana" id="pfApprof">${pgAna().replace('<h2>Analisi · ','<h2>Approfondimento · ')}</section>`;
 }
 function pgElenco(){
   const seg=`<div class="pf-seg pf-olseg" id="pfOlSeg"><button data-v="sos" class="${ST.olv==='sos'?'on':''}">Sospesi</button><button data-v="att" class="${ST.olv==='att'?'on':''}">Attivati</button></div>`;
   return seg+(ST.olv==='att'?pgAtt():pgSos());
 }
-function pgPan(emerge){
+function pgPan(emerge,extra){
   const b=base(),cur=inPer(b,ST.per),pk=prevPer(ST.per),s=stats(cur),p=pk?statsP(inPer(b,pk)):null;
-  const allP=periods(),iP=allP.indexOf(perFine()),ps=allP.slice(Math.max(0,(iP<0?allP.length:iP+1)-12),iP<0?allP.length:iP+1);
+  const ps=periodiGrafico(12);
   const tr=ps.map(k=>stats(inPer(b,k)));
   const tl=ps.map(k=>perLabel(k,true));
-  const fino=ps.length?` <span class="muted small">· ${ps.length} ${isG()?'giorni':ST.p==='W'?'settimane':'mesi'} fino a ${esc(perLabel(ps[ps.length-1],true))}</span>`:'';
+  const fino=ps.length?` <span class="muted small">· ${esc(arcoTxt(ps))}</span>`:'';
   const nulls=(arr,f)=>arr.map(x=>x.lav?f(x):null);
   // variazione compatta: "▼ 27 vs prec." / "▲ 6,6 pp"
   const dC=(c,pv,lowerBetter,isPct)=>{if(pv==null)return '<span class="flat">—</span>';const d=c-pv;
@@ -2867,7 +2934,7 @@ function pgPan(emerge){
     ${k('di cui D08 nuovo app.'+nb(),fN(s.dk.D08||0),`<span class="flat">${s.sD?fP(pct(s.dk.D08||0,s.sD)).replace(',0%','%'):'0%'} degli OLO/Cliente</span>`)}
     ${k('Organizz. squadra',fN(s.org),dC(s.org,p&&p.org,true,false))}
    </div></section>
-  </div>${emerge||''}
+  </div>${emerge||''}${extra||''}
   <div class="pf-g2">
    <div class="box"><h3>Andamento resa${fino}</h3>${lineChart(tl,[{n:'Resa',c:'var(--accent)',v:nulls(tr,x=>x.pR)},{n:'Resa a DAC',c:'var(--cB)',v:tr.map(x=>x.gD?x.pRD:null)},{n:'Al primo intervento (% attivati)',c:'#9aa5b4',v:tr.map(x=>x.comp?x.pPrimo:null)}])}</div>
    <div class="box"><h3>OL attivati e sospesi${fino}</h3>${lineChart(tl,[{n:'Attivati',c:'var(--cT)',v:tr.map(x=>x.lav?x.comp:null)},{n:'Sospesi',c:'var(--cN)',v:tr.map(x=>x.lav?x.sosp:null)},{n:'Sospesi Impresa',c:'var(--cC)',v:tr.map(x=>x.lav?x.sC:null)},{n:'Sospesi OLO/Cliente',c:'var(--cD)',v:tr.map(x=>x.lav?x.sD:null)}],{num:1})}</div>
@@ -2894,81 +2961,43 @@ function chipR(v,lav,gest){
 }
 function kpi(l,v,d){return `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;}
 
-function segVista(){
-  return `<div class="toolbar"><div class="pf-seg" id="pfVdSeg"><button data-v="att" class="${ST.vd==='att'?'on':''}">Attivati</button><button data-v="sos" class="${ST.vd==='sos'?'on':''}">Sospesi</button></div>
-   <span class="muted small">${ST.vd==='att'?'Produttività, resa, resa a DAC, primo intervento e recuperi.':'Sospensioni per titolare (Impresa, OLO/Cliente) e categoria.'}</span></div>`;
-}
+/* Confronto imprese: una sola tabella con volume, attivati e sospesi; categorie e causali nel dettaglio della riga */
 function pgDit(){
-  if(ST.vd==='att')return pgDitAtt();
   const b=base({noDit:true}),cur=inPer(b,ST.per),pk=prevPer(ST.per);
   const d=byDitta(cur),dp=pk?byDittaP(inPer(b,pk)):{};const tot=stats(cur);
-  let rows=Object.entries(d).map(([k,s])=>({k,...s,dl:dp[k]?s.pS-dp[k].pS:null,lavP:dp[k]?dp[k].lav:0}));
+  // prima causa: categoria Impresa (dall'ultima nota) o causale OLO/Cliente, con nome breve
+  const CORTI={D08:'Nuovo appuntamento *',D10:'Attesa lavori cliente',D04:'Rifiuto cliente',D05:'Cliente irreperibile',D27:'Infrastruttura cliente','Opere civili / scavo / permessi':'Scavo / permessi'};
+  const descr=c=>{const x=cur.find(r=>String(r.causale).trim().toUpperCase()===c);const t=x&&x.causDesc?x.causDesc:c;return t.length>30?t.slice(0,28)+'…':t;};
+  const causa=x=>{const c=[...Object.entries(x.cat).map(([k,n])=>[CORTI[k]||k,n,'C',k]),...Object.entries(x.dk).filter(([k])=>titolare(k)==='D').map(([k,n])=>[CORTI[k]||descr(k),n,'D',k])].sort((a,b)=>b[1]-a[1])[0];return c||null;};
+  let rows=Object.entries(d).map(([k,s])=>{const c=causa(s);return {k,...s,quota:pct(s.lav,tot.lav),dlR:dp[k]&&dp[k].lav?s.pR-dp[k].pR:null,causaN:c?c[1]:0,causa:c};});
   if(ditAttivo()&&ST.dits.length)rows=rows.filter(r=>ST.dits.includes(r.k));
-  const {k:sk,d:sd}=ST.sort;rows.sort((a,b)=>{const x=a[sk],y=b[sk];if(typeof x==='string')return sd*x.localeCompare(y);return sd*((x??-1e9)-(y??-1e9));});
-  // colonne dinamiche: solo categorie e causali presenti con i filtri attivi
-  const vis=rows.reduce((a,r)=>{for(const c in r.cat)a.cat[c]=(a.cat[c]||0)+r.cat[c];for(const c in r.dk)a.dk[c]=(a.dk[c]||0)+r.dk[c];return a;},{cat:{},dk:{}});
-  const catCols=['Espletato KO','Rete / ottico','Opere civili / scavo / permessi','Cause esterne','Cliente (causale incoerente)','Organizzazione squadra','Nota mancante','Altro'].filter(c=>vis.cat[c]);
-  const short={'Espletato KO':'KO','Rete / ottico':'Rete','Opere civili / scavo / permessi':'Scavo/perm.','Cause esterne':'Esterne','Cliente (causale incoerente)':'Cliente*','Organizzazione squadra':'Organizz.','Nota mancante':'No nota','Altro':'Altro'};
-  const D_NOMI={D08:'Nuovo app.',D10:'Attesa lavori',D04:'Rifiuto',D05:'Irreperib.',D09:'D09',D11:'D11',D27:'D27',C13:'C13',B06:'B06'};
-  const dCols=Object.entries(vis.dk).filter(([c,n])=>n&&titolare(c)==='D').sort((a,b)=>b[1]-a[1]).slice(0,6).map(([c])=>[c,D_NOMI[c]||c]),dNb=c=>c==='D08'?nb():'';
-  const conAltre=rows.some(r=>r.sD-dCols.reduce((a,[c])=>a+(r.dk[c]||0),0)>0);
-  const dOther=r=>r.sD-dCols.reduce((a,[c])=>a+(r.dk[c]||0),0);
-  const dTitle=c=>{const x=cur.find(r=>r.causale===c);return x?x.causDesc:c;};
-  const th=(k,l,n)=>`<th class="s ${n?'n':''}" data-sort="${k}">${l}${ST.sort.k===k?(ST.sort.d>0?' ▲':' ▼'):''}</th>`;
-  const qs=(n,t)=>n?`${n} <span class="muted small">${fP(pct(n,t))}</span>`:'';
-  const elenco=t=>{const m={};cur.filter(r=>r.st==='S'&&r.tipo===t).forEach(r=>{const k=[r.causale||'(codice vuoto)',r.causDesc].filter(Boolean).join(' ');m[k]=(m[k]||0)+1;});return sortObj(m).map(([k,n])=>`${k}: ${n}`).join('\n');};
-  const xList=elenco('?'),conX=tot.sX>0;
-  const g='style="border-left:2px solid var(--line)"';
-  let h=segVista()+`<h2>Imprese · ${perLabel(ST.per)} <span class="muted small">· ${esc(perimetro())} · media periodo ${fP(tot.pS)} (${fN(tot.sosp)} sospesi su ${fN(tot.lav)} OL: ${fN(tot.sC)} Impresa, ${fN(tot.sD)} OLO/Cliente${conX?', '+fN(tot.sX)+' da classificare':''})</span></h2>
-  <div class="tw full"><table><thead>
-  <tr><th colspan="6"></th><th colspan="${catCols.length+1}" style="text-align:center;border-left:2px solid var(--line);color:var(--cC)">Sospensioni lato Impresa</th><th colspan="${dCols.length+1+(conAltre?1:0)}" style="text-align:center;border-left:2px solid var(--line);color:var(--cD)">Sospensioni lato OLO/Cliente</th>${conX?'<th style="border-left:2px solid var(--line)"></th>':''}</tr>
-  <tr>${th('k','Impresa')}${th('lav','Lavorati',1)}${th('comp','Compl.',1)}${th('sosp','Sospesi',1)}${th('pS','% Sosp.',1)}${th('dl',DL(),1)}
-  ${th('sC','Tot. Impresa',1).replace('<th ','<th '+g+' ')}${catCols.map(c=>`<th class="n" title="${esc(c)}">${short[c]}</th>`).join('')}
-  ${th('sD','Tot. OLO/Cl.',1).replace('<th ','<th '+g+' ')}${dCols.map(([c,l])=>`<th class="n" title="${esc(c+' · '+dTitle(c))}">${l}${dNb(c)}</th>`).join('')}${conAltre?'<th class="n">Altre</th>':''}${conX?th('sX','Da classificare',1).replace('<th ','<th '+g+' title="'+esc('Codici causale non presenti nella tabella dei titolari (sezione Impostazioni):\n'+xList)+'" '):''}</tr></thead><tbody>`;
-  for(const r of rows){
-    const poco=piccolo(r.lav),pocoP=poco||piccolo(r.lavP);
-    const cls=poco?'':r.pS>tot.pS+5?'up':r.pS<tot.pS-5?'down':'';
-    h+=`<tr class="click ${ST.selDit===r.k?'sel':''} ${poco?'poco':''}" data-dit="${esc(r.k)}"><td>${esc(r.k)}${tagPiccolo(r.lav)}</td><td class="n">${r.lav}</td><td class="n">${r.comp}</td><td class="n">${r.sosp}</td><td class="n ${cls}"><b>${fP(r.pS)}</b></td>
-    <td class="n">${r.dl==null?'<span class="flat">—</span>':`<span class="${pocoP?'flat':r.dl>0.05?'up':r.dl<-0.05?'down':'flat'}" ${pocoP?`title="Uno dei due periodi ha meno di ${minVol()} OL: variazione poco significativa"`:''}>${fPP(r.dl)}</span>`}</td>
-    <td class="n" ${g}><b>${qs(r.sC,r.sosp)}</b></td>${catCols.map(c=>`<td class="n">${r.cat[c]||''}</td>`).join('')}
-    <td class="n" ${g}><b>${qs(r.sD,r.sosp)}</b></td>${dCols.map(([c])=>`<td class="n">${r.dk[c]||''}</td>`).join('')}${conAltre?`<td class="n">${dOther(r)||''}</td>`:''}${conX?`<td class="n" ${g}>${r.sX?'<b class="up">'+r.sX+'</b>':''}</td>`:''}</tr>`;
-  }
-  h+=`</tbody></table></div><div class="muted small" style="margin-top:6px">Sospesi = Tot. Impresa + Tot. OLO/Cliente${conX?' + Da classificare':''}. Il titolare di ogni causale segue la tabella della sezione Impostazioni (Espletato KO = Impresa). Tot. Impresa è diviso per categoria dall’ultima nota; Cliente* = nota da cliente su una causale Impresa. * su «Nuovo app.» (D08): passa il mouse sull’asterisco. La % accanto ai totali è la quota sul totale sospesi dell’impresa; % Sosp. è calcolata sugli OL lavorati. In rosso/verde le imprese oltre ±5 pp dalla media del periodo. Clic su una riga per il dettaglio.</div>`;
-  if(ST.selDit&&d[ST.selDit])h+=dittaDetail(ST.selDit,b,cur);
-  return h;
-}
-function pgDitAtt(){
-  const b=base({noDit:true}),cur=inPer(b,ST.per),pk=prevPer(ST.per);
-  const d=byDitta(cur),dp=pk?byDittaP(inPer(b,pk)):{};const tot=stats(cur);
-  let rows=Object.entries(d).map(([k,s])=>({k,...s,quota:pct(s.comp,tot.comp),dlR:dp[k]?s.pR-dp[k].pR:null,lavP:dp[k]?dp[k].lav:0,
-    clAB:s.cl['A&B']||0,clAGF:s.cl['AGF']||0,clCD:s.cl['C&D']||0,clAl:s.cl['Altro']||0}));
-  if(ditAttivo()&&ST.dits.length)rows=rows.filter(r=>ST.dits.includes(r.k));
-  const sk=ST.sort.k in (rows[0]||{})?ST.sort.k:'comp',sd=ST.sort.d;
+  const sk=ST.sort.k in (rows[0]||{k:1})?ST.sort.k:'lav',sd=ST.sort.d;
   rows.sort((a,b)=>{const x=a[sk],y=b[sk];if(typeof x==='string')return sd*x.localeCompare(y);return sd*((x??-1e9)-(y??-1e9));});
-  const th=(k,l,t)=>`<th class="s ${k==='k'?'':'n'}" data-sort="${k}" ${t?`title="${esc(t)}"`:''}>${l}${sk===k?(sd>0?' ▲':' ▼'):''}</th>`;
-  const g='style="border-left:2px solid var(--line)"',gl=x=>x.replace('<th ','<th '+g+' ');
-  const sg=sogliaPct();
-  let h=segVista()+`<h2>Imprese · attivati · ${perLabel(ST.per)} <span class="muted small">· ${esc(perimetro())} · ${fN(tot.comp)} attivati su ${fN(tot.lav)} OL · resa ${fP(tot.pR)} · resa a DAC ${tot.gD?fP(tot.pRD):'—'}</span></h2>
-  <div class="tw full"><table><thead>
-  <tr><th colspan="7"></th><th colspan="3" style="text-align:center;border-left:2px solid var(--line)">Giornata di appuntamento</th><th colspan="3" style="text-align:center;border-left:2px solid var(--line)">Storico dell’OL</th><th colspan="4" style="text-align:center;border-left:2px solid var(--line)">Attivati per cluster</th></tr>
-  <tr>${th('k','Impresa')}${th('lav','Lavorati')}${th('comp','Attivati')}${th('quota','Quota','Parte degli attivati del periodo fatta dall’impresa')}${th('attGG','Att./giorno','Attivati diviso giorni con almeno un OL lavorato')}${th('pR','Resa','Attivati / OL lavorati')}${th('dlR','Δ prec.')}
-  ${gl(th('pRD','Resa DAC','Attivati in giornata di appuntamento / OL con appuntamento nel giorno di lavorazione'))}${th('gD','OL a DAC')}${th('scarto','Scarto','Resa − resa a DAC: alto = molti OL attivati fuori dal giorno dell’appuntamento')}
-  ${gl(th('pPrimo','Primo int.','% di attivati senza sospensioni precedenti nello storico'))}${th('rec','Recuperi','Attivati che erano stati sospesi prima (da chiunque)')}${th('recAltra','da altra','Recuperi di OL sospesi da un’altra impresa')}
-  ${gl(th('clAB','A&B'))}${th('clAGF','AGF')}${th('clCD','C&D')}${th('clAl','Altro')}</tr></thead><tbody>`;
+  const th=(k,l,t,cls='')=>`<th class="s ${k==='k'||k==='sC'||k==='causaN'?'':'n'} ${cls}" data-sort="${k}" ${t?`title="${esc(t)}"`:''}>${l}${sk===k?(sd>0?' ▲':' ▼'):''}</th>`;
+  const pS=r=>{const cls=r.pS>tot.pS+5?'up':r.pS<tot.pS-5?'down':'';return `<span class="${cls}"><b>${fP(r.pS)}</b></span>`;};
+  const dl=v=>v==null?'<span class="flat">—</span>':`<span class="${v>0.05?'down':v<-0.05?'up':'flat'}">${v>0.05?'▲ ':v<-0.05?'▼ ':''}${fD(Math.abs(v))}</span>`;
+  const mix=(i,o)=>{const t=i+o;if(!t)return '<span class="flat">—</span>';
+    return `<div class="cu-mix"><div class="cu-bar"><i style="width:${(i/t*100).toFixed(0)}%;background:var(--cC)"></i><i style="width:${(o/t*100).toFixed(0)}%;background:var(--cD)"></i></div><span><b style="color:#B5651D">${i}</b> · <b style="color:#6A4F98">${o}</b></span></div>`;};
+  const cz=c=>{if(!c)return '<span class="flat">—</span>';const lab=/ \*$/.test(c[0])?esc(c[0].slice(0,-2))+nb():esc(c[0]);
+    return `<span class="cu-c" title="${esc((c[2]==='C'?'Impresa · ':'OLO/Cliente · '+c[3]+' · ')+c[0].replace(/ \*$/,''))}"><i style="background:var(--${c[2]==='C'?'cC':'cD'})"></i><span>${lab} <b>${c[1]}</b></span></span>`;};
+  const sg=sogliaPct(),tc=causa(tot);
+  // resa compatta: valore su fondo verde/giallo/rosso (stessa soglia di tutto lo strumento)
+  const rc=(v,lav,gest)=>{if(gest===0||!lav)return '<span class="flat">—</span>';const k=v>sg+1e-9?'ok':v<sg-1e-9?'ko':'lim';return `<span class="cu-chip ${k}">${fP(v)}</span>`;};
+  let h=`<h2>Imprese · ${perLabel(ST.per)} <span class="muted small">· ${esc(perimetro())} · ${fN(tot.lav)} OL lavorati · resa ${fP(tot.pR)} · ${fP(tot.pS)} sospesi</span></h2>
+  <div class="tw full"><table class="cu"><thead>
+  <tr><th colspan="3" class="cu-g">Impresa e volume</th><th colspan="5" class="cu-g cu-att">Attivati</th><th colspan="4" class="cu-g cu-sos">Sospesi</th></tr>
+  <tr>${th('k','Impresa')}${th('lav','Lavorati')}${th('quota','Quota','Parte degli OL lavorati del periodo')}
+  ${th('comp','Attivati','','cu-l')}${th('pR','Resa','Attivati / OL lavorati')}${th('dlR',isG()?'Δ media':'Δ prec.','Variazione della resa in punti percentuali')}${th('pRD','Resa DAC','Attivati nel giorno dell’appuntamento / OL lavorati nel giorno dell’appuntamento')}${th('pPrimo','1° int.','% di attivati senza sospensioni precedenti')}
+  ${th('sosp','Sospesi','','cu-l')}${th('pS','% Sosp.','Sospesi / OL lavorati; verde o rosso oltre ±5 pp dalla media del periodo')}${th('sC','Impresa · OLO/Cl.','Come si dividono i sospesi: arancio Impresa, viola OLO/Cliente')}${th('causaN','Prima causa','Categoria (Impresa) o causale (OLO/Cliente) più frequente')}</tr></thead><tbody>`;
   for(const r of rows){
-    const poco=piccolo(r.lav),pocoP=poco||piccolo(r.lavP);
-    const sc=r.scarto==null?'<span class="flat">—</span>':`<span class="${!poco&&r.scarto>=15?'up':''}">${fPP(r.scarto)}</span>`;
-    h+=`<tr class="click ${ST.selDit===r.k?'sel':''} ${poco?'poco':''}" data-dit="${esc(r.k)}"><td>${esc(r.k)}${tagPiccolo(r.lav)}</td><td class="n">${r.lav}</td><td class="n"><b>${r.comp}</b></td><td class="n">${fP(r.quota)}</td><td class="n">${fD(r.attGG)} <span class="muted small">${r.gg} gg</span></td>
-    <td class="n">${chipR(r.pR,r.lav)}</td><td class="n">${r.dlR==null?'<span class="flat">—</span>':`<span class="${pocoP?'flat':r.dlR>0.05?'down':r.dlR<-0.05?'up':'flat'}">${fPP(r.dlR)}</span>`}</td>
-    <td class="n" ${g}>${chipR(r.pRD,r.lav,r.gD)}</td><td class="n">${r.gD}</td><td class="n">${sc}</td>
-    <td class="n" ${g}>${r.comp?fP(r.pPrimo):'—'}</td><td class="n">${r.rec||''}</td><td class="n">${r.recAltra||''}</td>
-    <td class="n" ${g}>${r.clAB||''}</td><td class="n">${r.clAGF||''}</td><td class="n">${r.clCD||''}</td><td class="n">${r.clAl||''}</td></tr>`;
+    h+=`<tr class="click ${ST.selDit===r.k?'sel':''}" data-dit="${esc(r.k)}"><td class="cu-nome" title="${esc(r.k)}">${esc(r.k)}</td><td class="n">${r.lav}</td><td class="n muted">${fP(r.quota)}</td>
+    <td class="n cu-l"><b style="color:#0B5F67">${r.comp}</b></td><td class="n">${rc(r.pR,r.lav)}</td><td class="n">${dl(r.dlR)}</td><td class="n">${rc(r.pRD,r.lav,r.gD)}</td><td class="n muted">${r.comp?fP(r.pPrimo):'—'}</td>
+    <td class="n cu-l"><b>${r.sosp}</b></td><td class="n">${pS(r)}</td><td>${mix(r.sC,r.sD)}</td><td>${cz(r.causa)}</td></tr>`;
   }
-  h+=`<tr class="tot"><td><b>Totale</b></td><td class="n"><b>${tot.lav}</b></td><td class="n"><b>${tot.comp}</b></td><td class="n">100%</td><td class="n">${fD(tot.attGG)}</td><td class="n"><b>${fP(tot.pR)}</b></td><td></td>
-    <td class="n" ${g}><b>${tot.gD?fP(tot.pRD):'—'}</b></td><td class="n">${tot.gD}</td><td class="n">${tot.scarto==null?'—':fPP(tot.scarto)}</td>
-    <td class="n" ${g}>${tot.comp?fP(tot.pPrimo):'—'}</td><td class="n">${tot.rec||''}</td><td class="n">${tot.recAltra||''}</td>
-    <td class="n" ${g}>${tot.cl['A&B']||''}</td><td class="n">${tot.cl['AGF']||''}</td><td class="n">${tot.cl['C&D']||''}</td><td class="n">${tot.cl['Altro']||''}</td></tr>`;
-  h+=`</tbody></table></div><div class="muted small" style="margin-top:6px">Resa = attivati / OL lavorati (verde sopra il ${fP(sg)}, rosso sotto: stessa soglia della Resa giornaliera). Resa DAC = attivati nel giorno dell’appuntamento / OL lavorati nel giorno dell’appuntamento. Scarto in rosso se la resa supera la resa a DAC di almeno 15 pp. Clic su una riga per il dettaglio.</div>
+  h+=`</tbody><tfoot><tr class="tot"><td><b>Totale</b></td><td class="n"><b>${tot.lav}</b></td><td class="n">100%</td>
+    <td class="n cu-l"><b>${tot.comp}</b></td><td class="n">${rc(tot.pR,tot.lav)}</td><td class="n"></td><td class="n">${rc(tot.pRD,tot.lav,tot.gD)}</td><td class="n">${tot.comp?fP(tot.pPrimo):'—'}</td>
+    <td class="n cu-l"><b>${tot.sosp}</b></td><td class="n"><b>${fP(tot.pS)}</b></td><td>${mix(tot.sC,tot.sD)}</td><td>${cz(tc)}</td></tr></tfoot></table></div>
+  <div class="muted small" style="margin-top:8px">Resa: verde sopra il ${fP(sg)}, giallo uguale, rosso sotto. % Sosp.: verde o rosso oltre ±5 pp dalla media del periodo. Barra: <b style="color:#B5651D">Impresa</b> · <b style="color:#6A4F98">OLO/Cliente</b>. Clic su un’intestazione per ordinare, su una riga per il dettaglio di categorie e causali.${tot.sX?` ${tot.sX} sospesi hanno un codice non presente nella tabella dei titolari (Impostazioni).`:''}</div>
   ${notaStorico()}`;
   if(ST.selDit&&d[ST.selDit])h+=dittaDetail(ST.selDit,b,cur);
   return h;
@@ -2982,7 +3011,7 @@ function dittaDetail(dit,b,cur){
   return `<div class="box" style="margin-top:16px"><h3>${esc(dit)} · dettaglio</h3><div class="grid2">
    <div><h3>% sospensione</h3>${lineChart(lb,[{n:dit.slice(0,22),c:'var(--cN)',v:tr.map(x=>x.lav?x.pS:null)},{n:'Media tutte le imprese',c:'#9aa5b4',v:trAll.map(x=>x.lav?x.pS:null)}])}</div>
    <div><h3>Resa e resa a DAC</h3>${lineChart(lb,[{n:'Resa',c:'var(--accent)',v:tr.map(x=>x.lav?x.pR:null)},{n:'Resa a DAC',c:'var(--cB)',v:tr.map(x=>x.gD?x.pRD:null)},{n:'Resa media imprese',c:'#9aa5b4',v:trAll.map(x=>x.lav?x.pR:null)}])}</div>
-   <div><h3>Tecnici nel periodo</h3><div class="tw" style="max-height:240px"><table><tr><th>Tecnico</th><th class="n">Lavorati</th><th class="n">Attivati</th><th class="n">Sospesi</th><th class="n">% Sosp.</th></tr>
+   <div><h3>Tecnici nel periodo</h3><div class="tw pf-oltab"><table><tr><th>Tecnico</th><th class="n">Lavorati</th><th class="n">Attivati</th><th class="n">Sospesi</th><th class="n">% Sosp.</th></tr>
    ${Object.entries(tec).sort((a,b)=>b[1].l-a[1].l).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v.l}</td><td class="n">${v.a}</td><td class="n">${v.s}</td><td class="n">${fP(pct(v.s,v.l))}</td></tr>`).join('')}</table></div></div>
    <div><h3>Attivati per cluster</h3>${hbars(CL_ORD.filter(c=>s.cl[c]).map(c=>[c,s.cl[c]]),s.comp,'var(--pf-ok)')}
      <div class="small" style="margin-top:8px">Al primo intervento <b>${s.comp?fP(s.pPrimo):'—'}</b> · recuperi <b>${s.rec}</b> (${s.recAltra} da altra impresa) · ${fD(s.attGG)} attivati al giorno</div></div>
@@ -3002,7 +3031,7 @@ const AND_M={
 function colResa(v){const sg=sogliaPct(),a=Math.min(1,Math.abs(v-sg)/40);return v>=sg?`background:rgba(44,122,82,${(0.08+a*0.45).toFixed(2)})`:`background:rgba(192,57,43,${(0.08+a*0.5).toFixed(2)})`;}
 function pgAnd(){
   const M=AND_M[ST.am]||AND_M.pS;
-  const b=base({noDit:true});const all=periods();const i=all.indexOf(perFine());const ps=all.slice(Math.max(0,i-11),i+1);
+  const b=base({noDit:true});const ps=periodiGrafico(12);
   let dits=[...new Set(b.filter(r=>ps.includes(perKey(r.date,ST.p))).map(r=>r.ditta))].sort();
   if(ditAttivo()&&ST.dits.length)dits=dits.filter(d=>ST.dits.includes(d));
   const fv=v=>M.num?fN(v):fP(v);
@@ -3010,7 +3039,7 @@ function pgAnd(){
   const colore=v=>M.num?`background:rgba(11,110,119,${(0.06+Math.min(1,v/mx)*0.5).toFixed(2)})`:M.col(v);
   const cella=s=>!M.ok(s)?'<td class="c muted">·</td>':(piccolo(s.lav)&&!M.num)?`<td class="c poco" title="Meno di ${minVol()} OL lavorati: non colorata">${fv(M.val(s))}<small>${M.sm(s)}</small></td>`:`<td class="c" style="${colore(M.val(s))}">${fv(M.val(s))}<small>${M.sm(s)}</small></td>`;
   let h=`<div class="toolbar"><div class="pf-seg" id="pfAmSeg">${Object.entries(AND_M).map(([k,m])=>`<button data-m="${k}" class="${ST.am===k?'on':''}">${m.t}</button>`).join('')}</div></div>
-  <h2>Andamento ${M.t.toLowerCase()} per impresa <span class="muted small">· ultimi ${ps.length} periodi fino a ${perLabel(ST.per,true)} · ${esc(perimetro())}</span></h2>
+  <h2>Andamento ${M.t.toLowerCase()} per impresa <span class="muted small">· ${esc(arcoTxt(ps))} · ${esc(perimetro())}</span></h2>
   <div class="tw"><table class="hm"><thead><tr><th>Impresa</th>${ps.map(k=>`<th class="n" title="${perLabel(k)}">${perLabel(k,true)}</th>`).join('')}<th class="n">Totale</th></tr></thead><tbody>`;
   for(const d of dits){
     const rs=b.filter(r=>r.ditta===d);
@@ -3047,7 +3076,7 @@ function pgAtt(){
    <input type="text" id="aQ" placeholder="Cerca OL, località, tecnico, impresa…" value="${esc(f.q)}" style="min-width:240px">
    <span class="muted small">Clic sul codice OL per lo storico.</span>
   </div>
-  <div class="tw"><table><thead><tr><th>Data</th><th>Impresa</th><th>Tecnico</th><th>OL</th><th>Località</th><th>Cluster</th><th>Causale di chiusura</th><th>A DAC</th><th>Intervento</th></tr></thead><tbody>
+  <div class="tw pf-oltab"><table><thead><tr><th>Data</th><th>Impresa</th><th>Tecnico</th><th>OL</th><th>Località</th><th>Cluster</th><th>Causale di chiusura</th><th>A DAC</th><th>Intervento</th></tr></thead><tbody>
   ${rs.map(r=>`<tr><td>${fDate(r.date)}</td><td>${esc(r.ditta)}</td><td class="small">${esc(r.tecnico)}</td><td class="small"><a class="olk" data-ol="${esc(r.id)}" title="Storico dell'OL">${esc(r.id)}</a></td><td class="small">${esc(r.loc)}</td><td class="small">${esc(r.cluster)}</td>
    <td class="small">${esc(r.cDesc)}</td><td class="small ${r.dac?'down':'flat'}">${r.dac?'Sì':'No'}</td>
    <td class="small">${r.primo?'<span class="down">Primo intervento</span>':`Recupero <span class="muted">(${r.nPrima} ${r.nPrima===1?'sospensione':'sospensioni'} prima)</span>${r.recAltra?'<br><span class="muted">sospeso da '+esc(r.recDa)+'</span>':''}`}</td></tr>`).join('')}
@@ -3075,7 +3104,7 @@ function pgSos(){
    ${f.loc?`<span class="pill pX" style="font-size:12px">Località: ${esc(f.loc)} <a href="#" id="sLocX" style="color:inherit;text-decoration:none;margin-left:4px">✕</a></span>`:''}
    <span class="muted small">Clic sul codice OL per lo storico e il riepilogo da mandare all’impresa.</span>
   </div>
-  <div class="tw"><table><thead><tr><th>Data</th><th>Impresa</th><th>Tecnico</th><th>OL</th><th>Località</th><th>Causale</th><th>Categoria</th><th>Ultima nota</th><th class="n">N° sosp.</th><th>Esito successivo</th></tr></thead><tbody>
+  <div class="tw pf-oltab"><table><thead><tr><th>Data</th><th>Impresa</th><th>Tecnico</th><th>OL</th><th>Località</th><th>Causale</th><th>Categoria</th><th>Ultima nota</th><th class="n">N° sosp.</th><th>Esito successivo</th></tr></thead><tbody>
   ${rs.map(r=>`<tr><td>${fDate(r.date)}</td><td>${esc(r.ditta)}</td><td class="small">${esc(r.tecnico)}</td><td class="small"><a class="olk" data-ol="${esc(r.id)}" title="Storico dell'OL e riepilogo da copiare">${esc(r.id)}</a></td><td class="small">${esc(r.loc)}</td>
    <td><span class="pill p${r.tipo}" title="${esc(TIPO_LAB[r.tipo]||'')}">${esc(r.causale)}</span>${String(r.causale).trim().toUpperCase()==='D08'?nb():''} <span class="small muted">${esc(r.causDesc)}</span></td>
    <td class="small">${r.tipo==='C'?esc(r.cat):'—'}</td><td class="pf-note">${esc(r.nota)||'<span class="muted">—</span>'}</td>
@@ -3420,7 +3449,7 @@ function topDitte(rs,f){const m={};rs.filter(f).forEach(r=>m[r.ditta]=(m[r.ditta
 /* ================= REGOLE ================= */
 function pgReg(){
   const sC=RECS.filter(r=>r.st==='S'&&r.tipo==='C');const cnt={};sC.forEach(r=>cnt[r.cat]=(cnt[r.cat]||0)+1);
-  const altro=sC.filter(r=>r.cat==='Altro').slice(-40).reverse();
+  const altro=sC.filter(r=>r.cat==='Altro').slice(-15).reverse();
   const nonMappati={};RECS.filter(r=>r.st==='S'&&r.tipo==='?').forEach(r=>{const k=String(r.causale||'(vuoto)').trim()+(r.causDesc?' · '+r.causDesc:'');nonMappati[k]=(nonMappati[k]||0)+1;});
   const nm=sortObj(nonMappati);
   const nr={};RECS.filter(r=>r.prov==='Non riconosciuta').forEach(r=>{const k=String(r.loc).trim();nr[k]=(nr[k]||0)+1;});const nrl=sortObj(nr);
@@ -3445,7 +3474,7 @@ function pgReg(){
   <tr><td class="muted">Altro</td><td class="muted small">tutto il resto</td><td class="n">${cnt['Altro']||0}</td></tr></table>
   <div class="toolbar" style="margin-top:12px"><button class="btn sm" id="rSave">Salva e riclassifica</button><button class="btn sm sec" id="rReset">Ripristina regole iniziali</button></div>
   <h3 style="margin-top:18px">Ultime note finite in “Altro”</h3>
-  ${altro.length?`<div class="tw" style="max-height:320px"><table><tr><th>Data</th><th>Impresa</th><th>Causale</th><th>Nota</th></tr>${altro.map(r=>`<tr><td>${fDate(r.date)}</td><td>${esc(r.ditta)}</td><td>${esc(r.causale)}</td><td class="pf-note">${esc(r.nota)}</td></tr>`).join('')}</table></div>`:'<div class="muted small">Nessuna</div>'}
+  ${altro.length?`<div class="tw"><table><tr><th>Data</th><th>Impresa</th><th>Causale</th><th>Nota</th></tr>${altro.map(r=>`<tr><td>${fDate(r.date)}</td><td>${esc(r.ditta)}</td><td>${esc(r.causale)}</td><td class="pf-note">${esc(r.nota)}</td></tr>`).join('')}</table></div>`:'<div class="muted small">Nessuna</div>'}
   <h3 style="margin-top:18px">File letti</h3><div class="log">${(DB.log||[]).map(esc).join('<br>')}</div>`;
 }
 
@@ -3471,7 +3500,6 @@ function bindPage(){
     bt.innerHTML='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
     bt.onclick=()=>apriGrafico(bx);bx.appendChild(bt);});
   document.querySelectorAll('#pfPvSeg button').forEach(b=>b.onclick=()=>{ST.pv=b.dataset.v;render();});
-  document.querySelectorAll('#pfVdSeg button').forEach(b=>b.onclick=()=>{ST.vd=b.dataset.v;ST.sort={k:b.dataset.v==='att'?'comp':'pS',d:-1};render();});
   document.querySelectorAll('#pfAmSeg button').forEach(b=>b.onclick=()=>{ST.am=b.dataset.m;render();});
   on('#aF','onchange',e=>{ST.att.f=e.target.value;render();});
   on('#aDac','onchange',e=>{ST.att.dac=e.target.checked;render();});
@@ -3557,7 +3585,7 @@ function esportaPerf(){
    F.cella(F.r,0,`Resa = attivati / OL lavorati (verde sopra ${fP(sg)}, rosso sotto). Resa a DAC = attivati / OL lavorati nel giorno dell’appuntamento. Primo intervento = attivati senza sospensioni precedenti nello storico (dal ${fDate(primoGiorno())}); recuperi = attivati che erano stati sospesi prima.`,{i:1,c:'3A5260',nob:1});F.r++;
    XLSX.utils.book_append_sheet(wb,F.ws_(),'Imprese attivati');}
   // --- Andamento
-  {const b=base({noDit:true}),all=periods(),i=all.indexOf(perFine()),ps=all.slice(Math.max(0,i-11),i+1);
+  {const b=base({noDit:true}),ps=periodiGrafico(12);
    let dits=[...new Set(b.filter(r=>ps.includes(perKey(r.date,ST.p))).map(r=>r.ditta))].sort();if(ditAttivo()&&ST.dits.length)dits=dits.filter(x=>ST.dits.includes(x));
    const F=new Foglio(),cols=[{h:'Impresa',w:30},...ps.map(k=>({h:perLabel(k,true),w:9,z:PCT})),{h:'Totale',w:9,z:PCT}];
    F.titolo('Andamento % sospensione per impresa',`ultimi ${ps.length} periodi fino a ${per} · ${perimetro()}`,cols.length);
@@ -3656,9 +3684,12 @@ document.querySelectorAll('#pfNav button').forEach(b=>b.onclick=()=>{ST.pg=b.dat
 (()=>{const ap=k=>{try{return localStorage.getItem(k)==='1';}catch(e){return false;}},sv=(k,v)=>{try{localStorage.setItem(k,v?'1':'0');}catch(e){}};
   const side=document.querySelector('aside.side'),st=$('#sideTog'),ft=$('#pfFiltTog'),fb=$('#mod-perf .pf-filters');
   const setSide=m=>{side.classList.toggle('mini',m);st.setAttribute('aria-label',m?'Espandi la barra laterale':'Comprimi la barra laterale');sv('tarsSideMini',m);window.dispatchEvent(new Event('resize'));};
-  const setFilt=c=>{fb.classList.toggle('chiusa',c);ft.setAttribute('aria-expanded',!c);ft.querySelector('span').textContent=c?'Mostra filtri':'Nascondi filtri';$('#pfFiltSum').classList.toggle('hide',!c);sv('tarsFiltriChiusi',c);window.dispatchEvent(new Event('resize'));};
+  const setFilt=c=>{fb.classList.toggle('chiusa',c);ft.setAttribute('aria-expanded',!c);ft.querySelector('span').textContent=c?'Mostra filtri':'Nascondi filtri';sv('tarsFiltriChiusi',c);window.dispatchEvent(new Event('resize'));};
   st.onclick=()=>setSide(!side.classList.contains('mini'));ft.onclick=()=>setFilt(!fb.classList.contains('chiusa'));
   setSide(ap('tarsSideMini'));setFilt(ap('tarsFiltriChiusi'));})();
+$('#pfReset').onclick=()=>{if(!RECS.length)return;
+  ST.dits=[];ST.prv=[];ST.clu=[];ST.can=[];ST.selDit=null;ST.sos={cat:'',tipo:'',rip:false,q:'',loc:''};
+  RS.terr='LOM';ST.p='G';RS.dal=RS.al=DB.giorni[DB.giorni.length-1];ST.per=null;rsVista();initFilters();render();};
 $('#pfSet').onclick=()=>{if(!RECS.length)return;ST.pg=ST.pg==='reg'?'sin':'reg';render();};
 CARTELLA.quandoPronta(onData);
 
