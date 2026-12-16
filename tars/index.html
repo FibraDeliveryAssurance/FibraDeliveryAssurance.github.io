@@ -1331,6 +1331,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .leaflet-popup-content b.t{font-size:14px; display:block; margin-bottom:4px}
 .leaflet-popup-content .r{display:flex; justify-content:space-between; gap:14px}
 .leaflet-popup-content button{margin-top:8px; width:100%; background:#1F4E8C; color:#fff; border:0; border-radius:6px; padding:7px 10px; font:inherit; font-weight:600; cursor:pointer}
+
+/* tabelle: la testata fissa resta dentro la propria tabella */
+#mod-perf .tw-wrap{position:relative}
+/* mappa: resta nel suo riquadro, sotto filtri e schede */
+#mod-perf .pf-map{position:relative; z-index:0; isolation:isolate}
+#mod-perf .pf-map-box{position:relative; z-index:0}
+/* spazio tra Cosa emerge e grafici */
+#mod-perf .pf-emerge{margin-bottom:22px}
+
 </style>
 <script>
 /* @preserve
@@ -2810,6 +2819,7 @@ function render(){
 // Imprese: copia dell'intestazione agganciata sotto filtri e schede mentre la pagina scorre
 function testataFissa(){document.querySelectorAll('#pfPage .tw.full').forEach(testata1);}
 function testata1(tw){
+  if(!tw.parentElement.classList.contains('tw-wrap')){const w=document.createElement('div');w.className='tw-wrap';tw.before(w);w.appendChild(tw);}
   const tb=tw.querySelector('table'),th=tb.tHead;if(!th)return;
   let fh=tw.previousElementSibling;if(!fh||!fh.classList.contains('fh')){fh=document.createElement('div');fh.className='fh';tw.before(fh);}
   const misura=()=>{
@@ -2855,8 +2865,10 @@ function pgElenco(){
 }
 function pgPan(emerge){
   const b=base(),cur=inPer(b,ST.per),pk=prevPer(ST.per),s=stats(cur),p=pk?statsP(inPer(b,pk)):null;
-  const ps=periods().slice(-12);const tr=ps.map(k=>stats(inPer(b,k)));
+  const allP=periods(),iP=allP.indexOf(perFine()),ps=allP.slice(Math.max(0,(iP<0?allP.length:iP+1)-12),iP<0?allP.length:iP+1);
+  const tr=ps.map(k=>stats(inPer(b,k)));
   const tl=ps.map(k=>perLabel(k,true));
+  const fino=ps.length?` <span class="muted small">· ${ps.length} ${isG()?'giorni':ST.p==='W'?'settimane':'mesi'} fino a ${esc(perLabel(ps[ps.length-1],true))}</span>`:'';
   const nulls=(arr,f)=>arr.map(x=>x.lav?f(x):null);
   // variazione compatta: "▼ 27 vs prec." / "▲ 6,6 pp"
   const dC=(c,pv,lowerBetter,isPct)=>{if(pv==null)return '<span class="flat">—</span>';const d=c-pv;
@@ -2885,9 +2897,9 @@ function pgPan(emerge){
    </div></section>
   </div>${emerge||''}
   <div class="pf-g2">
-   <div class="box"><h3>Andamento resa</h3>${lineChart(tl,[{n:'Resa',c:'var(--accent)',v:nulls(tr,x=>x.pR)},{n:'Resa a DAC',c:'var(--cB)',v:tr.map(x=>x.gD?x.pRD:null)},{n:'Al primo intervento (% attivati)',c:'#9aa5b4',v:tr.map(x=>x.comp?x.pPrimo:null)}])}</div>
-   <div class="box"><h3>OL attivati e sospesi</h3>${lineChart(tl,[{n:'Attivati',c:'var(--cT)',v:tr.map(x=>x.lav?x.comp:null)},{n:'Sospesi',c:'var(--cN)',v:tr.map(x=>x.lav?x.sosp:null)},{n:'Sospesi Impresa',c:'var(--cC)',v:tr.map(x=>x.lav?x.sC:null)},{n:'Sospesi OLO/Cliente',c:'var(--cD)',v:tr.map(x=>x.lav?x.sD:null)}],{num:1})}</div>
-   <div class="box"><h3>Andamento % sospensione</h3>${lineChart(tl,[{n:'Totale',c:'var(--cN)',v:nulls(tr,x=>x.pS)},{n:'Impresa',c:'var(--cC)',v:nulls(tr,x=>x.pC)},{n:'OLO/Cliente',c:'var(--cD)',v:nulls(tr,x=>x.pD)}])}</div>
+   <div class="box"><h3>Andamento resa${fino}</h3>${lineChart(tl,[{n:'Resa',c:'var(--accent)',v:nulls(tr,x=>x.pR)},{n:'Resa a DAC',c:'var(--cB)',v:tr.map(x=>x.gD?x.pRD:null)},{n:'Al primo intervento (% attivati)',c:'#9aa5b4',v:tr.map(x=>x.comp?x.pPrimo:null)}])}</div>
+   <div class="box"><h3>OL attivati e sospesi${fino}</h3>${lineChart(tl,[{n:'Attivati',c:'var(--cT)',v:tr.map(x=>x.lav?x.comp:null)},{n:'Sospesi',c:'var(--cN)',v:tr.map(x=>x.lav?x.sosp:null)},{n:'Sospesi Impresa',c:'var(--cC)',v:tr.map(x=>x.lav?x.sC:null)},{n:'Sospesi OLO/Cliente',c:'var(--cD)',v:tr.map(x=>x.lav?x.sD:null)}],{num:1})}</div>
+   <div class="box"><h3>Andamento % sospensione${fino}</h3>${lineChart(tl,[{n:'Totale',c:'var(--cN)',v:nulls(tr,x=>x.pS)},{n:'Impresa',c:'var(--cC)',v:nulls(tr,x=>x.pC)},{n:'OLO/Cliente',c:'var(--cD)',v:nulls(tr,x=>x.pD)}])}</div>
    <div class="box"><h3>Attivati per cluster</h3>${hbars(clI,s.comp,'var(--cT)')}</div>
    <div class="box"><h3>Sospensioni Impresa per categoria (ultima nota)</h3>${hbars(sortObj(s.cat),s.sC,'var(--cC)')}</div>
    <div class="box"><h3>Sospensioni OLO/Cliente per causale</h3>${hbars(sortObj(s.dc),s.sD,'var(--cD)')}</div>
@@ -3279,8 +3291,14 @@ function mostraMappa(){
   if(MAPPA){MAPPA.remove();MAPPA=null;}
   const pts=MAPPA_DATI.filter(x=>x.ll);
   MAPPA=L.map(el,{scrollWheelZoom:false,zoomSnap:0.5,preferCanvas:true});
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:18,subdomains:'abcd',
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'}).addTo(MAPPA);
+  // sfondo: OpenStreetMap; se le immagini non arrivano (es. file aperto dal PC, senza indirizzo web) passa al fondo grigio Esri
+  const OSM=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
+  const ESRI=()=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,
+    attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap'});
+  let err=0,ok=0;OSM.on('tileload',()=>ok++);OSM.on('tileerror',()=>{if(++err===3&&!ok&&MAPPA){MAPPA.removeLayer(OSM);ESRI().addTo(MAPPA);}});
+  // dal file sul PC OpenStreetMap rifiuta le richieste (manca l'indirizzo della pagina): si usa subito il fondo Esri
+  if(location.protocol==='file:')ESRI().addTo(MAPPA);else OSM.addTo(MAPPA);
   MAPPA.on('click',()=>MAPPA.scrollWheelZoom.enable());MAPPA.on('mouseout',()=>MAPPA.scrollWheelZoom.disable());
   const col=r=>{const c=classeResa(r);return c==='r-ok'?'#1D6B3F':c==='r-lim'?'#C9A227':'#9E1F25';};
   const mx=Math.max(1,...pts.map(x=>x.lav));
