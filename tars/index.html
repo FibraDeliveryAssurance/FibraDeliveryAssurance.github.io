@@ -1046,7 +1046,9 @@ const CARTELLA = (()=>{
         if(recs.length) ultimo = {f, recs};
       }catch(e){ log.push(f.name+': errore di lettura ('+e.message+')'); }
     }
-    if(!nOL){ messaggio('Nella cartella non ho trovato export OL (servono le colonne Stato, Descr. Squadra, Desc. Causale, Completata).'); return; }
+    if(!nOL){ const det = log.slice(0,5).join('\n')+(log.length>5?'\n… altri '+(log.length-5)+' file':'');
+      messaggio('Nella cartella non ho trovato export OL (servono le colonne Stato, Descr. Squadra, Desc. Causale, Completata). Dettaglio: '+log.slice(0,3).join(' · '));
+      alert('Nella cartella «'+nome+'» non ho trovato export OL.\n\nFile letti ('+files.length+'):\n'+(det||'nessuno')); return; }
     DB.recs = [...mappa.values()];
     DB.giorni = [...new Set(DB.recs.map(r=>r.g))].sort();
     DB.ultimi = ultimo ? [...new Set(ultimo.recs.map(r=>r.g))].sort() : DB.giorni.slice(-1);
