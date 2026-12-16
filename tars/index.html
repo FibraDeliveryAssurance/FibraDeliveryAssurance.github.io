@@ -925,7 +925,7 @@ const CARTELLA = (()=>{
   /* ---- Google Drive (solo sulla pagina pubblicata: l'accesso Google richiede un'origine autorizzata) ---- */
   const GD = {client:'705810438242-ht6c17r0uolfdnp0jrv5lkpm2ma0qkh7.apps.googleusercontent.com',
     scope:'https://www.googleapis.com/auth/drive.readonly', api:'https://www.googleapis.com/drive/v3/',
-    cartella:'1dOq9o7xSPJFGvVzVW3kex0B9ONzT4fif',   // cartella condivisa degli export OL (Cambia cartella Drive per usarne un'altra)
+    cartella:'13wPIEYaD8VKEGZhQK7-PyoXYgV1NyrM7',   // cartella condivisa degli export OL (Cambia cartella Drive per usarne un'altra)
     token:null, scade:0, tc:null};
   const driveAttivo = () => /\.github\.io$/i.test(location.hostname) || localStorage.getItem('tarsDriveTest')==='1';
   const idCartella = t => { t = String(t||'').trim(); const m = t.match(/folders\/([\w-]+)/) || t.match(/[?&]id=([\w-]+)/); return m ? m[1] : (/^[\w-]{10,}$/.test(t) ? t : ''); };
@@ -990,15 +990,21 @@ const CARTELLA = (()=>{
       const info = await api(`files/${id}?fields=name&supportsAllDrives=true`);
       const lista = await elencaDrive(id, 0, []);
       if(!lista.length){ messaggio('Nella cartella Drive «'+info.name+'» non ci sono file Excel.'); stato('Nessun file Excel in «'+esc(info.name)+'»'); return; }
-      const files = []; let n = 0, scaricati = 0;
-      for(const f of lista){
-        n++; stato('Lettura file '+n+' di '+lista.length+'…'); messaggio('Lettura file '+n+' di '+lista.length+' da Google Drive…');
-        let c = await cache('get', f.id), buf;
-        if(c && c.m===f.modifiedTime) buf = c.b;
-        else{ buf = await api(f.mimeType===SHEET_MIME ? `files/${f.id}/export?mimeType=${encodeURIComponent(XLSX_MIME)}` : `files/${f.id}?alt=media&supportsAllDrives=true`, 'bin');
-          await cache('put', f.id, {m:f.modifiedTime, b:buf}); scaricati++; }
-        files.push({name:f.name, lastModified:Date.parse(f.modifiedTime)||0, arrayBuffer:async()=>buf});
+      // scaricamento in parallelo (6 file alla volta); i file già in copia locale e non modificati non si riscaricano
+      const files = new Array(lista.length); let fatti = 0, prossimo = 0;
+      const avanza = () => { stato('Lettura file '+fatti+' di '+lista.length+'…'); messaggio('Lettura file '+fatti+' di '+lista.length+' da Google Drive…'); };
+      async function lavora(){
+        while(prossimo < lista.length){
+          const i = prossimo++, f = lista[i];
+          let c = await cache('get', f.id), buf;
+          if(c && c.m===f.modifiedTime) buf = c.b;
+          else{ buf = await api(f.mimeType===SHEET_MIME ? `files/${f.id}/export?mimeType=${encodeURIComponent(XLSX_MIME)}` : `files/${f.id}?alt=media&supportsAllDrives=true`, 'bin');
+            await cache('put', f.id, {m:f.modifiedTime, b:buf}); }
+          files[i] = {name:f.name, lastModified:Date.parse(f.modifiedTime)||0, arrayBuffer:async()=>buf};
+          fatti++; avanza();
+        }
       }
+      avanza(); await Promise.all(Array.from({length:Math.min(6,lista.length)}, lavora));
       const vivi = new Set(lista.map(f=>f.id)); for(const k of (await cache('keys'))||[]) if(!vivi.has(k)) await cache('del', k);
       modo = 'drive'; try{ localStorage.setItem('tarsModo','drive'); }catch(e){}
       await elabora(files, info.name);
