@@ -597,6 +597,24 @@ th .nb::after{left:auto; right:-8px; transform:none}
 .sidelink:hover{color:#fff}
 .stat-side .src{display:inline-block; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; background:#1C3654; color:#BFD6F2; border-radius:4px; padding:1px 6px; margin-bottom:4px}
 
+/* ===== palette ridotta: colori di misura (di cosa parla il numero) e di stato (se va bene) ===== */
+#mod-perf{--cT:#0E7C86; --cC:#D9822B; --cD:#7A5EA8; --cB:#6F9AD3; --cN:#475569; --pf-ok:#1D6B3F; --pf-ko:#9E1F25; --pf-wa:#7A5A00}
+#mod-perf .pf-kbox{border-top:4px solid var(--cN)}
+#mod-perf .pf-kbox.att{border-top-color:var(--cT)} #mod-perf .pf-kbox.att h3.pf-sez{color:var(--cT)}
+#mod-perf .pf-kbox.sos h3.pf-sez{color:var(--cN)}
+#mod-perf .pill.pC{background:#FBEBD9; color:#8A4B10} #mod-perf .pill.pD{background:#EEE9F6; color:#5B4385} #mod-perf .pill.pX,#mod-perf .pill.p\?{background:#EEF0F3; color:#4A5563}
+/* domanda e perimetro in testa a ogni scheda */
+#mod-perf .pf-q{font-size:13px; color:var(--muted); margin:0 0 14px} #mod-perf .pf-q b{font-size:15.5px; color:var(--navy,#0F2238); margin-right:6px}
+/* Sintesi: cosa emerge */
+#mod-perf .pf-emerge{background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-top:16px; display:flex; flex-direction:column; gap:9px; font-size:13.5px}
+#mod-perf .pf-em-h{display:flex; justify-content:space-between; align-items:center; font-size:15px} #mod-perf .pf-em-h a{font-size:13px}
+#mod-perf .pf-em{display:flex; gap:10px; line-height:1.5} #mod-perf .pf-em>span{flex:none; width:9px; height:9px; border-radius:50%; margin-top:6px; background:var(--cN)}
+#mod-perf .pf-em.ko>span{background:var(--pf-ko)} #mod-perf .pf-em.wa>span{background:#C9A227} #mod-perf .pf-em.ok>span{background:var(--pf-ok)}
+#mod-perf .pf-ana{margin-top:16px; padding:18px 22px}
+#mod-perf .pf-sep{height:28px}
+#mod-perf .pf-olseg{margin-bottom:14px}
+#pfSet.on{border-color:var(--accent); color:var(--accent)}
+
 </style>
 </head>
 <body>
@@ -623,6 +641,7 @@ th .nb::after{left:auto; right:-8px; transform:none}
 <header>
   <div class="hdr" data-app="perf">
     <div class="ptit"><small>Analisi</small><h1>Resa e Performance imprese</h1></div>
+    <button class="ghost" id="pfSet" title="Titolari delle causali, località, regole di classificazione delle note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Impostazioni</button>
     <button class="ghost" id="rsUltimo" title="Torna all'ultimo giorno presente nei file">Ultimo giorno</button>
     <button class="ghost" id="pfExport" disabled title="Analisi del periodo: Imprese, Andamento, Tempi, Località, Sospesi e Attivati, con tutti i filtri attivi">Esporta analisi</button>
     <button class="primary" id="btnExport" disabled title="Report Resa per cantiere (un foglio per giorno o unico) + foglio Sospesi, nel formato da inviare. Usa territorio e date.">Esporta Resa</button>
@@ -709,16 +728,12 @@ th .nb::after{left:auto; right:-8px; transform:none}
       <label class="pf-chk" title="Resa per cantiere ed Esporta Resa: una tabella per giorno oppure un'unica tabella per tutto il periodo"><input type="checkbox" id="rsUnisci"> Unisci i giorni</label>
     </div>
     <nav class="tabs" id="pfNav">
-      <button data-pg="res" class="on">Resa per cantiere</button>
-      <button data-pg="pan">Panoramica</button>
+      <button data-pg="res" class="on">Resa giornaliera</button>
+      <button data-pg="sin">Sintesi</button>
       <button data-pg="dit">Imprese</button>
       <button data-pg="and">Andamento</button>
-      <button data-pg="sos">Sospesi</button>
-      <button data-pg="att">Attivati</button>
-      <button data-pg="ana">Analisi</button>
-      <button data-pg="tem">Tempi</button>
-      <button data-pg="loc">Località</button>
-      <button data-pg="reg">Regole note</button>
+      <button data-pg="loc">Territorio</button>
+      <button data-pg="ol">Elenco OL</button>
     </nav>
     </div>
     <div class="pf-page hide" id="pfPage"></div>
@@ -1148,13 +1163,19 @@ function selezione(){
 }
 // cantieri e cluster da mostrare: fissi per CLS e Milano, quelli presenti per Lombardia
 function configReport(T, recs){
-  if(T.cluster) return {titolo:T.titolo, cantieri:['Milano','Sondrio'], cluster:T.cluster};
+  const filtrato = typeof FILTRI_TXT==='function' && !!FILTRI_TXT();
+  if(T.cluster && !filtrato) return {titolo:T.titolo, cantieri:['Milano','Sondrio'], cluster:T.cluster};
+  if(T.cluster){   // con filtri attivi: solo cantieri e cluster che hanno OL
+    const cant = ['Milano','Sondrio'].filter(c=>recs.some(r=>r.co===c));
+    return {titolo:T.titolo, cantieri:cant, cluster:T.cluster.filter(([k])=>recs.some(r=>r.cl===k))};
+  }
   const cant = [...new Set(recs.map(r=>r.co))].sort((a,b)=>
     (a===SENZA_CANTIERE)-(b===SENZA_CANTIERE) || (['Milano','Sondrio'].indexOf(b)>=0)-(['Milano','Sondrio'].indexOf(a)>=0)
     || a.localeCompare(b,'it'));
   const altri = [...new Set(recs.map(r=>r.cl))].filter(c=>!CLUSTER_STD.some(([k])=>k===c)).sort()
     .map(c=>[c, nomeCluster(c)]);
-  return {titolo:T.titolo, cantieri:cant, cluster:CLUSTER_STD.concat(altri)};
+  const std = filtrato ? CLUSTER_STD.filter(([k])=>recs.some(r=>r.cl===k)) : CLUSTER_STD;
+  return {titolo:T.titolo, cantieri:cant, cluster:std.concat(altri)};
 }
 // conteggi per cantiere|cluster|squadra (stesso formato usato dal report Excel)
 function datiReport(recs){
@@ -1790,7 +1811,7 @@ const MESI=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Ag
 let RECS=[];          // all records
 let OLHIST={};        // id -> sorted records
 let RULES=loadRules();
-let ST={p:'G',per:null,dit:'',prv:[],clu:[],can:[],pg:'res',sort:{k:'pS',d:-1},selDit:null,sos:{cat:'',tipo:'',rip:false,q:'',loc:''},tem:'dit',vd:'sos',am:'pS',att:{f:'',dac:false,q:''}};
+let ST={p:'G',per:null,dit:'',prv:[],clu:[],can:[],pg:'res',olv:'sos',sort:{k:'pS',d:-1},selDit:null,sos:{cat:'',tipo:'',rip:false,q:'',loc:''},tem:'dit',vd:'sos',am:'pS',att:{f:'',dac:false,q:''}};
 
 /* volume minimo: sotto la soglia di OL lavorati nel periodo l'impresa resta visibile ma la sua % non viene
    colorata e non entra nei confronti dell'Analisi (con pochi OL una sola sospensione sposta molto la %) */
@@ -2026,17 +2047,21 @@ const sortObj=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]);
 /* ================= PAGES ================= */
 function render(){
   document.querySelectorAll('#pfNav button').forEach(b=>b.classList.toggle('on',b.dataset.pg===ST.pg));
-  const f={res:()=>'',pan:pgPan,dit:pgDit,and:pgAnd,sos:pgSos,att:pgAtt,tem:pgTem,loc:pgLoc,ana:pgAna,reg:pgReg}[ST.pg];
+  const f={res:()=>'',sin:pgSin,dit:pgDit,and:pgAndamento,loc:pgLoc,ol:pgElenco,reg:pgReg}[ST.pg]||pgSin;
+  $('#pfSet').classList.toggle('on',ST.pg==='reg');
   const pk=prevPer(ST.per),sub=document.querySelector('.hdr[data-app=perf] .ptit small');
   if(sub&&ST.per)sub.textContent='Analisi · '+(RS.terr==='LOM'?'Tutto il file':TERRITORI[RS.terr].nome)+' · '+perLabel(ST.per)+(pk&&ST.pg!=='res'?' · confronto con '+perLabel(pk,true):'');
   if(ST.pg==='res'&&DB.recs.length)rsVista();
   $('#pfResa').classList.toggle('hide',ST.pg!=='res');$('#pfPage').classList.toggle('hide',ST.pg==='res');
-  $('#pfPage').classList.toggle('nude',ST.pg==='pan');
-  $('#pfPage').innerHTML=f();bindPage();testataFissa();
+  $('#pfPage').classList.toggle('nude',ST.pg==='sin');
+  const Q={sin:'Com’è andato il periodo?',dit:'Chi va bene e chi no?',and:'Come cambia nel tempo?',loc:'Dove si concentrano i problemi?',ol:'Quali OL, nel dettaglio?',reg:'Impostazioni: titolari, località e regole delle note'};
+  $('#pfPage').innerHTML=`<div class="pf-q"><b>${Q[ST.pg]||''}</b> <span>${esc(perLabel(ST.per))} · ${esc(scopeTxt())}${pk&&ST.pg!=='reg'?' · confronto con '+esc(perLabel(pk,true)):''}</span></div>`+f();
+  document.querySelectorAll('#pfPage .tw').forEach(t=>t.classList.add('full'));
+  bindPage();testataFissa();
 }
 // Imprese: copia dell'intestazione agganciata sotto filtri e schede mentre la pagina scorre
-function testataFissa(){
-  const tw=document.querySelector('#pfPage .tw.full');if(!tw)return;
+function testataFissa(){document.querySelectorAll('#pfPage .tw.full').forEach(testata1);}
+function testata1(tw){
   const tb=tw.querySelector('table'),th=tb.tHead;if(!th)return;
   let fh=tw.previousElementSibling;if(!fh||!fh.classList.contains('fh')){fh=document.createElement('div');fh.className='fh';tw.before(fh);}
   const misura=()=>{
@@ -2067,7 +2092,19 @@ const zonaTxt=()=>RS.terr==='LOM'?'tutto il file':RS.terr==='MI'?'Milano e Hinte
 function perimetro(){return 'Perimetro: '+zonaTxt()+(ST.prv.length||ST.clu.length||ST.can.length?' · '+[ST.prv.length&&('provincia '+ST.prv.map(x=>x.split(' · ')[0]).join(' + ')),ST.clu.length&&((ST.clu.length>1?'cluster ':'cluster ')+ST.clu.join(' + ')),ST.can.length&&('cantiere '+ST.can.join(' + '))].filter(Boolean).join(', '):'');}
 function scopeTxt(){return [ST.dit||'Tutte le imprese',perimetro()].filter(Boolean).join(' · ');}
 
-function pgPan(){
+/* Sintesi = KPI + messaggi chiave + analisi completa (apribile) */
+function pgSin(){
+  const A=analyze(),top=[...A.neg.slice(0,2).map(x=>['ko',x]),...A.war.slice(0,1).map(x=>['wa',x]),...A.pos.slice(0,1).map(x=>['ok',x])];
+  const em=top.length?`<section class="pf-emerge"><div class="pf-em-h"><b>Cosa emerge</b><a href="#" id="pfAnaTog">${ST.anaOpen?'Chiudi l’analisi completa':'Leggi l’analisi completa'} ›</a></div>
+    ${top.map(([c,t])=>`<div class="pf-em ${c}"><span></span><div>${t}</div></div>`).join('')}</section>`:'';
+  return pgPan(em)+(ST.anaOpen?`<section class="pf-card pf-ana">${pgAna()}</section>`:'');
+}
+const pgAndamento=()=>pgAnd()+'<div class="pf-sep"></div>'+pgTem();
+function pgElenco(){
+  const seg=`<div class="pf-seg pf-olseg" id="pfOlSeg"><button data-v="sos" class="${ST.olv==='sos'?'on':''}">Sospesi</button><button data-v="att" class="${ST.olv==='att'?'on':''}">Attivati</button></div>`;
+  return seg+(ST.olv==='att'?pgAtt():pgSos());
+}
+function pgPan(emerge){
   const b=base(),cur=inPer(b,ST.per),pk=prevPer(ST.per),s=stats(cur),p=pk?statsP(inPer(b,pk)):null;
   const ps=periods().slice(-12);const tr=ps.map(k=>stats(inPer(b,k)));
   const tl=ps.map(k=>perLabel(k,true));
@@ -2097,11 +2134,11 @@ function pgPan(){
     ${k('di cui D08 nuovo app.'+nb(),fN(s.dk.D08||0),`<span class="flat">${s.sD?fP(pct(s.dk.D08||0,s.sD)).replace(',0%','%'):'0%'} degli OLO/Cliente</span>`)}
     ${k('Organizz. squadra',fN(s.org),dC(s.org,p&&p.org,true,false))}
    </div></section>
-  </div>
+  </div>${emerge||''}
   ${tabPanImprese(cur,s)}
   <div class="pf-g2">
-   <div class="box"><h3>Andamento resa</h3>${lineChart(tl,[{n:'Resa',c:'var(--pf-ok)',v:nulls(tr,x=>x.pR)},{n:'Resa a DAC',c:'var(--cT)',v:tr.map(x=>x.gD?x.pRD:null)},{n:'Al primo intervento (% attivati)',c:'#9aa5b4',v:tr.map(x=>x.comp?x.pPrimo:null)}])}</div>
-   <div class="box"><h3>Andamento % sospensione</h3>${lineChart(tl,[{n:'Totale',c:'var(--cT)',v:nulls(tr,x=>x.pS)},{n:'Impresa',c:'var(--cC)',v:nulls(tr,x=>x.pC)},{n:'OLO/Cliente',c:'var(--cD)',v:nulls(tr,x=>x.pD)}])}</div>
+   <div class="box"><h3>Andamento resa</h3>${lineChart(tl,[{n:'Resa',c:'var(--accent)',v:nulls(tr,x=>x.pR)},{n:'Resa a DAC',c:'var(--cB)',v:tr.map(x=>x.gD?x.pRD:null)},{n:'Al primo intervento (% attivati)',c:'#9aa5b4',v:tr.map(x=>x.comp?x.pPrimo:null)}])}</div>
+   <div class="box"><h3>Andamento % sospensione</h3>${lineChart(tl,[{n:'Totale',c:'var(--cN)',v:nulls(tr,x=>x.pS)},{n:'Impresa',c:'var(--cC)',v:nulls(tr,x=>x.pC)},{n:'OLO/Cliente',c:'var(--cD)',v:nulls(tr,x=>x.pD)}])}</div>
    <div class="box"><h3>Attivati per cluster</h3>${hbars(clI,s.comp,'var(--pf-ok)')}</div>
    <div class="box"><h3>Sospensioni Impresa per categoria (ultima nota)</h3>${hbars(sortObj(s.cat),s.sC,'var(--cC)')}</div>
    <div class="box"><h3>Sospensioni OLO/Cliente per causale</h3>${hbars(sortObj(s.dc),s.sD,'var(--cD)')}</div>
@@ -2167,9 +2204,13 @@ function pgDit(){
   let rows=Object.entries(d).map(([k,s])=>({k,...s,dl:dp[k]?s.pS-dp[k].pS:null,lavP:dp[k]?dp[k].lav:0}));
   if(ST.dit)rows=rows.filter(r=>r.k===ST.dit);
   const {k:sk,d:sd}=ST.sort;rows.sort((a,b)=>{const x=a[sk],y=b[sk];if(typeof x==='string')return sd*x.localeCompare(y);return sd*((x??-1e9)-(y??-1e9));});
-  const catCols=['Espletato KO','Rete / ottico','Opere civili / scavo / permessi','Cause esterne','Cliente (causale incoerente)','Organizzazione squadra','Nota mancante','Altro'];
+  // colonne dinamiche: solo categorie e causali presenti con i filtri attivi
+  const vis=rows.reduce((a,r)=>{for(const c in r.cat)a.cat[c]=(a.cat[c]||0)+r.cat[c];for(const c in r.dk)a.dk[c]=(a.dk[c]||0)+r.dk[c];return a;},{cat:{},dk:{}});
+  const catCols=['Espletato KO','Rete / ottico','Opere civili / scavo / permessi','Cause esterne','Cliente (causale incoerente)','Organizzazione squadra','Nota mancante','Altro'].filter(c=>vis.cat[c]);
   const short={'Espletato KO':'KO','Rete / ottico':'Rete','Opere civili / scavo / permessi':'Scavo/perm.','Cause esterne':'Esterne','Cliente (causale incoerente)':'Cliente*','Organizzazione squadra':'Organizz.','Nota mancante':'No nota','Altro':'Altro'};
-  const dCols=[['D08','Nuovo app.'],['D10','Attesa lavori'],['D04','Rifiuto'],['D05','Irreperib.']],dNb=c=>c==='D08'?nb():'';
+  const D_NOMI={D08:'Nuovo app.',D10:'Attesa lavori',D04:'Rifiuto',D05:'Irreperib.',D09:'D09',D11:'D11',D27:'D27',C13:'C13',B06:'B06'};
+  const dCols=Object.entries(vis.dk).filter(([c,n])=>n&&titolare(c)==='D').sort((a,b)=>b[1]-a[1]).slice(0,6).map(([c])=>[c,D_NOMI[c]||c]),dNb=c=>c==='D08'?nb():'';
+  const conAltre=rows.some(r=>r.sD-dCols.reduce((a,[c])=>a+(r.dk[c]||0),0)>0);
   const dOther=r=>r.sD-dCols.reduce((a,[c])=>a+(r.dk[c]||0),0);
   const dTitle=c=>{const x=cur.find(r=>r.causale===c);return x?x.causDesc:c;};
   const th=(k,l,n)=>`<th class="s ${n?'n':''}" data-sort="${k}">${l}${ST.sort.k===k?(ST.sort.d>0?' ▲':' ▼'):''}</th>`;
@@ -2179,17 +2220,17 @@ function pgDit(){
   const g='style="border-left:2px solid var(--line)"';
   let h=segVista()+`<h2>Imprese · ${perLabel(ST.per)} <span class="muted small">· ${esc(perimetro())} · media periodo ${fP(tot.pS)} (${fN(tot.sosp)} sospesi su ${fN(tot.lav)} OL: ${fN(tot.sC)} Impresa, ${fN(tot.sD)} OLO/Cliente${conX?', '+fN(tot.sX)+' da classificare':''})</span></h2>
   <div class="tw full"><table><thead>
-  <tr><th colspan="6"></th><th colspan="${catCols.length+1}" style="text-align:center;border-left:2px solid var(--line);color:var(--cC)">Sospensioni lato Impresa</th><th colspan="${dCols.length+2}" style="text-align:center;border-left:2px solid var(--line);color:var(--cD)">Sospensioni lato OLO/Cliente</th>${conX?'<th style="border-left:2px solid var(--line)"></th>':''}</tr>
+  <tr><th colspan="6"></th><th colspan="${catCols.length+1}" style="text-align:center;border-left:2px solid var(--line);color:var(--cC)">Sospensioni lato Impresa</th><th colspan="${dCols.length+1+(conAltre?1:0)}" style="text-align:center;border-left:2px solid var(--line);color:var(--cD)">Sospensioni lato OLO/Cliente</th>${conX?'<th style="border-left:2px solid var(--line)"></th>':''}</tr>
   <tr>${th('k','Impresa')}${th('lav','Lavorati',1)}${th('comp','Compl.',1)}${th('sosp','Sospesi',1)}${th('pS','% Sosp.',1)}${th('dl',DL(),1)}
   ${th('sC','Tot. Impresa',1).replace('<th ','<th '+g+' ')}${catCols.map(c=>`<th class="n" title="${esc(c)}">${short[c]}</th>`).join('')}
-  ${th('sD','Tot. OLO/Cl.',1).replace('<th ','<th '+g+' ')}${dCols.map(([c,l])=>`<th class="n" title="${esc(c+' · '+dTitle(c))}">${l}${dNb(c)}</th>`).join('')}<th class="n">Altre</th>${conX?th('sX','Da classificare',1).replace('<th ','<th '+g+' title="'+esc('Codici causale non presenti nella tabella dei titolari (pagina Regole note):\n'+xList)+'" '):''}</tr></thead><tbody>`;
+  ${th('sD','Tot. OLO/Cl.',1).replace('<th ','<th '+g+' ')}${dCols.map(([c,l])=>`<th class="n" title="${esc(c+' · '+dTitle(c))}">${l}${dNb(c)}</th>`).join('')}${conAltre?'<th class="n">Altre</th>':''}${conX?th('sX','Da classificare',1).replace('<th ','<th '+g+' title="'+esc('Codici causale non presenti nella tabella dei titolari (pagina Regole note):\n'+xList)+'" '):''}</tr></thead><tbody>`;
   for(const r of rows){
     const poco=piccolo(r.lav),pocoP=poco||piccolo(r.lavP);
     const cls=poco?'':r.pS>tot.pS+5?'up':r.pS<tot.pS-5?'down':'';
     h+=`<tr class="click ${ST.selDit===r.k?'sel':''} ${poco?'poco':''}" data-dit="${esc(r.k)}"><td>${esc(r.k)}${tagPiccolo(r.lav)}</td><td class="n">${r.lav}</td><td class="n">${r.comp}</td><td class="n">${r.sosp}</td><td class="n ${cls}"><b>${fP(r.pS)}</b></td>
     <td class="n">${r.dl==null?'<span class="flat">—</span>':`<span class="${pocoP?'flat':r.dl>0.05?'up':r.dl<-0.05?'down':'flat'}" ${pocoP?`title="Uno dei due periodi ha meno di ${minVol()} OL: variazione poco significativa"`:''}>${fPP(r.dl)}</span>`}</td>
     <td class="n" ${g}><b>${qs(r.sC,r.sosp)}</b></td>${catCols.map(c=>`<td class="n">${r.cat[c]||''}</td>`).join('')}
-    <td class="n" ${g}><b>${qs(r.sD,r.sosp)}</b></td>${dCols.map(([c])=>`<td class="n">${r.dk[c]||''}</td>`).join('')}<td class="n">${dOther(r)||''}</td>${conX?`<td class="n" ${g}>${r.sX?'<b class="up">'+r.sX+'</b>':''}</td>`:''}</tr>`;
+    <td class="n" ${g}><b>${qs(r.sD,r.sosp)}</b></td>${dCols.map(([c])=>`<td class="n">${r.dk[c]||''}</td>`).join('')}${conAltre?`<td class="n">${dOther(r)||''}</td>`:''}${conX?`<td class="n" ${g}>${r.sX?'<b class="up">'+r.sX+'</b>':''}</td>`:''}</tr>`;
   }
   h+=`</tbody></table></div><div class="muted small" style="margin-top:6px">Sospesi = Tot. Impresa + Tot. OLO/Cliente${conX?' + Da classificare':''}. Il titolare di ogni causale segue la tabella della pagina Regole note (Espletato KO = Impresa). Tot. Impresa è diviso per categoria dall’ultima nota; Cliente* = nota da cliente su una causale Impresa. * su «Nuovo app.» (D08): passa il mouse sull’asterisco. La % accanto ai totali è la quota sul totale sospesi dell’impresa; % Sosp. è calcolata sugli OL lavorati. In rosso/verde le imprese oltre ±5 pp dalla media del periodo. Clic su una riga per il dettaglio.</div>`;
   if(ST.selDit&&d[ST.selDit])h+=dittaDetail(ST.selDit,b,cur);
@@ -2238,8 +2279,8 @@ function dittaDetail(dit,b,cur){
   const tec={};cr.forEach(r=>{const k=r.tecnico||'(tecnico non indicato)';tec[k]=tec[k]||{l:0,s:0,a:0};tec[k].l++;if(r.st==='S')tec[k].s++;else tec[k].a++;});
   const lb=ps.map(k=>perLabel(k,true));
   return `<div class="box" style="margin-top:16px"><h3>${esc(dit)} · dettaglio</h3><div class="grid2">
-   <div><h3>% sospensione</h3>${lineChart(lb,[{n:dit.slice(0,22),c:'var(--cT)',v:tr.map(x=>x.lav?x.pS:null)},{n:'Media tutte le imprese',c:'#9aa5b4',v:trAll.map(x=>x.lav?x.pS:null)}])}</div>
-   <div><h3>Resa e resa a DAC</h3>${lineChart(lb,[{n:'Resa',c:'var(--pf-ok)',v:tr.map(x=>x.lav?x.pR:null)},{n:'Resa a DAC',c:'var(--cT)',v:tr.map(x=>x.gD?x.pRD:null)},{n:'Resa media imprese',c:'#9aa5b4',v:trAll.map(x=>x.lav?x.pR:null)}])}</div>
+   <div><h3>% sospensione</h3>${lineChart(lb,[{n:dit.slice(0,22),c:'var(--cN)',v:tr.map(x=>x.lav?x.pS:null)},{n:'Media tutte le imprese',c:'#9aa5b4',v:trAll.map(x=>x.lav?x.pS:null)}])}</div>
+   <div><h3>Resa e resa a DAC</h3>${lineChart(lb,[{n:'Resa',c:'var(--accent)',v:tr.map(x=>x.lav?x.pR:null)},{n:'Resa a DAC',c:'var(--cB)',v:tr.map(x=>x.gD?x.pRD:null)},{n:'Resa media imprese',c:'#9aa5b4',v:trAll.map(x=>x.lav?x.pR:null)}])}</div>
    <div><h3>Tecnici nel periodo</h3><div class="tw" style="max-height:240px"><table><tr><th>Tecnico</th><th class="n">Lavorati</th><th class="n">Attivati</th><th class="n">Sospesi</th><th class="n">% Sosp.</th></tr>
    ${Object.entries(tec).sort((a,b)=>b[1].l-a[1].l).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v.l}</td><td class="n">${v.a}</td><td class="n">${v.s}</td><td class="n">${fP(pct(v.s,v.l))}</td></tr>`).join('')}</table></div></div>
    <div><h3>Attivati per cluster</h3>${hbars(CL_ORD.filter(c=>s.cl[c]).map(c=>[c,s.cl[c]]),s.comp,'var(--pf-ok)')}
@@ -2675,7 +2716,9 @@ function bindPage(){
   on('#sRip','onchange',e=>{ST.sos.rip=e.target.checked;render();});
   on('#sQ','onchange',e=>{ST.sos.q=e.target.value;render();});
   on('#sLocX','onclick',e=>{e.preventDefault();ST.sos.loc='';render();});
-  document.querySelectorAll('#pfPage tr[data-loc]').forEach(t=>t.onclick=()=>{ST.sos={...ST.sos,loc:t.dataset.loc,tipo:'',cat:'',rip:false,q:''};ST.pg='sos';render();});
+  document.querySelectorAll('#pfPage tr[data-loc]').forEach(t=>t.onclick=()=>{ST.sos={...ST.sos,loc:t.dataset.loc,tipo:'',cat:'',rip:false,q:''};ST.pg='ol';ST.olv='sos';render();});
+  document.querySelectorAll('#pfOlSeg button').forEach(b=>b.onclick=()=>{ST.olv=b.dataset.v;render();});
+  on('#pfAnaTog','onclick',e=>{e.preventDefault();ST.anaOpen=!ST.anaOpen;render();});
   document.querySelectorAll('#pfTemSeg button').forEach(b=>b.onclick=()=>{ST.tem=b.dataset.t;render();});
   document.querySelectorAll('#pfPage .box').forEach(bx=>{
     if(!bx.querySelector('svg')||bx.querySelector('.pf-fs'))return;
@@ -2865,6 +2908,7 @@ document.addEventListener('click',()=>{document.querySelectorAll('#mod-perf .mse
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('#mod-perf .msel-p').forEach(x=>x.classList.add('hide'));});
 $('#pfExport').onclick=()=>{try{esportaPerf();}catch(err){console.error(err);alert('Esportazione non riuscita.\n\n'+err.message);}};
 document.querySelectorAll('#pfNav button').forEach(b=>b.onclick=()=>{ST.pg=b.dataset.pg;render();});
+$('#pfSet').onclick=()=>{if(!RECS.length)return;ST.pg=ST.pg==='reg'?'sin':'reg';render();};
 CARTELLA.quandoPronta(onData);
 
 })();
