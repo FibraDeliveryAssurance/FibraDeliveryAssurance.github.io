@@ -957,7 +957,8 @@ function inviaXme(fnPdf,manuale,stato){
  const chiudi=()=>{ov.hidden=true;document.body.classList.remove('modal-open')};
  const mostra=(html,bottoni)=>{ov.innerHTML='<div class="box">'+html+'<div class="btns"></div></div>';const b=ov.querySelector('.btns');
   (bottoni||[]).forEach(([t,cl,fn])=>{const x=document.createElement('button');x.type='button';x.className=cl;x.textContent=t;x.onclick=fn;b.appendChild(x)});ov.hidden=false;document.body.classList.add('modal-open')};
- const ok=()=>{mostra('<div class="ico">✅</div><h2>PDF inviato correttamente.</h2><p>Non serve fare altro 👍</p>',[['Chiudi','primary',chiudi]]);stato('ok','PDF inviato correttamente. Non serve fare altro 👍')};
+ const ok=()=>{const lp=window.__lastPdf;let salvato=false;if(lp&&lp.blob){try{downloadBlob(lp.blob,lp.name);salvato=true}catch(e){}}
+  mostra('<div class="ico">✅</div><h2>PDF inviato correttamente.</h2><p>Non serve fare altro 👍'+(salvato?'<br><small style="opacity:.8">Una copia del PDF è stata salvata sul dispositivo.</small>':'')+'</p>',[['Chiudi','primary',chiudi]]);stato('ok','PDF inviato correttamente. Non serve fare altro 👍')};
  const avvia=async()=>{
   mostra('<div class="spin"></div><h2>Invio in corso…</h2><p>Non chiudere questa pagina e non bloccare il telefono finché non compare la conferma.</p>');
   let r;try{r=await fnPdf()}catch(e){r={codice:'Invio non riuscito: '+(e&&e.message||e)}}
@@ -1475,7 +1476,7 @@ function rPdfSpec(R){const H=R.hero;
  const title='Riscontro attività – '+R.tipo+' – '+H.wo;
  return {hero:{title,addr:H.addr,meta:[['Tipo attività',R.tipo],['Data',H.data],['Tecnico',H.tecnico],['Squadra / impresa',H.squadra]]},
   alerts:R.alerts,sections:secs,foto:R.foto.filter(g=>g.p.length).map(g=>({t:g.t,p:g.p.map(x=>({cap:x.cap,src:x.src}))})),footer:title+' – '+H.data,
-  fileName:'Riscontro attività - '+(val('wo')||'').trim()}}
+  fileName:String(H.squadra||'').trim()+' - '+(val('wo')||'').trim()+' - Riscontro attività'}}
 async function rPrintReport(){
  if(!rLastSpec)return;statusBox.className='status';statusBox.textContent='Creazione del PDF in corso…';
  try{const r=await makeReportPdf(rLastSpec);statusBox.className='status ok';statusBox.textContent='PDF creato ('+(r.size/1048576).toFixed(1).replace('.',',')+' MB): '+r.name+(r.invio?' – '+r.invio:'')}
@@ -1756,7 +1757,7 @@ document.getElementById('sxmeCopy').addEventListener('click',async()=>{
 function pdfSpec(R){const h=i=>(R.head[i]||[])[1]||'';const olo=val('wo').trim();
  return {hero:{title:'Sopralluogo – '+h(0),addr:h(4)+(h(5)?', '+h(5):''),meta:[['Data',h(1)],['Tecnico',h(3)],['Squadra / impresa',h(2)]]},alerts:R.alerts,
   sections:[{t:R.civ.title,rows:R.civ.rows},...R.sols.map(o=>o.none?{t:o.title,text:'Non è presente una soluzione secondaria'}:{t:o.title,rows:o.rows})],
-  foto:R.sols.filter(o=>o.photos.length).map(o=>({t:o.title,p:o.photos.map(x=>({cap:x.cap,src:x.src}))})),footer:'Sopralluogo – '+h(0)+' – '+h(1),fileName:(document.querySelector('#app-sopralluogo header h1').textContent||'Sopralluogo').replace(/\//g,'-')+' - '+olo}}
+  foto:R.sols.filter(o=>o.photos.length).map(o=>({t:o.title,p:o.photos.map(x=>({cap:x.cap,src:x.src}))})),footer:'Sopralluogo – '+h(0)+' – '+h(1),fileName:String(h(2)||'').trim()+' - '+olo+' - '+(document.querySelector('#app-sopralluogo header h1').textContent||'Sopralluogo').replace(/\//g,'-')}}
 async function printReport(){
  if(!lastSpec)return;statusBox.className='status';statusBox.textContent='Creazione del PDF in corso…';
  try{const r=await makeReportPdf(lastSpec);statusBox.className='status ok';statusBox.textContent='PDF creato ('+(r.size/1048576).toFixed(1).replace('.',',')+' MB): '+r.name+(r.invio?' – '+r.invio:'')}
@@ -2016,7 +2017,7 @@ function pdfSpec(R){const olo=val('wo').trim();
   sections:[{t:'ROE e CNO di riferimento',rows:R.rete},{t:'Problema riscontrato',rows:[{l:'Causa del blocco',v:R.causa}]},
    {t:'Prove effettuate',grid:{head:['#','Colore fibra','Porta permutatore (P.P.)','Esito'],rows:R.fibre.map(f=>[String(f.n),f.col,f.pp,f.es]),widths:[12,55,60,55]}},
    {t:'Descrizione problema riscontrato',text:R.problema},{t:'Stato dell’impianto',rows:[{l:'Impianto predisposto',v:R.stato}]}],
-  foto:[{t:'ROE',p:R.fotoRoe},{t:'Aggiuntive',p:R.fotoAgg}].filter(g=>g.p.length).map(g=>({t:g.t,p:g.p.map(x=>({cap:x.cap,src:x.src}))})),footer:'Blocco tecnico On Field – '+R.wo+' – '+R.data,fileName:'Blocco tecnico On Field - '+olo}}
+  foto:[{t:'ROE',p:R.fotoRoe},{t:'Aggiuntive',p:R.fotoAgg}].filter(g=>g.p.length).map(g=>({t:g.t,p:g.p.map(x=>({cap:x.cap,src:x.src}))})),footer:'Blocco tecnico On Field – '+R.wo+' – '+R.data,fileName:String(R.squadra||'').trim()+' - '+olo+' - Blocco tecnico On Field'}}
 async function printReport(){
  if(!lastSpec)return;statusBox.className='status';statusBox.textContent='Creazione del PDF in corso…';
  try{const r=await makeReportPdf(lastSpec);statusBox.className='status ok';statusBox.textContent='PDF creato ('+(r.size/1048576).toFixed(1).replace('.',',')+' MB): '+r.name+(r.invio?' – '+r.invio:'')}
@@ -2208,7 +2209,7 @@ document.getElementById('cxmeCopy').addEventListener('click',async()=>{
 function pdfSpec(R){const olo=txt('wo');
  return {hero:{title:'Cambio ROE-CNO-Civico – '+R.wo,addr:R.addr,meta:[['Data',R.data],['ID risorsa',R.risorsa],['Tecnico',R.tecnico],['Squadra / impresa',R.squadra]]},alerts:R.alerts,
   sections:[{t:'Civico',rows:R.civ},{t:'ROE e CNO per la riprogettazione GPON',rows:R.rete}],
-  foto:photos.roe.length?[{t:'ROE',p:photos.roe.map(p=>({cap:'Foto del ROE – '+R.rete[0].v,src:p.src}))}]:[],footer:'Cambio ROE-CNO-Civico – '+R.wo+' – '+R.data,fileName:'Cambio ROE-CNO-Civico - '+olo}}
+  foto:photos.roe.length?[{t:'ROE',p:photos.roe.map(p=>({cap:'Foto del ROE – '+R.rete[0].v,src:p.src}))}]:[],footer:'Cambio ROE-CNO-Civico – '+R.wo+' – '+R.data,fileName:String(R.squadra||'').trim()+' - '+olo+' - Cambio ROE-CNO-Civico'}}
 async function printReport(){
  if(!lastSpec)return;statusBox.className='status';statusBox.textContent='Creazione del PDF in corso…';
  try{const r=await makeReportPdf(lastSpec);statusBox.className='status ok';statusBox.textContent='PDF creato ('+(r.size/1048576).toFixed(1).replace('.',',')+' MB): '+r.name+(r.invio?' – '+r.invio:'')}
