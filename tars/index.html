@@ -2723,7 +2723,7 @@ function buildHist(){
 function onData(){
   RECS=DB.recs.map(r=>{const S=r.tipo==='sosp';
     return {id:r.id||r.chiave,st:S?'S':'C',date:r.g,ditta:r.sq,tecnico:r.tecnico,cluster:r.cl||'n.d.',
-      cantiere:r.cantNome?titolo(r.cantNome):'n.d.',loc:r.loc,ko:r.ko,
+      cantiere:r.cantNome?titolo(r.cantNome):'n.d.',loc:comuneAttuale(r.loc),locOrig:r.loc,ko:r.ko,
       causale:S?(r.ko?'KO':r.cod):'',causDesc:S?(r.ko?'Espletato KO':r.caus):'',
       tipo:S?(r.ko?'C':titolare(r.cod)):'',
       nota:S?lastNote(r.note):'',cat:'',file:r.file,dac:!!r.dacOk,cDesc:S?'':r.caus,
@@ -2773,7 +2773,12 @@ function loadLocExtra(){try{const t=localStorage.getItem('tarsLocExtra');if(type
 let LOC_EXTRA=loadLocExtra();
 function locExtraMap(){const m={};LOC_EXTRA.split(/\n/).forEach(l=>{const i=l.lastIndexOf('=');if(i>0){const k=normLoc(l.slice(0,i)),v=l.slice(i+1).trim().toUpperCase();if(k&&PROV_NOMI[v])m[k]=v;}});return m;}
 let LOC_X=locExtraMap();
-function provincia(loc){const k=normLoc(loc);if(!k)return 'n.d.';const p=LOC_X[k]||COMUNI_LOMB[k];return p?p+' · '+PROV_NOMI[p]:'Non riconosciuta';}
+
+/* Comuni soppressi per fusione/incorporazione: gli export possono riportare ancora il vecchio nome.
+   L'OL viene contato nel comune attuale (provincia, Territorio, mappa); in Elenco OL resta visibile il nome originale. */
+const FUSIONI_COMUNI={"CADREZZATE": "CADREZZATE CON OSMATE", "OSMATE": "CADREZZATE CON OSMATE", "CAGNO": "SOLBIATE CON CAGNO", "SOLBIATE": "SOLBIATE CON CAGNO", "CASASCO D INTELVI": "CENTRO VALLE INTELVI", "CASTIGLIONE D INTELVI": "CENTRO VALLE INTELVI", "SAN FEDELE INTELVI": "CENTRO VALLE INTELVI", "VERMEZZO": "VERMEZZO CON ZELO", "ZELO SURRIGONE": "VERMEZZO CON ZELO", "PUEGNAGO SUL GARDA": "PUEGNAGO DEL GARDA", "CANEVINO": "COLLI VERDI", "RUINO": "COLLI VERDI", "VALVERDE": "COLLI VERDI", "CA D ANDREA": "TORRE DE PICENARDI", "DRIZZONA": "PIADENA DRIZZONA", "PIADENA": "PIADENA DRIZZONA", "BIGARELLO": "SAN GIORGIO BIGARELLO", "SAN GIORGIO DI MANTOVA": "SAN GIORGIO BIGARELLO", "BORGOFRANCO SUL PO": "BORGOCARBONARA", "CARBONARA DI PO": "BORGOCARBONARA", "PIEVE DI CORIANO": "BORGO MANTOVANO", "REVERE": "BORGO MANTOVANO", "VILLA POMA": "BORGO MANTOVANO", "INTROZZO": "VALVARRONE", "TREMENICO": "VALVARRONE", "VESTRENO": "VALVARRONE", "VENDROGNO": "BELLANO", "CAMAIRAGO": "CASTELGERUNDO", "CAVACURTA": "CASTELGERUNDO"};
+function comuneAttuale(loc){const k=normLoc(loc);return FUSIONI_COMUNI[k]||loc;}
+function provincia(loc){let k=normLoc(loc);if(!LOC_X[k]&&FUSIONI_COMUNI[k])k=FUSIONI_COMUNI[k];if(!k)return 'n.d.';const p=LOC_X[k]||COMUNI_LOMB[k];return p?p+' · '+PROV_NOMI[p]:'Non riconosciuta';}
 function base(opts={}){ // territorio + cluster/cantiere (+ditta unless noDit)
   return RECS.filter(r=>nelTerr(r)&&(!ST.prv.length||ST.prv.includes(r.prov))&&(!ST.clu.length||ST.clu.includes(r.cluster))&&(!ST.can.length||ST.can.includes(r.cantiere))&&(opts.noDit||ditOk(r.ditta)));
 }
@@ -2843,7 +2848,7 @@ const sortObj=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]);
 /* ================= PAGES ================= */
 function render(){
   document.querySelectorAll('#pfNav button').forEach(b=>b.classList.toggle('on',b.dataset.pg===ST.pg));
-  const f={res:()=>'',sin:pgSin,imp:pgImp,dit:pgDit,loc:pgLoc,ol:pgElenco,reg:pgReg}[ST.pg]||pgSin;
+  const f={res:()=>'',sin:pgSer,imp:pgImp,dit:pgDit,loc:pgLoc,ol:pgElenco,reg:pgReg}[ST.pg]||pgSer;
   $('#pfSet').classList.toggle('on',ST.pg==='reg');
   $('#pfDitLab').classList.toggle('pf-dis',!ditAttivo());$('#pfDitLab').title=ditAttivo()?'':'Su Andamento Sertori il filtro imprese non si applica';
   // Resa giornaliera: periodo sempre su Giorno (Week e Mese disattivati finché si resta su questa scheda)
@@ -2854,6 +2859,8 @@ function render(){
   if(ST.pg==='res'&&DB.recs.length){rsVista();$('#pfResaQ').innerHTML=`<b>Com’è andata, cantiere per cantiere?</b> <span>${esc(perLabel(ST.per))} · ${esc(RS.terr==='LOM'?'Tutto il file':TERRITORI[RS.terr].nome)}${esc(FILTRI_TXT())}</span>`;}
   $('#pfResa').classList.toggle('hide',ST.pg!=='res');$('#pfPage').classList.toggle('hide',ST.pg==='res');
   $('#pfPage').classList.toggle('nude',ST.pg==='sin'||ST.pg==='imp');
+  // export contestuale: Resa giornaliera → Esporta Resa (tabella rese + foglio Sospesi); altre schede → Esporta analisi
+  {const r=ST.pg==='res';$('#btnExport').classList.toggle('hide',!r);$('#pfExport').classList.toggle('hide',r);}
   const Q={sin:'Com’è andata Sertori nel periodo e come sta cambiando?',imp:'Come stanno andando le imprese scelte?',dit:'Chi va bene e chi no?',loc:'Dove si concentrano i problemi?',ol:'Quali OL, nel dettaglio?',reg:'Impostazioni: titolari, località e regole delle note'};
   $('#pfPage').innerHTML=`<div class="pf-q"><b>${Q[ST.pg]||''}</b> <span>${esc(perLabel(ST.per))} · ${esc(scopeTxt())}${pk&&ST.pg!=='reg'?' · confronto con '+esc(perLabel(pk,true)):''}</span></div>`+f();
   document.querySelectorAll('#pfPage .tw').forEach(t=>t.classList.add('full'));
@@ -2892,6 +2899,8 @@ function scopeTxt(){return [!ditAttivo()||!ST.dits.length?'Tutte le imprese':dit
 
 /* Sintesi = KPI + messaggi chiave + analisi completa (apribile) */
 function pgImp(){return pgSin(`<div class="pf-sez-t">Storico per impresa</div>${pgAnd()}<div class="pf-sep"></div>${pgTem()}<div class="pf-sez-t">Andamento nel tempo</div>`);}
+// Andamento Sertori: come Andamento imprese ma senza i tempi di recupero (tutte le imprese)
+function pgSer(){return pgSin(`<div class="pf-sez-t">Storico per impresa</div>${pgAnd()}<div class="pf-sez-t">Andamento nel tempo</div>`);}
 function pgSin(extra){
   const A=analyze(),top=[...A.neg.slice(0,2).map(x=>['ko',x]),...A.war.slice(0,1).map(x=>['wa',x]),...A.pos.slice(0,1).map(x=>['ok',x])];
   const em=top.length?`<section class="pf-emerge"><div class="pf-em-h"><b>Cosa emerge</b><button class="btn sm" id="pfAnaTog">Approfondisci</button></div>
@@ -3059,7 +3068,7 @@ function pgAtt(){
   if(f.f==='rec')rs=rs.filter(r=>!r.primo);
   if(f.f==='recAltra')rs=rs.filter(r=>r.recAltra);
   if(f.dac)rs=rs.filter(r=>!r.dac);
-  if(f.q){const q=f.q.toLowerCase();rs=rs.filter(r=>(r.id+' '+r.loc+' '+r.tecnico+' '+r.ditta+' '+r.cDesc).toLowerCase().includes(q));}
+  if(f.q){const q=f.q.toLowerCase();rs=rs.filter(r=>(r.id+' '+r.loc+' '+(r.locOrig||'')+' '+r.tecnico+' '+r.ditta+' '+r.cDesc).toLowerCase().includes(q));}
   rs.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:a.ditta.localeCompare(b.ditta));
   const s=stats(tutti);
   return `<h2>Attivati · ${perLabel(ST.per)} <span class="muted small">· ${rs.length} di ${tutti.length} OL · ${esc(scopeTxt())}</span></h2>
@@ -3077,7 +3086,7 @@ function pgAtt(){
    <span class="muted small">Clic sul codice OL per lo storico.</span>
   </div>
   <div class="tw pf-oltab"><table><thead><tr><th>Data</th><th>Impresa</th><th>Tecnico</th><th>OL</th><th>Località</th><th>Cluster</th><th>Causale di chiusura</th><th>A DAC</th><th>Intervento</th></tr></thead><tbody>
-  ${rs.map(r=>`<tr><td>${fDate(r.date)}</td><td>${esc(r.ditta)}</td><td class="small">${esc(r.tecnico)}</td><td class="small"><a class="olk" data-ol="${esc(r.id)}" title="Storico dell'OL">${esc(r.id)}</a></td><td class="small">${esc(r.loc)}</td><td class="small">${esc(r.cluster)}</td>
+  ${rs.map(r=>`<tr><td>${fDate(r.date)}</td><td>${esc(r.ditta)}</td><td class="small">${esc(r.tecnico)}</td><td class="small"><a class="olk" data-ol="${esc(r.id)}" title="Storico dell'OL">${esc(r.id)}</a></td><td class="small">${esc(r.loc)}${r.locOrig&&normLoc(r.locOrig)!==normLoc(r.loc)?`<br><span class="muted" title="Nome riportato nell\u2019export (comune soppresso per fusione)">ex ${esc(r.locOrig)}</span>`:''}</td><td class="small">${esc(r.cluster)}</td>
    <td class="small">${esc(r.cDesc)}</td><td class="small ${r.dac?'down':'flat'}">${r.dac?'Sì':'No'}</td>
    <td class="small">${r.primo?'<span class="down">Primo intervento</span>':`Recupero <span class="muted">(${r.nPrima} ${r.nPrima===1?'sospensione':'sospensioni'} prima)</span>${r.recAltra?'<br><span class="muted">sospeso da '+esc(r.recDa)+'</span>':''}`}</td></tr>`).join('')}
   </tbody></table></div>
@@ -3091,7 +3100,7 @@ function pgSos(){
   if(f.cat)rs=rs.filter(r=>(r.tipo==='C'?r.cat:(r.causDesc||r.causale))===f.cat);
   if(f.rip)rs=rs.filter(r=>r.nSosp>1);
   if(f.loc)rs=rs.filter(r=>locKey(r.loc)===f.loc);
-  if(f.q){const q=f.q.toLowerCase();rs=rs.filter(r=>(r.id+' '+r.nota+' '+r.loc+' '+r.tecnico+' '+r.ditta).toLowerCase().includes(q));}
+  if(f.q){const q=f.q.toLowerCase();rs=rs.filter(r=>(r.id+' '+r.nota+' '+r.loc+' '+(r.locOrig||'')+' '+r.tecnico+' '+r.ditta).toLowerCase().includes(q));}
   rs.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:a.ditta.localeCompare(b.ditta));
   const ec={'Aperto':'flat','Risospeso':'up','Completato stessa impresa':'down','Completato da altra impresa':'up'};
   return `<h2>Sospesi · ${perLabel(ST.per)} <span class="muted small">· ${rs.length} OL · ${esc(perimetro())}</span></h2>
@@ -3105,7 +3114,7 @@ function pgSos(){
    <span class="muted small">Clic sul codice OL per lo storico e il riepilogo da mandare all’impresa.</span>
   </div>
   <div class="tw pf-oltab"><table><thead><tr><th>Data</th><th>Impresa</th><th>Tecnico</th><th>OL</th><th>Località</th><th>Causale</th><th>Categoria</th><th>Ultima nota</th><th class="n">N° sosp.</th><th>Esito successivo</th></tr></thead><tbody>
-  ${rs.map(r=>`<tr><td>${fDate(r.date)}</td><td>${esc(r.ditta)}</td><td class="small">${esc(r.tecnico)}</td><td class="small"><a class="olk" data-ol="${esc(r.id)}" title="Storico dell'OL e riepilogo da copiare">${esc(r.id)}</a></td><td class="small">${esc(r.loc)}</td>
+  ${rs.map(r=>`<tr><td>${fDate(r.date)}</td><td>${esc(r.ditta)}</td><td class="small">${esc(r.tecnico)}</td><td class="small"><a class="olk" data-ol="${esc(r.id)}" title="Storico dell'OL e riepilogo da copiare">${esc(r.id)}</a></td><td class="small">${esc(r.loc)}${r.locOrig&&normLoc(r.locOrig)!==normLoc(r.loc)?`<br><span class="muted" title="Nome riportato nell\u2019export (comune soppresso per fusione)">ex ${esc(r.locOrig)}</span>`:''}</td>
    <td><span class="pill p${r.tipo}" title="${esc(TIPO_LAB[r.tipo]||'')}">${esc(r.causale)}</span>${String(r.causale).trim().toUpperCase()==='D08'?nb():''} <span class="small muted">${esc(r.causDesc)}</span></td>
    <td class="small">${r.tipo==='C'?esc(r.cat):'—'}</td><td class="pf-note">${esc(r.nota)||'<span class="muted">—</span>'}</td>
    <td class="n">${r.nSosp>1?'<b class="up">'+r.nSosp+'</b>':r.nSosp}</td><td class="small ${ec[r.esito]||''}">${esc(r.esito)}${r.esito==='Completato da altra impresa'?'<br><span class="muted">'+esc(r.esitoDitta)+'</span>':''}</td></tr>`).join('')}
