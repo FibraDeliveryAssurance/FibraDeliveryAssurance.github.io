@@ -903,14 +903,14 @@ document.addEventListener('change',e=>{const el=e.target;if(el&&el.matches&&el.m
 document.addEventListener('blur',e=>{const el=e.target;if(el&&el.matches&&el.matches('input[data-coord]')){const n=normCoord(el.value);if(n&&n!==el.value)el.value=n}},true);
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},120000)}
 /* crea il PDF entro i 4 MB e lo scarica; ritorna {name,size} */
-async function makeReportPdf(spec){
+async function makeReportPdf(spec,opt){opt=opt||{};
  const items=spec.foto.flatMap(g=>g.p);let blob=null;
  for(const b of PDF_BUDGETS){await fitPhotoList(items,b);blob=buildPdf(spec).output('blob');if(blob.size<=PDF_MAX)break}
  const name=String(spec.fileName||'Rapporto').replace(/[\\/:*?"<>|]+/g,'-').trim()+'.pdf';
  if(blob.size>PDF_MAX)alert('Hai caricato molte foto oltre a quelle richieste: togli quelle in più per stare entro i 4 MB di XME');
- downloadBlob(blob,name);window.__lastPdf={name,size:blob.size,blob};
- let invio='';try{const e=await inviaRilievo(spec,blob);invio=e==='ok'?'✓ Inviato al back office':e==='coda'?'Invio in attesa di rete: partirà da solo appena torna la connessione':(e||'')}catch(err){invio='Invio non riuscito: '+(err&&err.message||err)}
- return {name,size:blob.size,invio};
+ if(!opt.soloInvio)downloadBlob(blob,name);window.__lastPdf={name,size:blob.size,blob};
+ let invio='',codice='';try{const e=await inviaRilievo(spec,blob);codice=e;invio=e==='ok'?'✓ Inviato al back office':e==='coda'?'Invio in attesa di rete: partirà da solo appena torna la connessione':(e||'')}catch(err){codice='Invio non riuscito: '+(err&&err.message||err);invio=codice}
+ return {name,size:blob.size,invio,codice};
 }
 
 /* ===== Invio automatico al back office (Google Apps Script) =====
@@ -925,6 +925,8 @@ async function _post(p){const r=await fetch(INVIO.url,{method:'POST',body:JSON.s
  if(!j.ok){const e=new Error(j.errore||'Errore del servizio');e.rifiuto=true;throw e}return j}
 async function inviaRilievo(spec,blob){
  if(!INVIO.attivo)return '';
+ /* solo i form della sezione Squadre in campo */
+ if(!['riscontro','sopralluogo','blocco','cambio'].includes(decodeURIComponent((location.hash||'').replace('#',''))))return '';
  const app=document.querySelector('[id^="app-"]:not([hidden])');
  const meta=Object.fromEntries((spec.hero&&spec.hero.meta)||[]);
  const olo=(((app&&app.querySelector('input[name="wo"]'))||{}).value||'').trim();
@@ -937,8 +939,40 @@ async function inviaRilievo(spec,blob){
  catch(e){if(e.rifiuto)return 'Invio rifiutato: '+e.message;try{await _coda('put',p);return 'coda'}catch(e2){return 'Invio non riuscito: '+e.message}}
 }
 async function svuotaCoda(){if(!INVIO.attivo||!navigator.onLine)return;let lista=[];try{lista=await _coda('all')}catch(e){return}
- for(const p of lista){try{await _post(p);await _coda('del',p.idInvio)}catch(e){if(e.rifiuto)await _coda('del',p.idInvio);else break}}}
-window.addEventListener('online',svuotaCoda);window.addEventListener('load',()=>setTimeout(svuotaCoda,2000));
+ for(const p of lista){try{await _post(p);await _coda('del',p.idInvio);window.dispatchEvent(new CustomEvent('invio-ok',{detail:p.idInvio}))}catch(e){if(e.rifiuto)await _coda('del',p.idInvio);else break}}}
+window.addEventListener('online',svuotaCoda);
+/* ===== Invio diretto a XME con finestra a pieno schermo (solo form Squadre in campo) ===== */
+const FORM_SQUADRE=['riscontro','sopralluogo','blocco','cambio'];
+function inviaXmeDiretto(){return INVIO.attivo&&FORM_SQUADRE.includes(decodeURIComponent((location.hash||'').replace('#','')))}
+(function(){const st=document.createElement('style');st.textContent=
+ '#invioOv{position:fixed;inset:0;z-index:2000;background:#13293d;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}'+
+ '#invioOv[hidden]{display:none}#invioOv .box{max-width:420px;width:100%}#invioOv .ico{font-size:64px;line-height:1;margin-bottom:18px}'+
+ '#invioOv h2{color:#fff;border:0;display:block;font-size:1.35rem;margin:0 0 12px;padding:0}#invioOv p{margin:0 0 22px;color:#c9d6e3;font-size:1rem;line-height:1.45}'+
+ '#invioOv .spin{width:64px;height:64px;margin:0 auto 22px;border:6px solid #ffffff33;border-top-color:#fff;border-radius:50%;animation:invSpin 1s linear infinite}'+
+ '@keyframes invSpin{to{transform:rotate(360deg)}}#invioOv button{width:100%;min-height:52px;margin-top:10px;font-size:1.05rem}'+
+ '#invioOv button.sec{background:transparent;color:#fff;border:1.5px solid #ffffff88}';document.head.appendChild(st)})();
+function inviaXme(fnPdf,manuale,stato){
+ let ov=document.getElementById('invioOv');
+ if(!ov){ov=document.createElement('div');ov.id='invioOv';ov.className='no-print';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-live','assertive');document.body.appendChild(ov)}
+ const chiudi=()=>{ov.hidden=true;document.body.classList.remove('modal-open')};
+ const mostra=(html,bottoni)=>{ov.innerHTML='<div class="box">'+html+'<div class="btns"></div></div>';const b=ov.querySelector('.btns');
+  (bottoni||[]).forEach(([t,cl,fn])=>{const x=document.createElement('button');x.type='button';x.className=cl;x.textContent=t;x.onclick=fn;b.appendChild(x)});ov.hidden=false;document.body.classList.add('modal-open')};
+ const ok=()=>{mostra('<div class="ico">✅</div><h2>PDF inviato correttamente.</h2><p>Non serve fare altro 👍</p>',[['Chiudi','primary',chiudi]]);stato('ok','PDF inviato correttamente. Non serve fare altro 👍')};
+ const avvia=async()=>{
+  mostra('<div class="spin"></div><h2>Invio in corso…</h2><p>Non chiudere questa pagina e non bloccare il telefono finché non compare la conferma.</p>');
+  let r;try{r=await fnPdf()}catch(e){r={codice:'Invio non riuscito: '+(e&&e.message||e)}}
+  const c=r&&r.codice;
+  if(c==='ok')return ok();
+  if(c==='coda'){const id=null;
+   mostra('<div class="spin"></div><h2>In attesa di connessione</h2><p>Il telefono non è collegato a internet. L’invio partirà da solo appena torna la rete: <b>tieni aperta questa pagina</b>.</p>');
+   stato('err','Invio in attesa di rete: tieni aperta la pagina.');
+   const h=()=>{window.removeEventListener('invio-ok',h);ok()};window.addEventListener('invio-ok',h);return}
+  mostra('<div class="ico">⚠️</div><h2>Invio non riuscito</h2><p>'+String(c||'Errore sconosciuto').replace(/[<>&]/g,'')+'</p>',
+   [['Riprova','primary',avvia],['Procedura manuale (copia testo e PDF)','sec',()=>{chiudi();manuale()}]]);
+  stato('err','Invio non riuscito: riprova o usa la procedura manuale.')};
+ avvia();
+}
+window.addEventListener('load',()=>setTimeout(svuotaCoda,2000));
 </script>
 </head>
 <body>
@@ -1014,7 +1048,7 @@ window.addEventListener('online',svuotaCoda);window.addEventListener('load',()=>
 </div>
 <div class="bottom-actions no-print">
 <div class="status" id="status"></div>
-<button class="primary btn-main" onclick="generatePDF()" type="button">Genera PDF e testo XME</button>
+<button class="primary btn-main" onclick="generatePDF()" type="button">Invio PDF e Testo &gt; XME</button>
 <div class="btn-row"><button class="secondary" onclick="saveDraft()" type="button">Salva bozza</button><button class="secondary" onclick="loadDraft()" type="button">Carica bozza</button><button class="danger" onclick="resetForm()" type="button">Reset</button></div>
 </div>
 </div>
@@ -1063,7 +1097,7 @@ window.addEventListener('online',svuotaCoda);window.addEventListener('load',()=>
 </div>
 <div class="bottom-actions no-print">
 <div class="status" id="sstatus"></div>
-<button class="primary btn-main" id="sbtnPdf" type="button">Genera PDF e testo XME</button>
+<button class="primary btn-main" id="sbtnPdf" type="button">Invio PDF e Testo &gt; XME</button>
 <div class="btn-row"><button class="secondary" id="sbtnSave" type="button">Salva bozza</button><button class="secondary" id="sbtnLoad" type="button">Carica bozza</button><button class="danger" id="sbtnReset" type="button">Reset</button></div>
 </div>
 </div>
@@ -1141,7 +1175,7 @@ window.addEventListener('online',svuotaCoda);window.addEventListener('load',()=>
 </div>
 <div class="bottom-actions no-print">
 <div class="status" id="bstatus"></div>
-<button class="primary btn-main" id="bbtnPdf" type="button">Genera PDF e testo XME</button>
+<button class="primary btn-main" id="bbtnPdf" type="button">Invio PDF e Testo &gt; XME</button>
 <div class="btn-row"><button class="secondary" id="bbtnSave" type="button">Salva bozza</button><button class="secondary" id="bbtnLoad" type="button">Carica bozza</button><button class="danger" id="bbtnReset" type="button">Reset</button></div>
 </div>
 </div>
@@ -1199,7 +1233,7 @@ window.addEventListener('online',svuotaCoda);window.addEventListener('load',()=>
 </div>
 <div class="bottom-actions no-print">
 <div class="status" id="cstatus"></div>
-<button class="primary btn-main" id="cbtnPdf" type="button">Genera PDF e testo XME</button>
+<button class="primary btn-main" id="cbtnPdf" type="button">Invio PDF e Testo &gt; XME</button>
 <div class="btn-row"><button class="secondary" id="cbtnSave" type="button">Salva bozza</button><button class="secondary" id="cbtnLoad" type="button">Carica bozza</button><button class="danger" id="cbtnReset" type="button">Reset</button></div>
 </div>
 </div>
@@ -1423,7 +1457,7 @@ function rReportText(R){
  return L.join('\n');
 }
 const rXme=document.getElementById('rxme'),rXmeText=document.getElementById('rxmeText'),rXmeMsg=document.getElementById('rxmeMsg');
-function rOpenXme(t){window.__lastXmeText=t;rXmeText.value=t;rXmeMsg.textContent='';rXme.hidden=false;document.body.classList.add('modal-open');setTimeout(()=>document.getElementById('rxmeCopy').focus(),50)}
+function rOpenXme(t,manuale){window.__lastXmeText=t;if(!manuale&&inviaXmeDiretto()){inviaXme(()=>makeReportPdf(rLastSpec,{soloInvio:true}),()=>rOpenXme(t,true),(c,m)=>{statusBox.className='status '+c;statusBox.textContent=m});return}rXmeText.value=t;rXmeMsg.textContent='';rXme.hidden=false;document.body.classList.add('modal-open');setTimeout(()=>document.getElementById('rxmeCopy').focus(),50)}
 function rCloseXme(){rXme.hidden=true;document.body.classList.remove('modal-open')}
 document.getElementById('rxmeClose').addEventListener('click',rCloseXme);
 rXme.addEventListener('click',e=>{if(e.target===rXme)rCloseXme()});
@@ -1708,7 +1742,7 @@ function reportText(R){
  return L.join('\n');
 }
 const xme=document.getElementById('sxme'),xmeText=document.getElementById('sxmeText'),xmeMsg=document.getElementById('sxmeMsg');
-function openXme(t){window.__lastXmeText=t;xmeText.value=t;xmeMsg.textContent='';xme.hidden=false;document.body.classList.add('modal-open');setTimeout(()=>document.getElementById('sxmeCopy').focus(),50)}
+function openXme(t,manuale){window.__lastXmeText=t;if(!manuale&&inviaXmeDiretto()){inviaXme(()=>makeReportPdf(lastSpec,{soloInvio:true}),()=>openXme(t,true),(c,m)=>{statusBox.className='status '+c;statusBox.textContent=m});return}xmeText.value=t;xmeMsg.textContent='';xme.hidden=false;document.body.classList.add('modal-open');setTimeout(()=>document.getElementById('sxmeCopy').focus(),50)}
 function closeXme(){xme.hidden=true;document.body.classList.remove('modal-open')}
 document.getElementById('sxmeClose').addEventListener('click',closeXme);
 xme.addEventListener('click',e=>{if(e.target===xme)closeXme()});
@@ -1966,7 +2000,7 @@ function reportText(R){
  return L.join('\n');
 }
 const xme=document.getElementById('bxme'),xmeText=document.getElementById('bxmeText'),xmeMsg=document.getElementById('bxmeMsg');
-function openXme(t){window.__lastXmeText=t;xmeText.value=t;xmeMsg.textContent='';xme.hidden=false;document.body.classList.add('modal-open');setTimeout(()=>document.getElementById('bxmeCopy').focus(),50)}
+function openXme(t,manuale){window.__lastXmeText=t;if(!manuale&&inviaXmeDiretto()){inviaXme(()=>makeReportPdf(lastSpec,{soloInvio:true}),()=>openXme(t,true),(c,m)=>{statusBox.className='status '+c;statusBox.textContent=m});return}xmeText.value=t;xmeMsg.textContent='';xme.hidden=false;document.body.classList.add('modal-open');setTimeout(()=>document.getElementById('bxmeCopy').focus(),50)}
 function closeXme(){xme.hidden=true;document.body.classList.remove('modal-open')}
 document.getElementById('bxmeClose').addEventListener('click',closeXme);
 xme.addEventListener('click',e=>{if(e.target===xme)closeXme()});
@@ -2160,7 +2194,7 @@ function reportText(R){
  return L.join('\n');
 }
 const xme=document.getElementById('cxme'),xmeText=document.getElementById('cxmeText'),xmeMsg=document.getElementById('cxmeMsg');
-function openXme(t){window.__lastXmeText=t;xmeText.value=t;xmeMsg.textContent='';xme.hidden=false;document.body.classList.add('modal-open');setTimeout(()=>document.getElementById('cxmeCopy').focus(),50)}
+function openXme(t,manuale){window.__lastXmeText=t;if(!manuale&&inviaXmeDiretto()){inviaXme(()=>makeReportPdf(lastSpec,{soloInvio:true}),()=>openXme(t,true),(c,m)=>{statusBox.className='status '+c;statusBox.textContent=m});return}xmeText.value=t;xmeMsg.textContent='';xme.hidden=false;document.body.classList.add('modal-open');setTimeout(()=>document.getElementById('cxmeCopy').focus(),50)}
 function closeXme(){xme.hidden=true;document.body.classList.remove('modal-open')}
 document.getElementById('cxmeClose').addEventListener('click',closeXme);
 xme.addEventListener('click',e=>{if(e.target===xme)closeXme()});
@@ -2220,7 +2254,7 @@ window.__cambio={validate,buildReport,reportText,photos};
  const L=document.getElementById('launcher'),R=document.getElementById('app-riscontro'),S=document.getElementById('app-sopralluogo'),B=document.getElementById('app-blocco'),C=document.getElementById('app-cambio'),I=document.getElementById('app-istanze');
  const TITLES={riscontro:'Riscontro attività',sopralluogo:'Nuova soluzione/sopralluogo','sopralluogo-bo':'Sopralluogo',blocco:'Blocco tecnico On Field',cambio:'Cambio ROE-CNO-Civico',istanze:'Istanze scavo'};
  function show(){const k=decodeURIComponent((location.hash||'').replace('#',''));const name=TITLES[k]?k:'';
-  L.hidden=!!name;R.hidden=name!=='riscontro';S.hidden=name!=='sopralluogo'&&name!=='sopralluogo-bo';if(!S.hidden)S.querySelector('header h1').textContent=TITLES[name];B.hidden=name!=='blocco';C.hidden=name!=='cambio';I.hidden=name!=='istanze';if(name==='istanze')loadIstanze();document.title=name?TITLES[name]:'Rilievi';window.scrollTo(0,0)}
+  L.hidden=!!name;R.hidden=name!=='riscontro';S.hidden=name!=='sopralluogo'&&name!=='sopralluogo-bo';if(!S.hidden)S.querySelector('header h1').textContent=TITLES[name];{const sb=document.getElementById('sbtnPdf');if(sb)sb.textContent=name==='sopralluogo-bo'?'Genera PDF e testo XME':'Invio PDF e Testo > XME'}B.hidden=name!=='blocco';C.hidden=name!=='cambio';I.hidden=name!=='istanze';if(name==='istanze')loadIstanze();document.title=name?TITLES[name]:'Rilievi';window.scrollTo(0,0)}
  /* Istanze scavo: caricato in un riquadro isolato al primo utilizzo, così stili e codice non interferiscono con gli altri moduli */
  let istanzeLoaded=false;
  function loadIstanze(){
