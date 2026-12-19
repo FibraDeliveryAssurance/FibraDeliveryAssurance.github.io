@@ -1420,6 +1420,114 @@ svg.leaflet-image-layer.leaflet-interactive path {
   #mod-perf #pfFiltTog span{display:none}
 }
 
+/* ===== Report periodico per impresa ===== */
+.rp-ov{position:fixed; inset:0; z-index:200; background:rgba(15,23,42,.45); display:flex; align-items:center; justify-content:center}
+.rp-dlg{background:#fff; border-radius:12px; width:min(640px,94vw); max-height:88vh; display:flex; flex-direction:column; padding:18px 20px; box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.rp-dlg h2{margin:0 0 12px; font-size:17px}
+.rp-dl-r{display:flex; gap:10px; align-items:center; margin-bottom:14px}
+.rp-dl-r select{flex:1; height:34px; border:1px solid #CBD3DD; border-radius:6px; padding:0 8px; font:inherit}
+.rp-dl-h{display:flex; align-items:center; gap:8px; margin-bottom:6px}
+.rp-dl-l{flex:1; overflow:auto; border:1px solid #E2E8F0; border-radius:8px; padding:4px 0; min-height:120px}
+.rp-dl-l label{display:flex; align-items:center; gap:8px; padding:5px 12px; cursor:pointer}
+.rp-dl-l label:hover{background:#F5F8FC}
+.rp-dl-l label span:nth-of-type(1){flex:1}
+.rp-dl-f{display:flex; align-items:center; gap:8px; margin-top:14px}
+#rptDlg .btn,#rptView .btn{background:#fff; color:#1E293B; border:1px solid #CBD3DD; border-radius:6px; min-height:32px; padding:0 12px; font:inherit; font-weight:600; cursor:pointer}
+#rptDlg .btn.sm{min-height:26px; font-size:12px; padding:0 9px}
+#rptDlg .btn.primary,#rptView .btn.primary{background:#1F4E8C; border-color:#1F4E8C; color:#fff}
+#rptDlg .btn:disabled{opacity:.45; cursor:default}
+#rptDlg .pf-seg{display:flex; border:1px solid #CBD3DD; border-radius:6px; overflow:hidden}
+#rptDlg .pf-seg button{border:0; background:#fff; padding:7px 14px; font:inherit; cursor:pointer}
+#rptDlg .pf-seg button.on{background:#1F4E8C; color:#fff; font-weight:600}
+#rptView{position:fixed; inset:0; z-index:190; background:#E9EDF2; overflow:auto}
+#rptView .rp-bar{position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:12px; padding:10px 20px; background:#fff; border-bottom:1px solid #D6DDE5}
+.rp-paper{padding:22px 0 60px}
+.rp-doc{background:#fff; width:210mm; margin:0 auto 22px; padding:13mm 13mm 10mm; box-sizing:border-box; color:#1E293B; font-size:11px; line-height:1.4; box-shadow:0 2px 12px rgba(15,23,42,.12)}
+.rp-hd{display:flex; justify-content:space-between; gap:16px; border-bottom:2px solid #1F4E8C; padding-bottom:8px; margin-bottom:12px}
+.rp-sup{font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:#1F4E8C; font-weight:700}
+.rp-hd h1{margin:2px 0 2px; font-size:20px}
+.rp-per{font-size:12px; color:#475569}
+.rp-meta{font-size:10px; color:#64748B; text-align:right; line-height:1.5}
+.rp-doc h2{font-size:14px; margin:16px 0 8px; color:#1F4E8C; border-bottom:1px solid #D6DDE5; padding-bottom:3px}
+.rp-doc h3{font-size:12px; margin:12px 0 6px}
+.rp-kpis{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.rp-kpis.rp-k4{grid-template-columns:repeat(4,1fr)}
+.rp-k{border:1px solid #D6DDE5; border-radius:8px; padding:7px 10px}
+.rp-k .l{font-size:10px; color:#64748B; text-transform:uppercase; letter-spacing:.03em}
+.rp-k .v{font-size:20px; font-weight:700; margin:1px 0}
+.rp-k .v small{font-size:11px; font-weight:400; color:#64748B}
+.rp-k .d{font-size:10.5px}
+.rp-k .s{font-size:10px; color:#64748B}
+.rp-k.rp-ok{background:#E5F3EA; border-color:#B9DCC5}.rp-k.rp-ok .v{color:#1D6B3F}
+.rp-k.rp-lim{background:#FFF4D6; border-color:#EBD48E}.rp-k.rp-lim .v{color:#7A5A00}
+.rp-k.rp-ko{background:#FBE4E4; border-color:#EDBABA}.rp-k.rp-ko .v{color:#9E1F25}
+.rp-up{color:#1D6B3F; font-weight:600}.rp-dw{color:#9E1F25; font-weight:600}.rp-wa{color:#7A5A00; font-weight:600}.rp-dn{color:#64748B}
+.rp-mini{font-size:10.5px; color:#475569; margin:6px 0}
+.rp-note{font-size:9.5px; color:#64748B; margin:5px 0 0}
+.rp-t{width:100%; border-collapse:collapse; font-size:10.5px; margin-bottom:4px}
+.rp-t th{background:#F1F5F9; text-align:left; font-weight:600; padding:4px 6px; border-bottom:1px solid #CBD3DD; font-size:9.5px; text-transform:uppercase; letter-spacing:.02em; color:#475569}
+.rp-t td{padding:3px 6px; border-bottom:1px solid #EDF1F5; vertical-align:top}
+.rp-t .n{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+.rp-t th.n{white-space:normal}
+.rp-t td,.rp-t th{white-space:normal; box-shadow:none; line-height:1.35; vertical-align:top}
+.rp-t td{overflow-wrap:anywhere}
+.rp-t td.n{white-space:nowrap}
+.rp-t td.rp-nw{white-space:nowrap; overflow-wrap:normal; font-size:8.5px}
+.rp-t tbody tr:hover{background:none}
+.rp-com{font-size:9.5px}
+.rp-t.rp-fx{table-layout:fixed}
+.rp-fx .rp-id{white-space:normal; overflow-wrap:anywhere}
+
+.rp-t td.rp-sm{max-width:40mm}
+.rp-azg{break-inside:avoid}
+.rp-doc{overflow:hidden}
+@media print{.rp-doc{width:auto!important}}
+.rp-t tr.rp-cur td{background:#EEF4FB; font-weight:600}
+.rp-t.rp-sm{font-size:9.5px}
+.rp-sm{font-size:9.5px}
+.rp-nota{font-size:9.5px; color:#334155; max-width:60mm}
+.rp-id{white-space:nowrap; font-family:ui-monospace,Consolas,monospace; font-size:9px}
+.rp-c{padding:1px 5px; border-radius:4px}.rp-c.ok{background:#E5F3EA; color:#1D6B3F}.rp-c.lim{background:#FFF4D6; color:#7A5A00}.rp-c.ko{background:#FBE4E4; color:#9E1F25}
+.rp-pill{display:inline-block; min-width:14px; text-align:center; border-radius:4px; padding:0 4px; font-size:9px; font-weight:700; color:#fff}
+.rp-pill.rp-B{background:#475569}.rp-pill.rp-C{background:#D9822B}.rp-pill.rp-D{background:#7A5EA8}.rp-pill.rp-\?{background:#94A3B8}
+.rp-att{margin:4px 0 6px; padding:0; list-style:none}
+.rp-att li{padding:4px 8px 4px 22px; position:relative; margin-bottom:3px; border-radius:6px}
+.rp-att li:before{content:''; position:absolute; left:8px; top:9px; width:7px; height:7px; border-radius:50%}
+.rp-att li.rp-ko{background:#FDF1F1}.rp-att li.rp-ko:before{background:#9E1F25}
+.rp-att li.rp-wa{background:#FFF9E8}.rp-att li.rp-wa:before{background:#C99A06}
+.rp-att li.rp-ok{background:#F0F8F3}.rp-att li.rp-ok:before{background:#1D6B3F}
+.rp-giud{padding:7px 10px; border-radius:6px; margin:4px 0 8px; font-size:11px}
+.rp-giud.rp-ok{background:#E5F3EA}.rp-giud.rp-lim{background:#FFF4D6}.rp-giud.rp-ko{background:#FBE4E4}
+.rp-2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.rp-prec{border:1px dashed #CBD3DD; border-radius:8px; padding:8px 10px; margin-bottom:10px}
+.rp-prec>.l,.rp-f .l{font-size:10px; color:#64748B; text-transform:uppercase; letter-spacing:.03em; margin-bottom:3px}
+.rp-esiti{margin:6px 0; font-size:10.5px}
+.rp-box{display:inline-block; width:10px; height:10px; border:1px solid #475569; margin:0 3px 0 10px; vertical-align:-1px}
+.rp-f{margin-bottom:8px}
+.rp-ed{min-height:22px; border:1px solid #CBD3DD; border-radius:6px; padding:5px 8px; white-space:pre-wrap; outline:none}
+.rp-ed.big{min-height:60px}
+.rp-ed:focus{border-color:#1F4E8C; box-shadow:0 0 0 2px #DCE7F5}
+.rp-alleg{margin-top:14px}
+.rp-hd2{font-size:13px; font-weight:700; color:#1F4E8C; border-bottom:2px solid #1F4E8C; padding-bottom:4px; margin-bottom:8px}
+#mod-perf .pf-q .rp-btn{float:right; margin:-5px 0 0 12px; background:#1F4E8C; color:#fff; border:0; border-radius:6px; min-height:30px; padding:0 12px; font:inherit; font-weight:600; cursor:pointer}
+#mod-perf .pf-q .rp-btn:hover{background:#173D6E}
+@page{size:A4; margin:10mm}
+@media print{
+  html,body{height:auto!important; overflow:visible!important; display:block!important; background:#fff!important}
+  body.rp-on>*:not(#rptView){display:none!important}
+  body.rp-on #rptView{position:static; overflow:visible; background:#fff}
+  #rptView .rp-bar,.rp-noprint{display:none!important}
+  .rp-paper{padding:0}
+  .rp-doc{width:auto; margin:0; padding:0; box-shadow:none; break-before:page}
+  .rp-doc.rp-first{break-before:auto}
+  .rp-pg.rp-p1{break-before:page}
+  .rp-alleg{break-before:page}
+  .rp-t tr,.rp-k,.rp-att li,.rp-giud{break-inside:avoid}
+  .rp-t thead{display:table-header-group}
+  .rp-ed{border-color:#CBD3DD}
+  *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+
 </style>
 <script>
 /* @preserve
@@ -1924,7 +2032,8 @@ function leggiExport(buf, nomeFile){
   const col = n => { const i = intest.findIndex(h=>chiaveCol(h)===chiaveCol(n)); return i<0 ? -1 : i+rg.s.c; };
   const C = {stato:col('Stato'), sq:col('Descr. Squadra'), caus:col('Desc. Causale'), comp:col('Completata'),
     app:col('Appuntamento'), co:col('Desc. CO'), clu:col('Tipo Lavor.'), loc:col('Località'), cen:col('Centr'),
-    id:col('Descrizione OLO'), cod:col('Causale'), tec:col('Desc. Dipendente'), note:col('Note Impresa')};
+    id:col('Descrizione OLO'), cod:col('Causale'), tec:col('Desc. Dipendente'), note:col('Note Impresa'),
+    roe:col('Roe Building'), cno:col('Cno Building')};
   if(C.stato<0 || C.sq<0 || C.caus<0 || C.comp<0) return null;
   const S = {}; COL_SOSP.forEach(n=>S[n]=col(n));
   const v = (r,c) => { if(c<0) return null; const x = cella(r,c); return x ? x.v : null; };
@@ -1948,7 +2057,7 @@ function leggiExport(buf, nomeFile){
       sq: norm(v(r,C.sq)) || SQUADRA_DEFAULT, tecnico: norm(v(r,C.tec)),
       cl: norm(v(r,C.clu)).toUpperCase(), locU: norm(v(r,C.loc)).toUpperCase(), loc: norm(v(r,C.loc)),
       cenU: norm(v(r,C.cen)).toUpperCase(), hasCo: C.co>=0, cantNome,
-      co: cantNome ? titolo(cantNome) : SENZA_CANTIERE, note: v(r,C.note), celle, file: nomeFile
+      co: cantNome ? titolo(cantNome) : SENZA_CANTIERE, note: v(r,C.note), celle, file: nomeFile, roe: norm(v(r,C.roe)), cno: norm(v(r,C.cno))
     });
   }
   return out;
@@ -2728,7 +2837,7 @@ function onData(){
       tipo:S?(r.ko?'C':titolare(r.cod)):'',
       nota:S?lastNote(r.note):'',cat:'',file:r.file,dac:!!r.dacOk,cDesc:S?'':r.caus,
       ind:r.celle&&r.celle['Indirizzo']?String(r.celle['Indirizzo'].v).trim():'',
-      prov:provincia(r.loc),
+      prov:provincia(r.loc),roe:r.roe||'',cno:r.cno||'',
       tr:{CLS:nelTerritorio(r,TERRITORI.CLS),MI:nelTerritorio(r,TERRITORI.MI)}};});
   reclassify();buildHist();
   document.querySelectorAll('#mod-perf [data-vuoto]').forEach(e=>e.classList.add('hide'));
@@ -2862,7 +2971,7 @@ function render(){
   // export contestuale: Resa giornaliera → Esporta Resa (tabella rese + foglio Sospesi); altre schede → Esporta analisi
   {const r=ST.pg==='res';$('#btnExport').classList.toggle('hide',!r);$('#pfExport').classList.toggle('hide',r);}
   const Q={sin:'Com’è andata Sertori nel periodo e come sta cambiando?',imp:'Come stanno andando le imprese scelte?',dit:'Chi va bene e chi no?',loc:'Dove si concentrano i problemi?',ol:'Quali OL, nel dettaglio?',reg:'Impostazioni: titolari, località e regole delle note'};
-  $('#pfPage').innerHTML=`<div class="pf-q"><b>${Q[ST.pg]||''}</b> <span>${esc(perLabel(ST.per))} · ${esc(scopeTxt())}${pk&&ST.pg!=='reg'?' · confronto con '+esc(perLabel(pk,true)):''}</span></div>`+f();
+  $('#pfPage').innerHTML=`<div class="pf-q"><b>${Q[ST.pg]||''}</b> <span>${esc(perLabel(ST.per))} · ${esc(scopeTxt())}${pk&&ST.pg!=='reg'?' · confronto con '+esc(perLabel(pk,true)):''}</span>${ST.pg==='imp'?'<button class="rp-btn" id="pfRpt" title="Report settimanale o mensile per impresa, da stampare o salvare in PDF">Esporta analisi impresa</button>':''}</div>`+f();
   document.querySelectorAll('#pfPage .tw').forEach(t=>t.classList.add('full'));
   bindPage();testataFissa();
   if(ST.pg==='loc')setTimeout(mostraMappa,0);else if(MAPPA){MAPPA.remove();MAPPA=null;}
@@ -3322,6 +3431,242 @@ function pgAna(){
    ${sec('an-gen','Quadro generale',A.gen)}${sec('an-pos','Aspetti positivi',A.pos)}${sec('an-neg','Criticità',A.neg)}${sec('an-war','Da verificare',A.war)}
    <div class="muted small">Analisi generata automaticamente dai dati filtrati, confrontati con ${isG()?'la media dei giorni di riferimento (ultimi 7 feriali o 4 sabati, festivi esclusi, riportata allo stesso numero di giorni)':'il periodo precedente disponibile'}. Le soglie: variazioni ≥ 2 pp sul totale, ≥ 5 pp per impresa. Accanto a ogni percentuale è indicato il volume; le imprese sotto il volume minimo (${minVol()} OL nel periodo) non entrano nei confronti.</div>`;
 }
+/* ================= REPORT PERIODICO PER IMPRESA (stampa / PDF) ================= */
+// un report per impresa, per settimana o mese; le azioni concordate restano salvate in questo browser
+const RPT_AZ='tarsAzioniImprese';
+const azLeggi=()=>{try{return JSON.parse(localStorage.getItem(RPT_AZ)||'{}');}catch(e){return {};}};
+function azSalva(k,v){try{const a=azLeggi();if(v&&Object.values(v).some(x=>String(x||'').trim()))a[k]=v;else delete a[k];localStorage.setItem(RPT_AZ,JSON.stringify(a));}catch(e){}}
+const RPT={p:'W',per:null,dits:null};
+const letteraC=r=>r.ko?'C':(String(r.causale||'').trim().toUpperCase().charAt(0)||'?');
+const LET_LAB={B:'B · Problema OL',C:'C · Impresa',D:'D · Cliente','?':'Altro'};
+const viaDi=s=>String(s||'').toUpperCase().replace(/\s*[,]?\s*(N\.?\s*)?\d+\s*[A-Z]?(\s*\/\s*[A-Z0-9]+)?\s*$/,'').replace(/\s+/g,' ').trim();
+const rFP=v=>v==null||isNaN(v)?'—':fP(v);
+const rDelta=(v,p,kind,meglio)=>{ // kind: 'pp' percentuale, 'n' numero, 'd' decimale
+  if(p==null||v==null||isNaN(p))return '<span class="rp-dn">—</span>';
+  const d=v-p;if(Math.abs(d)<(kind==='pp'?0.05:0.05))return '<span class="rp-dn">=</span>';
+  const buono=meglio==='su'?d>0:d<0;
+  const t=kind==='pp'?fPP(d):(d>0?'+':'')+(kind==='d'?d.toFixed(1).replace('.',','):fN(Math.round(d)));
+  return `<span class="${buono?'rp-up':'rp-dw'}">${d>0?'▲':'▼'} ${t}</span>`;};
+function conP(p,fn){const o={p:ST.p};ST.p=p;try{return fn();}finally{ST.p=o.p;}}
+function periodiDi(p){return conP(p,()=>periods());}
+
+function datiReport(d,pk,p){return conP(p,()=>{
+  const B=base({noDit:true}),Bd=B.filter(r=>r.ditta===d);
+  const pp=prevPer(pk);
+  const cur=inPer(Bd,pk),prv=pp?inPer(Bd,pp):[];
+  const s=stats(cur),ps=pp?stats(prv):null,sS=stats(inPer(B,pk));
+  const all=periods(),iP=all.indexOf(pk),trend=all.slice(Math.max(0,iP-5),iP+1).map(k=>({k,s:stats(inPer(Bd,k))}));
+  const gg=[...new Set(inPer(B,pk).map(r=>r.date))].sort(),dal=gg[0],al=gg[gg.length-1];
+  return {d,pk,pp,p,B,Bd,cur,prv,s,ps,sS,trend,dal,al};});}
+
+// ---------- sezioni ----------
+function rpKpi(R){
+  const {s,ps,sS}=R;
+  const K=[['Attivati',fN(s.comp),ps&&ps.comp,s.comp,'n','su',fN(sS.comp)+' Sertori'],
+    ['Attivati al giorno',s.attGG.toFixed(1).replace('.',','),ps&&ps.attGG,s.attGG,'d','su',sS.attGG.toFixed(1).replace('.',',')+' Sertori'],
+    ['Resa',rFP(s.pR),ps&&ps.pR,s.pR,'pp','su',rFP(sS.pR)+' Sertori'],
+    ['Resa a DAC',s.gD?rFP(s.pRD):'—',ps&&ps.gD?ps.pRD:null,s.gD?s.pRD:null,'pp','su',(sS.gD?rFP(sS.pRD):'—')+' Sertori'],
+    ['Al primo intervento',s.comp?rFP(s.pPrimo):'—',ps&&ps.comp?ps.pPrimo:null,s.comp?s.pPrimo:null,'pp','su',(sS.comp?rFP(sS.pPrimo):'—')+' Sertori'],
+    ['% sospesi',rFP(s.pS),ps&&ps.pS,s.pS,'pp','giu',rFP(sS.pS)+' Sertori']];
+  const st=s.pR>sogliaPct()?'ok':s.pR===sogliaPct()?'lim':'ko';
+  return `<div class="rp-kpis">${K.map(([l,v,p,vn,kind,m,ser],i)=>`<div class="rp-k${i===2?' rp-'+st:''}"><div class="l">${l}</div><div class="v">${v}</div>
+    <div class="d">${rDelta(vn,p,kind,m)} <span class="rp-dn">vs ${R.pp?esc(perLabel(R.pp,true)):'—'}</span></div><div class="s">${ser}</div></div>`).join('')}</div>
+    <div class="rp-mini">Lavorati ${fN(s.lav)} (attivati + sospesi) in ${s.gg} ${s.gg===1?'giorno':'giorni'} · periodo precedente: ${ps?fN(ps.lav)+' lavorati, resa '+rFP(ps.pR):'non disponibile'}</div>`;
+}
+function rpTrend(R){
+  const c=v=>v>sogliaPct()?'ok':v===sogliaPct()?'lim':'ko';
+  return `<h3>Ultimi ${R.trend.length} periodi</h3><table class="rp-t"><thead><tr><th>Periodo</th><th class="n">Lavorati</th><th class="n">Attivati</th><th class="n">Att./giorno</th><th class="n">Resa</th><th class="n">Resa DAC</th><th class="n">1° interv.</th><th class="n">% sosp.</th><th class="n">% sosp. C</th></tr></thead><tbody>
+  ${R.trend.map(({k,s})=>`<tr${k===R.pk?' class="rp-cur"':''}><td>${esc(perLabel(k,true))}</td><td class="n">${fN(s.lav)}</td><td class="n">${fN(s.comp)}</td><td class="n">${s.attGG.toFixed(1).replace('.',',')}</td>
+   <td class="n">${s.lav?`<span class="rp-c ${c(s.pR)}">${fP(s.pR)}</span>`:'—'}</td><td class="n">${s.gD?fP(s.pRD):'—'}</td><td class="n">${s.comp?fP(s.pPrimo):'—'}</td><td class="n">${s.lav?fP(s.pS):'—'}</td><td class="n">${s.lav?fP(pct(s.sC+0,s.lav)):'—'}</td></tr>`).join('')}</tbody></table>`;
+}
+function rpSosp(R){
+  const sos=R.cur.filter(r=>r.st==='S'),spr=R.prv.filter(r=>r.st==='S');
+  const lav=R.s.lav,lavP=R.ps?R.ps.lav:0;
+  const cnt=(rs,f)=>rs.filter(f).length;
+  const L=['B','C','D'],oth=sos.filter(r=>!L.includes(letteraC(r))).length;
+  const riga=(lab,n,np)=>`<tr><td>${lab}</td><td class="n"><b>${n}</b></td><td class="n">${fP(pct(n,lav))}</td><td class="n">${fP(pct(n,sos.length))}</td><td class="n">${R.ps?np+' <span class="rp-dn">('+fP(pct(np,lavP))+')</span>':'—'}</td><td class="n">${R.ps?rDelta(pct(n,lav),pct(np,lavP),'pp','giu'):'—'}</td></tr>`;
+  let h=`<h2>Sospensioni</h2><table class="rp-t"><thead><tr><th>Tipo</th><th class="n">Sospesi</th><th class="n">% lavorati</th><th class="n">% sospesi</th><th class="n">Periodo prec.</th><th class="n">Δ % lavorati</th></tr></thead><tbody>
+   ${riga('<b>Tutte</b>',sos.length,spr.length)}${L.map(l=>riga(LET_LAB[l],cnt(sos,r=>letteraC(r)===l),cnt(spr,r=>letteraC(r)===l))).join('')}${oth?riga('Altro / non classificate',oth,cnt(spr,r=>!L.includes(letteraC(r)))):''}</tbody></table>
+   <div class="rp-note">Tipo dalla prima lettera della causale (B, C, D). Gli «Espletato KO» (completati con causale di sospensione) sono contati fra le C.</div>`;
+  // per causale
+  const m={};sos.forEach(r=>{const l=letteraC(r),k=l+'\u0001'+(r.ko?'KO':r.causale||'')+'\u0001'+(r.causDesc||'');(m[k]=m[k]||{n:0,p:0}).n++;});
+  spr.forEach(r=>{const l=letteraC(r),k=l+'\u0001'+(r.ko?'KO':r.causale||'')+'\u0001'+(r.causDesc||'');(m[k]=m[k]||{n:0,p:0}).p++;});
+  const rows=Object.entries(m).filter(([,v])=>v.n).sort((a,b)=>a[0].charAt(0).localeCompare(b[0].charAt(0))||b[1].n-a[1].n);
+  h+=`<h3>Per causale</h3><table class="rp-t"><thead><tr><th>Tipo</th><th>Causale</th><th class="n">Sospesi</th><th class="n">% sul tipo</th><th class="n">Periodo prec.</th></tr></thead><tbody>
+   ${rows.length?rows.map(([k,v])=>{const [l,c,ds]=k.split('\u0001');const tot=cnt(sos,r=>letteraC(r)===l);
+     return `<tr><td><span class="rp-pill rp-${l}">${l}</span></td><td>${esc(c)}${c==='D08'?' *':''} <span class="rp-dn">${esc(ds)}</span></td><td class="n"><b>${v.n}</b></td><td class="n">${fP(pct(v.n,tot))}</td><td class="n">${R.ps?v.p:'—'}</td></tr>`;}).join('')
+     :'<tr><td colspan="5" class="rp-dn">Nessuna sospensione nel periodo.</td></tr>'}</tbody></table>`;
+  // C per categoria
+  const sc=sos.filter(r=>letteraC(r)==='C'),scp=spr.filter(r=>letteraC(r)==='C');
+  const mc={};sc.forEach(r=>{const k=r.cat||'Altro';(mc[k]=mc[k]||{n:0,p:0}).n++;});scp.forEach(r=>{const k=r.cat||'Altro';(mc[k]=mc[k]||{n:0,p:0}).p++;});
+  h+=`<h3>Sospensioni C per categoria (dall’ultima nota)</h3><table class="rp-t"><thead><tr><th>Categoria</th><th class="n">Sospesi C</th><th class="n">% delle C</th><th class="n">Periodo prec.</th><th>Esempio di nota</th></tr></thead><tbody>
+   ${Object.keys(mc).filter(k=>mc[k].n).length?Object.entries(mc).filter(([,v])=>v.n).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>{const es=sc.find(r=>(r.cat||'Altro')===k&&r.nota);
+     return `<tr><td>${esc(k)}</td><td class="n"><b>${v.n}</b></td><td class="n">${fP(pct(v.n,sc.length))}</td><td class="n">${R.ps?v.p:'—'}</td><td class="rp-nota">${es?esc(String(es.nota).slice(0,140))+(String(es.nota).length>140?'…':''):''}</td></tr>`;}).join('')
+     :'<tr><td colspan="5" class="rp-dn">Nessuna sospensione C nel periodo.</td></tr>'}</tbody></table>`;
+  return h;
+}
+// sospensioni C confrontate con il carico (attivati + sospesi): per giorno dell'impresa e per tecnico al giorno
+function rpCarico(R){
+  const cur=R.cur,isC=r=>r.st==='S'&&letteraC(r)==='C';
+  const gg={};cur.forEach(r=>{const g=gg[r.date]=gg[r.date]||{n:0,c:0,t:new Set()};g.n++;if(isC(r))g.c++;if(r.tecnico)g.t.add(r.tecnico);});
+  const tg={};cur.forEach(r=>{const k=r.date+'|'+(r.tecnico||'?');const x=tg[k]=tg[k]||{n:0,c:0};x.n++;if(isC(r))x.c++;});
+  const fasce=[['1–2 OL',1,2],['3–4 OL',3,4],['5 o più OL',5,999]].map(([l,a,b])=>{const xs=Object.values(tg).filter(x=>x.n>=a&&x.n<=b);
+    const n=xs.reduce((t,x)=>t+x.n,0),c=xs.reduce((t,x)=>t+x.c,0);return {l,tg:xs.length,n,c,p:pct(c,n)};});
+  const giorni=Object.entries(gg).sort((a,b)=>a[0]<b[0]?-1:1);
+  // giorni a carico alto (terzo superiore) vs basso (terzo inferiore)
+  const ord=giorni.map(([,g])=>g).slice().sort((a,b)=>a.n-b.n),t=Math.floor(ord.length/3);
+  const bassi=t?ord.slice(0,t):[],alti=t?ord.slice(-t):[];
+  const sp=xs=>{const n=xs.reduce((a,x)=>a+x.n,0),c=xs.reduce((a,x)=>a+x.c,0);return {n,c,p:pct(c,n)};};
+  const gb=sp(bassi),ga=sp(alti);
+  const lo=fasce[0],hi=fasce[2];
+  let giud,cls;
+  if(lo.n<8||hi.n<8){giud='Dati insufficienti per un confronto affidabile (servono almeno 8 OL sia nelle giornate leggere sia in quelle pesanti per tecnico).';cls='lim';}
+  else if(hi.p-lo.p>=8){giud=`Le sospensioni C salgono con il carico: ${fP(lo.p)} con 1–2 OL per tecnico, ${fP(hi.p)} con 5 o più. È probabile un effetto della <b>pianificazione</b> (troppi OL assegnati per tecnico).`;cls='ko';}
+  else if(hi.p-lo.p<=3){giud=`Le sospensioni C non crescono con il carico (${fP(lo.p)} con 1–2 OL per tecnico, ${fP(hi.p)} con 5 o più): il problema è più legato all’<b>esecuzione dell’impresa</b> che alla pianificazione.`;cls='ok';}
+  else {giud=`Le sospensioni C crescono un po’ con il carico (${fP(lo.p)} → ${fP(hi.p)}): pianificazione e esecuzione pesano entrambe.`;cls='lim';}
+  return `<h2>Sospensioni C e carico assegnato</h2>
+   <div class="rp-giud rp-${cls}">${giud}</div>
+   <div class="rp-2"><div><h3>Per tecnico al giorno</h3><table class="rp-t"><thead><tr><th>OL per tecnico nel giorno</th><th class="n">Giornate-tecnico</th><th class="n">OL</th><th class="n">Sospesi C</th><th class="n">% C</th></tr></thead><tbody>
+    ${fasce.map(f=>`<tr><td>${f.l}</td><td class="n">${f.tg}</td><td class="n">${f.n}</td><td class="n">${f.c}</td><td class="n"><b>${f.n?fP(f.p):'—'}</b></td></tr>`).join('')}</tbody></table>
+    ${t?`<div class="rp-mini">Giorni con più carico per l’impresa (terzo superiore): ${fP(ga.p)} di C su ${ga.n} OL · giorni con meno carico: ${fP(gb.p)} su ${gb.n} OL.</div>`:''}</div>
+   <div><h3>Per giorno</h3><table class="rp-t rp-sm"><thead><tr><th>Giorno</th><th class="n">Lavorati</th><th class="n">Tecnici</th><th class="n">OL/tecnico</th><th class="n">C</th><th class="n">% C</th></tr></thead><tbody>
+    ${giorni.map(([k,g])=>`<tr><td>${fDate(k).slice(0,5)}</td><td class="n">${g.n}</td><td class="n">${g.t.size||'—'}</td><td class="n">${g.t.size?(g.n/g.t.size).toFixed(1).replace('.',','):'—'}</td><td class="n">${g.c||''}</td><td class="n">${g.c?fP(pct(g.c,g.n)):''}</td></tr>`).join('')}</tbody></table></div></div>
+   <div class="rp-note">Carico = OL attivati + OL sospesi dell’impresa nel giorno, ricavati dagli export. Gli OL rimodulati o riprogrammati non compaiono negli export e quindi non sono conteggiati: il carico reale può essere più alto.</div>`;
+}
+function rpRecuperi(R){
+  const s=R.s,sos=R.cur.filter(r=>r.st==='S'),T=statTempi(sos),righe=righeTempi(R.cur,'mot');
+  const recDaAltri=R.cur.filter(r=>r.st==='C'&&r.recAltra).length;
+  return `<h2>Recuperi e tempi di recupero</h2>
+   <div class="rp-kpis rp-k4">
+    <div class="rp-k"><div class="l">Attivati che erano sospesi</div><div class="v">${fN(s.rec)}</div><div class="s">${fP(pct(s.rec,s.comp))} degli attivati · ${recDaAltri} sospesi da altra impresa</div></div>
+    <div class="rp-k"><div class="l">Sospesi del periodo recuperati</div><div class="v">${fN(T.rec)} <small>su ${fN(T.n)}</small></div><div class="s">${T.altra?T.altra+' completati da altra impresa':'tutti dall’impresa stessa'}</div></div>
+    <div class="rp-k"><div class="l">Tempo di recupero</div><div class="v">${fGG(T.med)}</div><div class="s">metà entro · 8 su 10 entro ${fGG(T.p80)}</div></div>
+    <div class="rp-k"><div class="l">Recuperati entro ${ENTRO} gg</div><div class="v">${T.base7?fP(pct(T.entro7,T.base7)):'—'}</div><div class="s">${T.base7?'su '+T.base7+' osservabili':'periodo troppo recente'} · ${T.aperti} ancora aperti</div></div>
+   </div>
+   ${righe.length?`<table class="rp-t"><thead><tr><th>Motivo</th><th class="n">Sospesi</th><th class="n">Recuperati</th><th class="n">Da altra impresa</th><th class="n">Metà entro</th><th class="n">8 su 10 entro</th><th class="n">Aperti</th></tr></thead><tbody>
+    ${righe.map(r=>`<tr><td><span class="rp-pill rp-${r.tipo==='C'?'C':'D'}">${r.tipo==='C'?'C':'D/B'}</span> ${esc(r.k)}</td><td class="n">${r.n}</td><td class="n">${r.rec}</td><td class="n">${r.altra||''}</td><td class="n">${fGG(r.med)}</td><td class="n">${fGG(r.p80)}</td><td class="n">${r.aperti||''}</td></tr>`).join('')}</tbody></table>`:''}
+   <div class="rp-note">Giorni di calendario fra la sospensione e il primo completamento successivo dello stesso OL negli export (da qualunque impresa). Lo storico parte dal ${fDate(RECS.reduce((m,r)=>!m||r.date<m?r.date:m,''))}.</div>`;
+}
+// sospensioni ripetute sullo stesso ROE, CNO o via: ultimi 60 giorni fino alla fine del periodo
+function rpRipetute(R){
+  const fine=R.al,ini=(()=>{const x=new Date(fine+'T12:00:00');x.setDate(x.getDate()-59);return x.toISOString().slice(0,10);})();
+  const sos=R.Bd.filter(r=>r.st==='S'&&r.date>=ini&&r.date<=fine);
+  const grp=(lab,kf)=>{const m={};sos.forEach(r=>{const k=kf(r);if(!k)return;(m[k]=m[k]||[]).push(r);});
+    return Object.entries(m).filter(([,rs])=>rs.length>=2).map(([k,rs])=>({lab,k,rs,ol:new Set(rs.map(r=>r.id)).size,inP:rs.filter(r=>r.date>=R.dal).length}));};
+  const G=[...grp('ROE',r=>r.roe?r.roe:''),...grp('CNO',r=>r.cno?r.cno:''),...grp('Via',r=>{const v=viaDi(r.ind);return v?v+' · '+r.loc:'';})]
+    .sort((a,b)=>b.rs.length-a.rs.length||b.ol-a.ol).slice(0,20);
+  const top=rs=>{const m={};rs.forEach(r=>{const k=letteraC(r)==='C'?(r.cat||'C'):(r.causale||'');m[k]=(m[k]||0)+1;});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k,n])=>esc(k)+' ('+n+')').join(', ');};
+  const haRoe=R.Bd.some(r=>r.roe||r.cno);
+  return `<h2>Sospensioni ripetute nello stesso punto</h2>
+   <div class="rp-mini">Sospensioni dell’impresa dal ${fDate(ini)} al ${fDate(fine)} raggruppate per ROE, CNO e via: si mostrano i punti con almeno 2 sospensioni.</div>
+   ${G.length?`<table class="rp-t rp-fx"><colgroup><col style="width:9%"><col style="width:17%"><col style="width:24%"><col style="width:7%"><col style="width:8%"><col style="width:7%"><col style="width:7%"><col></colgroup><thead><tr><th>Dove</th><th>Codice / via</th><th>Comune</th><th class="n">Sosp.</th><th class="n">Nel periodo</th><th class="n">OL diversi</th><th>Ultima</th><th>Motivi principali</th></tr></thead><tbody>
+    ${G.map(g=>{const u=g.rs.reduce((m,r)=>r.date>m?r.date:m,'');const lc=[...new Set(g.rs.map(r=>r.loc))],loc=lc.slice(0,3).join(', ')+(lc.length>3?' e altri '+(lc.length-3):'');
+      return `<tr><td>${g.lab}</td><td>${esc(g.lab==='Via'?g.k.split(' · ')[0]:g.k)}</td><td class="rp-com">${esc(loc)}</td><td class="n"><b>${g.rs.length}</b></td><td class="n">${g.inP||''}</td><td class="n">${g.ol}</td><td>${fDate(u).slice(0,5)}</td><td class="rp-sm">${top(g.rs)}</td></tr>`;}).join('')}</tbody></table>`
+    :`<div class="rp-giud rp-ok">Nessun ROE, CNO o via con più di una sospensione nel periodo considerato.</div>`}
+   ${haRoe?'':'<div class="rp-note">Negli export letti non ci sono le colonne «Roe Building» e «Cno Building»: il raggruppamento è solo per via.</div>'}`;
+}
+const fD8=iso=>iso?iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(2,4):'';
+function sospAperti(R){
+  const ids=new Set(R.Bd.map(r=>r.id)),ult=ultimoGiorno(),out=[];
+  for(const id of ids){const h=OLHIST[id];if(!h||!h.length)continue;const l=h[h.length-1];
+    if(l.st!=='S'||l.ditta!==R.d||!R.Bd.includes(l))continue;
+    out.push({r:l,gg:giorniTra(l.date,ult),n:h.filter(x=>x.st==='S').length,prima:h.find(x=>x.st==='S').date});}
+  return out.sort((a,b)=>b.gg-a.gg);
+}
+function rpAllegato(R,ap){
+  const ult=ultimoGiorno();
+  return `<section class="rp-alleg"><div class="rp-hd2">Allegato · ${esc(R.d)} · OL sospesi ancora aperti al ${fDate(ult)}</div>
+   ${ap.length?`<table class="rp-t rp-sm rp-fx"><colgroup><col style="width:10%"><col style="width:8%"><col style="width:6%"><col style="width:5%"><col style="width:19%"><col style="width:10%"><col style="width:15%"><col style="width:10%"><col></colgroup><thead><tr><th>OL</th><th>Sospeso il</th><th class="n">Giorni fermo</th><th class="n">N° sosp.</th><th>Causale</th><th>Categoria C</th><th>Comune / indirizzo</th><th>ROE / CNO</th><th>Ultima nota</th></tr></thead><tbody>
+    ${ap.map(({r,gg,n,prima})=>`<tr><td class="rp-id">${esc(r.id)}</td><td>${fD8(r.date)}${prima!==r.date?`<br><span class="rp-dn">1ª ${fD8(prima)}</span>`:''}</td><td class="n"><b class="${gg>14?'rp-dw':gg>7?'rp-wa':''}">${gg}</b></td><td class="n">${n}</td>
+     <td><span class="rp-pill rp-${letteraC(r)}">${letteraC(r)}</span> ${esc(r.ko?'KO':r.causale)} <span class="rp-dn">${esc(r.causDesc)}</span></td><td>${letteraC(r)==='C'?esc(r.cat||''):''}</td>
+     <td>${esc(r.loc)}${r.ind?`<br><span class="rp-dn">${esc(r.ind)}</span>`:''}</td><td class="rp-dn rp-nw">${[r.roe,r.cno].filter(Boolean).map(esc).join('<br>')}</td><td class="rp-nota">${esc(r.nota||'')}</td></tr>`).join('')}</tbody></table>`
+    :'<div class="rp-giud rp-ok">Nessun OL sospeso dall’impresa risulta ancora aperto.</div>'}
+   <div class="rp-note">Aperto = l’ultima riga dell’OL negli export è una sospensione di questa impresa. Giorni fermo = giorni di calendario dall’ultima sospensione all’ultimo export (${fDate(ult)}). «Sosp.» = sospensioni totali dell’OL nello storico.</div></section>`;
+}
+function rpAttenzione(R,ap,azPrec){
+  const {s,ps,sS}=R,out=[],soglia=sogliaPct();
+  if(s.lav){
+    if(s.pR<soglia)out.push(['ko',`Resa <b>${fP(s.pR)}</b> sotto la soglia del ${soglia}%.`]);
+    if(ps&&ps.lav&&s.pR-ps.pR<=-5)out.push(['ko',`Resa in calo di ${fPP(s.pR-ps.pR)} rispetto al periodo precedente.`]);
+    if(ps&&ps.lav&&s.pR-ps.pR>=5)out.push(['ok',`Resa in crescita di ${fPP(s.pR-ps.pR)} rispetto al periodo precedente.`]);
+    if(s.pS-sS.pS>=5)out.push(['ko',`Sospensioni al ${fP(s.pS)}, sopra la media Sertori (${fP(sS.pS)}).`]);
+    const pc=pct(s.sC,s.lav),pcS=pct(sS.sC,sS.lav);if(pc-pcS>=3&&s.sC>=2)out.push(['ko',`Sospensioni lato impresa (C) al ${fP(pc)} dei lavorati contro ${fP(pcS)} di Sertori.`]);
+    const cat=Object.entries(s.cat).sort((a,b)=>b[1]-a[1])[0];if(cat&&cat[1]>=3)out.push(['wa',`Prima causa C: <b>${esc(cat[0])}</b> (${cat[1]} su ${s.sC}).`]);
+    if(s.gD&&s.pR-s.pRD>=10)out.push(['wa',`Resa a DAC (${fP(s.pRD)}) molto sotto la resa complessiva: molti attivati non nel giorno dell’appuntamento.`]);
+  }
+  const vecchi=ap.filter(x=>x.gg>7).length;if(vecchi)out.push(['wa',`${vecchi} OL sospesi aperti da più di 7 giorni (vedi allegato).`]);
+  if(azPrec&&String(azPrec.az||'').trim())out.push(['wa',`Verificare l’azione concordata nel periodo precedente: «${esc(String(azPrec.az).slice(0,120))}».`]);
+  if(!out.length)out.push(['ok','Nessun punto critico nel periodo.']);
+  return `<h3>Punti di attenzione</h3><ul class="rp-att">${out.slice(0,7).map(([c,t])=>`<li class="rp-${c}">${t}</li>`).join('')}</ul>`;
+}
+function rpAzione(R,azPrec){
+  const az=azLeggi()[R.d+'|'+R.pk]||{};
+  const campo=(f,l,big)=>`<div class="rp-f"><div class="l">${l}</div><div class="rp-ed${big?' big':''}" contenteditable="true" data-az="${f}">${esc(az[f]||'')}</div></div>`;
+  return `<h2>Azione concordata</h2>
+   ${R.pp?`<div class="rp-prec"><div class="l">Azione del periodo precedente (${esc(perLabel(R.pp,true))})</div>
+    <div>${azPrec&&String(azPrec.az||'').trim()?esc(azPrec.az)+(azPrec.resp?` <span class="rp-dn">· ${esc(azPrec.resp)}</span>`:'')+(azPrec.scad?` <span class="rp-dn">· entro ${esc(azPrec.scad)}</span>`:''):'<span class="rp-dn">Nessuna azione registrata in questo browser.</span>'}</div>
+    <div class="rp-esiti">Esito: <span class="rp-box"></span> fatta <span class="rp-box"></span> in parte <span class="rp-box"></span> non fatta</div>${campo('ver','Note sulla verifica')}</div>`:''}
+   <div class="rp-azg" data-k="${esc(R.d+'|'+R.pk)}">${campo('az','Azione da fare',true)}<div class="rp-2">${campo('resp','Responsabile')}${campo('scad','Entro il')}</div></div>
+   <div class="rp-note rp-noprint">Si scrive qui prima di stampare. Il testo resta salvato in questo browser e compare nel report del periodo successivo come azione da verificare.</div>`;
+}
+function reportImpresa(d,pk,p,first){
+  const R=datiReport(d,pk,p),ap=sospAperti(R),azPrec=R.pp?azLeggi()[d+'|'+R.pp]:null;
+  const per=conP(p,()=>perLabel(pk)),gen=new Date();
+  return `<article class="rp-doc${first?' rp-first':''}">
+   <div class="rp-hd"><div><div class="rp-sup">TARS · Report ${p==='W'?'settimanale':'mensile'} impresa</div><h1>${esc(d)}</h1>
+    <div class="rp-per">${esc(per)}${R.dal?' · dati dal '+fDate(R.dal)+' al '+fDate(R.al):''}</div></div>
+    <div class="rp-meta">Perimetro: ${esc(perimetro().replace(/^Perimetro:\s*/,''))}<br>Confronto con ${R.pp?esc(conP(p,()=>perLabel(R.pp,true))):'— (nessun periodo precedente)'}<br>Generato il ${fDate(gen.toISOString().slice(0,10))}</div></div>
+   ${R.s.lav?rpKpi(R)+rpAttenzione(R,ap,azPrec)+rpTrend(R)
+     :`<div class="rp-giud rp-lim">L’impresa non ha OL lavorati nel periodo.</div>${rpAttenzione(R,ap,azPrec)}`}
+   <section class="rp-pg rp-p1">${rpSosp(R)}</section>
+   <section class="rp-pg">${rpCarico(R)}${rpRecuperi(R)}</section>
+   <section class="rp-pg">${rpRipetute(R)}${rpAzione(R,azPrec)}</section>
+   ${rpAllegato(R,ap)}
+  </article>`;
+}
+// ---------- finestra di scelta e anteprima ----------
+function rptDialog(){
+  if(!RECS.length)return;
+  if(!RPT.p)RPT.p='W';
+  if(ST.p==='W'||ST.p==='M'){RPT.p=ST.p;RPT.per=ST.per;}
+  let ov=$('#rptDlg');if(!ov){ov=document.createElement('div');ov.id='rptDlg';ov.className='rp-ov';document.body.appendChild(ov);}
+  const disegna=()=>{
+    const ps=periodiDi(RPT.p);if(!RPT.per||!ps.includes(RPT.per))RPT.per=ps[ps.length-1];
+    const dits=conP(RPT.p,()=>{const m={};inPer(base({noDit:true}),RPT.per).forEach(r=>m[r.ditta]=(m[r.ditta]||0)+1);return Object.entries(m).sort((a,b)=>a[0].localeCompare(b[0]));});
+    if(!RPT.dits)RPT.dits=ST.dits.length?ST.dits.slice():[];
+    ov.innerHTML=`<div class="rp-dlg"><h2>Esporta analisi impresa</h2>
+     <div class="rp-dl-r"><div class="pf-seg"><button data-p="W" class="${RPT.p==='W'?'on':''}">Settimana</button><button data-p="M" class="${RPT.p==='M'?'on':''}">Mese</button></div>
+      <select id="rpPer">${ps.slice().reverse().map(k=>`<option value="${k}" ${k===RPT.per?'selected':''}>${esc(conP(RPT.p,()=>perLabel(k)))}</option>`).join('')}</select></div>
+     <div class="rp-dl-h"><b>Imprese</b> <span class="muted small">· OL lavorati nel periodo · perimetro: ${esc(perimetro().replace(/^Perimetro:\s*/,''))}</span>
+      <span style="flex:1"></span><button class="btn sm" id="rpTutte">Tutte</button><button class="btn sm" id="rpNess">Nessuna</button></div>
+     <div class="rp-dl-l">${dits.map(([d,n])=>`<label><input type="checkbox" value="${esc(d)}" ${RPT.dits.includes(d)?'checked':''}> <span>${esc(d)}</span><span class="muted small">${n}</span></label>`).join('')||'<span class="muted">Nessuna impresa con OL nel periodo.</span>'}</div>
+     <div class="rp-dl-f"><span class="muted small" id="rpCnt"></span><span style="flex:1"></span><button class="btn" id="rpAnn">Annulla</button><button class="btn primary" id="rpGo">Crea report</button></div></div>`;
+    const cnt=()=>{const n=RPT.dits.filter(d=>dits.some(x=>x[0]===d)).length;$('#rpCnt').textContent=n?n+(n===1?' report':' report, uno per impresa'):'Scegli almeno un’impresa';$('#rpGo').disabled=!n;};
+    ov.querySelectorAll('.pf-seg button').forEach(b=>b.onclick=()=>{RPT.p=b.dataset.p;RPT.per=null;disegna();});
+    $('#rpPer').onchange=e=>{RPT.per=e.target.value;disegna();};
+    ov.querySelectorAll('.rp-dl-l input').forEach(i=>i.onchange=()=>{RPT.dits=RPT.dits.filter(x=>x!==i.value);if(i.checked)RPT.dits.push(i.value);cnt();});
+    $('#rpTutte').onclick=()=>{RPT.dits=dits.map(x=>x[0]);disegna();};$('#rpNess').onclick=()=>{RPT.dits=[];disegna();};
+    $('#rpAnn').onclick=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)ov.remove();};
+    $('#rpGo').onclick=()=>{const sel=dits.map(x=>x[0]).filter(d=>RPT.dits.includes(d));ov.remove();rptMostra(sel,RPT.per,RPT.p);};
+    cnt();
+  };
+  disegna();
+}
+function rptMostra(dits,pk,p){
+  let v=$('#rptView');if(!v){v=document.createElement('div');v.id='rptView';document.body.appendChild(v);}
+  const per=conP(p,()=>perLabel(pk,true));
+  v.innerHTML=`<div class="rp-bar"><b>Report imprese · ${esc(per)}</b><span class="muted small">${dits.length} ${dits.length===1?'impresa':'imprese'} · prima di stampare puoi scrivere l’azione concordata in fondo a ogni report</span><span style="flex:1"></span>
+    <button class="btn" id="rpBack">Cambia scelta</button><button class="btn primary" id="rpPrint">Stampa / Salva PDF</button><button class="btn" id="rpClose">Chiudi</button></div>
+    <div class="rp-paper">${dits.map((d,i)=>reportImpresa(d,pk,p,i===0)).join('')}</div>`;
+  document.body.classList.add('rp-on');v.scrollTop=0;
+  v.querySelectorAll('.rp-azg').forEach(g=>{const k=g.dataset.k;const leggi=()=>{const o={};g.closest('article').querySelectorAll('[data-az]').forEach(e=>o[e.dataset.az]=e.innerText.trim());return o;};
+    g.closest('article').querySelectorAll('[data-az]').forEach(e=>e.addEventListener('input',()=>azSalva(k,leggi())));});
+  const chiudi=()=>{v.remove();document.body.classList.remove('rp-on');};
+  $('#rpClose').onclick=chiudi;$('#rpBack').onclick=()=>{chiudi();rptDialog();};
+  $('#rpPrint').onclick=()=>{const t=document.title;document.title=('Report '+(dits.length===1?dits[0]:'imprese')+' '+per).replace(/[^\w\s.\-àèéìòù]/gi,' ').replace(/\s+/g,' ').trim();window.print();setTimeout(()=>document.title=t,500);};
+}
+window.rptDialog=rptDialog;
+
 function analyze(){
   const gen=[],pos=[],neg=[],war=[];const b=base(),bAll=base({noDit:true});
   const cur=inPer(b,ST.per),pk=prevPer(ST.per),s=stats(cur),p=pk?statsP(inPer(b,pk)):null;
@@ -3492,6 +3837,7 @@ function bindPage(){
   document.querySelectorAll('th[data-sort]').forEach(t=>t.onclick=()=>{const k=t.dataset.sort;ST.sort={k,d:ST.sort.k===k?-ST.sort.d:(k==='k'?1:-1)};render();});
   document.querySelectorAll('tr[data-dit]').forEach(t=>t.onclick=()=>{ST.selDit=ST.selDit===t.dataset.dit?null:t.dataset.dit;render();});
   const on=(id,ev,f)=>{const e=$(id);if(e)e[ev]=f;};
+  on('#pfRpt','onclick',()=>rptDialog());
   on('#sTipo','onchange',e=>{ST.sos.tipo=e.target.value;ST.sos.cat='';render();});
   on('#sCat','onchange',e=>{ST.sos.cat=e.target.value;render();});
   on('#sRip','onchange',e=>{ST.sos.rip=e.target.checked;render();});
