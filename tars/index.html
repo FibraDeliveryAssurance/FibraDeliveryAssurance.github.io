@@ -1592,6 +1592,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-carico .cr-empty{background:#fff; border:1px dashed #CBD3DD; border-radius:12px; padding:40px; text-align:center; color:var(--ink-2); margin:10px 0 14px}
 #mod-carico .cr-empty h2{margin:0 0 8px; font-size:18px; color:var(--ink)}
 #mod-carico .hide{display:none!important}
+#mod-carico .cr-giud{background:#FFF4D6; color:#7A5A00; border-radius:8px; padding:8px 12px; margin:0 0 10px; font-size:12.5px}
 
 </style>
 <script>
@@ -5165,9 +5166,10 @@ function bindSugg(){
 function renderImpostazioni(){
   const o=obs&&obs.res||{};
   const today=dkey(new Date());
+  const avv=(cfg.avvisi||[]).length?`<div class="cr-giud">${cfg.avvisi.map(esc).join('<br>')}</div>`:'';
   const fonte=cfgFonte?`Configurazione letta da <b>${esc(cfgFonte.nome)}</b>${cfgFonte.data?' (file del '+esc(new Date(cfgFonte.data).toLocaleDateString('it-IT'))+')':''} il ${esc(cfgFonte.letta)}.`:'Configurazione importata a mano o non ancora caricata.';
   return `<div class="cr-bar"><button class="primary" id="crImpCfg">Importa Impostazione.xlsx</button><button id="crExpCfg" class="ghost2">Esporta Impostazione.xlsx</button>${DB.cfgFile?'<button id="crResetCfg" class="ghost2">Ricarica dalla cartella</button>':''}</div>
-  <p class="cr-hint">${fonte} La configurazione vale per tutti se sta nella sottocartella <b>${esc(CFG_DIR)}</b> della cartella degli export: TARS la rilegge a ogni apertura della cartella. Le modifiche fatte qui si salvano subito in questo browser ma <b>vengono sostituite alla lettura successiva</b>: per renderle valide per tutti usa <b>Esporta Impostazione.xlsx</b> e sostituisci il file in quella sottocartella.</p>
+  ${avv}<p class="cr-hint">${fonte} La configurazione vale per tutti se sta nella sottocartella <b>${esc(CFG_DIR)}</b> della cartella degli export: TARS la rilegge a ogni apertura della cartella. Le modifiche fatte qui si salvano subito in questo browser ma <b>vengono sostituite alla lettura successiva</b>: per renderle valide per tutti usa <b>Esporta Impostazione.xlsx</b> e sostituisci il file in quella sottocartella.</p>
   <section class="cr-av"><h3>Imprese</h3>
   <p class="cr-hint">Le modifiche si salvano subito in questo browser. La capacità osservata si calcola dalla pagina <button class="lnk" id="crLoadSto">Storico gestiti</button>${obs?` · ultimo calcolo ${esc(obs.quando)} su ${obs.files} file`:''}. Lo scarto viene evidenziato quando supera il 25%.</p>
   <div class="cr-tw"><table class="cr-t ed"><thead><tr><th>Impresa</th><th>Attiva</th><th>Capacità/giorno</th><th>Osservata (mediana · giornata piena)</th><th>C&D</th><th>AGF</th><th>A&B</th><th>Cestello</th><th>Scala alta</th><th>Note</th></tr></thead><tbody>
@@ -5223,16 +5225,30 @@ function bindImp(){
 }
 function cfgFromWb(wb){
   const sh=n=>{const k=wb.SheetNames.find(s=>nrm(s).startsWith(nrm(n)));if(!k)throw new Error('manca il foglio "'+n+'"');return XLSX.utils.sheet_to_json(wb.Sheets[k],{header:1,defval:''});};
-  const sq=sh('Dettaglio Squadre').slice(1).filter(r=>String(r[0]).trim());
-  const imprese=sq.map(r=>{const cap=parseFloat(r[1]);const sc=String(r[3]).toUpperCase();const cl=String(r[2]).toUpperCase();
-    return {nome:String(r[0]).trim().toUpperCase(),cap:isNaN(cap)?0:cap,cluster:['C&D','AGF','A&B'].filter(c=>cl.includes(c)),scavo:sc.startsWith('S'),
-      cestello:String(r[4]).toUpperCase().startsWith('S'),scala:String(r[5]).toUpperCase().startsWith('S'),attiva:!sc.includes('SOLO')&&!isNaN(cap)&&cap>0,nota:String(r[3]).includes('(')||sc.includes('SOLO')?String(r[3]):''};});
-  const comuni=sh('Associazione Comune').slice(1).filter(r=>String(r[0]).trim()).map(r=>({comune:String(r[0]).trim(),prov:String(r[1]).trim(),cluster:String(r[2]).trim(),assegnazione:String(r[3]).trim(),zona:String(r[4]||'').trim()}));
-  let alias=[];try{const a=sh('Regole e alias');const i=a.findIndex(r=>nrm(r[0]).startsWith('NOME NELL'));if(i>=0)alias=a.slice(i+1).filter(r=>String(r[0]).trim()).map(r=>({da:String(r[0]).trim(),a:String(r[1]).trim()}));}catch(e){}
-  let variazioni=[];try{variazioni=sh('Variazioni').slice(1).filter(r=>String(r[0]).trim()).map(r=>({impresa:String(r[0]).trim().toUpperCase(),dal:fmtD(r[1]),al:fmtD(r[2]),cap:+r[3]||0}));}catch(e){}
+  // colonne cercate per intestazione (prima il nome esatto, poi l'inizio del nome): l'ordine delle colonne nel file non conta
+  const colonne=(righe,foglio,def)=>{const h=(righe[0]||[]).map(x=>nrm(x)),c={};
+    for(const [k,nomi,obbl] of def){let i=-1;
+      for(const n of nomi){i=h.findIndex(x=>x===n);if(i>=0)break;}
+      if(i<0)for(const n of nomi){i=h.findIndex(x=>x.startsWith(n));if(i>=0)break;}
+      if(i<0&&obbl)throw new Error('nel foglio "'+foglio+'" manca la colonna '+nomi[0]);c[k]=i;}
+    return c;};
+  const v=(r,i)=>i<0?'':String(r[i]==null?'':r[i]).trim();
+  const avvisi=[];
+  const sqR=sh('Dettaglio Squadre');
+  const S=colonne(sqR,'Dettaglio Squadre',[['nome',['IMPRESA'],1],['cap',['IMPIANTI','CAPACITA'],1],['cl',['CLUSTER','A&B / C&D / AGF','C&D / AGF','C&D'],1],['scavo',['SCAVO'],0],['cest',['CESTELLO'],0],['scala',['SCALA ALTA','SCALA'],0]]);
+  const imprese=sqR.slice(1).filter(r=>v(r,S.nome)).map(r=>{const cap=parseFloat(v(r,S.cap));const sc=v(r,S.scavo).toUpperCase();const cl=v(r,S.cl).toUpperCase();
+    return {nome:v(r,S.nome).toUpperCase(),cap:isNaN(cap)?0:cap,cluster:['C&D','AGF','A&B'].filter(c=>cl.includes(c)),scavo:sc.startsWith('S'),
+      cestello:v(r,S.cest).toUpperCase().startsWith('S'),scala:v(r,S.scala).toUpperCase().startsWith('S'),attiva:!sc.includes('SOLO')&&!isNaN(cap)&&cap>0,nota:v(r,S.scavo).includes('(')||sc.includes('SOLO')?v(r,S.scavo):''};});
+  const coR=sh('Associazione Comune');
+  const C=colonne(coR,'Associazione Comune-Squadra',[['comune',['COMUNE'],1],['prov',['PROV'],0],['cl',['CLUSTER'],1],['ass',['ASSEGNAZIONE'],1],['zona',['ZONA'],0]]);
+  if(C.zona<0)avvisi.push('Nel foglio "Associazione Comune-Squadra" manca la colonna ZONA: i suggerimenti usano solo la distanza in km.');
+  const comuni=coR.slice(1).filter(r=>v(r,C.comune)).map(r=>({comune:v(r,C.comune),prov:v(r,C.prov),cluster:v(r,C.cl),assegnazione:v(r,C.ass),zona:v(r,C.zona)}));
+  let alias=[];try{const a=sh('Regole e alias');const i=a.findIndex(r=>nrm(r[0]).startsWith('NOME NELL'));if(i>=0)alias=a.slice(i+1).filter(r=>String(r[0]).trim()&&!nrm(r[0]).startsWith('NOME NELL')).map(r=>({da:String(r[0]).trim(),a:String(r[1]).trim()}));}catch(e){}
+  let variazioni=[];try{const vr=sh('Variazioni');const V=colonne(vr,'Variazioni',[['imp',['IMPRESA'],1],['dal',['DAL'],1],['al',['AL'],1],['cap',['CAPACITA','IMPIANTI'],1]]);
+    variazioni=vr.slice(1).filter(r=>v(r,V.imp)).map(r=>({impresa:v(r,V.imp).toUpperCase(),dal:fmtD(r[V.dal]),al:fmtD(r[V.al]),cap:+r[V.cap]||0}));}catch(e){if(!/manca il foglio/.test(e.message))avvisi.push(e.message);}
   let maxKm=+(cfg.maxKm||10);try{const a=sh('Regole e alias');const r=a.find(r=>nrm(r[0]).startsWith('DISTANZA MASSIMA'));if(r&&+r[1]>0)maxKm=+r[1];}catch(e){}
   if(!imprese.length||!comuni.length)throw new Error('fogli vuoti');
-  return {imprese,comuni,alias,variazioni,maxKm};
+  return {imprese,comuni,alias,variazioni,maxKm,avvisi};
 }
 function fmtD(v){const d=toDate(v);return d?dkey(d):'';}
 function exportCfg(){
