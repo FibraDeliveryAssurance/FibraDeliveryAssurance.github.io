@@ -63,7 +63,6 @@ td.vuota-mod{background:var(--warn-soft)}
 
 /* ---------- layout ---------- */
 main{flex:1; min-height:0; width:100%; margin:0; padding:14px 1.5cm 14px; display:flex; flex-direction:column}
-#app{flex:1; min-height:0; display:flex; flex-direction:column}
 .tabpane{flex:1; min-height:0; display:flex; flex-direction:column}
 .panel{flex:1; min-height:0; display:flex; flex-direction:column;
   background:var(--surface); border:1px solid var(--line); border-radius:var(--r)}
@@ -83,11 +82,6 @@ main{flex:1; min-height:0; width:100%; margin:0; padding:14px 1.5cm 14px; displa
 }
 .empty h2{color:var(--ink); font-size:18px; font-weight:600; margin:0 0 10px}
 .empty p{margin:0 auto; max-width:46ch}
-#crediti,.crediti{
-  flex:0 0 auto; margin-top:auto; padding:16px 0 4px; text-align:center;
-  color:var(--muted); font-size:11.5px; line-height:1.7;
-}
-#crediti b,.crediti b{color:var(--ink-2); font-weight:600}
 .hide{display:none !important}
 
 nav.tabs{flex:0 0 auto; display:flex; gap:2px; border-bottom:1px solid var(--line); margin-bottom:14px; height:37px}
@@ -141,8 +135,6 @@ tbody tr.tot:hover td{background:#F7FAFA}
 .giorno:last-child{border-bottom:0}
 .giorno h4{margin:0 0 10px; font-size:13.5px; font-weight:600; display:flex; align-items:baseline; gap:12px}
 .giorno h4 small{font-weight:400; color:var(--muted); font-size:12px}
-.coppia{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
-@media (max-width:1100px){ .coppia{grid-template-columns:1fr} }
 .blocco{border:1px solid var(--line); border-radius:var(--r); overflow:hidden; min-width:0}
 .blocco .bh{padding:6px 10px; background:#F4F7F8; border-bottom:1px solid var(--line);
   font-size:12px; font-weight:600; color:var(--ink-2); display:flex; justify-content:space-between; gap:10px}
@@ -212,7 +204,6 @@ table.rt td:first-child{overflow:hidden; text-overflow:ellipsis}
 #mod-perf .kpi .v{font-size:24px; font-weight:700; margin:3px 0 2px; font-variant-numeric:tabular-nums}
 #mod-perf .kpi .d{font-size:12px}
 #mod-perf .up{color:var(--pf-ko)} #mod-perf .down{color:var(--pf-ok)} #mod-perf .flat{color:var(--muted)}
-#mod-perf .upg{color:var(--pf-ok)} #mod-perf .downg{color:var(--pf-ko)}
 #mod-perf .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:14px}
 #mod-perf .box{border:1px solid var(--line); border-radius:var(--r); padding:12px}
 #mod-perf table{font-size:12.5px}
@@ -288,7 +279,6 @@ table.rt td:first-child{overflow:hidden; text-overflow:ellipsis}
 #mod-giac .gstat.out{border-left-color:#A5A5A5} #mod-giac .gstat.rip{border-left-color:#70AD47}
 #mod-giac .gc-sw{display:inline-block; width:11px; height:11px; border-radius:2px; background:#BDD7EE; vertical-align:-1px; margin-right:4px}
 #mod-giac .gc-tbl{max-height:420px; overflow:auto; border:1px solid var(--line); border-top:0}
-#mod-giac .crediti{margin-top:auto}
 @media (max-width:900px){ #mod-giac .gc-grid2{grid-template-columns:1fr} #mod-giac .gc-stats{grid-template-columns:repeat(2,1fr)} }
 
 /* =================== TEMA AZIENDALE: barra laterale, schede bianche, blu istituzionale =================== */
@@ -446,10 +436,6 @@ table.rt .sep{border-left-color:var(--line)}
 .rkpi span{font-size:12px; font-weight:500}
 .rkpi b{font-size:28px; margin:6px 0 2px}
 .rkpi em{font-size:12px}
-.rkpi > div.k-r-ok, .rkpi > div.k-r-ko, .rkpi > div.k-r-lim{border-top:3px solid}
-.rkpi > div.k-r-ok{border-top-color:#1D6B3F} .rkpi > div.k-r-ok b{color:#1D6B3F}
-.rkpi > div.k-r-ko{border-top-color:#B4232A} .rkpi > div.k-r-ko b{color:#B4232A}
-.rkpi > div.k-r-lim{border-top-color:#B88A00} .rkpi > div.k-r-lim b{color:#7A5A00}
 .rnota{margin:-6px 0 4px}
 .canth{justify-content:space-between; gap:10px 24px}
 .canth > span{letter-spacing:.03em; text-transform:uppercase}
@@ -457,7 +443,6 @@ table.rt .sep{border-left-color:var(--line)}
 .canth .cstat span::before{display:none}
 .canth .cstat b{color:var(--ink); font-weight:700}
 .canth .cstat small{font-size:12px; color:var(--muted)}
-.v-r-ok{color:#1D6B3F !important} .v-r-ko{color:#B4232A !important} .v-r-lim{color:#7A5A00 !important}
 .cantbody{padding:4px 20px 12px}
 .blocco{border:0; border-radius:0; margin:0 !important; overflow:visible}
 .blocco .bh{padding:16px 0 8px; border:0; font-size:14px; font-weight:700; align-items:baseline}
@@ -473,9 +458,6 @@ table.rt thead tr:first-child th{box-shadow:none; padding-bottom:2px}
 #mod-perf .pf-kbox .kpi{border:0; padding:0; border-radius:0}
 #mod-perf .kpi .l{text-transform:none; letter-spacing:0; font-size:12px; font-weight:500}
 #mod-perf .kpi .v{font-size:26px; margin:4px 0 2px}
-#mod-perf .rbar{display:inline-block; width:64px; height:6px; border-radius:3px; background:#EEF1F4; vertical-align:middle; margin-right:8px; position:relative; overflow:hidden}
-#mod-perf .rbar i{position:absolute; left:0; top:0; bottom:0; border-radius:3px; background:#8FA3B8}
-#mod-perf .rbar i.down{background:#2E8B57} #mod-perf .rbar i.up{background:#C0392B}
 #mod-perf tbody tr:nth-child(even) td{background:#FAFBFC}
 @media (max-width:1200px){ #mod-perf .pf-kgrid{grid-template-columns:1fr} }
 
@@ -483,20 +465,13 @@ table.rt thead tr:first-child th{box-shadow:none; padding-bottom:2px}
 .colonna > header, .colonna > main{width:100%; max-width:1640px; margin-left:auto; margin-right:auto}
 .colonna > header{padding-left:32px; padding-right:32px}
 .side .stat-side div + div{margin-top:1px}
-.side:has(~ .colonna #app:not(.hide)) .sidebtn.pri, .side:has(~ .colonna #pfApp:not(.hide)) .sidebtn.pri{background:transparent; border-color:#3A5578; color:#DCE4EE; font-weight:400}
+.side:has(~ .colonna #pfApp:not(.hide)) .sidebtn.pri{background:transparent; border-color:#3A5578; color:#DCE4EE; font-weight:400}
 #mod-perf .pf-page.nude{background:transparent; border:0; box-shadow:none; padding:0}
 #mod-perf .pf-kbox{background:#fff; box-shadow:0 1px 2px rgba(15,34,56,.04)}
 #mod-perf .pf-kbox .kpis{grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 16px}
 #mod-perf .pf-kbox .kpi .v{font-size:26px; line-height:1.15; margin:4px 0 2px}
 #mod-perf .pf-kbox .kpi .d{font-size:12.5px}
 #mod-perf .pf-card{background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:0 1px 2px rgba(15,34,56,.04); margin-bottom:18px; overflow:hidden}
-#mod-perf .pf-card-h{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 20px; border-bottom:1px solid var(--line)}
-#mod-perf .pf-card-h h3{margin:0; font-size:15px; font-weight:700}
-#mod-perf .pf-card-b{overflow-x:auto; padding:0 8px}
-#mod-perf .pf-card-f{padding:10px 20px; border-top:1px solid var(--line-2)}
-#mod-perf table.pf-imp{table-layout:fixed}
-#mod-perf table.pf-imp td{padding:10px 12px; font-size:13.5px}
-#mod-perf table.pf-imp td:first-child{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 #mod-perf b.imp{font-weight:600}
 #mod-perf tr.poco b.imp{font-weight:400}
 #mod-perf .pf-g2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
@@ -515,7 +490,6 @@ table.rt thead tr:first-child th{box-shadow:none; padding-bottom:2px}
 .canth .cstat{color:#C9D9EE}
 .canth .cstat b{color:#fff}
 .canth .cstat small{color:#C9D9EE}
-.canth .v-r-ok{color:#9FE3B8 !important} .canth .v-r-ko{color:#FFB8B0 !important} .canth .v-r-lim{color:#FFE08A !important}
 .canth .su{color:#9FE3B8} .canth .giu{color:#FFB8B0}
 
 #mod-perf .pf-sticky{position:sticky; top:0; z-index:8; background:var(--bg); padding-bottom:2px}
@@ -1528,6 +1502,97 @@ svg.leaflet-image-layer.leaflet-interactive path {
   *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 }
 
+/* ===== Carico imprese (Pianificazione) ===== */
+#mod-carico .cr-scroll{flex:1; min-height:0; overflow:auto; overscroll-behavior:contain}
+#mod-carico nav.tabs{position:sticky; top:0; z-index:6; background:var(--bg)}
+#mod-carico .cr-kpi{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+#mod-carico .cr-kpi:empty{display:none}
+#mod-carico .cr-k{background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 16px; min-width:170px; flex:1 1 170px; max-width:280px}
+#mod-carico .cr-k b{display:block; font-size:24px; font-weight:700; line-height:1.15; font-variant-numeric:tabular-nums}
+#mod-carico .cr-k span{color:var(--muted); font-size:12px}
+#mod-carico .cr-k-over b{color:#9E1F25}
+#mod-carico .cr-k-sug b{color:#1F4E8C}
+#mod-carico .cr-k-da b{color:#1F4E8C}
+#mod-carico .cr-k-sub b{color:#7A5EA8}
+#mod-carico .cr-bar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px}
+#mod-carico .cr-sp{flex:1}
+#mod-carico .cr-hint{color:var(--muted); margin:4px 0 10px; font-size:12.5px}
+#mod-carico .cr-mut{color:#94A0B0}
+#mod-carico .cr-up{color:#1D6B3F}
+#mod-carico .cr-down{color:#9E1F25}
+#mod-carico select,#mod-carico input{font:inherit; font-size:13px; padding:6px 8px; border:1px solid #CBD3DD; border-radius:6px; background:#fff; color:var(--ink)}
+#mod-carico button.lnk{background:none; border:0; color:var(--accent); padding:0 4px; text-decoration:underline; cursor:pointer; font:inherit}
+#mod-carico .ghost2{cursor:pointer}
+#mod-carico .cr-tw{background:#fff; border:1px solid var(--line); border-radius:10px; overflow:auto; max-height:calc(100vh - 300px)}
+#mod-carico .cr-tw.sh{max-height:420px}
+#mod-carico table.cr-t{border-collapse:collapse; width:100%; font-size:13px}
+#mod-carico .cr-t th,#mod-carico .cr-t td{padding:6px 9px; border-bottom:1px solid var(--line-2); text-align:left; vertical-align:top; white-space:normal; box-shadow:none; line-height:1.35}
+#mod-carico .cr-t tbody th{text-transform:none; letter-spacing:0; font-size:13px; font-weight:600; color:var(--ink); vertical-align:middle; background:#fff}
+#mod-carico .cr-t tbody th small{font-size:11px}
+#mod-carico .cr-t.mat tbody th,#mod-carico .cr-t.mat th{background:transparent}
+#mod-carico .car td{vertical-align:middle}
+#mod-carico .cr-t td:first-child{white-space:nowrap}
+#mod-carico .cr-t thead th{position:sticky; top:0; background:#F6F8FA; font-weight:600; font-size:12px; color:var(--ink-2); z-index:2; white-space:nowrap; box-shadow:inset 0 -1px 0 var(--line)}
+#mod-carico .cr-t tbody tr:hover{background:#FAFBFD}
+#mod-carico .sm{font-size:12px}
+#mod-carico .mono{font-family:ui-monospace,Consolas,monospace; font-size:12px}
+#mod-carico .nowrap{white-space:nowrap}
+#mod-carico .dis{max-width:280px; color:var(--ink-2)}
+#mod-carico .b{display:inline-block; font-size:10.5px; padding:1px 7px; border-radius:9px; margin-right:3px; font-weight:600}
+#mod-carico .b-rit{background:#EFEAF7; color:#5B3F8C}
+#mod-carico .b-req{background:#FBE4E4; color:#9E1F25}
+#mod-carico .b-ver{background:#FFF4D6; color:#7A5A00}
+#mod-carico .cr-s{font-size:11.5px; padding:2px 9px; border-radius:9px; white-space:nowrap; font-weight:600}
+/* griglia carico */
+#mod-carico .car td{text-align:center; min-width:56px; font-weight:600; vertical-align:middle; font-variant-numeric:tabular-nums}
+#mod-carico .car th:first-child{white-space:nowrap; position:sticky; left:0; background:#fff; z-index:1}
+#mod-carico .car thead th:first-child{z-index:3; background:#F6F8FA}
+#mod-carico .car thead th{text-align:center}
+#mod-carico .car thead th:first-child{text-align:left}
+#mod-carico .car small{font-weight:400; opacity:.7}
+#mod-carico .cg{background:#E5F3EA; color:#1D6B3F}
+#mod-carico .cy{background:#FFF4D6; color:#7A5A00}
+#mod-carico .cr{background:#FBE4E4; color:#9E1F25}
+#mod-carico .c0{color:#C4CAD3}
+#mod-carico .cs{background:#EFEAF7; color:#5B3F8C}
+#mod-carico .cx{background:#F1F3F6}
+#mod-carico .cx2{background:#EAF1FA; color:#1F4E8C}
+#mod-carico .car td.past,#mod-carico .car th.past{opacity:.45; filter:grayscale(1)}
+#mod-carico .car td.clk{cursor:pointer}
+#mod-carico .car td.clk:hover{outline:2px solid var(--accent); outline-offset:-2px}
+#mod-carico .car td.selc{outline:3px solid #0F2238; outline-offset:-3px}
+#mod-carico .car .sg{display:block; font-size:10px; color:#1F4E8C; font-weight:700}
+#mod-carico .car tr.spec th{color:#5B3F8C}
+#mod-carico .totrow td,#mod-carico .totrow th{background:#F6F8FA!important; font-weight:600}
+#mod-carico .sto td{min-width:86px}
+#mod-carico .sto td.avg{background:#F6F8FA}
+/* riquadri e dettaglio */
+#mod-carico .cr-av{background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:14px}
+#mod-carico .cr-av h3{margin:0 0 8px; font-size:15px}
+#mod-carico .det{border-color:#B7C8E0; margin-top:14px}
+#mod-carico .det .dh{display:flex; align-items:center; gap:10px}
+#mod-carico .det .dh h3{margin:0}
+#mod-carico .det h4{margin:16px 0 6px; font-size:13px; color:var(--ink-2)}
+#mod-carico .dgrid{display:grid; grid-template-columns:minmax(320px,1fr) minmax(280px,1fr); gap:24px}
+#mod-carico .mat td,#mod-carico .mat th{text-align:center}
+#mod-carico .mat th:first-child{text-align:left}
+#mod-carico .dot{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px}
+#mod-carico .bars{display:flex; gap:18px; align-items:flex-end; height:170px; padding:8px 4px}
+#mod-carico .bc{display:flex; flex-direction:column; align-items:center; gap:3px; width:56px}
+#mod-carico .stack{width:38px; display:flex; flex-direction:column-reverse; border-radius:4px 4px 0 0; overflow:hidden; min-height:2px; background:#EEF1F5}
+#mod-carico .bc span{font-size:11px; color:var(--muted)}
+#mod-carico .new{color:#1F4E8C}
+#mod-carico .ed input{width:100%; padding:4px 6px}
+#mod-carico .ed input[type=number]{width:80px}
+#mod-carico .ed input[type=checkbox]{width:auto}
+#mod-carico .ed input.s3{width:54px}
+#mod-carico .ed td{vertical-align:middle}
+#mod-carico .warn{color:#9E1F25; font-weight:600}
+#mod-carico #crFCom{margin-bottom:8px; min-width:260px}
+#mod-carico .cr-empty{background:#fff; border:1px dashed #CBD3DD; border-radius:12px; padding:40px; text-align:center; color:var(--ink-2); margin:10px 0 14px}
+#mod-carico .cr-empty h2{margin:0 0 8px; font-size:18px; color:var(--ink)}
+#mod-carico .hide{display:none!important}
+
 </style>
 <script>
 /* @preserve
@@ -1549,6 +1614,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="grp">Elaborazioni</div>
     <button data-app="qlik">Qlik Sense</button>
     <button data-app="giac">Giacenza OL</button>
+    <div class="grp">Pianificazione</div>
+    <button data-app="carico">Carico imprese</button>
   </nav>
   <div class="cartella">
     <div class="ct">Cartella export</div>
@@ -1582,34 +1649,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="stat" id="gcStat"></div>
     <button class="primary" id="gcDl" disabled>Scarica file aggiornato</button>
   </div>
+  <div class="hdr hide" data-app="carico">
+    <div class="ptit"><small>Pianificazione · Como e Lecco</small><h1>Carico imprese</h1></div>
+    <div class="stat" id="crFileinfo"></div>
+    <button class="primary" id="crLoadOL" title="Estrazione degli OL aperti esportata da XME (Estrazione_OL.xlsx)">Carica estrazione OL</button>
+  </div>
 </header>
 <input type="file" id="dirInput" webkitdirectory multiple class="hide">
 
 <main>
- <!-- ================= RESA E SOSPENSIONE OL ================= -->
- <div class="modulo hide" id="mod-resa">
-  <div class="empty" data-vuoto>
-    <h2>Resa e Sospensione OL</h2>
-    <p>Apri la cartella degli export con il pulsante <b>Apri cartella</b> in basso a sinistra</p>
-    <p class="riapri hide" style="margin-top:16px"><button class="filebtn" data-cartella="riapri"></button></p>
-    <p class="drv hide" style="margin-top:16px"><button class="filebtn" data-cartella="drive">Apri da Google Drive</button></p>
-    <p class="msg" style="margin-top:12px;font-size:12px"></p>
-  </div>
-  <footer class="crediti" data-vuoto>
-    Creato da <b>Roberto Marcos Moriggi</b> &middot; settembre 2026<br>
-    sviluppato con l'assistenza di Claude AI
-  </footer>
-
-  <div id="app" class="hide">
-
-
-
-
-
-
-  </div>
- </div>
-
  <!-- ================= PERFORMANCE IMPRESE ================= -->
  <div class="modulo" id="mod-perf">
   <div class="empty" data-vuoto>
@@ -1619,10 +1667,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <p class="drv hide" style="margin-top:16px"><button class="filebtn" data-cartella="drive">Apri da Google Drive</button></p>
     <p class="msg" style="margin-top:12px;font-size:12px"></p>
   </div>
-  <footer class="crediti" data-vuoto>
-    Creato da <b>Roberto Marcos Moriggi</b> &middot; settembre 2026<br>
-    sviluppato con l'assistenza di Claude AI
-  </footer>
   <div class="pf-scroll hide" id="pfApp">
     <div class="pf-sticky">
     <div class="pf-filters">
@@ -1677,10 +1721,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <h2>Qlik Sense</h2>
     <p>Carica file</p>
   </div>
-  <footer class="crediti" id="qlikCrediti">
-    Creato da <b>Roberto Marcos Moriggi</b> &middot; settembre 2026<br>
-    sviluppato con l'assistenza di Claude AI
-  </footer>
   <div class="appbox hide" id="qlikApp">
     <div class="note" id="qlikNote"></div>
     <div class="panel">
@@ -1728,11 +1768,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
      <div class="gc-tbl"><table id="gcTbl" class="sticky"></table></div>
     </div>
    </div>
-
-   <footer class="crediti">
-    Creato da <b>Roberto Marcos Moriggi</b> &middot; settembre 2026<br>
-    sviluppato con l'assistenza di Claude AI
-   </footer>
+  </div>
+ </div>
+ <!-- ================= CARICO IMPRESE ================= -->
+ <div class="modulo hide" id="mod-carico">
+  <div class="cr-scroll">
+   <nav class="tabs" id="crTabs"><button data-t="car" class="on">Carico imprese</button><button data-t="sug">Suggerimenti</button><button data-t="sto">Storico gestiti</button><button data-t="imp">Impostazioni</button></nav>
+   <div class="cr-kpi" id="crKpi"></div>
+   <div id="crMain"></div>
   </div>
  </div>
 </main>
@@ -1969,12 +2012,14 @@ const CARTELLA = (()=>{
 
   async function elabora(files, nome){
     files = files.slice().sort((a,b)=>a.lastModified-b.lastModified);   // il più recente vince sui doppioni
-    const mappa = new Map(), log = []; let nOL = 0, ultimo = null;
+    const mappa = new Map(), log = [], sto = []; let nOL = 0, ultimo = null, cfgFile = null;
     for(const f of files){
       try{
+        // configurazione di Carico imprese (es. sottocartella «Configurazione resa/carico imprese»): non è un export OL
+        if(/^impostazion/i.test(f.name)){ if(!cfgFile || f.lastModified>=cfgFile.data) cfgFile = {nome:f.name, data:f.lastModified||0, buf:await f.arrayBuffer()}; log.push(f.name+': configurazione Carico imprese'); continue; }
         const recs = leggiExport(new Uint8Array(await f.arrayBuffer()), f.name);
         if(!recs){ log.push(f.name+': non è un export OL, ignorato'); continue; }
-        recs.forEach(r=>mappa.set(r.chiave, r));
+        recs.forEach(r=>mappa.set(r.chiave, r)); if(recs.sto) for(const x of recs.sto) sto.push(x);
         log.push(f.name+': '+recs.length+' OL'); nOL++;
         if(recs.length) ultimo = {f, recs};
       }catch(e){ log.push(f.name+': errore di lettura ('+e.message+')'); }
@@ -1982,7 +2027,7 @@ const CARTELLA = (()=>{
     if(!nOL){ const det = log.slice(0,5).join('\n')+(log.length>5?'\n… altri '+(log.length-5)+' file':'');
       messaggio('Nella cartella non ho trovato export OL (servono le colonne Stato, Descr. Squadra, Desc. Causale, Completata). Dettaglio: '+log.slice(0,3).join(' · '));
       alert('Nella cartella «'+nome+'» non ho trovato export OL.\n\nFile letti ('+files.length+'):\n'+(det||'nessuno')); return; }
-    DB.recs = [...mappa.values()];
+    DB.recs = [...mappa.values()]; DB.sto = sto; DB.cfgFile = cfgFile;
     DB.giorni = [...new Set(DB.recs.map(r=>r.g))].sort();
     DB.ultimi = ultimo ? [...new Set(ultimo.recs.map(r=>r.g))].sort() : DB.giorni.slice(-1);
     DB.cartella = nome; DB.nFile = nOL; DB.log = log;
@@ -2033,12 +2078,15 @@ function leggiExport(buf, nomeFile){
   const C = {stato:col('Stato'), sq:col('Descr. Squadra'), caus:col('Desc. Causale'), comp:col('Completata'),
     app:col('Appuntamento'), co:col('Desc. CO'), clu:col('Tipo Lavor.'), loc:col('Località'), cen:col('Centr'),
     id:col('Descrizione OLO'), cod:col('Causale'), tec:col('Desc. Dipendente'), note:col('Note Impresa'),
-    roe:col('Roe Building'), cno:col('Cno Building')};
+    roe:col('Roe Building'), cno:col('Cno Building'), tipo:col('Tipo'), sqn:col('Sq.')};
   if(C.stato<0 || C.sq<0 || C.caus<0 || C.comp<0) return null;
   const S = {}; COL_SOSP.forEach(n=>S[n]=col(n));
   const v = (r,c) => { if(c<0) return null; const x = cella(r,c); return x ? x.v : null; };
-  const out = [];
+  const out = [], sto = [];
   for(let r=rg.s.r+1; r<=rg.e.r; r++){
+    // righe grezze per lo Storico gestiti di Carico imprese (attivati + sospesi per data di completamento)
+    if(C.tipo>=0){ const tp=v(r,C.tipo), cp=v(r,C.comp); if(tp!=null && String(tp).trim() && cp!=null && cp!=='')
+      sto.push({tipo:tp, loc:v(r,C.loc), sq:v(r,C.sq), comp:cp, olo:v(r,C.id), caus:v(r,C.cod)}); }
     const stato = norm(v(r,C.stato)).toUpperCase();
     if(stato!=='COMPLETATA' && stato!=='SOSPESA') continue;
     const comp = leggiData(v(r,C.comp)); if(!comp) continue;
@@ -2060,6 +2108,7 @@ function leggiExport(buf, nomeFile){
       co: cantNome ? titolo(cantNome) : SENZA_CANTIERE, note: v(r,C.note), celle, file: nomeFile, roe: norm(v(r,C.roe)), cno: norm(v(r,C.cno))
     });
   }
+  out.sto = sto;
   return out;
 }
 
@@ -2117,8 +2166,6 @@ function rsInit(){
   const opz = DB.giorni.map(g=>`<option value="${g}">${dataEstesa(g)}</option>`).join('');
   $r('rsDal').innerHTML = opz; $r('rsAl').innerHTML = opz;
   RS.dal = RS.al = DB.giorni[DB.giorni.length-1];   // all'apertura e a ogni aggiornamento: l'ultimo giorno presente nei file
-  document.querySelectorAll('#mod-resa [data-vuoto]').forEach(e=>e.classList.add('hide'));
-  $r('app').classList.remove('hide');
   $r('btnExport').disabled = false;
   rsVista();
 }
@@ -2259,7 +2306,6 @@ function soCella(r, n){
   if(n==="Desc. Causale" && r.ko) return {t:'s', v:KO_TESTO};
   return r.celle[n];
 }
-const soTesto = c => !c ? '' : (c.w!=null ? c.w : String(c.v));
 const soCaus = r => r.ko ? KO_TESTO : (r.celle["Desc. Causale"] ? String(r.celle["Desc. Causale"].v) : null);
 function vistaCausali(recs){
   $r('causNote').innerHTML = 'Contano come <b>OL Attivati</b> solo gli OL in stato COMPLETATA con una di queste causali: ' +
@@ -2514,6 +2560,7 @@ function scarica(bytes, nome){
     sw.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b));
     document.querySelectorAll('header .hdr').forEach(h=>h.classList.toggle('hide', h.dataset.app!==a));
     document.querySelectorAll('main .modulo').forEach(m=>m.classList.toggle('hide', m.id!=='mod-'+a));
+    if(a==='carico' && typeof CARICO!=='undefined') CARICO.render();
   });
 })();
 </script>
@@ -2713,9 +2760,6 @@ Object.defineProperty(ST,'dit',{get(){return ditAttivo()&&ST.dits.length===1?ST.
 
 /* volume minimo: sotto la soglia di OL lavorati nel periodo l'impresa resta visibile ma la sua % non viene
    colorata e non entra nei confronti dell'Analisi (con pochi OL una sola sospensione sposta molto la %) */
-const minVol=()=>0;   // volume minimo non più usato: tutte le imprese entrano in colori e confronti
-const piccolo=lav=>lav<minVol();
-const tagPiccolo=lav=>piccolo(lav)?` <span class="pill pX" title="Meno di ${minVol()} OL lavorati nel periodo: percentuale poco significativa">pochi OL</span>`:'';
 
 /* ================= UTIL ================= */
 const $=s=>document.querySelector(s);
@@ -2724,14 +2768,6 @@ const pct=(a,b)=>b?a/b*100:0;
 const fP=v=>v.toFixed(1).replace('.',',')+'%';
 const fN=v=>v.toLocaleString('it-IT');
 const fPP=v=>(v>0?'+':'')+v.toFixed(1).replace('.',',')+' pp';
-function serialToISO(v){
-  if(v==null||v==='')return null;
-  if(typeof v==='number'){const d=new Date(Math.round((Math.floor(v)-25569)*86400000));return d.toISOString().slice(0,10);}
-  if(v instanceof Date)return v.getFullYear()+'-'+String(v.getMonth()+1).padStart(2,'0')+'-'+String(v.getDate()).padStart(2,'0');
-  const m=String(v).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if(m)return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
-  const m2=String(v).match(/(\d{4})-(\d{2})-(\d{2})/); if(m2)return m2[0];
-  return null;
-}
 function isoWeek(iso){
   const d=new Date(iso+'T00:00:00Z');const day=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-day+3);
   const y=d.getUTCFullYear();const f=new Date(Date.UTC(y,0,4));const w=1+Math.round(((d-f)/86400000-3+((f.getUTCDay()+6)%7))/7);
@@ -3065,17 +3101,10 @@ function pgPan(emerge,extra){
   ${notaStorico()}`;
 }
 // tabella imprese della panoramica, con selettore Attivati / Sospesi
-function colR(v,lav){const sg=sogliaPct();return lav&&!piccolo(lav)?`<span class="${v>sg+1e-9?'down':v<sg-1e-9?'up':''}">${fP(v)}</span>`:fP(v);}
+function colR(v,lav){const sg=sogliaPct();return lav?`<span class="${v>sg+1e-9?'down':v<sg-1e-9?'up':''}">${fP(v)}</span>`:fP(v);}
 function notaStorico(){
   const pg=primoGiorno(),n=pg?giorniTra(pg,ultimoGiorno()):0;
   return `<div class="muted small" style="margin-top:10px">«Al primo intervento» = attivati senza sospensioni precedenti nello storico; «Recuperi» = attivati che erano stati sospesi prima, dalla stessa impresa o da un’altra. Lo storico parte dal ${fDate(pg)}${n<30?` (solo ${n} giorni): un OL sospeso prima di questa data viene contato come primo intervento, quindi i valori diventano affidabili dopo circa un mese di export`:''}.</div>`;
-}
-// resa colorata con la stessa soglia della Resa giornaliera (grigia se pochi OL)
-function chipR(v,lav,gest){
-  if(gest===0)return '<span class="flat">—</span>';
-  if(piccolo(lav))return `<span class="flat">${fP(v)}</span>`;
-  const sg=sogliaPct(),cls=v>sg+1e-9?'down':v<sg-1e-9?'up':'';
-  return `<span class="rbar"><i class="${cls}" style="width:${Math.max(0,Math.min(100,v)).toFixed(0)}%"></i></span><b class="${cls}">${fP(v)}</b>`;
 }
 function kpi(l,v,d){return `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;}
 
@@ -3155,7 +3184,7 @@ function pgAnd(){
   const fv=v=>M.num?fN(v):fP(v);
   const mx=M.num?Math.max(1,...dits.flatMap(d=>ps.map(k=>stats(inPer(b.filter(r=>r.ditta===d),k)).comp))):1;
   const colore=v=>M.num?`background:rgba(11,110,119,${(0.06+Math.min(1,v/mx)*0.5).toFixed(2)})`:M.col(v);
-  const cella=s=>!M.ok(s)?'<td class="c muted">·</td>':(piccolo(s.lav)&&!M.num)?`<td class="c poco" title="Meno di ${minVol()} OL lavorati: non colorata">${fv(M.val(s))}<small>${M.sm(s)}</small></td>`:`<td class="c" style="${colore(M.val(s))}">${fv(M.val(s))}<small>${M.sm(s)}</small></td>`;
+  const cella=s=>!M.ok(s)?'<td class="c muted">·</td>':`<td class="c" style="${colore(M.val(s))}">${fv(M.val(s))}<small>${M.sm(s)}</small></td>`;
   let h=`<div class="toolbar"><div class="pf-seg" id="pfAmSeg">${Object.entries(AND_M).map(([k,m])=>`<button data-m="${k}" class="${ST.am===k?'on':''}">${m.t}</button>`).join('')}</div></div>
   <h2>Andamento ${M.t.toLowerCase()} per impresa <span class="muted small">· ${esc(arcoTxt(ps))} · ${esc(perimetro())}</span></h2>
   <div class="tw"><table class="hm"><thead><tr><th>Impresa</th>${ps.map(k=>`<th class="n" title="${perLabel(k)}">${perLabel(k,true)}</th>`).join('')}<th class="n">Totale</th></tr></thead><tbody>`;
@@ -3429,7 +3458,7 @@ function pgAna(){
   const sec=(cls,t,arr)=>arr.length?`<div class="an-sec ${cls}"><h3>${t}</h3><ul>${arr.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
   return `<h2>Analisi · ${perLabel(ST.per)} <span class="muted small">· ${esc(scopeTxt())}</span></h2>
    ${sec('an-gen','Quadro generale',A.gen)}${sec('an-pos','Aspetti positivi',A.pos)}${sec('an-neg','Criticità',A.neg)}${sec('an-war','Da verificare',A.war)}
-   <div class="muted small">Analisi generata automaticamente dai dati filtrati, confrontati con ${isG()?'la media dei giorni di riferimento (ultimi 7 feriali o 4 sabati, festivi esclusi, riportata allo stesso numero di giorni)':'il periodo precedente disponibile'}. Le soglie: variazioni ≥ 2 pp sul totale, ≥ 5 pp per impresa. Accanto a ogni percentuale è indicato il volume; le imprese sotto il volume minimo (${minVol()} OL nel periodo) non entrano nei confronti.</div>`;
+   <div class="muted small">Analisi generata automaticamente dai dati filtrati, confrontati con ${isG()?'la media dei giorni di riferimento (ultimi 7 feriali o 4 sabati, festivi esclusi, riportata allo stesso numero di giorni)':'il periodo precedente disponibile'}. Le soglie: variazioni ≥ 2 pp sul totale, ≥ 5 pp per impresa. Accanto a ogni percentuale è indicato il volume</div>`;
 }
 /* ================= REPORT PERIODICO PER IMPRESA (stampa / PDF) ================= */
 // un report per impresa, per settimana o mese; le azioni concordate restano salvate in questo browser
@@ -3732,16 +3761,14 @@ function analyze(){
   if(!ST.dit){
     const cd=byDitta(cur),pd=pk?byDittaP(inPer(b,pk)):{};
     const tutte=Object.entries(cd);
-    const arr=tutte.filter(([,x])=>!piccolo(x.lav));          // solo imprese con volume sufficiente
-    const pochi=tutte.filter(([,x])=>piccolo(x.lav));
-    if(pochi.length)war.push(`${B(pochi.length)} ${pochi.length===1?'impresa':'imprese'} con meno di ${minVol()} OL lavorati nel periodo non ${pochi.length===1?'entra':'entrano'} nei confronti (percentuali poco significative): `+pochi.sort((a,b)=>b[1].lav-a[1].lav).map(([k,x])=>`${esc(k)} ${fP(x.pS)} (${vol(x.sosp,x.lav)})`).join(', ')+'.');
+    const arr=tutte;
     const best=arr.filter(([,x])=>x.pS<=s.pS-5).sort((a,b)=>a[1].pS-b[1].pS).slice(0,4);
     const worst=arr.filter(([,x])=>x.pS>=s.pS+5).sort((a,b)=>b[1].pS-a[1].pS).slice(0,4);
     const zero=arr.filter(([,x])=>x.sosp===0);
     if(best.length)pos.push(`Imprese sotto la media (${fP(s.pS)}): `+best.map(([k,x])=>`${B(esc(k))} ${fP(x.pS)} (${vol(x.sosp,x.lav)})`).join('; ')+'.');
     if(zero.length)pos.push(`Nessuna sospensione per: `+zero.map(([k,x])=>`${esc(k)} (${x.lav} OL)`).join(', ')+'.');
     if(worst.length)neg.push(`Imprese sopra la media (${fP(s.pS)}): `+worst.map(([k,x])=>`${B(esc(k))} ${fP(x.pS)} (${vol(x.sosp,x.lav)}; C ${x.sC}, D ${x.sD})`).join('; ')+'.');
-    const ch=arr.filter(([k])=>pd[k]&&!piccolo(pd[k].lav)).map(([k,x])=>[k,x.pS-pd[k].pS,x,pd[k]]);
+    const ch=arr.filter(([k])=>pd[k]).map(([k,x])=>[k,x.pS-pd[k].pS,x,pd[k]]);
     const imp=ch.filter(c=>c[1]<=-5).sort((a,b)=>a[1]-b[1]).slice(0,3),wor=ch.filter(c=>c[1]>=5).sort((a,b)=>b[1]-a[1]).slice(0,3);
     if(imp.length)pos.push('Miglioramenti più netti rispetto '+ALPREC()+': '+imp.map(c=>`${B(esc(c[0]))} ${fP(c[3].pS)} → ${fP(c[2].pS)}`).join('; ')+'.');
     if(wor.length)neg.push('Peggioramenti più netti rispetto '+ALPREC()+': '+wor.map(c=>`${B(esc(c[0]))} ${fP(c[3].pS)} → ${fP(c[2].pS)}`).join('; ')+'.');
@@ -3763,8 +3790,7 @@ function analyze(){
     if(onlyS.length)war.push('Imprese con soli sospesi e nessun completato nel periodo: '+onlyS.map(([k,x])=>`${esc(k)} (${x.sosp})`).join(', ')+'. Verificare se lavorano attività particolari.');
   } else {
     const others=stats(inPer(bAll,ST.per).filter(r=>r.ditta!==ST.dit));
-    if(piccolo(s.lav))war.push(`${B(esc(ST.dit))} ha solo ${s.lav} OL lavorati nel periodo (volume minimo ${minVol()}): il confronto con le altre imprese è poco significativo.`);
-    else if(others.lav){
+    if(others.lav){
       const d=s.pS-others.pS;
       if(d<=-5)pos.push(`${B(esc(ST.dit))} sospende meno della media delle altre imprese: ${fP(s.pS)} contro ${fP(others.pS)}.`);
       else if(d>=5)neg.push(`${B(esc(ST.dit))} sospende più della media delle altre imprese: ${fP(s.pS)} contro ${fP(others.pS)}.`);
@@ -3778,7 +3804,7 @@ function analyze(){
         if(d3>=5)pos.push(`Più attivati al primo intervento delle altre imprese: ${fP(s.pPrimo)} contro ${fP(others.pPrimo)}.`);
         if(d3<=-5)war.push(`Meno attivati al primo intervento delle altre imprese: ${fP(s.pPrimo)} contro ${fP(others.pPrimo)} (${s.rec-s.recAltra} OL attivati dopo una propria sospensione).`);}
       const tutteA=stats(inPer(bAll,ST.per));
-      const altreI=Object.entries(byDitta(inPer(bAll,ST.per))).filter(([k,x])=>k!==ST.dit&&!piccolo(x.lav)&&x.comp);
+      const altreI=Object.entries(byDitta(inPer(bAll,ST.per))).filter(([k,x])=>k!==ST.dit&&x.comp);
       const mediaGG=altreI.length?altreI.reduce((t,[,x])=>t+x.attGG,0)/altreI.length:null;
       if(tutteA.comp)gen.push(`${esc(ST.dit)} ha fatto il ${B(fP(pct(s.comp,tutteA.comp)))} degli attivati del periodo, con ${fD(s.attGG)} attivati al giorno lavorato`+(mediaGG!=null?` contro una media di ${fD(mediaGG)} per le altre imprese.`:'.'));
       if(s.recAltra)pos.push(`Ha recuperato ${B(s.recAltra)} OL sospesi da altre imprese.`);
@@ -3915,7 +3941,7 @@ function esportaPerf(){
      {h:'Tot. Impresa',w:9},...CAT_COLS.map(c=>({h:c,w:11})),{h:'Tot. OLO/Cliente',w:10},...D_COLS.map(([c,l])=>({h:c==='D08'?l+' (D08) *':l,w:10})),{h:'Altre OLO/Cliente',w:9},
      ...(conX?[{h:'Da classificare',w:9}]:[]),{h:'Nota',w:12}];
    F.titolo('Performance imprese · '+per,sotto,cols.length);
-   const riga=(k,x,dl,tt)=>{const poco=!tt&&piccolo(x.lav),g=tt?{b:1,fill:'F2F2F2'}:poco?{c:'808080'}:{};
+   const riga=(k,x,dl,tt)=>{const poco=false,g=tt?{b:1,fill:'F2F2F2'}:poco?{c:'808080'}:{};
      const col=tt||poco?{}:x.pS>tot.pS+5?{c:'C00000',b:1}:x.pS<tot.pS-5?{c:'1E7B34',b:1}:{b:1};
      const dOther=x.sD-D_COLS.reduce((a,[c])=>a+(x.dk[c]||0),0);
      return [{v:k,st:g},{v:x.lav,st:g},{v:x.comp,st:g},{v:x.sosp,st:g},{v:x.pS/100,st:{...g,...col}},{v:dl==null?'':dl,st:g},
@@ -3931,7 +3957,7 @@ function esportaPerf(){
      {h:'Resa a DAC',w:9,z:PCT},{h:'OL a DAC',w:9},{h:'Scarto resa − DAC',w:10,z:PP},{h:'Al primo intervento',w:10,z:PCT},{h:'Recuperi',w:9},{h:'di cui da altra impresa',w:10},
      {h:'A&B',w:7},{h:'AGF',w:7},{h:'C&D',w:7},{h:'Altro',w:7},{h:'Nota',w:12}];
    F.titolo('Performance imprese · attivati · '+per,sotto,cols.length);
-   const riga=(k,x,dl,tt)=>{const poco=!tt&&piccolo(x.lav),g=tt?{b:1,fill:'F2F2F2'}:poco?{c:'808080'}:{};
+   const riga=(k,x,dl,tt)=>{const poco=false,g=tt?{b:1,fill:'F2F2F2'}:poco?{c:'808080'}:{};
      const cr=v=>tt||poco?{}:v>sg+1e-9?{c:'1E7B34',b:1}:v<sg-1e-9?{c:'C00000',b:1}:{b:1};
      return [{v:k,st:g},{v:x.lav,st:g},{v:x.comp,st:{...g,b:1}},{v:tot.comp?x.comp/tot.comp:'',st:g},{v:x.gg,st:g},{v:x.attGG,st:g},{v:x.pR/100,st:{...g,...cr(x.pR)}},{v:dl==null?'':dl,st:g},
        {v:x.gD?x.pRD/100:'',st:{...g,...(x.gD?cr(x.pRD):{})}},{v:x.gD,st:g},{v:x.scarto==null?'':x.scarto,st:{...g,...(!tt&&!poco&&x.scarto>=15?{c:'C00000'}:{})}},{v:x.comp?x.pPrimo/100:'',st:g},{v:x.rec||'',st:g},{v:x.recAltra||'',st:g},
@@ -3944,12 +3970,12 @@ function esportaPerf(){
    let dits=[...new Set(b.filter(r=>ps.includes(perKey(r.date,ST.p))).map(r=>r.ditta))].sort();if(ditAttivo()&&ST.dits.length)dits=dits.filter(x=>ST.dits.includes(x));
    const F=new Foglio(),cols=[{h:'Impresa',w:30},...ps.map(k=>({h:perLabel(k,true),w:9,z:PCT})),{h:'Totale',w:9,z:PCT}];
    F.titolo('Andamento % sospensione per impresa',`ultimi ${ps.length} periodi fino a ${per} · ${perimetro()}`,cols.length);
-   const cella=s=>!s.lav?{v:''}:piccolo(s.lav)?{v:s.pS/100,st:{c:'808080'}}:{v:s.pS/100,st:{fill:s.pS>=40?'F8CBAD':s.pS>=25?'FFF2CC':'E2F0D9'}};
+   const cella=s=>!s.lav?{v:''}:{v:s.pS/100,st:{fill:s.pS>=40?'F8CBAD':s.pS>=25?'FFF2CC':'E2F0D9'}};
    const righe=dits.map(dt=>{const rs=b.filter(r=>r.ditta===dt);return [dt,...ps.map(k=>cella(stats(inPer(rs,k)))),{v:stats(rs.filter(r=>ps.includes(perKey(r.date,ST.p)))).pS/100,st:{b:1}}];});
    righe.push([{v:'Tutte',st:{b:1,fill:'F2F2F2'}},...ps.map(k=>{const s=stats(inPer(b,k));return {v:s.lav?s.pS/100:'',st:{b:1,fill:'F2F2F2'}};}),{v:'',st:{fill:'F2F2F2'}}]);
    F.tabella(cols,righe,{sez:'% sospensione (verde < 25%, giallo 25–40%, rosso ≥ 40%)'});
    const cols2=[{h:'Impresa',w:30},...ps.map(k=>({h:perLabel(k,true),w:9})),{h:'Totale',w:9}];
-   F.tabella(cols,dits.map(dt=>{const rs=b.filter(r=>r.ditta===dt);const c=s=>!s.lav?{v:''}:piccolo(s.lav)?{v:s.pR/100,st:{c:'808080'}}:{v:s.pR/100,st:{fill:s.pR>=sogliaPct()?'E2F0D9':'F8CBAD'}};
+   F.tabella(cols,dits.map(dt=>{const rs=b.filter(r=>r.ditta===dt);const c=s=>!s.lav?{v:''}:{v:s.pR/100,st:{fill:s.pR>=sogliaPct()?'E2F0D9':'F8CBAD'}};
      return [dt,...ps.map(k=>c(stats(inPer(rs,k)))),{v:stats(rs.filter(r=>ps.includes(perKey(r.date,ST.p)))).pR/100,st:{b:1}}];})
      .concat([[{v:'Tutte',st:{b:1,fill:'F2F2F2'}},...ps.map(k=>{const s=stats(inPer(b,k));return {v:s.lav?s.pR/100:'',st:{b:1,fill:'F2F2F2'}};}),{v:'',st:{fill:'F2F2F2'}}]]),
      {sez:'Resa (verde ≥ '+fP(sogliaPct())+', rosso sotto)'});
@@ -4580,7 +4606,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     out.creator = 'TARS - Giacenza OL';
     out.calcProperties.fullCalcOnLoad = true;
     const nome = (opts.nomeFoglio || 'Giacenza').replace(/[\\\/?*\[\]:]/g, '.').slice(0, 31);
-    const idxStato = outCols.findIndex(c => c.key === STATO_LAV) + 1;
     const rifLista = {};
     GIALLE.filter(g => g.lista).forEach((g, i) => {
       const L = colLetter(i + 1);
@@ -4823,5 +4848,425 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 })();
 </script>
 <script>CARTELLA.init();</script>
+<script>
+/* Carico imprese: configurazione vuota (imprese, comuni e capacità non sono nel codice pubblico) e coordinate dei comuni */
+const CARICO_CFG={imprese:[],comuni:[],alias:[],variazioni:[],maxKm:10};   // la configurazione vera si legge da Impostazione.xlsx nella cartella degli export;
+const CARICO_GEO={"AGRA":[46.0341,8.7714],"ALBIZZATE":[45.7237,8.8035],"ANGERA":[45.7725,8.5751],"ARCISATE":[45.8594,8.8598],"ARSAGO SEPRIO":[45.688,8.731],"AZZATE":[45.782,8.7969],"AZZIO":[45.8854,8.7063],"BARASSO":[45.8405,8.7581],"BARDELLO":[45.835,8.6982],"BEDERO VALCUVIA":[45.9126,8.7944],"BESANO":[45.8892,8.8899],"BESNATE":[45.7004,8.7694],"BESOZZO":[45.8516,8.6652],"BIANDRONNO":[45.8194,8.7123],"BISUSCHIO":[45.8724,8.8704],"BODIO LOMNAGO":[45.7899,8.7514],"BREBBIA":[45.8286,8.6499],"BREGANO":[45.8237,8.6925],"BRENTA":[45.8952,8.6842],"BREZZO DI BEDERO":[45.9779,8.7184],"BRINZIO":[45.8891,8.7868],"BRISSAGO VALTRAVAGLIA":[45.9496,8.7464],"BRUNELLO":[45.7662,8.7958],"BRUSIMPIANO":[45.9472,8.8896],"BUGUGGIATE":[45.7853,8.8068],"BUSTO ARSIZIO":[45.6151,8.8549],"CADEGLIANO VICONAGO":[45.9588,8.8447],"CADREZZATE":[45.7944,8.6429],"CAIRATE":[45.692,8.8708],"CANTELLO":[45.8211,8.897],"CARAVATE":[45.8795,8.6555],"CARDANO AL CAMPO":[45.6466,8.7746],"CARNAGO":[45.7183,8.8363],"CARONNO PERTUSELLA":[45.5968,9.0479],"CARONNO VARESINO":[45.7388,8.831],"CASALE LITTA":[45.7674,8.7403],"CASALZUIGNO":[45.9033,8.7055],"CASCIAGO":[45.8348,8.7844],"CASORATE SEMPIONE":[45.6717,8.7403],"CASSANO MAGNAGO":[45.6744,8.8208],"CASSANO VALCUVIA":[45.9326,8.7682],"CASTELLANZA":[45.6115,8.8976],"CASTELLO CABIAGLIO":[45.8925,8.7548],"CASTELSEPRIO":[45.717,8.8613],"CASTELVECCANA":[45.9465,8.6648],"CASTIGLIONE OLONA":[45.7564,8.8681],"CASTRONNO":[45.747,8.8129],"CAVARIA CON PREMEZZO":[45.6945,8.7977],"CAZZAGO BRABBIA":[45.7954,8.7353],"CISLAGO":[45.6617,8.9706],"CITTIGLIO":[45.8947,8.6687],"CLIVIO":[45.8645,8.9336],"COCQUIO TREVISAGO":[45.8579,8.6965],"COMABBIO":[45.7726,8.6747],"COMERIO":[45.8426,8.7471],"CREMENAGA":[45.9892,8.8066],"CROSIO DELLA VALLE":[45.7616,8.7676],"CUASSO AL MONTE":[45.9144,8.8798],"CUGLIATE FABIASCO":[45.947,8.8207],"CUNARDO":[45.9378,8.8023],"CURIGLIA CON MONTEVIASCO":[46.0606,8.8048],"CUVEGLIO":[45.906,8.7358],"CUVIO":[45.898,8.7314],"DAVERIO":[45.7771,8.7715],"DUMENZA":[46.0228,8.7849],"DUNO":[45.9141,8.7385],"FAGNANO OLONA":[45.6696,8.8741],"FERNO":[45.6103,8.7588],"FERRERA DI VARESE":[45.9323,8.7882],"GALLARATE":[45.6602,8.7933],"GALLIATE LOMBARDO":[45.7863,8.7685],"GAVIRATE":[45.8411,8.7248],"GAZZADA SCHIANNO":[45.7803,8.8256],"GEMONIO":[45.8774,8.6788],"GERENZANO":[45.6384,8.9986],"GERMIGNAGA":[45.9934,8.7268],"GOLASECCA":[45.6969,8.6551],"GORLA MAGGIORE":[45.6661,8.8935],"GORLA MINORE":[45.6433,8.8965],"GORNATE OLONA":[45.7377,8.8591],"GRANTOLA":[45.9496,8.7708],"INARZO":[45.7868,8.7364],"INDUNO OLONA":[45.852,8.8386],"ISPRA":[45.8162,8.6103],"JERAGO CON ORAGO":[45.7052,8.7925],"LAVENA PONTE TRESA":[45.9609,8.8611],"LAVENO MOMBELLO":[45.9158,8.6154],"LEGGIUNO":[45.8756,8.6193],"LONATE CEPPINO":[45.7053,8.8763],"LONATE POZZOLO":[45.6001,8.7524],"LOZZA":[45.7755,8.8571],"LUINO":[46.0025,8.7424],"LUVINATE":[45.8396,8.7725],"MALGESSO":[45.8277,8.6761],"MALNATE":[45.7995,8.8811],"MARCHIROLO":[45.9516,8.8358],"MARNATE":[45.6285,8.9039],"MARZIO":[45.9378,8.8578],"MASCIAGO PRIMO":[45.9164,8.7808],"MERCALLO":[45.7467,8.6721],"MESENZANA":[45.947,8.7588],"MONTEGRINO VALTRAVAGLIA":[45.9735,8.7681],"MONVALLE":[45.8576,8.632],"MORAZZONE":[45.7692,8.8294],"MORNAGO":[45.7476,8.7524],"OGGIONA CON SANTO STEFANO":[45.6973,8.8185],"OLGIATE OLONA":[45.6278,8.8908],"ORIGGIO":[45.5996,9.0178],"ORINO":[45.8818,8.7129],"OSMATE":[45.7887,8.6552],"PORTO CERESIO":[45.904,8.9063],"PORTO VALTRAVAGLIA":[45.9608,8.6803],"RANCIO VALCUVIA":[45.9163,8.7702],"RANCO":[45.7985,8.5747],"SALTRIO":[45.8736,8.9244],"SAMARATE":[45.6309,8.7826],"SARONNO":[45.6237,9.0364],"SESTO CALENDE":[45.7238,8.6316],"SOLBIATE ARNO":[45.7206,8.8135],"SOLBIATE OLONA":[45.6536,8.8873],"SOMMA LOMBARDO":[45.6838,8.7044],"SUMIRAGO":[45.7403,8.7794],"TAINO":[45.765,8.6166],"TERNATE":[45.7824,8.6948],"TRADATE":[45.7138,8.9057],"TRAVEDONA MONATE":[45.8057,8.6773],"TRONZANO LAGO MAGGIORE":[46.0915,8.7355],"UBOLDO":[45.6107,9.0031],"VALGANNA":[45.9028,8.8239],"VARANO BORGHI":[45.7778,8.7019],"VARESE":[45.817,8.8229],"VEDANO OLONA":[45.7767,8.8864],"VENEGONO INFERIORE":[45.7359,8.8994],"VENEGONO SUPERIORE":[45.7491,8.9017],"VERGIATE":[45.7245,8.6954],"VIGGIU":[45.872,8.907],"VIZZOLA TICINO":[45.6312,8.6851],"SANGIANO":[45.8763,8.6318],"MACCAGNO CON PINO E VEDDASCA":[46.0426,8.7424],"ALBAVILLA":[45.8011,9.1893],"ALBESE CON CASSANO":[45.7954,9.1647],"ALBIOLO":[45.8068,8.9374],"ALSERIO":[45.7787,9.1984],"ALZATE BRIANZA":[45.767,9.182],"ANZANO DEL PARCO":[45.7709,9.1988],"APPIANO GENTILE":[45.735,8.9795],"ARGEGNO":[45.9451,9.1274],"AROSIO":[45.7166,9.2077],"ASSO":[45.8617,9.2694],"BARNI":[45.9109,9.264],"BENE LARIO":[46.0286,9.1836],"BEREGAZZO CON FIGLIARO":[45.7759,8.9509],"BINAGO":[45.7847,8.9226],"BIZZARONE":[45.835,8.946],"BLESSAGNO":[45.9599,9.0974],"BLEVIO":[45.8406,9.1049],"BREGNANO":[45.699,9.0625],"BRENNA":[45.7416,9.1878],"BRIENNO":[45.9117,9.1314],"BRUNATE":[45.8198,9.0964],"BULGAROGRASSO":[45.7481,9.011],"CABIATE":[45.6732,9.1667],"CADORAGO":[45.7239,9.0337],"CAGLIO":[45.8706,9.2363],"CAGNO":[45.8088,8.9241],"CAMPIONE D ITALIA":[45.9701,8.9708],"CANTU":[45.7394,9.1266],"CANZO":[45.85,9.2735],"CAPIAGO INTIMIANO":[45.7721,9.1243],"CARATE URIO":[45.872,9.1224],"CARBONATE":[45.6851,8.9404],"CARIMATE":[45.7027,9.1153],"CARLAZZO":[46.0492,9.1565],"CARUGO":[45.71,9.1892],"CASASCO D INTELVI":[45.9442,9.0749],"CASLINO D ERBA":[45.8376,9.2271],"CASNATE CON BERNATE":[45.7568,9.0747],"CASSINA RIZZARDI":[45.751,9.0304],"CASTELMARTE":[45.8325,9.2334],"CASTELNUOVO BOZZENTE":[45.7635,8.9414],"CASTIGLIONE D INTELVI":[45.9553,9.0913],"CAVARGNA":[46.0907,9.112],"CERANO D INTELVI":[45.9445,9.0876],"CERMENATE":[45.6986,9.0827],"CERNOBBIO":[45.8396,9.0744],"CIRIMIDO":[45.6988,9.0111],"CLAINO CON OSTENO":[46.0069,9.0843],"COLONNO":[45.9577,9.1541],"COMO":[45.81,9.0852],"CORRIDO":[46.0474,9.137],"CREMIA":[46.0858,9.2707],"CUCCIAGO":[45.7389,9.0915],"CUSINO":[46.0744,9.1528],"DIZZASCO":[45.9439,9.1015],"DOMASO":[46.1519,9.3285],"DONGO":[46.123,9.2795],"DOSSO DEL LIRO":[46.1637,9.2737],"ERBA":[45.8119,9.2232],"EUPILIO":[45.8169,9.2677],"FAGGETO LARIO":[45.8581,9.1598],"FALOPPIO":[45.8122,8.9632],"FENEGRO":[45.7016,9.0027],"FIGINO SERENZA":[45.7116,9.1272],"FINO MORNASCO":[45.7461,9.0486],"GARZENO":[46.1341,9.2499],"GERA LARIO":[46.1706,9.3711],"GRANDATE":[45.7739,9.0583],"GRANDOLA ED UNITI":[46.0313,9.2071],"GRIANTE":[45.9969,9.235],"GUANZATE":[45.7243,9.0109],"INVERIGO":[45.7329,9.2149],"LAGLIO":[45.8835,9.1401],"LAINO":[45.9833,9.0739],"LAMBRUGO":[45.7585,9.2415],"LASNIGO":[45.8807,9.2641],"LEZZENO":[45.9455,9.1911],"LIMIDO COMASCO":[45.6897,8.9827],"LIPOMO":[45.7948,9.1215],"LIVO":[46.1689,9.3042],"LOCATE VARESINO":[45.6904,8.9308],"LOMAZZO":[45.699,9.0401],"LONGONE AL SEGRINO":[45.8172,9.251],"LUISAGO":[45.7612,9.0435],"LURAGO D ERBA":[45.7535,9.2247],"LURAGO MARINONE":[45.7078,8.9839],"LURATE CACCIVIO":[45.7656,9.0007],"MAGREGLIO":[45.92,9.2619],"MARIANO COMENSE":[45.6971,9.1825],"MASLIANICO":[45.8426,9.0485],"MENAGGIO":[46.0211,9.2389],"MERONE":[45.7864,9.2451],"MOLTRASIO":[45.8592,9.0958],"MONGUZZO":[45.7828,9.2322],"MONTANO LUCINO":[45.7863,9.0413],"MONTEMEZZO":[46.1785,9.377],"MONTORFANO":[45.7854,9.1445],"MOZZATE":[45.675,8.9559],"MUSSO":[46.1108,9.2737],"NESSO":[45.9107,9.159],"NOVEDRATE":[45.6976,9.1235],"OLGIATE COMASCO":[45.7858,8.9675],"OLTRONA DI SAN MAMETTE":[45.7581,8.976],"ORSENIGO":[45.7783,9.1851],"PEGLIO":[46.1602,9.2948],"PIANELLO DEL LARIO":[46.1004,9.2765],"PIGRA":[45.9573,9.1265],"PLESIO":[46.0442,9.2279],"POGNANA LARIO":[45.8774,9.1578],"PONNA":[45.9896,9.094],"PONTE LAMBRO":[45.827,9.2249],"PORLEZZA":[46.0364,9.1198],"PROSERPIO":[45.8277,9.2489],"PUSIANO":[45.8148,9.2821],"REZZAGO":[45.8667,9.2486],"RODERO":[45.8226,8.9134],"RONAGO":[45.8298,8.9825],"ROVELLASCA":[45.6679,9.0523],"ROVELLO PORRO":[45.6544,9.0398],"SALA COMACINA":[45.9643,9.166],"SAN BARTOLOMEO VAL CAVARGNA":[46.0825,9.1462],"SAN FEDELE INTELVI":[45.9692,9.0765],"SAN FERMO DELLA BATTAGLIA":[45.8096,9.0485],"SAN NAZZARO VAL CAVARGNA":[46.0892,9.1306],"SCHIGNANO":[45.9279,9.1024],"SENNA COMASCO":[45.7633,9.1073],"SOLBIATE":[45.7923,8.9348],"SORICO":[46.1721,9.3798],"SORMANO":[45.8794,9.2471],"STAZZONA":[46.139,9.2773],"TAVERNERIO":[45.7976,9.1504],"TORNO":[45.8587,9.1189],"TREZZONE":[46.1715,9.3553],"TURATE":[45.6551,9.0012],"UGGIATE TREVANO":[45.8233,8.9617],"VALBRONA":[45.8778,9.2968],"VALMOREA":[45.8133,8.9306],"VAL REZZO":[46.0723,9.1106],"VALSOLDA":[46.0245,9.0561],"VELESO":[45.9087,9.1809],"VENIANO":[45.7163,8.985],"VERCANA":[46.16,9.3304],"VERTEMATE CON MINOPRIO":[45.7252,9.0722],"VILLA GUARDIA":[45.7747,9.0259],"ZELBIO":[45.905,9.1809],"SAN SIRO":[46.0552,9.2585],"GRAVEDONA ED UNITI":[46.1481,9.3062],"BELLAGIO":[45.9627,9.2459],"COLVERDE":[45.8105,9.0049],"TREMEZZINA":[45.9823,9.2135],"ALTA VALLE INTELVI":[45.9848,9.0271],"ALBAREDO PER SAN MARCO":[46.1029,9.5904],"ALBOSAGGIA":[46.1474,9.8547],"ANDALO VALTELLINO":[46.1345,9.473],"APRICA":[46.1533,10.1521],"ARDENNO":[46.1728,9.6517],"BEMA":[46.1083,9.5646],"BERBENNO DI VALTELLINA":[46.1687,9.7432],"BIANZONE":[46.1839,10.1093],"BORMIO":[46.4702,10.3756],"BUGLIO IN MONTE":[46.1834,9.6754],"CAIOLO":[46.1523,9.8171],"CAMPODOLCINO":[46.4021,9.3543],"CASPOGGIO":[46.2647,9.8618],"CASTELLO DELL ACQUA":[46.1455,10.0158],"CASTIONE ANDEVENNO":[46.1729,9.8003],"CEDRASCO":[46.1493,9.768],"CERCINO":[46.1578,9.5082],"CHIAVENNA":[46.321,9.4055],"CHIESA IN VALMALENCO":[46.2638,9.8483],"CHIURO":[46.1696,9.9892],"CINO":[46.1584,9.4853],"CIVO":[46.1563,9.5812],"COLORINA":[46.1518,9.7335],"COSIO VALTELLINO":[46.1304,9.5499],"DAZIO":[46.1607,9.6002],"DELEBIO":[46.1372,9.4593],"DUBINO":[46.153,9.4609],"FAEDO VALTELLINO":[46.1531,9.9063],"FORCOLA":[46.1582,9.6611],"FUSINE":[46.1495,9.7501],"GEROLA ALTA":[46.06,9.5502],"GORDONA":[46.2917,9.3686],"GROSIO":[46.2973,10.2757],"GROSOTTO":[46.2788,10.2571],"MADESIMO":[46.4282,9.3442],"LANZADA":[46.2694,9.8739],"LIVIGNO":[46.5387,10.1348],"LOVERO":[46.2308,10.2303],"MANTELLO":[46.1529,9.488],"MAZZO DI VALTELLINA":[46.2565,10.2548],"MELLO":[46.1546,9.5443],"MESE":[46.3045,9.3795],"MONTAGNA IN VALTELLINA":[46.1782,9.9006],"MORBEGNO":[46.1305,9.5698],"NOVATE MEZZOLA":[46.222,9.4468],"PEDESINA":[46.0822,9.5495],"PIANTEDO":[46.1339,9.4315],"PIATEDA":[46.1598,9.9389],"PIURO":[46.3295,9.4209],"POGGIRIDENTI":[46.1759,9.9287],"PONTE IN VALTELLINA":[46.1744,9.9775],"POSTALESIO":[46.1738,9.7766],"PRATA CAMPORTACCIO":[46.3064,9.395],"RASURA":[46.1007,9.5529],"ROGOLO":[46.1363,9.4879],"SAMOLACO":[46.2442,9.3951],"SAN GIACOMO FILIPPO":[46.3371,9.3704],"SERNIO":[46.2251,10.2033],"SONDALO":[46.332,10.3237],"SONDRIO":[46.171,9.8715],"SPRIANA":[46.2201,9.8645],"TALAMONA":[46.1375,9.6095],"TARTANO":[46.1053,9.6793],"TEGLIO":[46.1723,10.0633],"TIRANO":[46.2169,10.1753],"TORRE DI SANTA MARIA":[46.2326,9.8521],"TOVO DI SANT AGATA":[46.245,10.2467],"TRAONA":[46.1469,9.5268],"TRESIVIO":[46.1747,9.9454],"VALDIDENTRO":[46.4893,10.2968],"VALDISOTTO":[46.4317,10.3551],"VALFURVA":[46.4631,10.4109],"VAL MASINO":[46.2111,9.6366],"VERCEIA":[46.1966,9.4528],"VERVIO":[46.2529,10.2405],"VILLA DI CHIAVENNA":[46.3312,9.489],"VILLA DI TIRANO":[46.2027,10.1332],"ABBADIA LARIANA":[45.9005,9.3345],"AIRUNO":[45.7544,9.4225],"ANNONE DI BRIANZA":[45.8052,9.331],"BALLABIO":[45.896,9.4242],"BARZAGO":[45.7552,9.3165],"BARZANO":[45.7346,9.3168],"BARZIO":[45.9465,9.4683],"BELLANO":[46.0433,9.3028],"BOSISIO PARINI":[45.8004,9.2879],"BRIVIO":[45.7421,9.4483],"BULCIAGO":[45.7509,9.2839],"CALCO":[45.7254,9.4179],"CALOLZIOCORTE":[45.8018,9.4321],"CARENNO":[45.8014,9.4617],"CASARGO":[46.0384,9.3883],"CASATENOVO":[45.6991,9.3156],"CASSAGO BRIANZA":[45.7405,9.2948],"CASSINA VALSASSINA":[45.932,9.4794],"CASTELLO DI BRIANZA":[45.7558,9.3483],"CERNUSCO LOMBARDONE":[45.6905,9.3976],"CESANA BRIANZA":[45.8195,9.3008],"CIVATE":[45.8259,9.3474],"COLICO":[46.1338,9.375],"COLLE BRIANZA":[45.7617,9.3659],"CORTENOVA":[45.9997,9.3838],"COSTA MASNAGA":[45.7696,9.2763],"CRANDOLA VALSASSINA":[46.0222,9.3801],"CREMELLA":[45.7399,9.3034],"CREMENO":[45.9334,9.4736],"DERVIO":[46.0771,9.3067],"DOLZAGO":[45.7684,9.3437],"DORIO":[46.1017,9.3194],"ELLO":[45.7878,9.3657],"ERVE":[45.8207,9.4456],"ESINO LARIO":[45.9949,9.3354],"GALBIATE":[45.8143,9.3744],"GARBAGNATE MONASTERO":[45.7724,9.3027],"GARLATE":[45.8043,9.4041],"IMBERSAGO":[45.7053,9.4446],"INTROBIO":[45.9763,9.4518],"INTROZZO":[46.081,9.3414],"LECCO":[45.8558,9.3934],"LIERNA":[45.9561,9.3069],"LOMAGNA":[45.6676,9.3757],"MALGRATE":[45.8519,9.3734],"MANDELLO DEL LARIO":[45.9173,9.3195],"MARGNO":[46.0305,9.38],"MERATE":[45.6985,9.41],"MISSAGLIA":[45.7085,9.3343],"MOGGIO":[45.9313,9.49],"MOLTENO":[45.7771,9.3066],"MONTE MARENZO":[45.7709,9.4535],"MONTEVECCHIA":[45.7055,9.3806],"MONTICELLO BRIANZA":[45.7107,9.315],"MORTERONE":[45.8763,9.4828],"NIBIONNO":[45.7531,9.264],"OGGIONO":[45.7919,9.351],"OLGIATE MOLGORA":[45.7298,9.403],"OLGINATE":[45.8023,9.4103],"OLIVETO LARIO":[45.93,9.284],"OSNAGO":[45.6757,9.388],"PADERNO D ADDA":[45.6802,9.4474],"PAGNONA":[46.0598,9.4024],"PARLASCO":[46.0181,9.3454],"PASTURO":[45.9514,9.4434],"PERLEDO":[46.0153,9.2956],"PESCATE":[45.83,9.3945],"PREMANA":[46.0522,9.4231],"PRIMALUNA":[45.9869,9.4295],"ROBBIATE":[45.6888,9.4398],"ROGENO":[45.7833,9.267],"SANTA MARIA HOE":[45.7436,9.3715],"SIRONE":[45.7725,9.3236],"SIRTORI":[45.7353,9.3339],"SUEGLIO":[46.0857,9.3331],"SUELLO":[45.8185,9.3082],"TACENO":[46.0209,9.3651],"TORRE DE BUSI":[45.7728,9.4762],"TREMENICO":[46.0759,9.366],"VALGREGHENTINO":[45.7694,9.4132],"VALMADRERA":[45.847,9.3603],"VARENNA":[46.0106,9.2836],"VENDROGNO":[46.0342,9.3298],"VERCURAGO":[45.8107,9.4248],"VESTRENO":[46.0833,9.323],"VIGANO":[45.7261,9.3242],"VERDERIO":[45.663,9.4418],"LA VALLETTA BRIANZA":[45.7386,9.3641],"AGRATE BRIANZA":[45.5755,9.3518],"AICURZIO":[45.6407,9.411],"ALBIATE":[45.6567,9.2613],"ARCORE":[45.627,9.3211],"BARLASSINA":[45.6561,9.1305],"BELLUSCO":[45.6186,9.4178],"BERNAREGGIO":[45.65,9.4057],"BESANA IN BRIANZA":[45.7008,9.2885],"BIASSONO":[45.6286,9.2762],"BOVISIO MASCIAGO":[45.6111,9.1487],"BRIOSCO":[45.7093,9.2372],"BRUGHERIO":[45.551,9.3001],"BURAGO DI MOLGORA":[45.5959,9.3791],"CAMPARADA":[45.655,9.3224],"CARATE BRIANZA":[45.6771,9.2331],"CARNATE":[45.6511,9.3783],"CAVENAGO DI BRIANZA":[45.5853,9.4149],"CERIANO LAGHETTO":[45.6272,9.0791],"CESANO MADERNO":[45.6265,9.148],"COGLIATE":[45.6458,9.0818],"CONCOREZZO":[45.5911,9.3387],"CORREZZANA":[45.6679,9.3045],"DESIO":[45.6201,9.2088],"GIUSSANO":[45.6914,9.2049],"LAZZATE":[45.6688,9.0842],"LESMO":[45.6464,9.3025],"LIMBIATE":[45.605,9.123],"LISSONE":[45.6105,9.2439],"MACHERIO":[45.6413,9.2712],"MEDA":[45.6616,9.1553],"MEZZAGO":[45.626,9.4395],"MISINTO":[45.6646,9.0775],"MONZA":[45.5844,9.2736],"MUGGIO":[45.5937,9.2296],"NOVA MILANESE":[45.587,9.2017],"ORNAGO":[45.5983,9.422],"RENATE":[45.7227,9.2847],"RONCO BRIANTINO":[45.6678,9.4007],"SEREGNO":[45.6502,9.2018],"SEVESO":[45.6474,9.1385],"SOVICO":[45.6494,9.2649],"SULBIATE":[45.6348,9.4215],"TRIUGGIO":[45.6592,9.2645],"USMATE VELATE":[45.6507,9.3615],"VAREDO":[45.598,9.1571],"VEDANO AL LAMBRO":[45.6095,9.2729],"VEDUGGIO CON COLZANO":[45.7358,9.2676],"VERANO BRIANZA":[45.6847,9.2296],"VILLASANTA":[45.6043,9.302],"VIMERCATE":[45.6132,9.3697],"BUSNAGO":[45.6172,9.4662],"CAPONAGO":[45.5653,9.377],"CORNATE D ADDA":[45.6488,9.4639],"LENTATE SUL SEVESO":[45.6782,9.1192],"RONCELLO":[45.6049,9.457],"UGGIATE CON RONAGO":[45.8233,8.9617],"SOLBIATE CON CAGNO":[45.7923,8.9348],"CENTRO VALLE INTELVI":[45.9692,9.0765],"CAVALLASCA":[45.8096,9.0485]};
+/* ============ CARICO IMPRESE (Pianificazione · Como e Lecco) ============
+   Griglia del carico per impresa e giorno, suggerimenti di spostamento, storico dei gestiti, impostazioni.
+   Lo Storico gestiti usa gli export già letti da TARS (CARTELLA → DB.sto), senza una seconda lettura. */
+const CARICO = (function(){
+'use strict';
+const LS_CFG='tarsCar.cfg.v1', LS_OBS='tarsCar.obs.v1';
+const SOCIALI='SQUADRE SOCIALI';
+const TIPO2CL={'A/B':'A&B','C/D':'C&D','AGF':'AGF'};
+const root=document.getElementById('mod-carico');
+const $=s=>root.querySelector(s);
+const $$=s=>root.querySelectorAll(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nrm=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/['’`]/g,'').replace(/\s+/g,' ').trim();
+const gkey=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/['’`\-]/g,' ').replace(/\s+/g,' ').trim();
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dlab=k=>{const [y,m,d]=k.split('-');const g=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'][new Date(+y,m-1,+d).getDay()];return g+' '+d+'/'+m;};
+function lsGet(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function toDate(v){
+  if(v==null||v==='')return null;
+  if(v instanceof Date)return isNaN(v)?null:v;
+  if(typeof v==='number'){const d=XLSX.SSF.parse_date_code(v);return d?new Date(d.y,d.m-1,d.d,d.H,d.M,d.S):null;}
+  const s=String(v).trim();let m=s.match(/^(\d{4})-(\d{2})-(\d{2})[ T]?(\d{2})?:?(\d{2})?/);
+  if(m)return new Date(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0));
+  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s*(\d{1,2})?:?(\d{2})?/);
+  if(m)return new Date(+m[3],m[2]-1,+m[1],+(m[4]||0),+(m[5]||0));
+  const d=new Date(s);return isNaN(d)?null:d;
+}
+
+let cfg=lsGet(LS_CFG,null)||JSON.parse(JSON.stringify(CARICO_CFG));
+let obs=lsGet(LS_OBS,null);
+let OL=[], fileName='', plan=null;
+
+/* ---------- configurazione ---------- */
+function impByName(n){n=nrm(n);return cfg.imprese.find(i=>nrm(i.nome)===n);}
+function mapImpresa(raw){
+  const n=nrm(raw); if(!n)return '';
+  if(/^SQ /.test(n)||n.startsWith('SQUADRA GENERICA'))return SOCIALI;
+  let best=null;
+  cfg.imprese.forEach(i=>{const k=nrm(i.nome);if(n===k||n.startsWith(k+' ')||n.startsWith(k)){if(!best||k.length>nrm(best.nome).length)best=i;}});
+  return best?best.nome:String(raw).trim().toUpperCase();
+}
+function aliasMap(){const m={};cfg.alias.forEach(a=>{if(a.da&&a.a)m[nrm(a.da)]=nrm(a.a);});return m;}
+function comuniIndex(){
+  const ix={};
+  cfg.comuni.forEach(c=>{
+    const k=nrm(c.comune);if(!k)return;
+    const cl=String(c.cluster||'').toUpperCase();
+    const imps=String(c.assegnazione||'').split('+').map(s=>s.trim().toUpperCase()).filter(Boolean);
+    const e=ix[k]||(ix[k]={nome:c.comune,prov:c.prov,zona:'',cl:{}});if(c.zona)e.zona=String(c.zona).trim();
+    ['C&D','AGF','A&B'].forEach(x=>{if(cl.includes(x))e.cl[x]=imps;});
+  });
+  return ix;
+}
+function capOf(imp,day){
+  const i=impByName(imp); if(!i)return imp===SOCIALI?Infinity:0;
+  const v=cfg.variazioni.filter(v=>nrm(v.impresa)===nrm(imp)&&v.dal&&v.al&&day>=v.dal&&day<=v.al);
+  return v.length?+v[v.length-1].cap:+i.cap||0;
+}
+function canDo(imp,cl,req){
+  if(imp===SOCIALI)return true;
+  const i=impByName(imp); if(!i||!i.attiva)return false;
+  if(!(i.cluster||[]).includes(cl))return false;
+  if(req.cestello&&!i.cestello)return false;
+  if(req.scala&&!i.scala)return false;
+  return true;
+}
+
+/* ---------- lettura estrazione OL aperti ---------- */
+const KW_VERIFICA=/NON ESPLETABILE|CREATION NON COMPLETATA|SOPRALLUOGO|RIPROGETT|SOSP\.|SOSPES|PERMESS|PERM\.|ATTESA|NLAV|RINUNCIA|CAPIRE CIVICO|ISTANZA/;
+function readExport(wb){
+  const ws=wb.Sheets[wb.SheetNames[0]];
+  const rows=XLSX.utils.sheet_to_json(ws,{defval:'',raw:true});
+  const am=aliasMap(), out=[];
+  rows.forEach(r=>{
+    if(!String(r['Tipo']||'').trim())return;
+    const app=toDate(r['Appuntamento'])||toDate(r['Data Gantt']);
+    const comRaw=String(r['Località']||'').trim(); let ck=nrm(comRaw); if(am[ck])ck=am[ck];
+    const dis=(String(r['Dis.']||'')+' | '+String(r['Dis. 2']||'')).replace(/\t/g,' ').replace(/\|\s*$/,'').trim();
+    const t=nrm(dis);
+    const tipo=String(r['Tipo Lavor.']||'').trim();
+    out.push({
+      sosp:String(r['Sq.']||'').trim()==='9001'||nrm(r['Descr. Squadra']).startsWith('SERTORI'),
+      olo:String(r['Descrizione OLO']||'').trim(), stato:String(r['Stato']||'').trim().toUpperCase(),
+      impRaw:String(r['Descr. Squadra']||'').trim(), imp:mapImpresa(r['Descr. Squadra']),
+      comune:comRaw, ck, centr:String(r['Centr']||'').trim(), ind:String(r['Indirizzo']||'').trim(),
+      tipo, cl:TIPO2CL[tipo]||tipo, app, day:app?dkey(app):'', ora:app?pad(app.getHours())+':'+pad(app.getMinutes()):'',
+      disp:toDate(r['Dispaccio']), dis, ritorno:!!String(r['Completata']||'').trim(),
+      req:{cestello:/CESTELLO/.test(t), scala:/SCALA ALTA/.test(t), scavo:/SCAVO/.test(t)},
+      verifica:KW_VERIFICA.test(t)
+    });
+  });
+  return out.filter(o=>o.olo);
+}
+
+/* ---------- motore: carico e suggerimenti ---------- */
+const SOSPESI='9001 - SOSPESI DA UFFICIO', SENZA='SENZA IMPRESA';
+const FASCE=['08:30','11:30','14:30','16:30'];
+const fasciaOf=ora=>{if(!ora)return 'n.d.';const h=+ora.slice(0,2);return h<10?'08:30':h<13?'11:30':h<16?'14:30':'16:30';};
+const OGGI=dkey(new Date());
+const addDays=(k,n)=>{const [y,m,d]=k.split('-');const x=new Date(+y,m-1,+d+n);return dkey(x);};
+// primo giorno lavorativo modificabile: oggi + 2 giorni (sabato e domenica non contano)
+function primoModificabile(){let k=OGGI,n=0;while(n<2){k=addDays(k,1);const g=new Date(k).getDay();if(g!==0&&g!==6)n++;}return k;}
+let IGN=lsGet('tarsCar.ign.v1',{});
+function buildPlan(){
+  const ix=comuniIndex(), load={};
+  const add=(imp,day,n=1)=>{if(!imp||!day)return;(load[imp]||(load[imp]={}))[day]=((load[imp]||{})[day]||0)+n;};
+  const getL=(imp,day)=>(load[imp]&&load[imp][day])||0;
+  OL.forEach(o=>{o.riga=o.sosp?SOSPESI:(o.imp||SENZA);add(o.riga,o.day);});
+  const firstMod=primoModificabile();
+  // geografia
+  const GEO=CARICO_GEO; const cg=ck=>GEO[gkey((ix[ck]&&ix[ck].nome)||ck)];
+  const impCom={}; Object.keys(ix).forEach(k=>Object.values(ix[k].cl).flat().forEach(i=>(impCom[i]||(impCom[i]=[])).push(k)));
+  const km=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(x));};
+  const zoneOf=ck=>nrm((ix[ck]&&ix[ck].zona)||'');
+  const maxKm=+(cfg.maxKm||10);
+  const near=(o,n)=>{const p=cg(o.ck),z=zoneOf(o.ck);const pool=(impCom[n]||[]).filter(k=>!z||zoneOf(k)===z);if(!pool.length||!p)return null;
+    let m=Infinity,c='';pool.forEach(k=>{const q=cg(k);if(q){const d=km(p,q);if(d<m){m=d;c=ix[k].nome;}}});return m<=maxKm?{d:m,c}:null;};
+  // suggerimenti: solo da D+2, solo dove un'impresa supera la capacità, solo verso imprese della stessa zona che restano sotto capacità
+  const sugg=[];
+  const cells=[];Object.keys(load).forEach(i=>{if(!impByName(i))return;Object.keys(load[i]).forEach(d=>{if(d>=firstMod&&load[i][d]>capOf(i,d))cells.push([d,i]);});});
+  cells.sort();
+  cells.forEach(([day,imp])=>{
+    let over=getL(imp,day)-capOf(imp,day); if(over<=0)return;
+    // prima gli OL non ancora inviati all'impresa, poi quelli al sub; a parità i più recenti
+    const cand=OL.filter(o=>o.riga===imp&&o.day===day).sort((a,b)=>((a.stato==='NUOVA'?0:1)-(b.stato==='NUOVA'?0:1))||((b.disp||0)-(a.disp||0))||a.olo.localeCompare(b.olo));
+    for(const o of cand){
+      if(over<=0)break;
+      const opts=cfg.imprese.filter(i=>i.attiva&&i.nome!==imp&&canDo(i.nome,o.cl,o.req)&&getL(i.nome,day)<capOf(i.nome,day)&&!(IGN[o.olo]||[]).includes(i.nome))
+        .map(i=>({n:i.nome,g:near(o,i.nome)})).filter(x=>x.g)
+        .sort((a,b)=>(a.g.d-b.g.d)||((capOf(b.n,day)-getL(b.n,day))-(capOf(a.n,day)-getL(a.n,day)))||a.n.localeCompare(b.n));
+      if(!opts.length)continue;
+      const t=opts[0]; add(imp,day,-1); add(t.n,day,1); over--;
+      sugg.push({o,da:imp,a:t.n,day,km:Math.round(t.g.d),vicino:t.g.c,dopoDa:getL(imp,day)+'/'+capOf(imp,day),dopoA:getL(t.n,day)+'/'+capOf(t.n,day)});
+    }
+  });
+  // ripristino il carico reale (i suggerimenti non sono applicati)
+  sugg.forEach(s=>{add(s.a,s.day,-1);add(s.da,s.day,1);});
+  return {load,sugg,firstMod};
+}
+
+/* ---------- osservato dallo storico (export già letti da TARS) ---------- */
+function settimana(k){const [y,m,d]=k.split('-');const t=new Date(+y,m-1,+d);const g=(t.getDay()+6)%7;t.setDate(t.getDate()-g);return dkey(t);}
+// righe: {tipo, loc, sq, comp, olo, caus} come nelle colonne Tipo, Località, Descr. Squadra, Completata, Descrizione OLO, Causale
+function readStorico(righe,nFile){
+  const ix=comuniIndex(), am=aliasMap(), per={}, att={};
+  righe.forEach(r=>{
+    if(!String(r.tipo||'').trim())return;
+    let ck=nrm(r.loc);if(am[ck])ck=am[ck]; if(!ix[ck])return;          // solo comuni del perimetro (tabella Comuni)
+    const imp=mapImpresa(r.sq); if(!imp||imp===SOCIALI||nrm(r.sq).startsWith('SERTORI'))return;
+    const d=toDate(r.comp); if(!d||d.getDay()===0)return;
+    const k=dkey(d), key=String(r.olo)+'|'+String(r.comp);
+    ((per[imp]||(per[imp]={}))[k]||(per[imp][k]=new Set())).add(key);
+    const cs=String(r.caus||'').trim();
+    if(cs==='C07'||cs==='C23')((att[imp]||(att[imp]={}))[k]||(att[imp][k]=new Set())).add(key);
+  });
+  const res={}, sett={};
+  Object.keys(per).forEach(imp=>{
+    const feriali=Object.keys(per[imp]).filter(k=>new Date(k).getDay()!==6);
+    const v=feriali.map(k=>per[imp][k].size).sort((a,b)=>a-b);
+    if(v.length){const q=p=>v[Math.min(v.length-1,Math.floor(p*(v.length-1)+0.5))];res[imp]={giorni:v.length,mediana:q(0.5),piena:q(0.8),tot:v.reduce((a,b)=>a+b,0)};}
+    sett[imp]={};
+    Object.keys(per[imp]).forEach(k=>{const w=settimana(k),x=sett[imp][w]||(sett[imp][w]={gest:0,att:0,giorni:0,max:0});
+      const n=per[imp][k].size;x.gest+=n;x.att+=((att[imp]||{})[k]||new Set()).size;x.giorni++;x.max=Math.max(x.max,n);});
+  });
+  return {res,sett,quando:new Date().toLocaleString('it-IT'),files:nFile};
+}
+let stoLive=false;   // true quando lo storico viene dai dati aperti in questa sessione
+let cfgFonte=lsGet('tarsCar.cfgFonte.v1',null);   // {nome, data, letta}: da dove viene la configurazione in uso
+const CFG_DIR='Configurazione resa/carico imprese';
+const cfgVuota=()=>!cfg.imprese.length||!cfg.comuni.length;
+function applicaCfgCartella(){
+  const f=DB.cfgFile; if(!f)return false;
+  try{const n=cfgFromWb(XLSX.read(new Uint8Array(f.buf),{type:'array',cellDates:true}));
+    cfg=n; lsSet(LS_CFG,cfg); cfgFonte={nome:f.nome,data:f.data,letta:new Date().toLocaleString('it-IT')}; lsSet('tarsCar.cfgFonte.v1',cfgFonte);
+    if(OL.length)plan=buildPlan(); return true;}
+  catch(e){alert('Il file di configurazione «'+f.nome+'» non è valido: '+e.message+'\n\nResta in uso la configurazione salvata in questo browser.');return false;}
+}
+function aggiornaStorico(){
+  applicaCfgCartella();
+  if(!DB.sto||!DB.sto.length){if(!root.classList.contains('hide'))render();return;}
+  obs=readStorico(DB.sto,DB.nFile||0); stoLive=true; lsSet(LS_OBS,obs);
+  if(!root.classList.contains('hide'))render();
+}
+
+/* ---------- pagina storico ---------- */
+function renderStorico(){
+  const apri=`<div class="cr-bar"><button class="ghost2" data-cr-apri="drive">Apri da Google Drive</button><button class="ghost2" data-cr-apri="scegli">Apri cartella locale</button><span class="cr-hint" style="margin:0">Gli export si aprono con i pulsanti in basso a sinistra, come per Resa e Performance imprese.</span></div>`;
+  if(!obs||!obs.sett)return `<div class="cr-empty"><h2>Storico non ancora caricato</h2><p>Lo storico si legge dalla stessa cartella degli export usata da TARS per la pagina Resa e Performance imprese (Google Drive o cartella locale): aprila con i pulsanti in basso a sinistra. Vengono considerati solo i comuni della tabella Comuni (Como e Lecco).</p></div>`+apri;
+  const imps=[...new Set([...cfg.imprese.filter(i=>i.attiva).map(i=>i.nome),...Object.keys(obs.sett)])].filter(i=>obs.sett[i]);
+  const weeks=[...new Set(imps.flatMap(i=>Object.keys(obs.sett[i])))].sort().slice(-view.nSett);
+  const lab=w=>{const [y,m,d]=w.split('-');const e=new Date(+y,m-1,+d+5);return d+'/'+m+'–'+pad(e.getDate())+'/'+pad(e.getMonth()+1);};
+  const med=x=>x&&x.giorni?x.gest/x.giorni:null;
+  const fmt=v=>v==null?'<span class="cr-mut">·</span>':v.toFixed(1).replace('.',',');
+  const rows=imps.map(i=>{
+    const vals=weeks.map(w=>med(obs.sett[i][w]));
+    const tot=weeks.reduce((a,w)=>{const x=obs.sett[i][w];if(x){a.g+=x.gest;a.d+=x.giorni;a.att+=x.att;}return a;},{g:0,d:0,att:0});
+    const avg=tot.d?tot.g/tot.d:null, cap=impByName(i)?capOf(i,OGGI):null;
+    const last=vals[vals.length-1], prev=vals[vals.length-2];
+    const tr=last!=null&&prev!=null?(last>prev*1.05?'<span class="cr-up">▲</span>':last<prev*0.95?'<span class="cr-down">▼</span>':'<span class="cr-mut">=</span>'):'';
+    const cls=v=>!cap||v==null?'':v>cap*1.0?'cg':v>=cap*0.8?'cy':'cr';
+    return `<tr><th>${esc(i)}</th>${vals.map((v,k)=>{const x=obs.sett[i][weeks[k]];return `<td class="${cls(v)}" title="${x?x.gest+' OL gestiti in '+x.giorni+' giorni · '+x.att+' attivati · giornata massima '+x.max:''}">${fmt(v)}</td>`;}).join('')}
+      <td class="avg"><b>${fmt(avg)}</b> ${tr}</td><td>${cap||'<span class="cr-mut">—</span>'}</td><td>${avg!=null&&cap?(avg/cap*100).toFixed(0)+'%':'—'}</td><td>${tot.g?Math.round(tot.att/tot.g*100)+'%':'—'}</td></tr>`;}).join('');
+  return (stoLive?'':apri)+`<p class="cr-hint">Media giornaliera di OL gestiti (attivati + sospesi, per data di completamento) per impresa e settimana, nei soli comuni del perimetro. Passando sopra una casella vedi totale, giorni lavorati e giornata massima. I colori confrontano la media con la capacità impostata: verde se la raggiunge, giallo dall'80%, rosso sotto. ${stoLive?'Dati dalla cartella aperta in TARS':'Ultima lettura salvata'}: ${esc(obs.quando)} su ${obs.files} file.</p>
+  <div class="cr-bar"><select id="crNS">${[4,6,8,12].map(n=>`<option value="${n}" ${view.nSett===n?'selected':''}>Ultime ${n} settimane</option>`).join('')}</select></div>
+  <div class="cr-tw"><table class="cr-t car sto"><thead><tr><th>Impresa</th>${weeks.map(w=>`<th>Sett. ${lab(w)}</th>`).join('')}<th>Media periodo</th><th>Capacità</th><th>Media / capacità</th><th>Resa</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function bindApri(){
+  $$('[data-cr-apri]').forEach(b=>b.onclick=()=>{
+    const t=document.querySelector(`.side [data-cartella=${b.dataset.crApri}]`)||document.querySelector('.side [data-cartella=scegli]');
+    if(t)t.click();});
+  const d=$('[data-cr-apri=drive]');if(d&&!/\.github\.io$/i.test(location.hostname))d.classList.add('hide');
+}
+function bindStorico(){
+  bindApri();
+  const n=$('#crNS');if(n)n.onchange=e=>{view.nSett=+e.target.value;render();};
+}
+
+/* ---------- interfaccia ---------- */
+const view={tab:'car',sel:null,nGiorni:15,nSett:6};
+function days(){return [...new Set(OL.map(o=>o.day).filter(Boolean))].sort();}
+function recompute(){plan=OL.length?buildPlan():null;render();}
+function rowsOrder(){
+  const base=cfg.imprese.filter(i=>i.attiva).map(i=>i.nome);
+  const extra=[...new Set(OL.map(o=>o.riga))].filter(r=>!base.includes(r)&&r!==SOSPESI&&r!==SENZA).sort();
+  return [...base,...extra,SENZA,SOSPESI];
+}
+function render(){
+  $$('#crTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===view.tab));
+  const fi=document.getElementById('crFileinfo');if(fi)fi.textContent=OL.length?(fileName+' · '+OL.length+' OL'):'Nessuna estrazione caricata';
+  const k=$('#crKpi'),m=$('#crMain');
+  if(view.tab==='imp'){k.innerHTML='';m.innerHTML=renderImpostazioni();bindImp();return;}
+  if(view.tab==='sto'){k.innerHTML='';m.innerHTML=renderStorico();bindStorico();return;}
+  if(cfgVuota()){k.innerHTML='';m.innerHTML=`<div class="cr-empty"><h2>Manca la configurazione delle imprese</h2><p>Metti il file <b>Impostazione.xlsx</b> nella sottocartella <b>${esc(CFG_DIR)}</b> della cartella degli export e apri la cartella con i pulsanti in basso a sinistra (Google Drive o cartella locale). In alternativa importalo da <b>Impostazioni</b>: resterà salvato in questo browser.</p></div>`;return;}
+  if(!OL.length){k.innerHTML='';m.innerHTML=`<div class="cr-empty"><h2>Carica l'estrazione degli OL</h2><p>Usa <b>Carica estrazione OL</b> in alto (Estrazione_OL.xlsx esportata da XME). Capacità e zone delle imprese si gestiscono in <b>Impostazioni</b>.</p></div>`;return;}
+  const fm=plan.firstMod;
+  const over=[];Object.keys(plan.load).forEach(i=>{if(!impByName(i))return;Object.keys(plan.load[i]).forEach(d=>{if(d>=fm&&plan.load[i][d]>capOf(i,d))over.push(1);});});
+  const senza=OL.filter(o=>o.riga===SENZA&&o.day>=fm).length, sosp=OL.filter(o=>o.sosp).length;
+  k.innerHTML=[['Giorni-impresa oltre capacità (da '+dlab(fm)+')',over.length,'over'],['Suggerimenti di spostamento',plan.sugg.length,'sug'],['OL senza impresa (da '+dlab(fm)+')',senza,'da'],['Sospesi da ufficio (9001)',sosp,'sub']]
+    .map(([l,n,c])=>`<div class="cr-k cr-k-${c}"><b>${n}</b><span>${l}</span></div>`).join('');
+  if(view.tab==='car'){m.innerHTML=renderGriglia()+(view.sel?renderDettaglio():'');bindGriglia();}
+  else if(view.tab==='sug'){m.innerHTML=renderSugg();bindSugg();}
+}
+function cellCls(i,d,n){
+  if(i===SOSPESI)return n?'cs':'c0'; if(i===SENZA)return n?'cx2':'c0';
+  const c=capOf(i,d); if(!impByName(i))return n?'cx':'c0'; if(!c)return n?'cx':'c0';
+  const r=n/c; return r>1?'cr':r>=0.85?'cy':n?'cg':'c0';
+}
+function renderGriglia(){
+  const fm=plan.firstMod, all=days().filter(d=>d>=OGGI);
+  const ds=all.slice(0,view.nGiorni);
+  const sugCell={};plan.sugg.forEach(s=>{const k=s.da+'|'+s.day;sugCell[k]=(sugCell[k]||0)+1;});
+  const rows=rowsOrder();
+  const tot=d=>rows.filter(r=>r!==SOSPESI).reduce((a,r)=>a+((plan.load[r]||{})[d]||0),0);
+  return `<div class="cr-bar"><span class="cr-hint" style="margin:0">Carico per impresa e giorno (OL / capacità). <b>Oggi e domani lavorativo sono in grigio</b>: la pianifica è già fatta. Clicca una casella per il dettaglio per cluster e fascia oraria. Il simbolo ⇄ indica che ci sono suggerimenti di spostamento.</span><span class="cr-sp"></span>
+   <select id="crNG">${[10,15,20,30].map(n=>`<option ${view.nGiorni===n?'selected':''} value="${n}">${n} giorni</option>`).join('')}</select></div>
+  <div class="cr-tw"><table class="cr-t car"><thead><tr><th>Impresa</th>${ds.map(d=>`<th class="${d<fm?'past':''}">${dlab(d)}</th>`).join('')}</tr></thead><tbody>
+  ${rows.map(i=>`<tr class="${i===SOSPESI||i===SENZA?'spec':''}"><th>${esc(i)}${impByName(i)?`<small class="cr-mut"> · ${capOf(i,fm)}/g</small>`:''}</th>${ds.map(d=>{const n=(plan.load[i]||{})[d]||0;const c=impByName(i)?capOf(i,d):0;const s=sugCell[i+'|'+d];
+    const sel=view.sel&&view.sel.i===i&&view.sel.d===d;
+    return `<td class="${cellCls(i,d,n)} ${d<fm?'past':''} ${sel?'selc':''} ${n?'clk':''}" ${n?`data-ci="${esc(i)}" data-cd="${d}"`:''} title="${esc(i)} ${dlab(d)}: ${n} OL${c?' su capacità '+c:''}">${n||'·'}${c&&n?`<small>/${c}</small>`:''}${s?`<span class="sg">⇄${s}</span>`:''}</td>`;}).join('')}</tr>`).join('')}
+  <tr class="totrow"><th>Totale imprese</th>${ds.map(d=>`<td class="${d<fm?'past':''}">${tot(d)}</td>`).join('')}</tr>
+  </tbody></table></div>`;
+}
+function renderDettaglio(){
+  const {i,d}=view.sel; const list=OL.filter(o=>o.riga===i&&o.day===d).sort((a,b)=>a.ora.localeCompare(b.ora)||a.comune.localeCompare(b.comune));
+  const c=impByName(i)?capOf(i,d):0;
+  const cls=['A&B','C&D','AGF'], fs=[...FASCE];
+  const mat={};list.forEach(o=>{const f=fasciaOf(o.ora);if(!fs.includes(f))fs.push(f);const k=o.cl+'|'+f;mat[k]=(mat[k]||0)+1;});
+  const byF=f=>list.filter(o=>fasciaOf(o.ora)===f).length, byC=cl=>list.filter(o=>o.cl===cl).length;
+  const maxF=Math.max(1,...fs.map(byF));
+  const sug=plan.sugg.filter(s=>s.da===i&&s.day===d);
+  const colors={'A&B':'#6F9AD3','C&D':'#1F4E8C','AGF':'#D9822B'};
+  return `<section class="cr-av det"><div class="dh"><h3>${esc(i)} · ${dlab(d)}</h3><span class="cr-s ${cellCls(i,d,list.length)}">${list.length} OL${c?' su capacità '+c:''}</span><span class="cr-sp"></span><button class="ghost2" id="crChiudi">Chiudi</button></div>
+  <div class="dgrid">
+   <div><h4>OL per cluster e fascia oraria</h4><table class="cr-t mat"><tr><th></th>${fs.map(f=>`<th>${f}</th>`).join('')}<th>Totale</th></tr>
+    ${cls.filter(cl=>byC(cl)).map(cl=>`<tr><th><i class="dot" style="background:${colors[cl]}"></i>${cl}</th>${fs.map(f=>`<td>${mat[cl+'|'+f]||'<span class="cr-mut">·</span>'}</td>`).join('')}<td><b>${byC(cl)}</b></td></tr>`).join('')}
+    <tr class="totrow"><th>Totale</th>${fs.map(f=>`<td>${byF(f)}</td>`).join('')}<td>${list.length}</td></tr></table></div>
+   <div><h4>Distribuzione per fascia</h4><div class="bars">${fs.map(f=>`<div class="bc"><div class="stack" style="height:${Math.round(byF(f)/maxF*120)}px">${cls.map(cl=>{const n=mat[cl+'|'+f]||0;return n?`<div title="${cl}: ${n}" style="flex:${n};background:${colors[cl]}"></div>`:'';}).join('')}</div><b>${byF(f)}</b><span>${f}</span></div>`).join('')}</div></div>
+  </div>
+  ${sug.length?`<h4>Suggerimenti per rientrare nella capacità</h4><table class="cr-t"><tr><th>OL</th><th>Comune</th><th>Cl.</th><th>Ora</th><th>Sposta a</th><th>Perché</th><th></th></tr>${sug.map(s=>sugRow(s)).join('')}</table>`:''}
+  <h4>Elenco OL</h4><table class="cr-t"><tr><th>Ora</th><th>OL</th><th>Comune</th><th>Indirizzo</th><th>Cl.</th><th>Stato</th><th>Note DIS</th></tr>
+  ${list.map(o=>`<tr><td><b>${o.ora}</b></td><td class="mono sm">${esc(o.olo)}${o.ritorno?' <span class="b b-rit">ritorno</span>':''}</td><td>${esc(o.comune)}</td><td class="sm">${esc(o.ind)}</td><td>${esc(o.cl)}</td><td class="sm">${o.stato==='NUOVA'?'Non ancora al sub':'Al sub'}</td><td class="sm dis" title="${esc(o.dis)}">${o.req.cestello?'<span class="b b-req">cestello</span>':''}${o.req.scala?'<span class="b b-req">scala alta</span>':''}${esc(o.dis.length>60?o.dis.slice(0,60)+'…':o.dis)}</td></tr>`).join('')}</table></section>`;
+}
+function sugRow(s,withDay){const o=s.o;return `<tr>${withDay?`<td>${dlab(s.day)}</td><td><b>${esc(s.da)}</b></td>`:''}<td class="mono sm">${esc(o.olo)}${o.stato!=='NUOVA'?' <span class="b b-ver" title="Già inviato all\'impresa">al sub</span>':''}</td><td>${esc(o.comune)}</td><td>${esc(o.cl)}</td><td>${o.ora}</td>
+  <td><b class="new">${esc(s.a)}</b></td><td class="sm">${esc(s.da)} passa a ${s.dopoDa}, ${esc(s.a)} a ${s.dopoA} · ${s.km} km da ${esc(s.vicino)} (stessa zona)</td>
+  <td class="nowrap"><button class="lnk" data-ign="${esc(o.olo)}" data-ia="${esc(s.a)}" title="Non proporre più questo spostamento">ignora</button></td></tr>`;}
+function renderSugg(){
+  if(!plan.sugg.length)return `<div class="cr-empty"><h2>Nessun suggerimento</h2><p>Da ${dlab(plan.firstMod)} in poi nessuna impresa è oltre capacità, oppure nella stessa zona non c'è un'altra impresa abilitata con posto libero.</p></div>`;
+  return `<p class="cr-hint">Spostamenti che riporterebbero le imprese entro la capacità, solo verso imprese della stessa zona (entro ${cfg.maxKm||10} km) con posto libero quel giorno. Sono indicazioni: le assegnazioni restano da fare su XME. "Ignora" nasconde lo spostamento anche ai caricamenti successivi.</p>
+  <div class="cr-bar"><span class="cr-sp"></span><button class="ghost2" id="crExpSug">Esporta Excel</button>${Object.keys(IGN).length?`<button class="ghost2" id="crClrIgn">Ripristina ignorati (${Object.keys(IGN).length})</button>`:''}</div>
+  <div class="cr-tw"><table class="cr-t"><thead><tr><th>Giorno</th><th>Da</th><th>OL</th><th>Comune</th><th>Cl.</th><th>Ora</th><th>A</th><th>Perché</th><th></th></tr></thead><tbody>${plan.sugg.map(s=>sugRow(s,true)).join('')}</tbody></table></div>`;
+}
+function bindIgn(){$$('[data-ign]').forEach(b=>b.onclick=()=>{(IGN[b.dataset.ign]||(IGN[b.dataset.ign]=[])).push(b.dataset.ia);lsSet('tarsCar.ign.v1',IGN);recompute();});}
+function bindGriglia(){
+  $('#crNG').onchange=e=>{view.nGiorni=+e.target.value;render();};
+  $$('[data-ci]').forEach(td=>td.onclick=()=>{view.sel={i:td.dataset.ci,d:td.dataset.cd};render();const s=$('.det');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});});
+  const c=$('#crChiudi');if(c)c.onclick=()=>{view.sel=null;render();};
+  bindIgn();
+}
+function bindSugg(){
+  bindIgn();
+  const c=$('#crClrIgn');if(c)c.onclick=()=>{IGN={};lsSet('tarsCar.ign.v1',IGN);recompute();};
+  const e=$('#crExpSug');if(e)e.onclick=()=>{
+    const aoa=[['Giorno','Da impresa','OL','Comune','Indirizzo','Cluster','Ora','A impresa','Carico Da dopo','Carico A dopo','Km','Già al sub']];
+    plan.sugg.forEach(s=>aoa.push([s.day,s.da,s.o.olo,s.o.comune,s.o.ind,s.o.cl,s.o.ora,s.a,s.dopoDa,s.dopoA,s.km,s.o.stato!=='NUOVA'?'Si':'']));
+    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),'Suggerimenti');XLSX.writeFile(wb,'Suggerimenti_carico_'+OGGI+'.xlsx');};
+}
+
+/* ---------- impostazioni ---------- */
+function renderImpostazioni(){
+  const o=obs&&obs.res||{};
+  const today=dkey(new Date());
+  const fonte=cfgFonte?`Configurazione letta da <b>${esc(cfgFonte.nome)}</b>${cfgFonte.data?' (file del '+esc(new Date(cfgFonte.data).toLocaleDateString('it-IT'))+')':''} il ${esc(cfgFonte.letta)}.`:'Configurazione importata a mano o non ancora caricata.';
+  return `<div class="cr-bar"><button class="primary" id="crImpCfg">Importa Impostazione.xlsx</button><button id="crExpCfg" class="ghost2">Esporta Impostazione.xlsx</button>${DB.cfgFile?'<button id="crResetCfg" class="ghost2">Ricarica dalla cartella</button>':''}</div>
+  <p class="cr-hint">${fonte} La configurazione vale per tutti se sta nella sottocartella <b>${esc(CFG_DIR)}</b> della cartella degli export: TARS la rilegge a ogni apertura della cartella. Le modifiche fatte qui si salvano subito in questo browser ma <b>vengono sostituite alla lettura successiva</b>: per renderle valide per tutti usa <b>Esporta Impostazione.xlsx</b> e sostituisci il file in quella sottocartella.</p>
+  <section class="cr-av"><h3>Imprese</h3>
+  <p class="cr-hint">Le modifiche si salvano subito in questo browser. La capacità osservata si calcola dalla pagina <button class="lnk" id="crLoadSto">Storico gestiti</button>${obs?` · ultimo calcolo ${esc(obs.quando)} su ${obs.files} file`:''}. Lo scarto viene evidenziato quando supera il 25%.</p>
+  <div class="cr-tw"><table class="cr-t ed"><thead><tr><th>Impresa</th><th>Attiva</th><th>Capacità/giorno</th><th>Osservata (mediana · giornata piena)</th><th>C&D</th><th>AGF</th><th>A&B</th><th>Cestello</th><th>Scala alta</th><th>Note</th></tr></thead><tbody>
+  ${cfg.imprese.map((i,n)=>{const ob=o[i.nome];const warn=ob&&i.cap&&Math.abs(ob.mediana-i.cap)/i.cap>0.25;
+   return `<tr><td><b>${esc(i.nome)}</b></td><td><input type="checkbox" data-i="${n}" data-f="attiva" ${i.attiva?'checked':''}></td>
+   <td><input type="number" min="0" step="1" data-i="${n}" data-f="cap" value="${i.cap}"></td>
+   <td class="${warn?'warn':''}">${ob?`${ob.mediana} · ${ob.piena} <small>(${ob.giorni} gg)</small>${warn?' ⚠':''}`:'<span class="cr-mut">—</span>'}</td>
+   ${['C&D','AGF','A&B'].map(c=>`<td><input type="checkbox" data-i="${n}" data-c="${c}" ${(i.cluster||[]).includes(c)?'checked':''}></td>`).join('')}
+   <td><input type="checkbox" data-i="${n}" data-f="cestello" ${i.cestello?'checked':''}></td><td><input type="checkbox" data-i="${n}" data-f="scala" ${i.scala?'checked':''}></td>
+   <td><input data-i="${n}" data-f="nota" value="${esc(i.nota||'')}"></td></tr>`;}).join('')}
+  </tbody></table></div>
+  <p><button class="ghost2" id="crAddImp">+ Aggiungi impresa</button></p></section>
+  <section class="cr-av"><h3>Suggerimenti di spostamento</h3><p class="cr-hint">Per i suggerimenti di spostamento: solo verso imprese che seguono un comune della stessa zona (vedi tabella Comuni) ed entro questa distanza in linea d'aria. </p>
+  Distanza massima: <input type="number" min="1" max="100" id="crMaxKm" value="${cfg.maxKm||10}" style="width:70px"> km</section>
+  <section class="cr-av"><h3>Variazioni temporanee di capacità</h3><p class="cr-hint">Valgono solo nel periodo indicato; alla scadenza torna la capacità di base.</p>
+  <table class="cr-t ed"><thead><tr><th>Impresa</th><th>Dal</th><th>Al</th><th>Capacità</th><th></th></tr></thead><tbody>
+  ${cfg.variazioni.map((v,n)=>`<tr class="${v.al&&v.al<today?'cr-mut':''}"><td><select data-v="${n}" data-f="impresa">${cfg.imprese.map(i=>`<option ${i.nome===v.impresa?'selected':''}>${esc(i.nome)}</option>`).join('')}</select></td>
+   <td><input type="date" data-v="${n}" data-f="dal" value="${v.dal||''}"></td><td><input type="date" data-v="${n}" data-f="al" value="${v.al||''}"></td>
+   <td><input type="number" min="0" data-v="${n}" data-f="cap" value="${v.cap}"></td><td><button class="lnk" data-delv="${n}">elimina</button></td></tr>`).join('')}
+  </tbody></table><p><button class="ghost2" id="crAddVar">+ Aggiungi variazione</button></p></section>
+  <section class="cr-av"><h3>Comuni (${cfg.comuni.length})</h3><p class="cr-hint">Assegnazione: con più imprese separate da "+", l'ordine è la priorità (es. IMPRESA A + IMPRESA B = prima IMPRESA A, poi IMPRESA B). Cluster: C&D, AGF, A&B o combinazioni. Se un comune ha solo C&D o solo AGF, l'altro cluster va alla stessa impresa. Zona: quando l'impresa del comune è piena, l'OL può passare solo a un'impresa che segue un comune della stessa zona.</p>
+  <input id="crFCom" placeholder="Filtra comuni…">
+  <div class="cr-tw sh"><table class="cr-t ed" id="crTCom"><thead><tr><th>Comune</th><th>Prov.</th><th>Zona</th><th>Cluster</th><th>Assegnazione</th><th></th></tr></thead><tbody>
+  ${cfg.comuni.map((c,n)=>`<tr data-k="${esc(nrm(c.comune))}"><td><input data-c2="${n}" data-f="comune" value="${esc(c.comune)}"></td><td><input class="s3" data-c2="${n}" data-f="prov" value="${esc(c.prov)}"></td><td><input list="crZone" data-c2="${n}" data-f="zona" value="${esc(c.zona||'')}"></td>
+   <td><input data-c2="${n}" data-f="cluster" value="${esc(c.cluster)}"></td><td><input data-c2="${n}" data-f="assegnazione" value="${esc(c.assegnazione)}"></td><td><button class="lnk" data-delc="${n}">elimina</button></td></tr>`).join('')}
+  </tbody></table><datalist id="crZone">${[...new Set(cfg.comuni.map(c=>c.zona).filter(Boolean))].sort().map(z=>`<option value="${esc(z)}">`).join('')}</datalist></div><p><button class="ghost2" id="crAddCom">+ Aggiungi comune</button></p></section>
+  <section class="cr-av"><h3>Alias comuni</h3><p class="cr-hint">Nomi che compaiono nell'export (vecchi comuni, frazioni) ricondotti al comune attuale.</p>
+  <table class="cr-t ed"><thead><tr><th>Nome nell'export</th><th>Comune attuale</th><th></th></tr></thead><tbody>
+  ${cfg.alias.map((a,n)=>`<tr><td><input data-a="${n}" data-f="da" value="${esc(a.da)}"></td><td><input data-a="${n}" data-f="a" value="${esc(a.a)}"></td><td><button class="lnk" data-dela="${n}">elimina</button></td></tr>`).join('')}
+  </tbody></table><p><button class="ghost2" id="crAddAl">+ Aggiungi alias</button></p></section>`;
+}
+function saveCfg(rerender){lsSet(LS_CFG,cfg);if(OL.length)plan=buildPlan();if(DB.sto&&DB.sto.length){obs=readStorico(DB.sto,DB.nFile||0);stoLive=true;lsSet(LS_OBS,obs);}if(rerender)render();}
+function bindImp(){
+  $$('[data-i]').forEach(el=>el.onchange=()=>{const i=cfg.imprese[+el.dataset.i];
+    if(el.dataset.c){const s=new Set(i.cluster||[]);el.checked?s.add(el.dataset.c):s.delete(el.dataset.c);i.cluster=['C&D','AGF','A&B'].filter(x=>s.has(x));}
+    else{const f=el.dataset.f;i[f]=el.type==='checkbox'?el.checked:f==='cap'?+el.value:el.value;}saveCfg(false);});
+  $$('[data-v]').forEach(el=>el.onchange=()=>{const v=cfg.variazioni[+el.dataset.v];v[el.dataset.f]=el.dataset.f==='cap'?+el.value:el.value;saveCfg(false);});
+  $$('[data-c2]').forEach(el=>el.onchange=()=>{cfg.comuni[+el.dataset.c2][el.dataset.f]=el.value;saveCfg(false);});
+  $$('[data-a]').forEach(el=>el.onchange=()=>{cfg.alias[+el.dataset.a][el.dataset.f]=el.value;saveCfg(false);});
+  $$('[data-delv]').forEach(b=>b.onclick=()=>{cfg.variazioni.splice(+b.dataset.delv,1);saveCfg(true);});
+  $$('[data-delc]').forEach(b=>b.onclick=()=>{cfg.comuni.splice(+b.dataset.delc,1);saveCfg(true);});
+  $$('[data-dela]').forEach(b=>b.onclick=()=>{cfg.alias.splice(+b.dataset.dela,1);saveCfg(true);});
+  $('#crMaxKm').onchange=e=>{cfg.maxKm=+e.target.value||15;saveCfg(false);};
+  $('#crAddVar').onclick=()=>{const t=dkey(new Date());cfg.variazioni.push({impresa:cfg.imprese[0].nome,dal:t,al:t,cap:cfg.imprese[0].cap});saveCfg(true);};
+  $('#crAddCom').onclick=()=>{cfg.comuni.push({comune:'',prov:'CO',zona:'',cluster:'C&D + AGF',assegnazione:''});saveCfg(true);};
+  $('#crAddAl').onclick=()=>{cfg.alias.push({da:'',a:''});saveCfg(true);};
+  $('#crAddImp').onclick=()=>{const n=prompt('Nome impresa');if(!n)return;cfg.imprese.push({nome:n.trim().toUpperCase(),cap:0,cluster:['C&D','AGF'],scavo:true,cestello:false,scala:false,attiva:true,nota:''});saveCfg(true);};
+  $('#crFCom').oninput=e=>{const t=nrm(e.target.value);$$('#crTCom tbody tr').forEach(r=>r.style.display=r.dataset.k.includes(t)?'':'none');};
+  $('#crImpCfg').onclick=()=>pickFiles(false,(wbs,files)=>{try{cfg=cfgFromWb(wbs[0]);cfgFonte={nome:files[0].name+' (importato a mano)',data:files[0].lastModified,letta:new Date().toLocaleString('it-IT')};lsSet('tarsCar.cfgFonte.v1',cfgFonte);saveCfg(true);alert('Configurazione importata.');}catch(e){alert('File non riconosciuto: '+e.message);}});
+  $('#crExpCfg').onclick=exportCfg;
+  const rc=$('#crResetCfg');if(rc)rc.onclick=()=>{if(confirm('Rileggere la configurazione dalla cartella? Le modifiche fatte qui e non esportate andranno perse.')&&applicaCfgCartella())saveCfg(true);};
+  $('#crLoadSto').onclick=()=>{view.tab='sto';render();};
+}
+function cfgFromWb(wb){
+  const sh=n=>{const k=wb.SheetNames.find(s=>nrm(s).startsWith(nrm(n)));if(!k)throw new Error('manca il foglio "'+n+'"');return XLSX.utils.sheet_to_json(wb.Sheets[k],{header:1,defval:''});};
+  const sq=sh('Dettaglio Squadre').slice(1).filter(r=>String(r[0]).trim());
+  const imprese=sq.map(r=>{const cap=parseFloat(r[1]);const sc=String(r[3]).toUpperCase();const cl=String(r[2]).toUpperCase();
+    return {nome:String(r[0]).trim().toUpperCase(),cap:isNaN(cap)?0:cap,cluster:['C&D','AGF','A&B'].filter(c=>cl.includes(c)),scavo:sc.startsWith('S'),
+      cestello:String(r[4]).toUpperCase().startsWith('S'),scala:String(r[5]).toUpperCase().startsWith('S'),attiva:!sc.includes('SOLO')&&!isNaN(cap)&&cap>0,nota:String(r[3]).includes('(')||sc.includes('SOLO')?String(r[3]):''};});
+  const comuni=sh('Associazione Comune').slice(1).filter(r=>String(r[0]).trim()).map(r=>({comune:String(r[0]).trim(),prov:String(r[1]).trim(),cluster:String(r[2]).trim(),assegnazione:String(r[3]).trim(),zona:String(r[4]||'').trim()}));
+  let alias=[];try{const a=sh('Regole e alias');const i=a.findIndex(r=>nrm(r[0]).startsWith('NOME NELL'));if(i>=0)alias=a.slice(i+1).filter(r=>String(r[0]).trim()).map(r=>({da:String(r[0]).trim(),a:String(r[1]).trim()}));}catch(e){}
+  let variazioni=[];try{variazioni=sh('Variazioni').slice(1).filter(r=>String(r[0]).trim()).map(r=>({impresa:String(r[0]).trim().toUpperCase(),dal:fmtD(r[1]),al:fmtD(r[2]),cap:+r[3]||0}));}catch(e){}
+  let maxKm=+(cfg.maxKm||10);try{const a=sh('Regole e alias');const r=a.find(r=>nrm(r[0]).startsWith('DISTANZA MASSIMA'));if(r&&+r[1]>0)maxKm=+r[1];}catch(e){}
+  if(!imprese.length||!comuni.length)throw new Error('fogli vuoti');
+  return {imprese,comuni,alias,variazioni,maxKm};
+}
+function fmtD(v){const d=toDate(v);return d?dkey(d):'';}
+function exportCfg(){
+  const wb=XLSX.utils.book_new();
+  const yn=b=>b?'Si':'No';
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['COMUNE','PROV.','CLUSTER','ASSEGNAZIONE','ZONA'],...cfg.comuni.map(c=>[c.comune,c.prov,c.cluster,c.assegnazione,c.zona||''])]),'Associazione Comune-Squadra');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Impresa','Impianti / Giorno','C&D / AGF','Scavo (SI / NO)','Cestello (SI / NO)','Scala alta (SI / NO)'],...cfg.imprese.map(i=>[i.nome,i.attiva?i.cap:(i.cap||'-'),(i.cluster||[]).join(' / '),i.nota||yn(i.scavo),yn(i.cestello),yn(i.scala)])]),'Dettaglio Squadre');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Impresa','Dal','Al','Capacità'],...cfg.variazioni.map(v=>[v.impresa,v.dal,v.al,v.cap])]),'Variazioni');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Regole di assegnazione'],['Assegnazione con più imprese separate da "+": l\'ordine è la priorità.'],['Se un comune ha solo C&D o solo AGF, l\'altro cluster va alla stessa impresa.'],['Distanza massima suggerimenti (km)',+(cfg.maxKm||10)],[],[],["Nome nell'export",'Comune attuale'],...cfg.alias.map(a=>[a.da,a.a])]),'Regole e alias');
+  XLSX.writeFile(wb,'Impostazione.xlsx');
+}
+/* ---------- file ---------- */
+function pickFiles(multi,cb){
+  const i=document.createElement('input');i.type='file';i.accept='.xlsx,.xls';i.multiple=multi;
+  i.onchange=async()=>{const wbs=[];for(const f of i.files){const b=await f.arrayBuffer();wbs.push(XLSX.read(b,{type:'array',cellDates:true}));}if(wbs.length)cb(wbs,i.files);};
+  i.click();
+}
+function loadExport(){
+  pickFiles(false,(wbs,files)=>{
+    try{OL=readExport(wbs[0]);}catch(e){alert('Errore nella lettura: '+e.message);return;}
+    if(!OL.length){alert('Nessun OL trovato: è l\'estrazione corretta?');return;}
+    fileName=files[0].name; view.sel=null; if(view.tab==='imp')view.tab='car'; recompute();
+  });
+}
+function init(){
+  $$('#crTabs button').forEach(b=>b.onclick=()=>{view.tab=b.dataset.t;render();});
+  const l=document.getElementById('crLoadOL'); if(l)l.onclick=loadExport;
+  render();
+}
+init();
+return {render, aggiornaStorico, _dbg:()=>({OL,plan,obs,cfg})};
+})();
+CARTELLA.quandoPronta(()=>CARICO.aggiornaStorico());
+
+</script>
 </body>
 </html>
