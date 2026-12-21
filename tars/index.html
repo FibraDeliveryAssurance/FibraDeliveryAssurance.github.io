@@ -2629,7 +2629,7 @@ const APPX = (()=>{
       fr.onload = ev=>{
         try{
           carica(new Uint8Array(ev.target.result), f.name);
-          $(pref+'Empty').classList.add('hide'); $(pref+'Crediti').classList.add('hide');
+          $(pref+'Empty').classList.add('hide');
           $(pref+'App').classList.remove('hide'); $(pref+'Chiudi').classList.remove('hide');
           $(pref+'Export').disabled = false;
           $(pref+'Stat').innerHTML = '<b>'+esc(f.name)+'</b>';
@@ -2643,7 +2643,7 @@ const APPX = (()=>{
     };
     $(pref+'Chiudi').onclick = ()=>{
       $(pref+'App').classList.add('hide'); $(pref+'Chiudi').classList.add('hide');
-      $(pref+'Empty').classList.remove('hide'); $(pref+'Crediti').classList.remove('hide');
+      $(pref+'Empty').classList.remove('hide');
       $(pref+'Export').disabled = true; $(pref+'Stat').innerHTML = '';
     };
   }
