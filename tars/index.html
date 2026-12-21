@@ -1591,6 +1591,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-carico .cr-empty{background:#fff; border:1px dashed #CBD3DD; border-radius:12px; padding:40px; text-align:center; color:var(--ink-2); margin:10px 0 14px}
 #mod-carico .cr-empty h2{margin:0 0 8px; font-size:18px; color:var(--ink)}
 #mod-carico .hide{display:none!important}
+#mod-carico .cr-tw.cr-pg{overflow:visible; max-height:none}
+#mod-carico .cr-pg .cr-t thead th{top:var(--crTabsH,46px)}
+#mod-carico .car.grid th:first-child{white-space:normal; width:118px; min-width:104px; max-width:130px; font-size:12.5px; line-height:1.25}
+#mod-carico .car.grid th:first-child .cr-cap{display:block; font-weight:400; color:var(--muted); font-size:11px; margin-top:2px}
+#mod-carico .car td.av-c{min-width:240px; max-width:300px}
+#mod-carico .car th.av-h{min-width:240px}
+#mod-carico .car.grid th.gd{line-height:1.2; padding:6px 4px}
+#mod-carico .car.grid td{min-width:50px; padding:6px 4px}
+
 #mod-carico .car th.av-h{min-width:230px; text-align:left}
 #mod-carico .car td.av-c{text-align:left; min-width:230px; max-width:300px; font-weight:400; font-size:11.5px; vertical-align:middle; background:#fff}
 #mod-carico .car td.av-c ul{margin:0; padding:0; list-style:none}
@@ -4972,7 +4981,7 @@ const FASCE=['08:30','11:30','14:30','16:30'];
 const fasciaOf=ora=>{if(!ora)return 'n.d.';const h=+ora.slice(0,2);return h<10?'08:30':h<13?'11:30':h<16?'14:30':'16:30';};
 const OGGI=dkey(new Date());
 const addDays=(k,n)=>{const [y,m,d]=k.split('-');const x=new Date(+y,m-1,+d+n);return dkey(x);};
-let IGN=lsGet('tarsCar.ign.v1',{});
+try{localStorage.removeItem('tarsCar.ign.v1');}catch(e){}   // il tasto «ignora» non c'è più: nessuno spostamento resta escluso
 function buildPlan(){
   const ix=comuniIndex(), load={};
   const add=(imp,day,n=1)=>{if(!imp||!day)return;(load[imp]||(load[imp]={}))[day]=((load[imp]||{})[day]||0)+n;};
@@ -4997,7 +5006,7 @@ function buildPlan(){
     const cand=OL.filter(o=>o.riga===imp&&o.day===day).sort((a,b)=>((a.stato==='NUOVA'?0:1)-(b.stato==='NUOVA'?0:1))||((b.disp||0)-(a.disp||0))||a.olo.localeCompare(b.olo));
     for(const o of cand){
       if(over<=0)break;
-      const opts=cfg.imprese.filter(i=>i.attiva&&i.nome!==imp&&canDo(i.nome,o.cl,o.req)&&getL(i.nome,day)<capOf(i.nome,day)&&!(IGN[o.olo]||[]).includes(i.nome))
+      const opts=cfg.imprese.filter(i=>i.attiva&&i.nome!==imp&&canDo(i.nome,o.cl,o.req)&&getL(i.nome,day)<capOf(i.nome,day))
         .map(i=>({n:i.nome,g:near(o,i.nome)})).filter(x=>x.g)
         .sort((a,b)=>(a.g.d-b.g.d)||((capOf(b.n,day)-getL(b.n,day))-(capOf(a.n,day)-getL(a.n,day)))||a.n.localeCompare(b.n));
       if(!opts.length)continue;
@@ -5123,7 +5132,7 @@ function render(){
   const senza=OL.filter(o=>o.riga===SENZA).length, sosp=OL.filter(o=>o.sosp).length, pass=OL.filter(o=>!o.sosp&&o.day&&o.day<OGGI).length;
   k.innerHTML=[['Giorni-impresa oltre capacità',over.length,'over'],['Suggerimenti di spostamento',plan.sugg.length,'sug'],['OL senza impresa',senza,'da'],['OL con appuntamento già passato',pass,'over'],['Sospesi da ufficio (9001)',sosp,'sub']]
     .map(([l,n,c])=>`<div class="cr-k cr-k-${c}"><b>${n}</b><span>${l}</span></div>`).join('');
-  if(view.tab==='car'){m.innerHTML=renderGriglia()+(view.sel?renderDettaglio():'');bindGriglia();}
+  if(view.tab==='car'){m.innerHTML=renderGriglia()+(view.sel?renderDettaglio():'');bindGriglia();const t=$('#crTabs');if(t)root.style.setProperty('--crTabsH',t.offsetHeight+'px');}
   else if(view.tab==='sug'){m.innerHTML=renderSugg();bindSugg();}
 }
 function cellCls(i,d,n){
@@ -5131,45 +5140,47 @@ function cellCls(i,d,n){
   const c=capOf(i,d); if(!impByName(i))return n?'cx':'c0'; if(!c)return n?'cx':'c0';
   const r=n/c; return r>1?'cr':r>=0.85?'cy':n?'cg':'c0';
 }
-// avvisi per riga della griglia: situazioni anomale, errori di configurazione, cose da controllare
+// avvisi per riga della griglia: frasi complete che dicono cosa non va e dove guardare
+// livelli: ko = da risolvere, wa = da controllare, in = informazione
 function avvisiRiga(i,ix){
   const out=[],L=OL.filter(o=>o.riga===i),imp=impByName(i),dd=d=>dlab(d).slice(4);
   const lista=(xs,n=3)=>xs.slice(0,n).join(', ')+(xs.length>n?' e altri '+(xs.length-n):'');
+  const nOL=n=>n+(n===1?' OL':' OL');
   const pass=L.filter(o=>o.day&&o.day<OGGI), noD=L.filter(o=>!o.day);
-  if(i===SOSPESI){if(pass.length)out.push(['in',pass.length+' con appuntamento già passato']);return out;}
+  const passato=()=>{if(pass.length)out.push(['wa',`${nOL(pass.length)} con appuntamento già passato (${lista([...new Set(pass.map(o=>o.day))].sort().map(dd))}): da ripianificare o chiudere su XME.`]);};
+  if(i===SOSPESI){passato();return out;}
   if(i===SENZA){
-    if(L.length)out.push(['ko',L.length+' OL da assegnare a un\'impresa']);
+    if(L.length)out.push(['ko',`${nOL(L.length)} non sono assegnati a nessuna impresa.`]);
     const prop={};let fuori=0;L.forEach(o=>{const a=ix[o.ck]&&ix[o.ck].cl[o.cl];if(a&&a.length)prop[a[0]]=(prop[a[0]]||0)+1;else fuori++;});
     const p=Object.entries(prop).sort((a,b)=>b[1]-a[1]).map(([k,n])=>k+' '+n);
-    if(p.length)out.push(['in','Secondo la configurazione: '+lista(p,4)]);
-    if(fuori)out.push(['wa',fuori+' in comuni o cluster senza impresa in configurazione']);
-    if(pass.length)out.push(['wa',pass.length+' con appuntamento già passato']);
-    return out;
+    if(p.length)out.push(['in',`In base al comune e al cluster andrebbero a: ${lista(p,4)}.`]);
+    if(fuori)out.push(['wa',`${nOL(fuori)} sono in comuni (o cluster) che non hanno un'impresa in Impostazioni: vanno assegnati a mano.`]);
+    passato();return out;
   }
-  if(i===SOCIALI){if(pass.length)out.push(['wa',pass.length+' OL con appuntamento già passato']);return out;}
-  if(!imp){out.push(['ko','Impresa non presente nella configurazione ('+L.length+' OL)']);if(pass.length)out.push(['wa',pass.length+' OL con appuntamento già passato']);return out;}
-  if(!imp.attiva||!capOf(i,OGGI))out.push(['ko','Impresa non attiva o senza capacità, ma con '+L.length+' OL']);
+  if(i===SOCIALI){passato();return out;}
+  if(!imp){out.push(['ko',`Impresa non presente in Impostazioni: i suoi ${nOL(L.length)} non hanno una capacità di riferimento. Aggiungila in Impostazioni → Imprese.`]);passato();return out;}
+  if(!imp.attiva||!capOf(i,OGGI))out.push(['ko',`In Impostazioni l'impresa è disattivata o ha capacità 0, ma ha ${nOL(L.length)} assegnati.`]);
   const over=Object.keys(plan.load[i]||{}).filter(d=>plan.load[i][d]>capOf(i,d)).sort();
   if(over.length){const r=over.filter(d=>plan.resid[i+'|'+d]);
-    out.push(['ko',over.length+(over.length===1?' giorno':' giorni')+' oltre capacità ('+lista(over.map(dd))+')'+(r.length?' · '+r.length+' restano oltre anche con i suggerimenti':'')]);}
-  if(pass.length)out.push(['wa',pass.length+' OL con appuntamento già passato']);
-  if(noD.length)out.push(['wa',noD.length+' OL senza data di appuntamento (non compaiono nella griglia)']);
+    out.push(['ko',`Oltre capacità in ${over.length===1?'1 giorno':over.length+' giorni'} (${lista(over.map(dd))})`+(r.length?`; in ${r.length===1?'1':r.length} resta oltre anche con i suggerimenti (${lista(r.map(dd),2)}): serve un'altra soluzione.`:': i suggerimenti bastano a rientrare.')]);}
   const nc=L.filter(o=>['A&B','C&D','AGF'].includes(o.cl)&&!(imp.cluster||[]).includes(o.cl));
-  if(nc.length)out.push(['ko',nc.length+' OL di cluster non abilitato ('+lista([...new Set(nc.map(o=>o.cl))])+')']);
+  if(nc.length){const cl=[...new Set(nc.map(o=>o.cl))];out.push(['ko',`${nOL(nc.length)} ${cl.join(' e ')}: in Impostazioni l'impresa non è abilitata a ${cl.length>1?'questi cluster':'questo cluster'}.`]);}
   const att=L.filter(o=>(o.req.cestello&&!imp.cestello)||(o.req.scala&&!imp.scala));
-  if(att.length)out.push(['ko',att.length+' OL chiedono cestello o scala alta, che l\'impresa non ha']);
-  const fc=[...new Set(L.filter(o=>!ix[o.ck]).map(o=>o.comune))];
-  if(fc.length)out.push(['wa','Comuni non in configurazione: '+lista(fc)]);
+  if(att.length)out.push(['ko',`${nOL(att.length)} richiedono cestello o scala alta: l'impresa non li ha.`]);
+  passato();
+  if(noD.length)out.push(['wa',`${nOL(noD.length)} senza data di appuntamento: non compaiono nella griglia.`]);
   const alt=L.filter(o=>{const a=ix[o.ck]&&ix[o.ck].cl[o.cl];return a&&a.length&&!a.includes(nrm(i));});
-  if(alt.length)out.push(['wa',alt.length+' OL in comuni assegnati ad altre imprese ('+lista([...new Set(alt.map(o=>o.comune+' '+o.cl+' → '+ix[o.ck].cl[o.cl][0]))],2)+')']);
-  const ver=L.filter(o=>o.verifica);
-  if(ver.length)out.push(['in',ver.length+' OL con note DIS da verificare (non espletabile, permessi, sopralluogo…)']);
+  if(alt.length){const es=alt[0];out.push(['wa',`${nOL(alt.length)} in comuni che le Impostazioni assegnano a un'altra impresa (es. ${titoloC(es.comune)} ${es.cl} → ${ix[es.ck].cl[es.cl][0]}).`]);}
+  const fc=[...new Set(L.filter(o=>!ix[o.ck]).map(o=>titoloC(o.comune)))];
+  if(fc.length)out.push(['wa',`Comuni che mancano in Impostazioni (senza zona né impresa): ${lista(fc)}.`]);
   return out;
 }
+const titoloC=s=>String(s||'').toLowerCase().replace(/(^|[\s'’-])\S/g,m=>m.toUpperCase());
 function avvisiCella(av){
   if(!av.length)return '<td class="av-c"><span class="cr-mut">—</span></td>';
+  const ord={ko:0,wa:1,in:2};av=av.slice().sort((a,b)=>ord[a[0]]-ord[b[0]]);
   const li=av.map(([l,t])=>`<li class="av-${l}">${esc(t)}</li>`);
-  return `<td class="av-c" title="${esc(av.map(a=>'• '+a[1]).join('\n'))}"><ul>${li.slice(0,3).join('')}${li.length>3?`<li class="av-more">+ altri ${li.length-3}</li>`:''}</ul></td>`;
+  return `<td class="av-c" title="${esc(av.map(a=>'• '+a[1]).join('\n'))}"><ul>${li.slice(0,3).join('')}${li.length>3?`<li class="av-more">+ altri ${li.length-3} (passa sopra con il mouse)</li>`:''}</ul></td>`;
 }
 function renderGriglia(){
   const all=days(), ds=view.nGiorni?all.slice(0,view.nGiorni):all;
@@ -5179,8 +5190,8 @@ function renderGriglia(){
   const noD=OL.filter(o=>!o.day).length;
   return `<div class="cr-bar"><span class="cr-hint" style="margin:0">Carico per impresa e giorno (OL / capacità) su tutti i giorni dell'estrazione. <span class="cr-leg cg">fino all'85%</span> <span class="cr-leg cy">85–100%</span> <span class="cr-leg cr">oltre capacità</span>. I giorni già passati hanno l'intestazione segnata. Clicca una casella per il dettaglio per cluster e fascia oraria; ⇄ indica che ci sono suggerimenti di spostamento.</span><span class="cr-sp"></span>
    <select id="crNG">${[10,15,20,30,0].map(n=>`<option ${view.nGiorni===n?'selected':''} value="${n}">${n?n+' giorni':'Tutti i giorni ('+all.length+')'}</option>`).join('')}</select></div>
-  <div class="cr-tw"><table class="cr-t car"><thead><tr><th>Impresa</th><th class="av-h">Avvisi</th>${ds.map(d=>`<th class="${d<OGGI?'scad':''}" ${d<OGGI?'title="Giorno già passato: OL con appuntamento scaduto"':''}>${dlab(d)}${d<OGGI?'<small>passato</small>':''}</th>`).join('')}</tr></thead><tbody>
-  ${rows.map(i=>`<tr class="${i===SOSPESI||i===SENZA?'spec':''}"><th>${esc(i)}${impByName(i)?`<small class="cr-mut"> · ${capOf(i,OGGI)}/g</small>`:''}</th>${avvisiCella(avvisiRiga(i,ix))}${ds.map(d=>{const n=(plan.load[i]||{})[d]||0;const c=impByName(i)?capOf(i,d):0;const s=sugCell[i+'|'+d];
+  <div class="cr-tw cr-pg"><table class="cr-t car grid"><thead><tr><th>Impresa</th><th class="av-h">Avvisi</th>${ds.map(d=>`<th class="gd ${d<OGGI?'scad':''}" ${d<OGGI?'title="Giorno già passato: OL con appuntamento scaduto"':''}>${dlab(d).slice(0,3)}<br>${dlab(d).slice(4)}${d<OGGI?'<small>passato</small>':''}</th>`).join('')}</tr></thead><tbody>
+  ${rows.map(i=>`<tr class="${i===SOSPESI||i===SENZA?'spec':''}"><th>${esc(i)}${impByName(i)?`<small class="cr-cap">${capOf(i,OGGI)} OL/giorno</small>`:''}</th>${avvisiCella(avvisiRiga(i,ix))}${ds.map(d=>{const n=(plan.load[i]||{})[d]||0;const c=impByName(i)?capOf(i,d):0;const s=sugCell[i+'|'+d];
     const sel=view.sel&&view.sel.i===i&&view.sel.d===d;
     return `<td class="${cellCls(i,d,n)} ${d<OGGI?'scad':''} ${sel?'selc':''} ${n?'clk':''}" ${n?`data-ci="${esc(i)}" data-cd="${d}"`:''} title="${esc(i)} ${dlab(d)}: ${n} OL${c?' su capacità '+c:''}">${n||'·'}${c&&n?`<small>/${c}</small>`:''}${s?`<span class="sg">⇄${s}</span>`:''}</td>`;}).join('')}</tr>`).join('')}
   <tr class="totrow"><th>Totale imprese</th><td class="av-c">${noD?`<ul><li class="av-wa">${noD} OL senza data di appuntamento</li></ul>`:''}</td>${ds.map(d=>`<td>${tot(d)}</td>`).join('')}</tr>
@@ -5202,32 +5213,31 @@ function renderDettaglio(){
     <tr class="totrow"><th>Totale</th>${fs.map(f=>`<td>${byF(f)}</td>`).join('')}<td>${list.length}</td></tr></table></div>
    <div><h4>Distribuzione per fascia</h4><div class="bars">${fs.map(f=>`<div class="bc"><div class="stack" style="height:${Math.round(byF(f)/maxF*120)}px">${cls.map(cl=>{const n=mat[cl+'|'+f]||0;return n?`<div title="${cl}: ${n}" style="flex:${n};background:${colors[cl]}"></div>`:'';}).join('')}</div><b>${byF(f)}</b><span>${f}</span></div>`).join('')}</div></div>
   </div>
-  ${sug.length?`<h4>Suggerimenti per rientrare nella capacità</h4><table class="cr-t"><tr><th>OL</th><th>Comune</th><th>Cl.</th><th>Ora</th><th>Sposta a</th><th>Perché</th><th></th></tr>${sug.map(s=>sugRow(s)).join('')}</table>`:''}
-  <h4>Elenco OL</h4><table class="cr-t"><tr><th>Ora</th><th>OL</th><th>Comune</th><th>Indirizzo</th><th>Cl.</th><th>Stato</th><th>Note DIS</th></tr>
+  ${sug.length?`<h4>Suggerimenti per rientrare nella capacità</h4><table class="cr-t"><tr><th>Ora</th><th>OL</th><th>Comune</th><th>Cl.</th><th>Sposta a</th><th>Perché</th></tr>${sug.map(sugRowDet).join('')}</table>`:''}
+  <h4>Elenco OL</h4><table class="cr-t"><tr><th>Ora</th><th>OL</th><th>Comune</th><th>Indirizzo</th><th>Cl.</th><th>Stato</th><th>Note</th></tr>
   ${list.map(o=>`<tr><td><b>${o.ora}</b></td><td class="mono sm">${esc(o.olo)}${o.ritorno?' <span class="b b-rit">ritorno</span>':''}</td><td>${esc(o.comune)}</td><td class="sm">${esc(o.ind)}</td><td>${esc(o.cl)}</td><td class="sm">${o.stato==='NUOVA'?'Non ancora al sub':'Al sub'}</td><td class="sm dis" title="${esc(o.dis)}">${o.req.cestello?'<span class="b b-req">cestello</span>':''}${o.req.scala?'<span class="b b-req">scala alta</span>':''}${esc(o.dis.length>60?o.dis.slice(0,60)+'…':o.dis)}</td></tr>`).join('')}</table></section>`;
 }
-function sugRow(s,withDay){const o=s.o;return `<tr>${withDay?`<td>${dlab(s.day)}</td><td><b>${esc(s.da)}</b></td>`:''}<td class="mono sm">${esc(o.olo)}${o.stato!=='NUOVA'?' <span class="b b-ver" title="Già inviato all\'impresa">al sub</span>':''}</td><td>${esc(o.comune)}</td><td>${esc(o.cl)}</td><td>${o.ora}</td>
-  <td><b class="new">${esc(s.a)}</b></td><td class="sm">${esc(s.da)} passa a ${s.dopoDa}, ${esc(s.a)} a ${s.dopoA} · ${s.km} km da ${esc(s.vicino)} (stessa zona)</td>
-  <td class="nowrap"><button class="lnk" data-ign="${esc(o.olo)}" data-ia="${esc(s.a)}" title="Non proporre più questo spostamento">ignora</button></td></tr>`;}
+const fdo=o=>`<td class="mono sm">${esc(o.olo)}${o.stato!=='NUOVA'?' <span class="b b-ver" title="Già inviato all\'impresa">al sub</span>':''}</td><td>${esc(o.comune)}</td><td>${esc(o.cl)}</td>`;
+const perche=s=>`<td class="sm">${esc(s.da)} passa a ${s.dopoDa}, ${esc(s.a)} a ${s.dopoA} · ${s.km} km da ${esc(s.vicino)} (stessa zona)</td>`;
+// riga dell'elenco Suggerimenti: Giorno, Ora, OL, Comune, Cl., Da, A, Perché
+function sugRow(s){return `<tr><td class="nowrap">${dlab(s.day)}</td><td><b>${s.o.ora}</b></td>${fdo(s.o)}<td class="nowrap"><b>${esc(s.da)}</b></td><td class="nowrap"><b class="new">${esc(s.a)}</b></td>${perche(s)}</tr>`;}
+// riga dei suggerimenti nel dettaglio di una casella (giorno e impresa di partenza sono già quelli della casella)
+function sugRowDet(s){return `<tr><td><b>${s.o.ora}</b></td>${fdo(s.o)}<td><b class="new">${esc(s.a)}</b></td>${perche(s)}</tr>`;}
 function renderSugg(){
   if(!plan.sugg.length)return `<div class="cr-empty"><h2>Nessun suggerimento</h2><p>Nei giorni dell'estrazione nessuna impresa è oltre capacità, oppure nella stessa zona non c'è un'altra impresa abilitata con posto libero.</p></div>`;
-  return `<p class="cr-hint">Spostamenti che riporterebbero le imprese entro la capacità, solo verso imprese della stessa zona (entro ${cfg.maxKm||10} km) con posto libero quel giorno. Sono indicazioni: le assegnazioni restano da fare su XME. "Ignora" nasconde lo spostamento anche ai caricamenti successivi.</p>
-  <div class="cr-bar"><span class="cr-sp"></span><button class="ghost2" id="crExpSug">Esporta Excel</button>${Object.keys(IGN).length?`<button class="ghost2" id="crClrIgn">Ripristina ignorati (${Object.keys(IGN).length})</button>`:''}</div>
-  <div class="cr-tw"><table class="cr-t"><thead><tr><th>Giorno</th><th>Da</th><th>OL</th><th>Comune</th><th>Cl.</th><th>Ora</th><th>A</th><th>Perché</th><th></th></tr></thead><tbody>${plan.sugg.map(s=>sugRow(s,true)).join('')}</tbody></table></div>`;
+  return `<p class="cr-hint">Spostamenti che riporterebbero le imprese entro la capacità, solo verso imprese della stessa zona (entro ${cfg.maxKm||10} km) con posto libero quel giorno. Sono indicazioni: le assegnazioni restano da fare su XME.</p>
+  <div class="cr-bar"><span class="cr-sp"></span><button class="ghost2" id="crExpSug">Esporta Excel</button></div>
+  <div class="cr-tw"><table class="cr-t"><thead><tr><th>Giorno</th><th>Ora</th><th>OL</th><th>Comune</th><th>Cl.</th><th>Da</th><th>A</th><th>Perché</th></tr></thead><tbody>${plan.sugg.map(sugRow).join('')}</tbody></table></div>`;
 }
-function bindIgn(){$$('[data-ign]').forEach(b=>b.onclick=()=>{(IGN[b.dataset.ign]||(IGN[b.dataset.ign]=[])).push(b.dataset.ia);lsSet('tarsCar.ign.v1',IGN);recompute();});}
 function bindGriglia(){
   $('#crNG').onchange=e=>{view.nGiorni=+e.target.value;view.sel=null;render();};
   $$('[data-ci]').forEach(td=>td.onclick=()=>{view.sel={i:td.dataset.ci,d:td.dataset.cd};render();const s=$('.det');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});});
   const c=$('#crChiudi');if(c)c.onclick=()=>{view.sel=null;render();};
-  bindIgn();
 }
 function bindSugg(){
-  bindIgn();
-  const c=$('#crClrIgn');if(c)c.onclick=()=>{IGN={};lsSet('tarsCar.ign.v1',IGN);recompute();};
   const e=$('#crExpSug');if(e)e.onclick=()=>{
-    const aoa=[['Giorno','Da impresa','OL','Comune','Indirizzo','Cluster','Ora','A impresa','Carico Da dopo','Carico A dopo','Km','Già al sub']];
-    plan.sugg.forEach(s=>aoa.push([s.day,s.da,s.o.olo,s.o.comune,s.o.ind,s.o.cl,s.o.ora,s.a,s.dopoDa,s.dopoA,s.km,s.o.stato!=='NUOVA'?'Si':'']));
+    const aoa=[['Giorno','Ora','OL','Comune','Indirizzo','Cluster','Da impresa','A impresa','Carico Da dopo','Carico A dopo','Km','Già al sub']];
+    plan.sugg.forEach(s=>aoa.push([s.day,s.o.ora,s.o.olo,s.o.comune,s.o.ind,s.o.cl,s.da,s.a,s.dopoDa,s.dopoA,s.km,s.o.stato!=='NUOVA'?'Si':'']));
     const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),'Suggerimenti');XLSX.writeFile(wb,'Suggerimenti_carico_'+OGGI+'.xlsx');};
 }
 
