@@ -1557,7 +1557,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-carico .cs{background:#EFEAF7; color:#5B3F8C}
 #mod-carico .cx{background:#F1F3F6}
 #mod-carico .cx2{background:#EAF1FA; color:#1F4E8C}
-#mod-carico .car td.past,#mod-carico .car th.past{opacity:.45; filter:grayscale(1)}
 #mod-carico .car td.clk{cursor:pointer}
 #mod-carico .car td.clk:hover{outline:2px solid var(--accent); outline-offset:-2px}
 #mod-carico .car td.selc{outline:3px solid #0F2238; outline-offset:-3px}
@@ -1592,6 +1591,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-carico .cr-empty{background:#fff; border:1px dashed #CBD3DD; border-radius:12px; padding:40px; text-align:center; color:var(--ink-2); margin:10px 0 14px}
 #mod-carico .cr-empty h2{margin:0 0 8px; font-size:18px; color:var(--ink)}
 #mod-carico .hide{display:none!important}
+#mod-carico .car th.av-h{min-width:230px; text-align:left}
+#mod-carico .car td.av-c{text-align:left; min-width:230px; max-width:300px; font-weight:400; font-size:11.5px; vertical-align:middle; background:#fff}
+#mod-carico .car td.av-c ul{margin:0; padding:0; list-style:none}
+#mod-carico .car td.av-c li{position:relative; padding-left:12px; line-height:1.35; margin:1px 0}
+#mod-carico .car td.av-c li:before{content:''; position:absolute; left:2px; top:6px; width:6px; height:6px; border-radius:50%; background:#94A0B0}
+#mod-carico .car td.av-c li.av-ko{color:#9E1F25}#mod-carico .car td.av-c li.av-ko:before{background:#9E1F25}
+#mod-carico .car td.av-c li.av-wa{color:#7A5A00}#mod-carico .car td.av-c li.av-wa:before{background:#C99A06}
+#mod-carico .car td.av-c li.av-in{color:var(--ink-2)}#mod-carico .car td.av-c li.av-in:before{background:#1F4E8C}
+#mod-carico .car td.av-c li.av-more{color:var(--muted)}#mod-carico .car td.av-c li.av-more:before{display:none}
+#mod-carico .car th.scad{background:#F3E8E8!important; color:#9E1F25}
+#mod-carico .car th small{display:block; font-weight:400; font-size:10.5px; opacity:.8}
+#mod-carico .car td.scad{box-shadow:inset 0 3px 0 #E8B4B4}
+#mod-carico .cr-leg{display:inline-block; padding:0 7px; border-radius:8px; font-size:11.5px; font-weight:600}
+#mod-carico .cr-legenda dl{display:grid; grid-template-columns:170px 1fr; gap:6px 14px; margin:0; font-size:12.5px}
+#mod-carico .cr-legenda dt{font-weight:600}
+#mod-carico .cr-legenda dd{margin:0; color:var(--ink-2)}
+#mod-carico .cr-legenda{margin-top:14px}
+
 #mod-carico .cr-giud{background:#FFF4D6; color:#7A5A00; border-radius:8px; padding:8px 12px; margin:0 0 10px; font-size:12.5px}
 
 </style>
@@ -4955,15 +4972,13 @@ const FASCE=['08:30','11:30','14:30','16:30'];
 const fasciaOf=ora=>{if(!ora)return 'n.d.';const h=+ora.slice(0,2);return h<10?'08:30':h<13?'11:30':h<16?'14:30':'16:30';};
 const OGGI=dkey(new Date());
 const addDays=(k,n)=>{const [y,m,d]=k.split('-');const x=new Date(+y,m-1,+d+n);return dkey(x);};
-// primo giorno lavorativo modificabile: oggi + 2 giorni (sabato e domenica non contano)
-function primoModificabile(){let k=OGGI,n=0;while(n<2){k=addDays(k,1);const g=new Date(k).getDay();if(g!==0&&g!==6)n++;}return k;}
 let IGN=lsGet('tarsCar.ign.v1',{});
 function buildPlan(){
   const ix=comuniIndex(), load={};
   const add=(imp,day,n=1)=>{if(!imp||!day)return;(load[imp]||(load[imp]={}))[day]=((load[imp]||{})[day]||0)+n;};
   const getL=(imp,day)=>(load[imp]&&load[imp][day])||0;
   OL.forEach(o=>{o.riga=o.sosp?SOSPESI:(o.imp||SENZA);add(o.riga,o.day);});
-  const firstMod=primoModificabile();
+  const firstMod=days()[0]||OGGI;   // nessun vincolo temporale: si ragiona su tutti i giorni dell'estrazione
   // geografia
   const GEO=CARICO_GEO; const cg=ck=>GEO[gkey((ix[ck]&&ix[ck].nome)||ck)];
   const impCom={}; Object.keys(ix).forEach(k=>Object.values(ix[k].cl).flat().forEach(i=>(impCom[i]||(impCom[i]=[])).push(k)));
@@ -4972,7 +4987,7 @@ function buildPlan(){
   const maxKm=+(cfg.maxKm||10);
   const near=(o,n)=>{const p=cg(o.ck),z=zoneOf(o.ck);const pool=(impCom[n]||[]).filter(k=>!z||zoneOf(k)===z);if(!pool.length||!p)return null;
     let m=Infinity,c='';pool.forEach(k=>{const q=cg(k);if(q){const d=km(p,q);if(d<m){m=d;c=ix[k].nome;}}});return m<=maxKm?{d:m,c}:null;};
-  // suggerimenti: solo da D+2, solo dove un'impresa supera la capacità, solo verso imprese della stessa zona che restano sotto capacità
+  // suggerimenti: su tutti i giorni, solo dove un'impresa supera la capacità, solo verso imprese della stessa zona che restano sotto capacità
   const sugg=[];
   const cells=[];Object.keys(load).forEach(i=>{if(!impByName(i))return;Object.keys(load[i]).forEach(d=>{if(d>=firstMod&&load[i][d]>capOf(i,d))cells.push([d,i]);});});
   cells.sort();
@@ -4990,9 +5005,11 @@ function buildPlan(){
       sugg.push({o,da:imp,a:t.n,day,km:Math.round(t.g.d),vicino:t.g.c,dopoDa:getL(imp,day)+'/'+capOf(imp,day),dopoA:getL(t.n,day)+'/'+capOf(t.n,day)});
     }
   });
+  // giorni che restano oltre capacità anche applicando i suggerimenti
+  const resid={};cells.forEach(([d,i])=>{const r=getL(i,d)-capOf(i,d);if(r>0)resid[i+'|'+d]=r;});
   // ripristino il carico reale (i suggerimenti non sono applicati)
   sugg.forEach(s=>{add(s.a,s.day,-1);add(s.da,s.day,1);});
-  return {load,sugg,firstMod};
+  return {load,sugg,firstMod,resid};
 }
 
 /* ---------- osservato dallo storico (export già letti da TARS) ---------- */
@@ -5040,6 +5057,7 @@ function aggiornaStorico(){
 }
 
 /* ---------- pagina storico ---------- */
+const isoWeek=k=>{const [y,m,d]=k.split('-');const t=new Date(Date.UTC(+y,m-1,+d));const g=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-g+3);const f=new Date(Date.UTC(t.getUTCFullYear(),0,4));return 1+Math.round(((t-f)/864e5-3+((f.getUTCDay()+6)%7))/7);};
 function renderStorico(){
   const apri=`<div class="cr-bar"><button class="ghost2" data-cr-apri="drive">Apri da Google Drive</button><button class="ghost2" data-cr-apri="scegli">Apri cartella locale</button><span class="cr-hint" style="margin:0">Gli export si aprono con i pulsanti in basso a sinistra, come per Resa e Performance imprese.</span></div>`;
   if(!obs||!obs.sett)return `<div class="cr-empty"><h2>Storico non ancora caricato</h2><p>Lo storico si legge dalla stessa cartella degli export usata da TARS per la pagina Resa e Performance imprese (Google Drive o cartella locale): aprila con i pulsanti in basso a sinistra. Vengono considerati solo i comuni della tabella Comuni (Como e Lecco).</p></div>`+apri;
@@ -5048,18 +5066,30 @@ function renderStorico(){
   const lab=w=>{const [y,m,d]=w.split('-');const e=new Date(+y,m-1,+d+5);return d+'/'+m+'–'+pad(e.getDate())+'/'+pad(e.getMonth()+1);};
   const med=x=>x&&x.giorni?x.gest/x.giorni:null;
   const fmt=v=>v==null?'<span class="cr-mut">·</span>':v.toFixed(1).replace('.',',');
+  const sg=typeof SOGLIA==='number'?SOGLIA:0.65;
   const rows=imps.map(i=>{
     const vals=weeks.map(w=>med(obs.sett[i][w]));
     const tot=weeks.reduce((a,w)=>{const x=obs.sett[i][w];if(x){a.g+=x.gest;a.d+=x.giorni;a.att+=x.att;}return a;},{g:0,d:0,att:0});
-    const avg=tot.d?tot.g/tot.d:null, cap=impByName(i)?capOf(i,OGGI):null;
+    const avg=tot.d?tot.g/tot.d:null, cap=impByName(i)?capOf(i,OGGI):null, attG=tot.d?tot.att/tot.d:null;
     const last=vals[vals.length-1], prev=vals[vals.length-2];
     const tr=last!=null&&prev!=null?(last>prev*1.05?'<span class="cr-up">▲</span>':last<prev*0.95?'<span class="cr-down">▼</span>':'<span class="cr-mut">=</span>'):'';
     const cls=v=>!cap||v==null?'':v>cap*1.0?'cg':v>=cap*0.8?'cy':'cr';
+    const rend=attG!=null&&cap?attG/cap:null, rc=rend==null?'':rend>=sg?'cg':rend>=sg-0.15?'cy':'cr';
     return `<tr><th>${esc(i)}</th>${vals.map((v,k)=>{const x=obs.sett[i][weeks[k]];return `<td class="${cls(v)}" title="${x?x.gest+' OL gestiti in '+x.giorni+' giorni · '+x.att+' attivati · giornata massima '+x.max:''}">${fmt(v)}</td>`;}).join('')}
-      <td class="avg"><b>${fmt(avg)}</b> ${tr}</td><td>${cap||'<span class="cr-mut">—</span>'}</td><td>${avg!=null&&cap?(avg/cap*100).toFixed(0)+'%':'—'}</td><td>${tot.g?Math.round(tot.att/tot.g*100)+'%':'—'}</td></tr>`;}).join('');
-  return (stoLive?'':apri)+`<p class="cr-hint">Media giornaliera di OL gestiti (attivati + sospesi, per data di completamento) per impresa e settimana, nei soli comuni del perimetro. Passando sopra una casella vedi totale, giorni lavorati e giornata massima. I colori confrontano la media con la capacità impostata: verde se la raggiunge, giallo dall'80%, rosso sotto. ${stoLive?'Dati dalla cartella aperta in TARS':'Ultima lettura salvata'}: ${esc(obs.quando)} su ${obs.files} file.</p>
-  <div class="cr-bar"><select id="crNS">${[4,6,8,12].map(n=>`<option value="${n}" ${view.nSett===n?'selected':''}>Ultime ${n} settimane</option>`).join('')}</select></div>
-  <div class="cr-tw"><table class="cr-t car sto"><thead><tr><th>Impresa</th>${weeks.map(w=>`<th>Sett. ${lab(w)}</th>`).join('')}<th>Media periodo</th><th>Capacità</th><th>Media / capacità</th><th>Resa</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      <td class="avg"><b>${fmt(avg)}</b> ${tr}</td><td>${cap||'<span class="cr-mut">—</span>'}</td><td class="${cls(avg)}">${avg!=null&&cap?(avg/cap*100).toFixed(0)+'%':'—'}</td><td>${tot.g?Math.round(tot.att/tot.g*100)+'%':'—'}</td>
+      <td class="avg">${fmt(attG)}</td><td class="${rc}" title="${attG!=null&&cap?fmt(attG).replace(/<[^>]+>/g,'')+' attivati al giorno su una capacità di '+cap:''}"><b>${rend!=null?Math.round(rend*100)+'%':'—'}</b></td></tr>`;}).join('');
+  return (stoLive?'':apri)+`<p class="cr-hint">Media giornaliera di OL gestiti (attivati + sospesi, per data di completamento) per impresa e week, nei soli comuni del perimetro. Passando sopra una casella vedi totale, giorni lavorati e giornata massima. ${stoLive?'Dati dalla cartella aperta in TARS':'Ultima lettura salvata'}: ${esc(obs.quando)} su ${obs.files} file.</p>
+  <div class="cr-bar"><select id="crNS">${[4,6,8,12].map(n=>`<option value="${n}" ${view.nSett===n?'selected':''}>Ultime ${n} week</option>`).join('')}</select></div>
+  <div class="cr-tw"><table class="cr-t car sto"><thead><tr><th>Impresa</th>${weeks.map(w=>`<th>Week ${isoWeek(w)}<small>${lab(w)}</small></th>`).join('')}<th>Media periodo</th><th>Capacità</th><th>Media / capacità</th><th>Resa</th><th>Attivati / giorno</th><th>Attivati / capacità</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <section class="cr-av cr-legenda"><h3>Come leggere la tabella</h3><dl>
+   <dt>Week</dt><dd>Media di OL gestiti al giorno in quella week (lunedì–sabato): attivati + sospesi diviso i giorni con almeno un OL. Colori rispetto alla capacità: <span class="cr-leg cg">raggiunta</span> <span class="cr-leg cy">dall'80%</span> <span class="cr-leg cr">sotto l'80%</span>.</dd>
+   <dt>Media periodo</dt><dd>Stessa media calcolata su tutte le week mostrate. La freccia confronta l'ultima week con la precedente (▲ oltre +5%, ▼ oltre −5%).</dd>
+   <dt>Capacità</dt><dd>Impianti al giorno impostati per l'impresa nella configurazione.</dd>
+   <dt>Media / capacità</dt><dd>Quanto lavoro l'impresa gestisce rispetto a quello che dichiara di poter fare: 100% = lavora esattamente alla sua capacità; sopra 100% ne gestisce di più.</dd>
+   <dt>Resa</dt><dd>Quota degli OL gestiti che è stata attivata (causali C07 e C23).</dd>
+   <dt>Attivati / giorno</dt><dd>OL attivati in media al giorno nel periodo (media periodo × resa).</dd>
+   <dt>Attivati / capacità</dt><dd>Il dato di sintesi della performance: OL attivati al giorno diviso la capacità. Mette insieme quanto lavoro l'impresa prende e quanto ne chiude. <span class="cr-leg cg">da ${Math.round(sg*100)}%</span> <span class="cr-leg cy">${Math.round(sg*100)-15}–${Math.round(sg*100)}%</span> <span class="cr-leg cr">sotto ${Math.round(sg*100)-15}%</span> (${Math.round(sg*100)}% = capacità piena con la resa obiettivo di TARS).</dd>
+  </dl></section>`;
 }
 function bindApri(){
   $$('[data-cr-apri]').forEach(b=>b.onclick=()=>{
@@ -5089,10 +5119,9 @@ function render(){
   if(view.tab==='sto'){k.innerHTML='';m.innerHTML=renderStorico();bindStorico();return;}
   if(cfgVuota()){k.innerHTML='';m.innerHTML=`<div class="cr-empty"><h2>Manca la configurazione delle imprese</h2><p>Metti il file <b>Impostazione.xlsx</b> nella sottocartella <b>${esc(CFG_DIR)}</b> della cartella degli export e apri la cartella con i pulsanti in basso a sinistra (Google Drive o cartella locale). In alternativa importalo da <b>Impostazioni</b>: resterà salvato in questo browser.</p></div>`;return;}
   if(!OL.length){k.innerHTML='';m.innerHTML=`<div class="cr-empty"><h2>Carica l'estrazione degli OL</h2><p>Usa <b>Carica estrazione OL</b> in alto (Estrazione_OL.xlsx esportata da XME). Capacità e zone delle imprese si gestiscono in <b>Impostazioni</b>.</p></div>`;return;}
-  const fm=plan.firstMod;
-  const over=[];Object.keys(plan.load).forEach(i=>{if(!impByName(i))return;Object.keys(plan.load[i]).forEach(d=>{if(d>=fm&&plan.load[i][d]>capOf(i,d))over.push(1);});});
-  const senza=OL.filter(o=>o.riga===SENZA&&o.day>=fm).length, sosp=OL.filter(o=>o.sosp).length;
-  k.innerHTML=[['Giorni-impresa oltre capacità (da '+dlab(fm)+')',over.length,'over'],['Suggerimenti di spostamento',plan.sugg.length,'sug'],['OL senza impresa (da '+dlab(fm)+')',senza,'da'],['Sospesi da ufficio (9001)',sosp,'sub']]
+  const over=[];Object.keys(plan.load).forEach(i=>{if(!impByName(i))return;Object.keys(plan.load[i]).forEach(d=>{if(plan.load[i][d]>capOf(i,d))over.push(1);});});
+  const senza=OL.filter(o=>o.riga===SENZA).length, sosp=OL.filter(o=>o.sosp).length, pass=OL.filter(o=>!o.sosp&&o.day&&o.day<OGGI).length;
+  k.innerHTML=[['Giorni-impresa oltre capacità',over.length,'over'],['Suggerimenti di spostamento',plan.sugg.length,'sug'],['OL senza impresa',senza,'da'],['OL con appuntamento già passato',pass,'over'],['Sospesi da ufficio (9001)',sosp,'sub']]
     .map(([l,n,c])=>`<div class="cr-k cr-k-${c}"><b>${n}</b><span>${l}</span></div>`).join('');
   if(view.tab==='car'){m.innerHTML=renderGriglia()+(view.sel?renderDettaglio():'');bindGriglia();}
   else if(view.tab==='sug'){m.innerHTML=renderSugg();bindSugg();}
@@ -5102,19 +5131,59 @@ function cellCls(i,d,n){
   const c=capOf(i,d); if(!impByName(i))return n?'cx':'c0'; if(!c)return n?'cx':'c0';
   const r=n/c; return r>1?'cr':r>=0.85?'cy':n?'cg':'c0';
 }
+// avvisi per riga della griglia: situazioni anomale, errori di configurazione, cose da controllare
+function avvisiRiga(i,ix){
+  const out=[],L=OL.filter(o=>o.riga===i),imp=impByName(i),dd=d=>dlab(d).slice(4);
+  const lista=(xs,n=3)=>xs.slice(0,n).join(', ')+(xs.length>n?' e altri '+(xs.length-n):'');
+  const pass=L.filter(o=>o.day&&o.day<OGGI), noD=L.filter(o=>!o.day);
+  if(i===SOSPESI){if(pass.length)out.push(['in',pass.length+' con appuntamento già passato']);return out;}
+  if(i===SENZA){
+    if(L.length)out.push(['ko',L.length+' OL da assegnare a un\'impresa']);
+    const prop={};let fuori=0;L.forEach(o=>{const a=ix[o.ck]&&ix[o.ck].cl[o.cl];if(a&&a.length)prop[a[0]]=(prop[a[0]]||0)+1;else fuori++;});
+    const p=Object.entries(prop).sort((a,b)=>b[1]-a[1]).map(([k,n])=>k+' '+n);
+    if(p.length)out.push(['in','Secondo la configurazione: '+lista(p,4)]);
+    if(fuori)out.push(['wa',fuori+' in comuni o cluster senza impresa in configurazione']);
+    if(pass.length)out.push(['wa',pass.length+' con appuntamento già passato']);
+    return out;
+  }
+  if(i===SOCIALI){if(pass.length)out.push(['wa',pass.length+' OL con appuntamento già passato']);return out;}
+  if(!imp){out.push(['ko','Impresa non presente nella configurazione ('+L.length+' OL)']);if(pass.length)out.push(['wa',pass.length+' OL con appuntamento già passato']);return out;}
+  if(!imp.attiva||!capOf(i,OGGI))out.push(['ko','Impresa non attiva o senza capacità, ma con '+L.length+' OL']);
+  const over=Object.keys(plan.load[i]||{}).filter(d=>plan.load[i][d]>capOf(i,d)).sort();
+  if(over.length){const r=over.filter(d=>plan.resid[i+'|'+d]);
+    out.push(['ko',over.length+(over.length===1?' giorno':' giorni')+' oltre capacità ('+lista(over.map(dd))+')'+(r.length?' · '+r.length+' restano oltre anche con i suggerimenti':'')]);}
+  if(pass.length)out.push(['wa',pass.length+' OL con appuntamento già passato']);
+  if(noD.length)out.push(['wa',noD.length+' OL senza data di appuntamento (non compaiono nella griglia)']);
+  const nc=L.filter(o=>['A&B','C&D','AGF'].includes(o.cl)&&!(imp.cluster||[]).includes(o.cl));
+  if(nc.length)out.push(['ko',nc.length+' OL di cluster non abilitato ('+lista([...new Set(nc.map(o=>o.cl))])+')']);
+  const att=L.filter(o=>(o.req.cestello&&!imp.cestello)||(o.req.scala&&!imp.scala));
+  if(att.length)out.push(['ko',att.length+' OL chiedono cestello o scala alta, che l\'impresa non ha']);
+  const fc=[...new Set(L.filter(o=>!ix[o.ck]).map(o=>o.comune))];
+  if(fc.length)out.push(['wa','Comuni non in configurazione: '+lista(fc)]);
+  const alt=L.filter(o=>{const a=ix[o.ck]&&ix[o.ck].cl[o.cl];return a&&a.length&&!a.includes(nrm(i));});
+  if(alt.length)out.push(['wa',alt.length+' OL in comuni assegnati ad altre imprese ('+lista([...new Set(alt.map(o=>o.comune+' '+o.cl+' → '+ix[o.ck].cl[o.cl][0]))],2)+')']);
+  const ver=L.filter(o=>o.verifica);
+  if(ver.length)out.push(['in',ver.length+' OL con note DIS da verificare (non espletabile, permessi, sopralluogo…)']);
+  return out;
+}
+function avvisiCella(av){
+  if(!av.length)return '<td class="av-c"><span class="cr-mut">—</span></td>';
+  const li=av.map(([l,t])=>`<li class="av-${l}">${esc(t)}</li>`);
+  return `<td class="av-c" title="${esc(av.map(a=>'• '+a[1]).join('\n'))}"><ul>${li.slice(0,3).join('')}${li.length>3?`<li class="av-more">+ altri ${li.length-3}</li>`:''}</ul></td>`;
+}
 function renderGriglia(){
-  const fm=plan.firstMod, all=days().filter(d=>d>=OGGI);
-  const ds=all.slice(0,view.nGiorni);
+  const all=days(), ds=view.nGiorni?all.slice(0,view.nGiorni):all;
   const sugCell={};plan.sugg.forEach(s=>{const k=s.da+'|'+s.day;sugCell[k]=(sugCell[k]||0)+1;});
-  const rows=rowsOrder();
+  const rows=rowsOrder(), ix=comuniIndex();
   const tot=d=>rows.filter(r=>r!==SOSPESI).reduce((a,r)=>a+((plan.load[r]||{})[d]||0),0);
-  return `<div class="cr-bar"><span class="cr-hint" style="margin:0">Carico per impresa e giorno (OL / capacità). <b>Oggi e domani lavorativo sono in grigio</b>: la pianifica è già fatta. Clicca una casella per il dettaglio per cluster e fascia oraria. Il simbolo ⇄ indica che ci sono suggerimenti di spostamento.</span><span class="cr-sp"></span>
-   <select id="crNG">${[10,15,20,30].map(n=>`<option ${view.nGiorni===n?'selected':''} value="${n}">${n} giorni</option>`).join('')}</select></div>
-  <div class="cr-tw"><table class="cr-t car"><thead><tr><th>Impresa</th>${ds.map(d=>`<th class="${d<fm?'past':''}">${dlab(d)}</th>`).join('')}</tr></thead><tbody>
-  ${rows.map(i=>`<tr class="${i===SOSPESI||i===SENZA?'spec':''}"><th>${esc(i)}${impByName(i)?`<small class="cr-mut"> · ${capOf(i,fm)}/g</small>`:''}</th>${ds.map(d=>{const n=(plan.load[i]||{})[d]||0;const c=impByName(i)?capOf(i,d):0;const s=sugCell[i+'|'+d];
+  const noD=OL.filter(o=>!o.day).length;
+  return `<div class="cr-bar"><span class="cr-hint" style="margin:0">Carico per impresa e giorno (OL / capacità) su tutti i giorni dell'estrazione. <span class="cr-leg cg">fino all'85%</span> <span class="cr-leg cy">85–100%</span> <span class="cr-leg cr">oltre capacità</span>. I giorni già passati hanno l'intestazione segnata. Clicca una casella per il dettaglio per cluster e fascia oraria; ⇄ indica che ci sono suggerimenti di spostamento.</span><span class="cr-sp"></span>
+   <select id="crNG">${[10,15,20,30,0].map(n=>`<option ${view.nGiorni===n?'selected':''} value="${n}">${n?n+' giorni':'Tutti i giorni ('+all.length+')'}</option>`).join('')}</select></div>
+  <div class="cr-tw"><table class="cr-t car"><thead><tr><th>Impresa</th><th class="av-h">Avvisi</th>${ds.map(d=>`<th class="${d<OGGI?'scad':''}" ${d<OGGI?'title="Giorno già passato: OL con appuntamento scaduto"':''}>${dlab(d)}${d<OGGI?'<small>passato</small>':''}</th>`).join('')}</tr></thead><tbody>
+  ${rows.map(i=>`<tr class="${i===SOSPESI||i===SENZA?'spec':''}"><th>${esc(i)}${impByName(i)?`<small class="cr-mut"> · ${capOf(i,OGGI)}/g</small>`:''}</th>${avvisiCella(avvisiRiga(i,ix))}${ds.map(d=>{const n=(plan.load[i]||{})[d]||0;const c=impByName(i)?capOf(i,d):0;const s=sugCell[i+'|'+d];
     const sel=view.sel&&view.sel.i===i&&view.sel.d===d;
-    return `<td class="${cellCls(i,d,n)} ${d<fm?'past':''} ${sel?'selc':''} ${n?'clk':''}" ${n?`data-ci="${esc(i)}" data-cd="${d}"`:''} title="${esc(i)} ${dlab(d)}: ${n} OL${c?' su capacità '+c:''}">${n||'·'}${c&&n?`<small>/${c}</small>`:''}${s?`<span class="sg">⇄${s}</span>`:''}</td>`;}).join('')}</tr>`).join('')}
-  <tr class="totrow"><th>Totale imprese</th>${ds.map(d=>`<td class="${d<fm?'past':''}">${tot(d)}</td>`).join('')}</tr>
+    return `<td class="${cellCls(i,d,n)} ${d<OGGI?'scad':''} ${sel?'selc':''} ${n?'clk':''}" ${n?`data-ci="${esc(i)}" data-cd="${d}"`:''} title="${esc(i)} ${dlab(d)}: ${n} OL${c?' su capacità '+c:''}">${n||'·'}${c&&n?`<small>/${c}</small>`:''}${s?`<span class="sg">⇄${s}</span>`:''}</td>`;}).join('')}</tr>`).join('')}
+  <tr class="totrow"><th>Totale imprese</th><td class="av-c">${noD?`<ul><li class="av-wa">${noD} OL senza data di appuntamento</li></ul>`:''}</td>${ds.map(d=>`<td>${tot(d)}</td>`).join('')}</tr>
   </tbody></table></div>`;
 }
 function renderDettaglio(){
@@ -5141,14 +5210,14 @@ function sugRow(s,withDay){const o=s.o;return `<tr>${withDay?`<td>${dlab(s.day)}
   <td><b class="new">${esc(s.a)}</b></td><td class="sm">${esc(s.da)} passa a ${s.dopoDa}, ${esc(s.a)} a ${s.dopoA} · ${s.km} km da ${esc(s.vicino)} (stessa zona)</td>
   <td class="nowrap"><button class="lnk" data-ign="${esc(o.olo)}" data-ia="${esc(s.a)}" title="Non proporre più questo spostamento">ignora</button></td></tr>`;}
 function renderSugg(){
-  if(!plan.sugg.length)return `<div class="cr-empty"><h2>Nessun suggerimento</h2><p>Da ${dlab(plan.firstMod)} in poi nessuna impresa è oltre capacità, oppure nella stessa zona non c'è un'altra impresa abilitata con posto libero.</p></div>`;
+  if(!plan.sugg.length)return `<div class="cr-empty"><h2>Nessun suggerimento</h2><p>Nei giorni dell'estrazione nessuna impresa è oltre capacità, oppure nella stessa zona non c'è un'altra impresa abilitata con posto libero.</p></div>`;
   return `<p class="cr-hint">Spostamenti che riporterebbero le imprese entro la capacità, solo verso imprese della stessa zona (entro ${cfg.maxKm||10} km) con posto libero quel giorno. Sono indicazioni: le assegnazioni restano da fare su XME. "Ignora" nasconde lo spostamento anche ai caricamenti successivi.</p>
   <div class="cr-bar"><span class="cr-sp"></span><button class="ghost2" id="crExpSug">Esporta Excel</button>${Object.keys(IGN).length?`<button class="ghost2" id="crClrIgn">Ripristina ignorati (${Object.keys(IGN).length})</button>`:''}</div>
   <div class="cr-tw"><table class="cr-t"><thead><tr><th>Giorno</th><th>Da</th><th>OL</th><th>Comune</th><th>Cl.</th><th>Ora</th><th>A</th><th>Perché</th><th></th></tr></thead><tbody>${plan.sugg.map(s=>sugRow(s,true)).join('')}</tbody></table></div>`;
 }
 function bindIgn(){$$('[data-ign]').forEach(b=>b.onclick=()=>{(IGN[b.dataset.ign]||(IGN[b.dataset.ign]=[])).push(b.dataset.ia);lsSet('tarsCar.ign.v1',IGN);recompute();});}
 function bindGriglia(){
-  $('#crNG').onchange=e=>{view.nGiorni=+e.target.value;render();};
+  $('#crNG').onchange=e=>{view.nGiorni=+e.target.value;view.sel=null;render();};
   $$('[data-ci]').forEach(td=>td.onclick=()=>{view.sel={i:td.dataset.ci,d:td.dataset.cd};render();const s=$('.det');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});});
   const c=$('#crChiudi');if(c)c.onclick=()=>{view.sel=null;render();};
   bindIgn();
