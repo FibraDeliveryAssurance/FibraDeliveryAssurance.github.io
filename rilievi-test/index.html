@@ -926,11 +926,11 @@ async function _post(p){const r=await fetch(INVIO.url,{method:'POST',body:JSON.s
 async function inviaRilievo(spec,blob){
  if(!INVIO.attivo)return '';
  /* solo i form della sezione Squadre in campo */
- if(!['riscontro','sopralluogo','blocco','cambio'].includes(decodeURIComponent((location.hash||'').replace('#',''))))return '';
- const app=document.querySelector('[id^="app-"]:not([hidden])');
+ const ctx=window.__invioCtx||{};const app=document.querySelector('[id^="app-"]:not([hidden])');
+ const form=ctx.form||formAttivo();if(!form)return '';
  const meta=Object.fromEntries((spec.hero&&spec.hero.meta)||[]);
- const olo=(((app&&app.querySelector('input[name="wo"]'))||{}).value||'').trim();
- const form=document.title,testo=window.__lastXmeText||'';
+ const olo=ctx.olo||(((app&&app.querySelector('input[name="wo"]'))||{}).value||'').trim();
+ const testo=window.__lastXmeText||'';
  const pdfBase64=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=()=>rej(fr.error);fr.readAsDataURL(blob)});
  let idInvio;try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(form+'|'+olo.toUpperCase()+'|'+testo));idInvio=[...new Uint8Array(h)].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join('')}
  catch(e){idInvio=Date.now().toString(36)+Math.random().toString(36).slice(2)}
@@ -943,7 +943,11 @@ async function svuotaCoda(){if(!INVIO.attivo||!navigator.onLine)return;let lista
 window.addEventListener('online',svuotaCoda);
 /* ===== Invio diretto a XME con finestra a pieno schermo (solo form Squadre in campo) ===== */
 const FORM_SQUADRE=['riscontro','sopralluogo','blocco','cambio'];
-function inviaXmeDiretto(){return INVIO.attivo&&FORM_SQUADRE.includes(decodeURIComponent((location.hash||'').replace('#','')))}
+function formAttivo(){const a=document.querySelector('[id^="app-"]:not([hidden])');if(!a)return null;
+ const k=decodeURIComponent((location.hash||'').replace('#',''));
+ return {'app-riscontro':'Riscontro attività','app-blocco':'Blocco tecnico On Field','app-cambio':'Cambio ROE-CNO-Civico',
+  'app-sopralluogo':k==='sopralluogo-bo'?null:'Nuova soluzione/sopralluogo'}[a.id]||null}
+function inviaXmeDiretto(){return INVIO.attivo&&!!formAttivo()}
 (function(){const st=document.createElement('style');st.textContent=
  '#invioOv{position:fixed;inset:0;z-index:2000;background:#13293d;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}'+
  '#invioOv[hidden]{display:none}#invioOv .box{max-width:420px;width:100%}#invioOv .ico{font-size:64px;line-height:1;margin-bottom:18px}'+
@@ -952,6 +956,7 @@ function inviaXmeDiretto(){return INVIO.attivo&&FORM_SQUADRE.includes(decodeURIC
  '@keyframes invSpin{to{transform:rotate(360deg)}}#invioOv button{width:100%;min-height:52px;margin-top:10px;font-size:1.05rem}'+
  '#invioOv button.sec{background:transparent;color:#fff;border:1.5px solid #ffffff88}';document.head.appendChild(st)})();
 function inviaXme(fnPdf,manuale,stato){
+ {const a=document.querySelector('[id^="app-"]:not([hidden])');window.__invioCtx={form:formAttivo(),olo:(((a&&a.querySelector('input[name="wo"]'))||{}).value||'').trim()}}
  let ov=document.getElementById('invioOv');
  if(!ov){ov=document.createElement('div');ov.id='invioOv';ov.className='no-print';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-live','assertive');document.body.appendChild(ov)}
  const chiudi=()=>{ov.hidden=true;document.body.classList.remove('modal-open')};
