@@ -1675,7 +1675,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-ripro .rin{background:#ffd700;color:#3d3200}
 #mod-ripro .vel{background:#dff1f3;color:#0d4a52}
 #mod-ripro .pre{background:#e9e4f7;color:#432d7d}
-#mod-ripro #det{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;display:flex;flex-direction:column;gap:11px}
+#mod-ripro #det{position:sticky;top:0;display:flex;flex-direction:column;gap:9px}
 #mod-ripro #det h2{font-size:17px;margin:0}
 #mod-ripro #det h3{font-size:13px;margin:4px 0 -4px}
 #mod-ripro .cod{display:flex;justify-content:space-between;align-items:center;gap:8px;overflow-wrap:anywhere}
@@ -1688,9 +1688,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-ripro .posti{display:flex;flex-direction:column;gap:5px}
 #mod-ripro .pg{display:grid;grid-template-columns:1.35fr repeat(4,1fr);gap:5px;align-items:center}
 #mod-ripro .pg>div{display:flex;flex-direction:column;font-size:13px;line-height:1.25}
-#mod-ripro .pg button{padding:0;min-height:36px;font-size:13px}
+#mod-ripro .pg button{padding:0;min-height:32px;font-size:13px}
 #mod-ripro .pg button[aria-pressed=true]{background:#1F4E8C;border-color:#1F4E8C;color:#fff;font-weight:600}
-#mod-ripro .azioni{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:-16px;background:#fff;padding:8px 0}
+#mod-ripro .azioni{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:4px}
 #mod-ripro .azioni .pri{grid-column:1/-1;background:#17663a;border-color:#17663a}
 #mod-ripro .azioni .pri:disabled{background:#eef1f6;color:#6a7588;border-color:#eef1f6}
 #mod-ripro .dis2{background:#edf2fb;border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
@@ -1705,14 +1705,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-ripro dialog input{width:76px;min-height:36px;border:1px solid #c5cfdf;border-radius:6px;padding:0 8px}
 #mod-ripro dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0}
 @media(max-width:1080px){#mod-ripro .due{grid-template-columns:1fr}
-#mod-ripro #det{position:static;max-height:none}}
+#mod-ripro #det{position:static}}
 @media(max-width:700px){#mod-ripro #cal{grid-template-columns:repeat(2,minmax(0,1fr))}
 #mod-ripro #app{padding-left:14px;padding-right:14px}}
 #mod-ripro [hidden]{display:none!important}
 #mod-ripro .rp-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 #mod-ripro #app{padding:0 0 20px}
 #mod-ripro #avviso{margin:0 0 12px}
-#mod-ripro #det{max-height:calc(100vh / var(--z) - 110px)}
 #mod-ripro .vuotoIni{background:#fff;border:1px dashed #CBD3DD;border-radius:12px;padding:40px;text-align:center}
 #mod-ripro .rc{font-size:12px;font-weight:600;color:#1B2533}#mod-ripro .ri{font-size:12px;color:#45536d}
 #mod-ripro #imposta table{font-size:13px}#mod-ripro #imposta td,#mod-ripro #imposta th{background:#fff;text-transform:none;letter-spacing:0;font-size:13px;color:inherit;box-shadow:none}
@@ -1720,7 +1719,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-ripro #errImp{color:#a5231c;font-weight:600;margin:6px 0}
 #mod-ripro #segn li{line-height:1.5}
 .provaBand{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:90;background:#9E1F25;color:#fff;font-weight:700;font-size:12px;padding:5px 12px;border-radius:6px;pointer-events:none}
-@media(max-width:1080px){#mod-ripro #det{max-height:none}}
 </style>
 <script>
 /* @preserve
@@ -1747,12 +1745,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <button data-app="ripro">Riprogrammazione</button>
   </nav>
   <div class="cartella">
-    <div class="ct">Cartella export</div>
-    <div class="stat-side" data-cartella="stat">Nessuna cartella aperta</div>
-    <button class="sidebtn pri hide" data-cartella="drive">Apri da Google Drive</button>
-    <button class="sidebtn pri" data-cartella="scegli">Apri cartella</button>
-    <button class="sidebtn hide" data-cartella="aggiorna">Aggiorna dati</button>
-    <button class="sidelink hide" data-cartella="driveCambia">Cambia cartella Drive</button>
+    <div class="ct">Dati da Google Drive</div>
+    <div class="stat-side" data-cartella="stat">Dati non ancora caricati</div>
+    <button class="sidebtn pri" data-cartella="carica">Carica dati</button>
   </div>
 </aside>
 <div class="colonna">
@@ -1791,16 +1786,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <button class="primary" id="rpLoad" title="Excel originale degli OL aperti esportato da XME">Carica file OL</button>
   </div>
 </header>
-<input type="file" id="dirInput" webkitdirectory multiple class="hide">
 
 <main>
  <!-- ================= PERFORMANCE IMPRESE ================= -->
  <div class="modulo" id="mod-perf">
   <div class="empty" data-vuoto>
     <h2>Resa e Performance imprese</h2>
-    <p>Apri gli export OL: da <b>Google Drive</b> (versione online) oppure da una <b>cartella</b> del computer, con i pulsanti in basso a sinistra</p>
-    <p class="riapri hide" style="margin-top:16px"><button class="filebtn" data-cartella="riapri"></button></p>
-    <p class="drv hide" style="margin-top:16px"><button class="filebtn" data-cartella="drive">Apri da Google Drive</button></p>
+    <p>Premi <b>Carica dati</b>: TARS legge da Google Drive gli export OL e Impostazione.xlsx</p>
+    <p style="margin-top:16px"><button class="filebtn" data-cartella="carica">Carica dati</button></p>
     <p class="msg" style="margin-top:12px;font-size:12px"></p>
   </div>
   <div class="pf-scroll hide" id="pfApp">
@@ -1925,7 +1918,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <div class="due"><section class="box" aria-label="Calendario"><div class="leg"><span style="--b:#fbe3e1;--c:#b3261e">Altra data</span><span style="--b:#e6eefb;--c:#2458b8">Altra fascia</span><span style="--b:#e4f3ea;--c:#17663a">Concordato</span><span style="--b:#eef1f6;--c:#7c889d">Non più da fare quel giorno</span><span style="--b:#ffd700;--c:#ffd700">Già rinviato</span></div><div id="cal"></div></section><aside class="box" id="det" aria-label="Dettaglio OL"></aside></div>
 <section class="box"><h2 class="t">Da controllare</h2><ul id="segn"></ul></section>
 </div>
-   <dialog id="imposta"><h2 class="t">Impostazioni</h2><p class="gr">I valori standard arrivano da Impostazione.xlsx nella cartella condivisa e vengono riletti a ogni apertura. Le modifiche fatte qui valgono solo in questo browser, fino alla lettura successiva: per cambiarli a tutti aggiorna il file nella cartella. Le squadre di un solo giorno si cambiano dal calendario.</p>
+   <dialog id="imposta"><h2 class="t">Impostazioni</h2><p class="gr">I valori standard arrivano da Impostazione.xlsx nella cartella condivisa e vengono riletti ogni volta che premi Carica dati o Aggiorna dati. Le modifiche fatte qui valgono solo in questo browser, fino alla lettura successiva: per cambiarli a tutti aggiorna il file nella cartella. Le squadre di un solo giorno si cambiano dal calendario.</p>
     <table><thead><tr><th>Impresa</th><th>Squadre</th><th>Impianti al giorno</th><th></th></tr></thead><tbody id="tabImp"></tbody></table><div id="errImp" role="alert"></div>
     <label>Riempimento massimo dei giorni vicini (%) <input type="number" id="r_vicino"></label><label>Riempimento massimo dei giorni lontani (%) <input type="number" id="r_lontano"></label><label>Un giorno è vicino fino a (giorni) <input type="number" id="r_giorni"></label>
     <p class="gr">Civici attivi e migrazioni pesano 0,75: una squadra che fa 3 OL normali ne fa 4 di questo tipo.</p>
@@ -2045,21 +2038,14 @@ const COL_SOSP = ["Descrizione OLO","Data Gantt","Descr. Squadra","Indirizzo","L
 const DB = {recs:[], giorni:[], ultimi:[], cartella:'', nFile:0, log:[]};
 
 const CARTELLA = (()=>{
-  let dir = null, modo = 'locale'; const ascolta = [];
+  const ascolta = [];
   /* ---- Google Drive (solo sulla pagina pubblicata: l'accesso Google richiede un'origine autorizzata) ---- */
   const GD = {client:'705810438242-ht6c17r0uolfdnp0jrv5lkpm2ma0qkh7.apps.googleusercontent.com',
     scope:'https://www.googleapis.com/auth/drive.readonly', api:'https://www.googleapis.com/drive/v3/',
-    cartella:'13wPIEYaD8VKEGZhQK7-PyoXYgV1NyrM7',   // cartella condivisa degli export OL (Cambia cartella Drive per usarne un'altra)
+    cartella:'13wPIEYaD8VKEGZhQK7-PyoXYgV1NyrM7',   // cartella condivisa degli export OL
     token:null, scade:0, tc:null};
   const driveAttivo = () => /\.github\.io$/i.test(location.hostname) || localStorage.getItem('tarsDriveTest')==='1';
-  const idCartella = t => { t = String(t||'').trim(); const m = t.match(/folders\/([\w-]+)/) || t.match(/[?&]id=([\w-]+)/); return m ? m[1] : (/^[\w-]{10,}$/.test(t) ? t : ''); };
   const cartellaDrive = () => { try{ return localStorage.getItem('tarsDriveFolder') || GD.cartella; }catch(e){ return GD.cartella; } };
-  function chiediCartella(){
-    const t = prompt('Incolla il link della cartella di Google Drive con gli export OL:', '');
-    if(t==null) return '';
-    const id = idCartella(t); if(!id){ alert('Link non riconosciuto: deve contenere …/folders/<ID>.'); return ''; }
-    try{ localStorage.setItem('tarsDriveFolder', id); }catch(e){} return id;
-  }
   function caricaGIS(){ return new Promise((ok,ko)=>{ if(window.google&&google.accounts&&google.accounts.oauth2) return ok();
     const x = document.createElement('script'); x.src = 'https://accounts.google.com/gsi/client'; x.async = true;
     x.onload = ()=>ok(); x.onerror = ()=>ko(new Error('Non riesco a caricare l’accesso Google (sei connesso a internet?).')); document.head.appendChild(x); }); }
@@ -2108,35 +2094,16 @@ const CARTELLA = (()=>{
   const utente = () => { try{ return localStorage.getItem('tarsDriveUtente')||''; }catch(e){ return ''; } };
   const quandoTxt = ms => new Date(ms).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',',' alle');
   const fonte = x => document.querySelectorAll('[data-cartella=stat]').forEach(s=>{ let d = s.querySelector('[data-fonte]'); if(!d){ d = document.createElement('div'); d.dataset.fonte = ''; s.appendChild(d); } d.textContent = x; });
-  const evidenzia = si => document.querySelectorAll('.side [data-cartella=aggiorna]').forEach(b=>b.classList.toggle('pri', si));
-  let firma = '';   // file e date di modifica dell'ultima lettura
-  const calcolaFirma = l => l.map(f=>f.id+'@'+(f.modifiedTime||f.m)).sort().join('|');
-  // all'apertura: dati subito dall'ultima copia salvata nel browser, senza accesso
-  async function daCopia(){
-    const l = await cache('get','__lista'); if(!l || l.id!==cartellaDrive()) return 0;
-    const files = [];
-    for(const f of l.files){ const c = await cache('get', f.id); if(!c || c.m!==f.m) return 0; files.push({name:f.name, lastModified:Date.parse(f.m)||0, arrayBuffer:async()=>c.b}); }
-    messaggio('Apertura dell’ultima copia salvata…'); stato('Apertura dell’ultima copia salvata…');
-    modo = 'drive'; await elabora(files, l.nome); firma = calcolaFirma(l.files);
-    return l.quando;
-  }
-  async function avvioDrive(){
-    let q = 0; try{ q = await daCopia(); }catch(e){ console.error(e); }
-    if(q) fonte('Copia del '+quandoTxt(q)+', aggiornamento in corso…');
-    try{ await leggiDrive(false, true); evidenzia(false); }
-    catch(e){ console.warn(e);
-      if(DB.recs.length){ fonte((q ? 'Copia del '+quandoTxt(q)+'. ' : '')+'Premi «Aggiorna dati» per leggere da Drive.'); evidenzia(true); }
-      else{ messaggio('Premi «Apri da Google Drive» per leggere i dati.'); stato('Premi «Apri da Google Drive»'); } }
-  }
-  async function leggiDrive(cambia, auto){
-    let id = cambia ? '' : cartellaDrive();
-    if(!id){ id = chiediCartella(); if(!id) return; }
+  const tasti = (testo, fermo) => document.querySelectorAll('[data-cartella=carica]').forEach(b=>{ b.textContent = testo; b.disabled = !!fermo; });
+  async function leggiDrive(){
+    if(!driveAttivo()){ alert('La lettura da Google Drive funziona solo dalla pagina pubblicata di TARS.'); return; }
+    const id = cartellaDrive();
+    tasti('Caricamento…', true);
     try{
-      if(!auto || !DB.recs.length){ messaggio('Accesso a Google Drive…'); stato('Accesso a Google Drive…'); }
+      messaggio('Accesso a Google Drive…'); stato('Accesso a Google Drive…');
       await accedi(false);
       const info = await api(`files/${id}?fields=name&supportsAllDrives=true`);
       const lista = await elencaDrive(id, 0, []);
-      if(auto && DB.recs.length && calcolaFirma(lista)===firma){ fonte('Aggiornato il '+quandoTxt(Date.now())); return; }   // niente di nuovo: la pagina resta com'è
       if(!lista.length){ messaggio('Nella cartella Drive «'+info.name+'» non ci sono file Excel.'); stato('Nessun file Excel in «'+esc(info.name)+'»'); return; }
       // scaricamento in parallelo (6 file alla volta); i file già in copia locale e non modificati non si riscaricano
       const files = new Array(lista.length); let fatti = 0, prossimo = 0;
@@ -2153,42 +2120,14 @@ const CARTELLA = (()=>{
         }
       }
       avanza(); await Promise.all(Array.from({length:Math.min(6,lista.length)}, lavora));
-      const vivi = new Set(lista.map(f=>f.id)); for(const k of (await cache('keys'))||[]) if(!vivi.has(k) && k!=='__lista') await cache('del', k);
-      await cache('put','__lista',{id, nome:info.name, quando:Date.now(), files:lista.map(f=>({id:f.id, name:f.name, m:f.modifiedTime}))});
-      modo = 'drive'; try{ localStorage.setItem('tarsModo','drive'); }catch(e){}
-      await elabora(files, info.name); firma = calcolaFirma(lista); fonte('Aggiornato il '+quandoTxt(Date.now())); evidenzia(false);
+      const vivi = new Set(lista.map(f=>f.id)); for(const k of (await cache('keys'))||[]) if(!vivi.has(k)) await cache('del', k);
+      await elabora(files, info.name); if(DB.recs.length) fonte('Aggiornato il '+quandoTxt(Date.now()));
       if(!utente()) api('about?fields=user(emailAddress)').then(a=>localStorage.setItem('tarsDriveUtente', a.user.emailAddress)).catch(()=>{});   // evita la scelta dell'account le volte successive
-    }catch(e){ if(auto) throw e; console.error(e); messaggio(e.message); stato('Google Drive: '+esc(e.message)); alert('Lettura da Google Drive non riuscita.\n\n'+e.message); }
+    }catch(e){ console.error(e); messaggio(e.message); stato('Google Drive: '+esc(e.message)); alert('Lettura da Google Drive non riuscita.\n\n'+e.message); }
+    finally{ tasti(DB.recs.length ? 'Aggiorna dati' : 'Carica dati', false); }
   }
   const stato = h => { if(!DB.recs.length) document.querySelectorAll('[data-cartella=stat]').forEach(s=>s.innerHTML = h); };
-  const idb = () => new Promise((ok,ko)=>{ const o = indexedDB.open('tarsOL',1);
-    o.onupgradeneeded = ()=>o.result.createObjectStore('h'); o.onsuccess = ()=>ok(o.result); o.onerror = ()=>ko(o.error); });
-  async function salva(h){ try{ (await idb()).transaction('h','readwrite').objectStore('h').put(h,'dir'); }catch(e){} }
-  async function recupera(){ try{ const db = await idb(); return await new Promise(r=>{ const q = db.transaction('h').objectStore('h').get('dir');
-    q.onsuccess = ()=>r(q.result||null); q.onerror = ()=>r(null); }); }catch(e){ return null; } }
   const messaggio = t => document.querySelectorAll('.empty .msg').forEach(p=>p.textContent = t);
-
-  async function elenca(h, livello, out){
-    for await (const e of h.values()){
-      if(e.kind==='file' && /\.(xlsx|xlsm|xls)$/i.test(e.name) && !e.name.startsWith('~$')) out.push(await e.getFile());
-      else if(e.kind==='directory' && livello<2) await elenca(e, livello+1, out);
-    }
-    return out;
-  }
-  async function scegli(){
-    if(!window.showDirectoryPicker){ document.getElementById('dirInput').click(); return; }
-    try{ dir = await window.showDirectoryPicker({id:'tarsOL', mode:'read'}); await salva(dir); await leggi(); }
-    catch(e){ if(e.name!=='AbortError') alert('Non riesco ad aprire la cartella.\n\n'+e.message); }
-  }
-  async function riapri(){
-    if(!dir) return scegli();
-    try{
-      if((await dir.queryPermission({mode:'read'}))!=='granted' && (await dir.requestPermission({mode:'read'}))!=='granted'){
-        messaggio('Permesso sulla cartella non concesso.'); return; }
-      await leggi();
-    }catch(e){ alert('Non riesco a leggere la cartella.\n\n'+e.message); }
-  }
-  async function leggi(){ messaggio('Lettura dei file in corso…'); modo = 'locale'; try{ localStorage.setItem('tarsModo','locale'); }catch(e){} await elabora(await elenca(dir,0,[]), dir.name); }
 
   async function elabora(files, nome){
     files = files.slice().sort((a,b)=>a.lastModified-b.lastModified);   // il più recente vince sui doppioni
@@ -2213,40 +2152,11 @@ const CARTELLA = (()=>{
     DB.cartella = nome; DB.nFile = nOL; DB.log = log;
     document.querySelectorAll('[data-cartella=stat]').forEach(s=>s.innerHTML =
       '<div><b>'+esc(nome)+'</b></div><div>'+nOL+' export · '+DB.recs.length+' OL</div><div>Dati dal '+ggmmaaaa(DB.giorni[0])+' al '+ggmmaaaa(DB.giorni[DB.giorni.length-1])+'</div><div>'+(cfgFile ? esc(cfgFile.nome)+' del '+new Date(cfgFile.data).toLocaleDateString('it-IT') : 'Impostazione.xlsx non trovata')+'</div>');
-    document.querySelectorAll('[data-cartella=aggiorna]').forEach(b=>b.classList.toggle('hide', !dir && modo!=='drive'));
-    document.querySelectorAll('[data-cartella=driveCambia]').forEach(b=>b.classList.toggle('hide', modo!=='drive'));
-    document.querySelectorAll('[data-cartella=stat]').forEach(s=>s.insertAdjacentHTML('afterbegin', modo==='drive'?'<div class="src">Google Drive</div>':''));
-    document.querySelectorAll('[data-cartella=scegli]').forEach(b=>b.textContent = 'Cambia cartella');
     messaggio('');
     ascolta.forEach(fn=>{ try{ fn(); }catch(e){ console.error(e); alert('Errore nell\'elaborazione.\n\n'+e.message); } });
   }
 
-  async function init(){
-    document.querySelectorAll('[data-cartella=scegli]').forEach(b=>b.onclick = scegli);
-    document.querySelectorAll('[data-cartella=riapri]').forEach(b=>b.onclick = riapri);
-    document.querySelectorAll('[data-cartella=aggiorna]').forEach(b=>b.onclick = ()=> modo==='drive' ? leggiDrive(false) : riapri());
-    document.querySelectorAll('[data-cartella=drive]').forEach(b=>b.onclick = ()=>leggiDrive(false));
-    document.querySelectorAll('[data-cartella=driveCambia]').forEach(b=>b.onclick = ()=>leggiDrive(true));
-    if(driveAttivo()){
-      document.querySelectorAll('[data-cartella=drive]').forEach(b=>b.classList.remove('hide'));
-      document.querySelectorAll('.drv').forEach(p=>p.classList.remove('hide'));
-      document.querySelectorAll('[data-cartella=scegli]').forEach(b=>{ b.classList.remove('pri'); b.textContent = 'Apri cartella locale'; });
-    }
-    const modoSalvato = (()=>{ try{ return localStorage.getItem('tarsModo'); }catch(e){ return null; } })();
-    const pronta = () => new Promise(ok=>document.readyState==='complete' ? ok() : addEventListener('load', ()=>ok(), {once:true}));
-    if(driveAttivo() && modoSalvato==='drive') pronta().then(avvioDrive);
-    document.getElementById('dirInput').onchange = e=>{
-      const fs = [...e.target.files].filter(f=>/\.(xlsx|xlsm|xls)$/i.test(f.name) && !f.name.startsWith('~$'));
-      const n = fs.length && fs[0].webkitRelativePath ? fs[0].webkitRelativePath.split('/')[0] : 'Cartella';
-      elabora(fs, n); e.target.value = '';
-    };
-    if(!window.showDirectoryPicker){ messaggio('Questo browser non ricorda la cartella: con Chrome o Edge basta sceglierla una volta.'); return; }
-    const h = await recupera();
-    if(h){ dir = h; document.querySelectorAll('[data-cartella=riapri]').forEach(b=>{
-      b.textContent = 'Apri «'+h.name+'»'; b.parentElement.classList.remove('hide'); });
-      // cartella locale già autorizzata nel browser: si apre da sola
-      if(modoSalvato==='locale'){ try{ if((await h.queryPermission({mode:'read'}))==='granted'){ await pronta(); await leggi(); } }catch(e){ console.warn(e); } } }
-  }
+  function init(){ document.querySelectorAll('[data-cartella=carica]').forEach(b=>b.onclick = leggiDrive); }
   return {init, quandoPronta: fn=>ascolta.push(fn)};
 })();
 
@@ -5227,8 +5137,8 @@ function aggiornaStorico(){
 /* ---------- pagina storico ---------- */
 const isoWeek=k=>{const [y,m,d]=k.split('-');const t=new Date(Date.UTC(+y,m-1,+d));const g=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-g+3);const f=new Date(Date.UTC(t.getUTCFullYear(),0,4));return 1+Math.round(((t-f)/864e5-3+((f.getUTCDay()+6)%7))/7);};
 function renderStorico(){
-  const apri=`<div class="cr-bar"><button class="ghost2" data-cr-apri="drive">Apri da Google Drive</button><button class="ghost2" data-cr-apri="scegli">Apri cartella locale</button><span class="cr-hint" style="margin:0">Gli export si aprono con i pulsanti in basso a sinistra, come per Resa e Performance imprese.</span></div>`;
-  if(!obs||!obs.sett)return `<div class="cr-empty"><h2>Storico non ancora caricato</h2><p>Lo storico si legge dalla stessa cartella degli export usata da TARS per la pagina Resa e Performance imprese (Google Drive o cartella locale): aprila con i pulsanti in basso a sinistra. Vengono considerati solo i comuni della tabella Comuni (Como e Lecco).</p></div>`+apri;
+  const apri=`<div class="cr-bar"><button class="ghost2" data-cr-apri>Carica dati</button><span class="cr-hint" style="margin:0">È lo stesso tasto in basso a sinistra: legge gli export e la configurazione per tutto TARS.</span></div>`;
+  if(!obs||!obs.sett)return `<div class="cr-empty"><h2>Storico non ancora caricato</h2><p>Lo storico si legge dalla stessa cartella degli export usata da TARS per la pagina Resa e Performance imprese : premi <b>Carica dati</b> in basso a sinistra. Vengono considerati solo i comuni della tabella Comuni (Como e Lecco).</p></div>`+apri;
   const imps=[...new Set([...cfg.imprese.filter(i=>i.attiva).map(i=>i.nome),...Object.keys(obs.sett)])].filter(i=>obs.sett[i]);
   const weeks=[...new Set(imps.flatMap(i=>Object.keys(obs.sett[i])))].sort().slice(-view.nSett);
   const lab=w=>{const [y,m,d]=w.split('-');const e=new Date(+y,m-1,+d+5);return d+'/'+m+'–'+pad(e.getDate())+'/'+pad(e.getMonth()+1);};
@@ -5260,10 +5170,7 @@ function renderStorico(){
   </dl></section>`;
 }
 function bindApri(){
-  $$('[data-cr-apri]').forEach(b=>b.onclick=()=>{
-    const t=document.querySelector(`.side [data-cartella=${b.dataset.crApri}]`)||document.querySelector('.side [data-cartella=scegli]');
-    if(t)t.click();});
-  const d=$('[data-cr-apri=drive]');if(d&&!/\.github\.io$/i.test(location.hostname))d.classList.add('hide');
+  $$('[data-cr-apri]').forEach(b=>b.onclick=()=>document.querySelector('.side [data-cartella=carica]').click());
 }
 function bindStorico(){
   bindApri();
@@ -5285,7 +5192,7 @@ function render(){
   const k=$('#crKpi'),m=$('#crMain');
   if(view.tab==='imp'){k.innerHTML='';m.innerHTML=renderImpostazioni();bindImp();return;}
   if(view.tab==='sto'){k.innerHTML='';m.innerHTML=renderStorico();bindStorico();return;}
-  if(cfgVuota()){k.innerHTML='';m.innerHTML=`<div class="cr-empty"><h2>Manca la configurazione delle imprese</h2><p>Metti il file <b>Impostazione.xlsx</b> nella sottocartella <b>${esc(CFG_DIR)}</b> della cartella degli export e apri la cartella con i pulsanti in basso a sinistra (Google Drive o cartella locale). In alternativa importalo da <b>Impostazioni</b>: resterà salvato in questo browser.</p></div>`;return;}
+  if(cfgVuota()){k.innerHTML='';m.innerHTML=`<div class="cr-empty"><h2>Manca la configurazione delle imprese</h2><p>Metti il file <b>Impostazione.xlsx</b> nella sottocartella <b>${esc(CFG_DIR)}</b> della cartella degli export e premi <b>Carica dati</b> in basso a sinistra. In alternativa importalo da <b>Impostazioni</b>: resterà salvato in questo browser.</p></div>`;return;}
   if(!OL.length){k.innerHTML='';m.innerHTML=`<div class="cr-empty"><h2>Carica l'estrazione degli OL</h2><p>Usa <b>Carica estrazione OL</b> in alto (Estrazione_OL.xlsx esportata da XME). Capacità e zone delle imprese si gestiscono in <b>Impostazioni</b>.</p></div>`;return;}
   const over=[];Object.keys(plan.load).forEach(i=>{if(!impByName(i))return;Object.keys(plan.load[i]).forEach(d=>{if(plan.load[i][d]>capOf(i,d))over.push(1);});});
   const senza=OL.filter(o=>o.riga===SENZA).length, sosp=OL.filter(o=>o.sosp).length, pass=OL.filter(o=>!o.sosp&&o.day&&o.day<OGGI).length;
@@ -5407,7 +5314,7 @@ function renderImpostazioni(){
   const avv=(cfg.avvisi||[]).length?`<div class="cr-giud">${cfg.avvisi.map(esc).join('<br>')}</div>`:'';
   const fonte=cfgFonte?`Configurazione letta da <b>${esc(cfgFonte.nome)}</b>${cfgFonte.data?' (file del '+esc(new Date(cfgFonte.data).toLocaleDateString('it-IT'))+')':''} il ${esc(cfgFonte.letta)}.`:'Configurazione importata a mano o non ancora caricata.';
   return `<div class="cr-bar"><button class="primary" id="crImpCfg">Importa Impostazione.xlsx</button><button id="crExpCfg" class="ghost2">Esporta Impostazione.xlsx</button>${DB.cfgFile?'<button id="crResetCfg" class="ghost2">Ricarica dalla cartella</button>':''}</div>
-  ${avv}<p class="cr-hint">${fonte} La configurazione vale per tutti se sta nella sottocartella <b>${esc(CFG_DIR)}</b> della cartella degli export: TARS la rilegge a ogni apertura della cartella. Le modifiche fatte qui si salvano subito in questo browser ma <b>vengono sostituite alla lettura successiva</b>: per renderle valide per tutti usa <b>Esporta Impostazione.xlsx</b> e sostituisci il file in quella sottocartella.</p>
+  ${avv}<p class="cr-hint">${fonte} La configurazione vale per tutti se sta nella sottocartella <b>${esc(CFG_DIR)}</b> della cartella degli export: TARS la rilegge ogni volta che premi Carica dati o Aggiorna dati. Le modifiche fatte qui si salvano subito in questo browser ma <b>vengono sostituite alla lettura successiva</b>: per renderle valide per tutti usa <b>Esporta Impostazione.xlsx</b> e sostituisci il file in quella sottocartella.</p>
   <section class="cr-av"><h3>Imprese</h3>
   <p class="cr-hint">Le modifiche si salvano subito in questo browser. La capacità osservata si calcola dalla pagina <button class="lnk" id="crLoadSto">Storico gestiti</button>${obs?` · ultimo calcolo ${esc(obs.quando)} su ${obs.files} file`:''}. Lo scarto viene evidenziato quando supera il 25%.</p>
   <div class="cr-tw"><table class="cr-t ed"><thead><tr><th>Impresa</th><th>Attiva</th><th>Squadre</th><th>Impianti / giorno</th><th>Osservata (mediana · giornata piena)</th><th>C&D</th><th>AGF</th><th>A&B</th><th>Cestello</th><th>Scala alta</th><th>Note</th></tr></thead><tbody>
@@ -5703,7 +5610,7 @@ function componi(conf) {
 function elabora() { const conf = confDa(CARICO.config()); S.dati = leggiOL(S.wb, XLSX, conf, S.conta); componi(conf); if (!S.imprese[S.imp]) S.imp = Object.keys(S.imprese)[0]; }
 async function apriOL(f, daCarico) {
   try {
-    if (!confDa(CARICO.config()).imprese.length) throw new Error('Manca la configurazione delle imprese: apri prima la cartella degli export (Google Drive o cartella locale), oppure importa Impostazione.xlsx da Carico imprese, scheda Impostazioni.');
+    if (!confDa(CARICO.config()).imprese.length) throw new Error('Manca la configurazione delle imprese: premi prima «Carica dati» in basso a sinistra.');
     const buf = await f.arrayBuffer(); S.wb = XLSX.read(new Uint8Array(buf), { type: 'array', cellStyles: true }); elabora();
     const r = allinea(S); S.esitoFile = r; salva(); S.nome = f.name;
     S.g = prossimoLav(S.dati.gFile); S.sel = S.scelta = null;
@@ -5718,7 +5625,7 @@ async function copia(t) { try { await navigator.clipboard.writeText(t); } catch 
 function disegna() {
   $('#avvio').hidden = !!S.dati; $('#app').hidden = !S.dati;
   document.getElementById('rpInfo').textContent = S.dati ? 'Dati del ' + gmese(S.dati.gFile) + ' · ' + S.dati.conta.tot + ' OL' : '';
-  $('#stConf').textContent = confDa(CARICO.config()).imprese.length ? 'Configurazione delle imprese pronta. Usa «Carica file OL» in alto: serve l\'Excel originale di XME, con gli appuntamenti dei prossimi giorni.' : 'Prima apri la cartella degli export con i pulsanti in basso a sinistra: TARS legge da lì Impostazione.xlsx. Poi usa «Carica file OL» in alto.';
+  $('#stConf').textContent = confDa(CARICO.config()).imprese.length ? 'Configurazione delle imprese pronta. Usa «Carica file OL» in alto: serve l\'Excel originale di XME, con gli appuntamenti dei prossimi giorni.' : 'Premi prima «Carica dati» in basso a sinistra: TARS legge anche Impostazione.xlsx. Poi usa «Carica file OL» in alto.';
   if (!S.dati) return;
   const giorni = [...new Set([prossimoLav(S.dati.gFile), ...S.dati.ol.map((o) => dove(o, S).g)])].filter((g) => g > S.dati.gFile).sort();
   if (!giorni.includes(S.g)) giorni.push(S.g);
@@ -5758,16 +5665,20 @@ function dettaglio(A) {
   if (fuori) h += `<p class="nota">${o.d2.tipo === 'FUORI' ? 'Dis. 2 indica che non è più da fare in questo giorno: non occupa posto.' : 'Dis. 2 indica ' + gmese(o.g) + ' ore ' + o.h + ', ma a sistema la data è ancora ' + gmese(o.g0) + '.'} Lo stato in XME è ancora ${esc(o.stato.toLowerCase())}: va verificato.</p><button type="button" class="sec" data-smentisci>La nota non è corretta: rimetti in programma</button>`;
   else if (e?.tipo === 'OK') h += `<p class="nota ver"><b>Concordato: ${gBreve(e.g)} ore ${e.h}</b><br>In attesa della conferma OF/OLO.</p>${testoDis(e)}<button type="button" class="sec" data-annulla>Annulla lo spostamento</button>`;
   else {
-    const oggi = posti(S, o, d.g), cal = [...(oggi.fasce.some((f) => f.ok) ? [oggi] : []), ...calendario(S, o)];
+    const oggi = posti(S, o, d.g), cal = [...(p !== 'data' && oggi.fasce.some((f) => f.ok) ? [oggi] : []), ...calendario(S, o)];
     if (!S.scelta) { const c = (p === 'fascia' ? cal : cal.filter((x) => !x.stesso))[0]; if (c) S.scelta = { g: c.g, h: (c.fasce.find((f) => f.ok && f.h === d.h) || c.fasce.find((f) => f.ok)).h }; }
     h += `<button type="button" class="sec" data-man>${p ? 'Tieni in programma' : 'Segna da spostare'}</button><h3>Dove c'è posto</h3><div class="posti">${cal.map((c) => `<div class="pg"><div><b>${gBreve(c.g)}</b><span class="gr">${c.stesso ? 'stesso giorno' : c.n + ' OL'}</span></div>${c.fasce.map((f) => `<button type="button" data-g="${c.g}" data-h="${f.h}"${f.ok ? '' : ' disabled'} aria-pressed="${!!S.scelta && S.scelta.g === c.g && S.scelta.h === f.h}">${f.h}</button>`).join('')}</div>`).join('') || '<p class="nota">Nessun posto nei prossimi giorni: servono più squadre o un\'altra impresa.</p>'}</div>
       <div class="azioni"><button type="button" class="pri" data-esito="OK"${S.scelta ? '' : ' disabled'}>Cliente accetta${S.scelta ? ' ' + gmese(S.scelta.g) + ' ore ' + S.scelta.h : ''}</button><button type="button" class="sec" data-esito="NR">Non risponde</button><button type="button" class="sec" data-esito="NO">Rifiuta</button></div>${e ? testoDis(e) : ''}`;
   }
-  D.innerHTML = h;
+  D.innerHTML = h; ancora();
 }
+// se il pannello è più alto della finestra si aggancia in basso, così i tasti restano sempre raggiungibili
+function ancora() { const D = $('#det'), s = root.querySelector('.rp-scroll'); D.style.top = Math.min(0, s.clientHeight - D.offsetHeight) + 'px'; }
+addEventListener('resize', ancora);
 const testoDis = (e) => `<div class="dis2"><span>Testo per Dis. 2 su XME</span><b>${testoEsito(e)}</b><button type="button" data-copia="${testoEsito(e)}">Copia</button></div>`;
 function segnalazioni() {
   const c = S.dati.conta, l = [], stim = Object.entries(S.imprese).filter((x) => x[1].stimata).length, all = S.dati.ol.filter((o) => ['FUORI', 'MOSSO'].includes(o.d2.tipo));
+  if (!DB.recs.length) l.push('<b>Squadre e impianti sono quelli dell\'ultima lettura:</b> premi «Carica dati» in basso a sinistra per usare quelli attuali.');
   if (stim) l.push(`<b>${stim} imprese con squadre stimate</b> (impianti al giorno diviso ${S.regole.olSquadra}): manca il valore nella colonna Squadre di Impostazione.xlsx.`);
   if (S.dati.extra.length) l.push(`<b>Non presenti in Impostazione:</b> ${S.dati.extra.map(esc).join(', ')}. Capacità provvisoria.`);
   if (all.length) l.push(`<b>${all.length} OL da verificare</b>: Dis. 2 dice che sono già attivati o spostati, ma in XME sono ancora aperti a quella data: ${all.map((o) => esc(o.olo)).join(', ')}.`);
@@ -5806,7 +5717,7 @@ root.addEventListener('click', (ev) => {
     const e = { tipo: d.esito, g0: o.g0, h0: o.h0, imp: o.imp, com: o.com, motivo, quando: adesso() }; if (d.esito === 'OK') Object.assign(e, S.scelta);
     S.esiti[o.olo] = e; S.scelta = null;
   } else return;
-  salva(); const y = $('#det').scrollTop; disegna(); $('#det').scrollTop = d.olo || d.imp ? 0 : y;
+  salva(); disegna();
 });
 const H = (id) => document.getElementById(id);
 $('#fOL').onchange = (e) => { if (e.target.files[0]) apriOL(e.target.files[0]); e.target.value = ''; };
