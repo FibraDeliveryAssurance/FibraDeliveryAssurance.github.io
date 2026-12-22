@@ -1938,7 +1938,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <div id="app" hidden>
 <div class="riga"><label>Giorno <select id="giorno"></select></label><div id="tot"></div></div>
 <div id="imprese"></div><div id="barra"></div>
-<div class="due"><section class="box" aria-label="Calendario"><div class="leg"><span style="--b:#fbe3e1;--c:#b3261e">Altra data</span><span style="--b:#e6eefb;--c:#2458b8">Altra fascia</span><span style="--b:#e4f3ea;--c:#17663a">Concordato</span><span style="--b:#eef1f6;--c:#7c889d">Non più da fare quel giorno</span><span style="--b:#ffd700;--c:#ffd700">Già rinviato</span></div><div id="cal"></div></section><aside class="box" id="det" aria-label="Dettaglio OL"></aside></div>
+<div class="due"><section class="box" aria-label="Calendario"><div class="leg"><span style="--b:#fbe3e1;--c:#b3261e">Altra data</span><span style="--b:#e6eefb;--c:#2458b8">Altra fascia</span><span style="--b:#e4f3ea;--c:#17663a">Concordato</span><span style="--b:#ffd700;--c:#ffd700">Già rinviato</span></div><div id="cal"></div></section><aside class="box" id="det" aria-label="Dettaglio OL"></aside></div>
 <section class="box"><h2 class="t">Da controllare</h2><ul id="segn"></ul></section>
 </div>
   </div>
@@ -5526,7 +5526,7 @@ function leggiDis2(t, g, h, gFile) {
   const T = String(t).toUpperCase();
   const ora = (/(?:H|ORE)\s*(\d{1,2})[:.](\d\d)/.exec(T) || []).slice(1);
   const hh = ora.length ? ora[0].padStart(2, '0') + ':' + ora[1] : '';
-  if (/\bATTIVATO IL\b/.test(s)) return { tipo: 'FUORI', txt: testo(t) };
+  if (/\bATTIVATO IL\b/.test(s)) return { tipo: 'G', txt: 'Dis. 2: ' + testo(t).toLowerCase() };
   const m = /(?:RIMODULAT[OA]|ANTICIPAT[OA]|SPOSTAT[OA]|INTERVENGONO)\s*(?:AL|IL)?\s*(\d{1,2})\/(\d{1,2})/.exec(T) || /^(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?\s*(?:ORE|H)\s*\d/.exec(T);
   if (m) {
     let d = g.slice(0, 4) + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
@@ -5534,8 +5534,7 @@ function leggiDis2(t, g, h, gFile) {
     const f = FASCE.includes(hh) ? hh : h;
     if (d === g && f === h) return { tipo: 'P', txt: 'Data confermata' };
     if (d < gFile) return { tipo: 'V', txt: 'Nota superata: ' + testo(t) };
-    if (d === gFile && d !== g) return { tipo: 'FUORI', txt: testo(t) };
-    return { tipo: 'MOSSO', g: d, h: f, txt: testo(t) };
+    return { tipo: 'G', txt: 'Dis. 2: ' + testo(t).toLowerCase() };
   }
   if (/RIPROGRAMMARE|DISDICE|ALTRA DATA|NUOVO APPUNTAMENTO/.test(s)) return { tipo: 'S', txt: 'Chiede altra data' };
   if (/RIFIUTA SPOSTAMENTO/.test(s)) return { tipo: 'R', txt: 'Ha rifiutato lo spostamento' };
@@ -5545,7 +5544,7 @@ function leggiDis2(t, g, h, gFile) {
 }
 
 const COLONNE = ['Stato', 'Descrizione OLO', 'Descr. Squadra', 'Località', 'Indirizzo', 'Tipo Lavor.', 'Appuntamento', 'Dispaccio', 'Dis.', 'Dis. 2', 'Desc. Lavorazione'];
-function leggiOL(wb, X, conf, conta0 = {}) {
+function leggiOL(wb, X, conf) {
   const ws = wb.Sheets[wb.SheetNames[0]], rng = X.utils.decode_range(ws['!ref']);
   const cel = (r, c) => ws[X.utils.encode_cell({ r, c })], col = {};
   for (let c = rng.s.c; c <= rng.e.c; c++) { const v = cel(0, c); if (v) col[testo(v.v)] = c; }
@@ -5565,10 +5564,9 @@ function leggiOL(wb, X, conf, conta0 = {}) {
     if (!x.a || !x.a.g || !FASCE.includes(x.a.h)) { conta.senzaData++; return; }
     if (/^SERTORI/.test(x.sq)) { conta.sertori++; return; }
     if (/^SQ(UADRA)?\b/.test(x.sq)) { conta.sociali++; return; }
-    let d2 = leggiDis2(x.dis2, x.a.g, x.a.h, gFile); const smentita = ['FUORI', 'MOSSO'].includes(d2.tipo) && conta0[x.olo] === x.dis2;
-    if (smentita) d2 = { tipo: 'V', txt: 'Da contattare' };
+    const d2 = leggiDis2(x.dis2, x.a.g, x.a.h, gFile);
     const veloce = /MIGRAZIONE/i.test(x.lav) || /\bCI?VICO ATTIVO/i.test(x.dis);
-    const o = { olo: x.olo, g0: x.a.g, h0: x.a.h, g: d2.g || x.a.g, h: d2.h || x.a.h, rin: x.rin, com: conf.alias[x.com] || x.com, cl: x.cl, ind: x.ind, stato: x.stato, smentita, dis: x.dis, dis2: x.dis2, d2, veloce, previsto: false, imp: '' };
+    const o = { olo: x.olo, g0: x.a.g, h0: x.a.h, g: x.a.g, h: x.a.h, rin: x.rin, com: conf.alias[x.com] || x.com, cl: x.cl, ind: x.ind, stato: x.stato, dis: x.dis, dis2: x.dis2, d2, veloce, previsto: false, imp: '' };
     if (x.sq) {
       const c = conf.imprese.filter((i) => x.sq === i.nome || x.sq.startsWith(i.nome + ' ')).sort((p, q) => q.nome.length - p.nome.length)[0];
       o.imp = c ? c.nome : x.sq; if (!c) extra[x.sq] = 1;
@@ -5576,7 +5574,7 @@ function leggiOL(wb, X, conf, conta0 = {}) {
     ol.push(o);
   });
   const nomi = new Set(conf.imprese.map((i) => i.nome)), capOf = Object.fromEntries(conf.imprese.map((i) => [i.nome, i.cap]));
-  const n = {}; ol.forEach((o) => { if (o.imp && o.d2.tipo !== 'FUORI') n[o.imp + o.g] = (n[o.imp + o.g] || 0) + 1; });
+  const n = {}; ol.forEach((o) => { if (o.imp) n[o.imp + o.g] = (n[o.imp + o.g] || 0) + 1; });
   vedi.sort((p, q) => p.g < q.g ? -1 : p.g > q.g ? 1 : p.olo < q.olo ? -1 : 1).forEach((o) => {
     const r = conf.comuni.filter((c) => c.comune === o.com), e = r.find((c) => c.cluster.includes(o.cl)) || (o.cl === 'A&B' ? null : r.find((c) => !c.cluster.includes('A&B')));
     const l = e ? e.imprese.filter((i) => nomi.has(i)) : [];
@@ -5592,23 +5590,23 @@ const peso = (o, S) => o.veloce ? S.regole.olSquadra / S.regole.olVeloci : 1;
 const squadreDi = (S, i, g) => S.variazioni[kVar(i, g)] ?? S.imprese[i].std;
 const limiteDi = (S, i, g) => (S.capDi ? S.capDi(i, g) : S.imprese[i].cap) * squadreDi(S, i, g) / S.imprese[i].std;
 function dove(o, S) { const e = S.esiti[o.olo]; return e && e.tipo === 'OK' && e.g0 === o.g0 && e.h0 === o.h0 ? { g: e.g, h: e.h } : { g: o.g, h: o.h }; }
-function delGiorno(S, i, g, escluso) { return S.dati.ol.filter((o) => o.imp === i && o.olo !== escluso && o.d2.tipo !== 'FUORI' && dove(o, S).g === g); }
+function delGiorno(S, i, g, escluso) { return S.dati.ol.filter((o) => o.imp === i && o.olo !== escluso && dove(o, S).g === g); }
 const perFascia = (l, S) => FASCE.map((h) => l.filter((o) => dove(o, S).h === h).length);
 const EPS = 1e-6;
 
 function analizza(S, i, g) {
-  const sq = squadreDi(S, i, g), lim = limiteDi(S, i, g), pr = { S: 0, N: 1, V: 2, A: 2, P: 3 };
+  const sq = squadreDi(S, i, g), lim = limiteDi(S, i, g), pr = { S: 0, N: 1, V: 2, A: 2, P: 3, G: 4, R: 4 };
   const qui = delGiorno(S, i, g), esito = (o) => S.esiti[o.olo];
-  const libero = (o) => !(esito(o) && esito(o).tipo === 'OK') && o.d2.tipo !== 'MOSSO';
+  const libero = (o) => !(esito(o) && esito(o).tipo === 'OK');
   // carico di partenza, senza gli esiti: tiene ferme le proposte mentre si lavora
-  const base = S.dati.ol.filter((o) => o.imp === i && o.d2.tipo !== 'FUORI' && o.g === g), pf0 = FASCE.map((h) => base.filter((o) => o.h === h).length);
+  const base = S.dati.ol.filter((o) => o.imp === i && o.g === g), pf0 = FASCE.map((h) => base.filter((o) => o.h === h).length);
   const man = (o) => S.man[o.olo + '|' + g];
   const ord = (a, b) => (pr[a.d2.tipo] + (a.rin ? 10 : 0)) - (pr[b.d2.tipo] + (b.rin ? 10 : 0)) || pf0[FASCE.indexOf(b.h)] - pf0[FASCE.indexOf(a.h)] || (a.olo < b.olo ? -1 : 1);
   const prop = {}; let carico = qui.reduce((t, o) => t + peso(o, S), 0); const pf = perFascia(qui, S);
   const caricoVero = carico;
   const via = (o, tipo) => { prop[o.olo] = tipo; if (tipo === 'data') { carico -= peso(o, S); pf[FASCE.indexOf(dove(o, S).h)]--; } };
   qui.filter((o) => libero(o) && man(o) === true).sort(ord).forEach((o) => via(o, 'data'));
-  const cand = qui.filter((o) => libero(o) && man(o) === undefined && esito(o)?.tipo !== 'NO' && o.d2.tipo !== 'R').sort(ord);
+  const cand = qui.filter((o) => libero(o) && man(o) === undefined && esito(o)?.tipo !== 'NO' && !['R', 'G'].includes(o.d2.tipo)).sort(ord);
   cand.filter((o) => o.d2.tipo === 'S').forEach((o) => via(o, 'data'));
   for (const o of cand) { if (carico <= lim + EPS) break; if (!prop[o.olo]) via(o, 'data'); }
   FASCE.forEach((h, f) => { for (const o of cand) { if (pf[f] <= sq) break; if (prop[o.olo] || dove(o, S).h !== h) continue;
@@ -5649,10 +5647,10 @@ const root = document.getElementById('mod-ripro');
 const $ = (s) => root.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const CH = 'tarsRip.v1';
-const S = { dati: null, wb: null, imprese: {}, variazioni: {}, esiti: {}, man: {}, conta: {}, regole: { ...REGOLE0 }, imp: null, g: null, sel: null, scelta: null };
+const S = { dati: null, wb: null, imprese: {}, variazioni: {}, esiti: {}, man: {}, regole: { ...REGOLE0 }, imp: null, g: null, sel: null, scelta: null };
 S.capDi = (i, g) => { const v = S.imprese[i].orig ? CARICO.capOf(S.imprese[i].orig, g) : 0; return v > 0 ? v : S.imprese[i].cap; };
-try { const p = JSON.parse(localStorage.getItem(CH) || '{}'); ['variazioni', 'esiti', 'man', 'conta'].forEach((k) => { if (p[k]) S[k] = p[k]; }); if (p.regole) S.regole = { ...REGOLE0, ...p.regole }; } catch (e) {}
-function salva() { try { const { variazioni, esiti, man, conta, regole } = S; localStorage.setItem(CH, JSON.stringify({ variazioni, esiti, man, conta, regole })); } catch (e) { avviso('Il browser non permette di salvare: esporta le chiamate prima di chiudere.', true); } }
+try { const p = JSON.parse(localStorage.getItem(CH) || '{}'); ['variazioni', 'esiti', 'man'].forEach((k) => { if (p[k]) S[k] = p[k]; }); if (p.regole) S.regole = { ...REGOLE0, ...p.regole }; } catch (e) {}
+function salva() { try { const { variazioni, esiti, man, regole } = S; localStorage.setItem(CH, JSON.stringify({ variazioni, esiti, man, regole })); } catch (e) { avviso('Il browser non permette di salvare: esporta le chiamate prima di chiudere.', true); } }
 function avviso(t, err) { const a = $('#avviso'); a.textContent = t; a.className = err ? 'err' : 'ok'; a.hidden = !t; if (t && !err) { clearTimeout(avviso.t); avviso.t = setTimeout(() => { a.hidden = true; }, 7000); } }
 const tit = (s) => s.toLowerCase().replace(/(^|[\s'-])([a-zà-ù])/g, (m, a, b) => a + b.toUpperCase());
 const num = (n) => (Math.round(n * 100) / 100).toLocaleString('it-IT');
@@ -5662,7 +5660,7 @@ function componi(conf) {
   conf.imprese.forEach((i) => { S.imprese[i.nome] = { orig: orig[i.nome], cap: i.cap, std: i.squadre || Math.max(1, Math.round(i.cap / S.regole.olSquadra)), stimata: !i.squadre }; });
   S.dati.extra.forEach((n) => { S.imprese[n] = { cap: S.regole.olSquadra, std: 1, stimata: true, extra: true }; });
 }
-function elabora() { const conf = confDa(CARICO.config()); S.dati = leggiOL(S.wb, XLSX, conf, S.conta); componi(conf); if (!S.imprese[S.imp]) S.imp = Object.keys(S.imprese)[0]; }
+function elabora() { const conf = confDa(CARICO.config()); S.dati = leggiOL(S.wb, XLSX, conf); componi(conf); if (!S.imprese[S.imp]) S.imp = Object.keys(S.imprese)[0]; }
 async function apriOL(f, daCarico) {
   try {
     if (!confDa(CARICO.config()).imprese.length) throw new Error('Manca la configurazione delle imprese: premi prima «Carica dati» in basso a sinistra.');
@@ -5694,10 +5692,9 @@ function disegna() {
   if (S.sel && !S.dati.ol.some((o) => o.olo === S.sel && o.imp === S.imp && (o.g0 === S.g || dove(o, S).g === S.g))) S.sel = null;
   if (!S.sel) { S.sel = Object.keys(A.prop)[0] || A.qui[0]?.olo || null; S.scelta = null; }
   // gli OL spostati via restano visibili in verde nel giorno di partenza
-  const usciti = S.dati.ol.filter((o) => o.imp === S.imp && o.g === S.g && o.d2.tipo !== 'FUORI' && !A.qui.includes(o));
-  const fuori = S.dati.ol.filter((o) => o.imp === S.imp && o.g0 === S.g && (o.d2.tipo === 'FUORI' || (o.d2.tipo === 'MOSSO' && o.g !== S.g)));
+  const usciti = S.dati.ol.filter((o) => o.imp === S.imp && o.g === S.g && !A.qui.includes(o));
   $('#cal').innerHTML = FASCE.map((h, f) => {
-    const l = [...A.qui.filter((o) => dove(o, S).h === h).map((o) => carta(o, A)), ...usciti.filter((o) => o.h === h).map((o) => carta(o, A, 'via')), ...fuori.filter((o) => o.h0 === h).map((o) => carta(o, A, 'fuori'))].sort((a, b) => a[0] - b[0]);
+    const l = [...A.qui.filter((o) => dove(o, S).h === h).map((o) => carta(o, A)), ...usciti.filter((o) => o.h === h).map((o) => carta(o, A, 'via'))].sort((a, b) => a[0] - b[0]);
     return `<div class="col"><div class="testa"><div class="ora">${h}</div><div class="${A.pf[f] > A.sq ? 'rosso' : 'gr'}">${A.pf[f]} OL per ${A.sq} ${A.sq === 1 ? 'squadra' : 'squadre'}</div></div>${l.map((x) => x[1]).join('') || '<div class="gr vuoto">Nessun OL</div>'}</div>`;
   }).join('');
   dettaglio(A); segnalazioni();
@@ -5705,20 +5702,19 @@ function disegna() {
 function carta(o, A, modo) {
   const e = S.esiti[o.olo], p = A.prop[o.olo], ok = e?.tipo === 'OK' && !modo && dove(o, S).g === S.g;
   let c = '', t = o.d2.txt, k = 3;
-  if (modo === 'fuori') { c = 'fuori'; t = 'Dis. 2: ' + o.dis2.toLowerCase(); k = 6; } else if (modo === 'via') { c = 'fatto'; t = 'Spostato al ' + gmese(e.g) + ' ' + e.h; k = 5; }
+  if (modo === 'via') { c = 'fatto'; t = 'Spostato al ' + gmese(e.g) + ' ' + e.h; k = 5; }
   else if (ok) { c = 'fatto'; t = o.g === e.g ? 'Spostato dalle ' + o.h : 'In arrivo dal ' + gmese(o.g); k = 4; }
-  else if (o.d2.tipo === 'MOSSO') { c = 'fatto'; t = 'Rimodulato qui, da allineare'; k = 4; }
   else if (p === 'data') { c = 'data'; t = 'Da spostare ad altra data'; k = 0; } else if (p === 'fascia') { c = 'fascia'; t = 'Da spostare di fascia'; k = 1; }
   const s = !modo && !ok && e ? (e.tipo === 'NR' ? 'Chiamato: non risponde' : 'Chiamato: rifiuta') : '';
-  return [k, `<button type="button" class="ol ${c}" data-olo="${esc(o.olo)}" aria-pressed="${o.olo === S.sel}"><span class="r1"><b>${esc(tit(o.com))}</b><span>${esc(o.cl)}</span></span><span class="rc">${esc(o.olo)}</span><span class="ri">${esc(tit(o.ind))}</span><span class="r2">${esc(t)}</span>${s ? `<span class="r3">${s}</span>` : ''}<span class="tags">${o.rin ? '<i class="rin">Già rinviato</i>' : ''}${o.veloce ? '<i class="vel">Veloce</i>' : ''}${o.previsto ? '<i class="pre">Prevista</i>' : ''}${o.smentita ? '<i class="pre">Rimesso in programma</i>' : ''}</span></button>`];
+  return [k, `<button type="button" class="ol ${c}" data-olo="${esc(o.olo)}" aria-pressed="${o.olo === S.sel}"><span class="r1"><b>${esc(tit(o.com))}</b><span>${esc(o.cl)}</span></span><span class="rc">${esc(o.olo)}</span><span class="ri">${esc(tit(o.ind))}</span><span class="r2">${esc(t)}</span>${s ? `<span class="r3">${s}</span>` : ''}<span class="tags">${o.rin ? '<i class="rin">Già rinviato</i>' : ''}${o.veloce ? '<i class="vel">Veloce</i>' : ''}${o.previsto ? '<i class="pre">Prevista</i>' : ''}</span></button>`];
 }
 function dettaglio(A) {
   const o = S.dati.ol.find((x) => x.olo === S.sel), D = $('#det'); if (!o) { D.innerHTML = '<p class="gr">Nessun OL in questo giorno.</p>'; return; }
-  const e = S.esiti[o.olo], d = dove(o, S), p = A.prop[o.olo], fuori = o.d2.tipo === 'FUORI' || o.d2.tipo === 'MOSSO';
+  const e = S.esiti[o.olo], d = dove(o, S), p = A.prop[o.olo];
   let h = `<h2>${esc(tit(o.com))}, ${gBreve(o.g0)} ore ${o.h0}</h2><div class="cod"><b>${esc(o.olo)}</b><button type="button" data-copia="${esc(o.olo)}">Copia codice</button></div>
     <dl><dt>Indirizzo</dt><dd>${esc(tit(o.ind))}</dd><dt>Cluster</dt><dd>${esc(o.cl)}</dd><dt>Lavoro (Dis.)</dt><dd>${esc(o.dis || 'non indicato')}</dd><dt>Dis. 2</dt><dd>${esc(o.dis2 || 'vuoto')}</dd><dt>Rinvii</dt><dd>${o.rin ? 'Già rimodulato o sospeso' : 'Mai rinviato'}</dd></dl>`;
-  if (fuori) h += `<p class="nota">${o.d2.tipo === 'FUORI' ? 'Dis. 2 indica che non è più da fare in questo giorno: non occupa posto.' : 'Dis. 2 indica ' + gmese(o.g) + ' ore ' + o.h + ', ma a sistema la data è ancora ' + gmese(o.g0) + '.'} Lo stato in XME è ancora ${esc(o.stato.toLowerCase())}: va verificato.</p><button type="button" class="sec" data-smentisci>La nota non è corretta: rimetti in programma</button>`;
-  else if (e?.tipo === 'OK') h += `<p class="nota ver"><b>Concordato: ${gBreve(e.g)} ore ${e.h}</b><br>In attesa della conferma OF/OLO.</p>${testoDis(e)}<button type="button" class="sec" data-annulla>Annulla lo spostamento</button>`;
+  if (o.d2.tipo === 'G' && !e) h += `<p class="nota">Secondo Dis. 2 è già attivato o spostato: conta nella data di XME, ma TARS non propone di richiamare il cliente.</p>`;
+  if (e?.tipo === 'OK') h += `<p class="nota ver"><b>Concordato: ${gBreve(e.g)} ore ${e.h}</b><br>In attesa della conferma OF/OLO.</p>${testoDis(e)}<button type="button" class="sec" data-annulla>Annulla lo spostamento</button>`;
   else {
     const oggi = posti(S, o, d.g), cal = [...(p !== 'data' && oggi.fasce.some((f) => f.ok) ? [oggi] : []), ...calendario(S, o)];
     if (!S.scelta) { const c = (p === 'fascia' ? cal : cal.filter((x) => !x.stesso))[0]; if (c) S.scelta = { g: c.g, h: (c.fasce.find((f) => f.ok && f.h === d.h) || c.fasce.find((f) => f.ok)).h }; }
@@ -5732,11 +5728,11 @@ function ancora() { const D = $('#det'), s = root.querySelector('.rp-scroll'); D
 addEventListener('resize', ancora);
 const testoDis = (e) => `<div class="dis2"><span>Testo per Dis. 2 su XME</span><b>${testoEsito(e)}</b><button type="button" data-copia="${testoEsito(e)}">Copia</button></div>`;
 function segnalazioni() {
-  const c = S.dati.conta, l = [], stim = Object.entries(S.imprese).filter((x) => x[1].stimata).length, all = S.dati.ol.filter((o) => ['FUORI', 'MOSSO'].includes(o.d2.tipo));
+  const c = S.dati.conta, l = [], stim = Object.entries(S.imprese).filter((x) => x[1].stimata).length, all = S.dati.ol.filter((o) => o.d2.tipo === 'G');
   if (!DB.recs.length) l.push('<b>Squadre e impianti sono quelli dell\'ultima lettura:</b> premi «Carica dati» in basso a sinistra per usare quelli attuali.');
   if (stim) l.push(`<b>${stim} imprese con squadre stimate</b> (impianti al giorno diviso ${S.regole.olSquadra}): manca il valore nella colonna Squadre di Impostazione.xlsx.`);
   if (S.dati.extra.length) l.push(`<b>Non presenti in Impostazione:</b> ${S.dati.extra.map(esc).join(', ')}. Capacità provvisoria.`);
-  if (all.length) l.push(`<b>${all.length} OL da verificare</b>: Dis. 2 dice che sono già attivati o spostati, ma in XME sono ancora aperti a quella data: ${all.map((o) => esc(o.olo)).join(', ')}.`);
+  if (all.length) l.push(`<b>${all.length} OL già attivati o spostati secondo Dis. 2</b>, ma con la vecchia data in XME: sono contati e non vengono proposti per la chiamata. ${all.map((o) => esc(o.olo)).join(', ')}.`);
   if (S.esitoFile?.attesa.length) l.push(`<b>${S.esitoFile.attesa.length} spostamenti da sollecitare</b>, data non ancora cambiata: ${S.esitoFile.attesa.map(esc).join(', ')}.`);
   if (c.previsti) l.push(`<b>${c.previsti} OL senza impresa</b>, attribuiti in base al comune e segnati "Prevista".`);
   if (c.senzaImpresa) l.push(`<b>${c.senzaImpresa} OL non attribuibili</b>, esclusi dal carico: ${S.dati.senza.map((x) => esc(x.olo + ' (' + tit(x.com) + ')')).join(', ')}.`);
@@ -5759,7 +5755,6 @@ root.addEventListener('click', (ev) => {
   else if (d.olo) { S.sel = d.olo; S.scelta = null; }
   else if (d.g) S.scelta = { g: d.g, h: d.h };
   else if ('man' in d) { const p = analizza(S, S.imp, S.g).prop[o.olo], k = o.olo + '|' + S.g; S.man[k] = !p; S.scelta = null; }
-  else if ('smentisci' in d) { S.conta[o.olo] = o.dis2; elabora(); S.scelta = null; }
   else if ('annulla' in d) { delete S.esiti[S.sel]; S.scelta = null; }
   else if (d.esito) {
     const p = analizza(S, S.imp, S.g).prop[o.olo];
