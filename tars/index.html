@@ -1620,6 +1620,107 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 #mod-carico .cr-giud{background:#FFF4D6; color:#7A5A00; border-radius:8px; padding:8px 12px; margin:0 0 10px; font-size:12.5px}
 
+
+/* Riprogrammazione */
+#mod-ripro button,#mod-ripro input,#mod-ripro select{font:inherit;color:inherit}
+#mod-ripro button{cursor:pointer;border:1px solid #c5cfdf;background:#fff;border-radius:8px;min-height:40px;padding:0 14px}
+#mod-ripro button:disabled{cursor:default;opacity:1;background:#eef1f6;color:#6a7588;border-color:#eef1f6}
+#mod-ripro :focus-visible{outline:3px solid #7fa6ea;outline-offset:2px}
+#mod-ripro .pri{background:#1F4E8C;border-color:#1F4E8C;color:#fff;font-weight:600}
+#mod-ripro .gr{color:#53617a;font-size:12px;font-weight:400}
+#mod-ripro .rosso{color:#a5231c}
+#mod-ripro .blu{color:#1F4E8C}
+#mod-ripro #avviso{margin:14px 24px 0;padding:10px 14px;border-radius:8px}
+#mod-ripro #avviso.ok{background:#e4f3ea;color:#17512f}
+#mod-ripro #avviso.err{background:#fbe3e1;color:#8a1d17}
+#mod-ripro #app{padding:18px 24px 32px;display:flex;flex-direction:column;gap:14px}
+#mod-ripro .riga{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+#mod-ripro .riga select{min-height:40px;border:1px solid #c5cfdf;border-radius:8px;background:#fff;padding:0 10px;font-weight:600}
+#mod-ripro #imprese{display:flex;flex-wrap:wrap;gap:8px}
+#mod-ripro #imprese button{display:flex;align-items:center;gap:8px;font-weight:600}
+#mod-ripro #imprese button[aria-pressed=true]{background:#1F4E8C;border-color:#1F4E8C;color:#fff}
+#mod-ripro .tag{font-size:12px;padding:2px 7px;border-radius:5px}
+#mod-ripro .tag.r{background:#fbe3e1;color:#8a1d17}
+#mod-ripro .tag.v{background:#e4f3ea;color:#17512f}
+#mod-ripro .tag.g{background:#e9edf4;color:#45536d}
+#mod-ripro #barra{background:#fff;border-radius:10px;padding:10px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 30px}
+#mod-ripro .nome{font-size:19px;font-weight:700}
+#mod-ripro .sq{display:flex;align-items:center;gap:9px}
+#mod-ripro .sq button{width:40px;padding:0;font-size:18px}
+#mod-ripro .due{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;align-items:start}
+#mod-ripro .box{background:#fff;border-radius:10px;padding:16px}
+#mod-ripro .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#45536d;margin-bottom:12px}
+#mod-ripro .leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--b);border:2px solid var(--c)}
+#mod-ripro #cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+#mod-ripro .col{display:flex;flex-direction:column;gap:8px;min-width:0}
+#mod-ripro .testa{border-bottom:2px solid #d5ddea;padding-bottom:7px;font-size:12px}
+#mod-ripro .testa .rosso{font-weight:600}
+#mod-ripro .ora{font-size:17px;font-weight:700}
+#mod-ripro .vuoto{padding:8px 0}
+#mod-ripro .ol{text-align:left;padding:8px 10px;display:flex;flex-direction:column;gap:3px;min-height:56px;border-color:#d5ddea;overflow-wrap:anywhere}
+#mod-ripro .ol[aria-pressed=true]{box-shadow:0 0 0 3px #7fa6ea}
+#mod-ripro .r1{display:flex;justify-content:space-between;gap:6px;font-size:13px}
+#mod-ripro .r1>span{color:#45536d;white-space:nowrap}
+#mod-ripro .r2,#mod-ripro .r3{font-size:12px;color:#45536d}
+#mod-ripro .r3{font-weight:600}
+#mod-ripro .ol.data{background:#fbe3e1;border:2px solid #b3261e}
+#mod-ripro .ol.data .r2{color:#8a1d17;font-weight:700}
+#mod-ripro .ol.fascia{background:#e6eefb;border:2px solid #1F4E8C}
+#mod-ripro .ol.fascia .r2{color:#1a4591;font-weight:700}
+#mod-ripro .ol.fatto{background:#e4f3ea;border:2px solid #17663a}
+#mod-ripro .ol.fatto .r2{color:#17512f;font-weight:700}
+#mod-ripro .ol.fuori{background:#eef1f6;border:1px dashed #7c889d}
+#mod-ripro .tags{display:flex;flex-wrap:wrap;gap:4px}
+#mod-ripro .tags i{font-style:normal;font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px}
+#mod-ripro .rin{background:#ffd700;color:#3d3200}
+#mod-ripro .vel{background:#dff1f3;color:#0d4a52}
+#mod-ripro .pre{background:#e9e4f7;color:#432d7d}
+#mod-ripro #det{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;display:flex;flex-direction:column;gap:11px}
+#mod-ripro #det h2{font-size:17px;margin:0}
+#mod-ripro #det h3{font-size:13px;margin:4px 0 -4px}
+#mod-ripro .cod{display:flex;justify-content:space-between;align-items:center;gap:8px;overflow-wrap:anywhere}
+#mod-ripro .cod button,#mod-ripro .dis2 button{min-height:34px;font-size:13px}
+#mod-ripro dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:13px}
+#mod-ripro dt{color:#53617a}
+#mod-ripro dd{margin:0;overflow-wrap:anywhere}
+#mod-ripro .nota{margin:0;background:#eef1f6;border-radius:8px;padding:10px 12px;font-size:13px}
+#mod-ripro .nota.ver{background:#e4f3ea;color:#17512f}
+#mod-ripro .posti{display:flex;flex-direction:column;gap:5px}
+#mod-ripro .pg{display:grid;grid-template-columns:1.35fr repeat(4,1fr);gap:5px;align-items:center}
+#mod-ripro .pg>div{display:flex;flex-direction:column;font-size:13px;line-height:1.25}
+#mod-ripro .pg button{padding:0;min-height:36px;font-size:13px}
+#mod-ripro .pg button[aria-pressed=true]{background:#1F4E8C;border-color:#1F4E8C;color:#fff;font-weight:600}
+#mod-ripro .azioni{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:-16px;background:#fff;padding:8px 0}
+#mod-ripro .azioni .pri{grid-column:1/-1;background:#17663a;border-color:#17663a}
+#mod-ripro .azioni .pri:disabled{background:#eef1f6;color:#6a7588;border-color:#eef1f6}
+#mod-ripro .dis2{background:#edf2fb;border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+#mod-ripro .dis2 span{font-size:12px;color:#45536d;grid-column:1/-1}
+#mod-ripro #segn{margin:0;padding-left:18px;font-size:13px;overflow-wrap:anywhere}
+#mod-ripro #segn li{margin:4px 0}
+#mod-ripro h2.t{font-size:16px;margin:0 0 8px}
+#mod-ripro dialog{border:0;border-radius:12px;padding:24px;max-width:620px;width:calc(100% - 32px);color:inherit}
+#mod-ripro #imposta::backdrop{background:#0f1f4099}
+#mod-ripro dialog table{width:100%;border-collapse:collapse;margin:10px 0 16px}
+#mod-ripro dialog th,#mod-ripro dialog td{text-align:left;padding:5px 8px;border-bottom:1px solid #e3e8f1}
+#mod-ripro dialog input{width:76px;min-height:36px;border:1px solid #c5cfdf;border-radius:6px;padding:0 8px}
+#mod-ripro dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0}
+@media(max-width:1080px){#mod-ripro .due{grid-template-columns:1fr}
+#mod-ripro #det{position:static;max-height:none}}
+@media(max-width:700px){#mod-ripro #cal{grid-template-columns:repeat(2,minmax(0,1fr))}
+#mod-ripro #app{padding-left:14px;padding-right:14px}}
+#mod-ripro [hidden]{display:none!important}
+#mod-ripro .rp-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+#mod-ripro #app{padding:0 0 20px}
+#mod-ripro #avviso{margin:0 0 12px}
+#mod-ripro #det{max-height:calc(100vh / var(--z) - 110px)}
+#mod-ripro .vuotoIni{background:#fff;border:1px dashed #CBD3DD;border-radius:12px;padding:40px;text-align:center}
+#mod-ripro .rc{font-size:12px;font-weight:600;color:#1B2533}#mod-ripro .ri{font-size:12px;color:#45536d}
+#mod-ripro #imposta table{font-size:13px}#mod-ripro #imposta td,#mod-ripro #imposta th{background:#fff;text-transform:none;letter-spacing:0;font-size:13px;color:inherit;box-shadow:none}
+#mod-ripro #imposta th{vertical-align:middle}
+#mod-ripro #errImp{color:#a5231c;font-weight:600;margin:6px 0}
+#mod-ripro #segn li{line-height:1.5}
+.provaBand{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:90;background:#9E1F25;color:#fff;font-weight:700;font-size:12px;padding:5px 12px;border-radius:6px;pointer-events:none}
+@media(max-width:1080px){#mod-ripro #det{max-height:none}}
 </style>
 <script>
 /* @preserve
@@ -1643,6 +1744,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <button data-app="giac">Giacenza OL</button>
     <div class="grp">Pianificazione</div>
     <button data-app="carico">Carico imprese</button>
+    <button data-app="ripro">Riprogrammazione</button>
   </nav>
   <div class="cartella">
     <div class="ct">Cartella export</div>
@@ -1680,6 +1782,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="ptit"><small>Pianificazione · Como e Lecco</small><h1>Carico imprese</h1></div>
     <div class="stat" id="crFileinfo"></div>
     <button class="primary" id="crLoadOL" title="Estrazione degli OL aperti esportata da XME (Estrazione_OL.xlsx)">Carica estrazione OL</button>
+  </div>
+  <div class="hdr hide" data-app="ripro">
+    <div class="ptit"><small>Pianificazione · Como e Lecco</small><h1>Riprogrammazione</h1></div>
+    <div class="stat" id="rpInfo"></div>
+    <button class="ghost" id="rpImp">Impostazioni</button>
+    <button class="ghost" id="rpEsp">Esporta chiamate</button>
+    <button class="primary" id="rpLoad" title="Excel originale degli OL aperti esportato da XME">Carica file OL</button>
   </div>
 </header>
 <input type="file" id="dirInput" webkitdirectory multiple class="hide">
@@ -1803,6 +1912,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
    <nav class="tabs" id="crTabs"><button data-t="car" class="on">Carico imprese</button><button data-t="sug">Suggerimenti</button><button data-t="sto">Storico gestiti</button><button data-t="imp">Impostazioni</button></nav>
    <div class="cr-kpi" id="crKpi"></div>
    <div id="crMain"></div>
+  </div>
+ </div>
+ <!-- ================= RIPROGRAMMAZIONE ================= -->
+ <div class="modulo hide" id="mod-ripro">
+  <div class="rp-scroll">
+   <div id="avviso" role="status" hidden></div><input type="file" id="fOL" accept=".xlsx" hidden>
+   <div id="avvio" class="vuotoIni"><h2>Carica il file degli OL</h2><p id="stConf"></p></div>
+<div id="app" hidden>
+<div class="riga"><label>Giorno <select id="giorno"></select></label><div id="tot"></div></div>
+<div id="imprese"></div><div id="barra"></div>
+<div class="due"><section class="box" aria-label="Calendario"><div class="leg"><span style="--b:#fbe3e1;--c:#b3261e">Altra data</span><span style="--b:#e6eefb;--c:#2458b8">Altra fascia</span><span style="--b:#e4f3ea;--c:#17663a">Concordato</span><span style="--b:#eef1f6;--c:#7c889d">Non più da fare quel giorno</span><span style="--b:#ffd700;--c:#ffd700">Già rinviato</span></div><div id="cal"></div></section><aside class="box" id="det" aria-label="Dettaglio OL"></aside></div>
+<section class="box"><h2 class="t">Da controllare</h2><ul id="segn"></ul></section>
+</div>
+   <dialog id="imposta"><h2 class="t">Impostazioni</h2><p class="gr">I valori standard arrivano da Impostazione.xlsx nella cartella condivisa e vengono riletti a ogni apertura. Le modifiche fatte qui valgono solo in questo browser, fino alla lettura successiva: per cambiarli a tutti aggiorna il file nella cartella. Le squadre di un solo giorno si cambiano dal calendario.</p>
+    <table><thead><tr><th>Impresa</th><th>Squadre</th><th>Impianti al giorno</th><th></th></tr></thead><tbody id="tabImp"></tbody></table><div id="errImp" role="alert"></div>
+    <label>Riempimento massimo dei giorni vicini (%) <input type="number" id="r_vicino"></label><label>Riempimento massimo dei giorni lontani (%) <input type="number" id="r_lontano"></label><label>Un giorno è vicino fino a (giorni) <input type="number" id="r_giorni"></label>
+    <p class="gr">Civici attivi e migrazioni pesano 0,75: una squadra che fa 3 OL normali ne fa 4 di questo tipo.</p>
+    <div class="riga"><button type="button" class="pri" id="salvaImp">Salva</button><button type="button" id="chiudi">Chiudi</button></div></dialog>
   </div>
  </div>
 </main>
@@ -1940,10 +2067,10 @@ const CARTELLA = (()=>{
     if(!forza && GD.token && Date.now() < GD.scade-60000) return GD.token;
     await caricaGIS();
     return new Promise((ok,ko)=>{
-      GD.tc = google.accounts.oauth2.initTokenClient({client_id:GD.client, scope:GD.scope, prompt:'',
+      GD.tc = google.accounts.oauth2.initTokenClient({client_id:GD.client, scope:GD.scope, prompt:'', login_hint:utente()||undefined,
         callback: r=>{ if(r.error) return ko(new Error(r.error_description||r.error));
           GD.token = r.access_token; GD.scade = Date.now()+(+r.expires_in||3600)*1000; ok(GD.token); },
-        error_callback: e=>ko(new Error(e && e.type==='popup_closed' ? 'Accesso annullato.' : 'Accesso Google non riuscito'+(e&&e.message?': '+e.message:'.')))});
+        error_callback: e=>{ const x = new Error(e && e.type==='popup_closed' ? 'Accesso annullato.' : 'Accesso Google non riuscito'+(e&&e.message?': '+e.message:'.')); x.tipo = e&&e.type; ko(x); }});
       GD.tc.requestAccessToken();
     });
   }
@@ -1978,14 +2105,38 @@ const CARTELLA = (()=>{
   async function cache(op, k, v){ try{ const db = await cacheDb(); return await new Promise(r=>{ const t = db.transaction('f', op==='get'?'readonly':'readwrite').objectStore('f');
     const q = op==='get' ? t.get(k) : op==='put' ? t.put(v,k) : op==='keys' ? t.getAllKeys() : t.delete(k);
     q.onsuccess = ()=>r(q.result); q.onerror = ()=>r(null); }); }catch(e){ return null; } }
-  async function leggiDrive(cambia){
+  const utente = () => { try{ return localStorage.getItem('tarsDriveUtente')||''; }catch(e){ return ''; } };
+  const quandoTxt = ms => new Date(ms).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',',' alle');
+  const fonte = x => document.querySelectorAll('[data-cartella=stat]').forEach(s=>{ let d = s.querySelector('[data-fonte]'); if(!d){ d = document.createElement('div'); d.dataset.fonte = ''; s.appendChild(d); } d.textContent = x; });
+  const evidenzia = si => document.querySelectorAll('.side [data-cartella=aggiorna]').forEach(b=>b.classList.toggle('pri', si));
+  let firma = '';   // file e date di modifica dell'ultima lettura
+  const calcolaFirma = l => l.map(f=>f.id+'@'+(f.modifiedTime||f.m)).sort().join('|');
+  // all'apertura: dati subito dall'ultima copia salvata nel browser, senza accesso
+  async function daCopia(){
+    const l = await cache('get','__lista'); if(!l || l.id!==cartellaDrive()) return 0;
+    const files = [];
+    for(const f of l.files){ const c = await cache('get', f.id); if(!c || c.m!==f.m) return 0; files.push({name:f.name, lastModified:Date.parse(f.m)||0, arrayBuffer:async()=>c.b}); }
+    messaggio('Apertura dell’ultima copia salvata…'); stato('Apertura dell’ultima copia salvata…');
+    modo = 'drive'; await elabora(files, l.nome); firma = calcolaFirma(l.files);
+    return l.quando;
+  }
+  async function avvioDrive(){
+    let q = 0; try{ q = await daCopia(); }catch(e){ console.error(e); }
+    if(q) fonte('Copia del '+quandoTxt(q)+', aggiornamento in corso…');
+    try{ await leggiDrive(false, true); evidenzia(false); }
+    catch(e){ console.warn(e);
+      if(DB.recs.length){ fonte((q ? 'Copia del '+quandoTxt(q)+'. ' : '')+'Premi «Aggiorna dati» per leggere da Drive.'); evidenzia(true); }
+      else{ messaggio('Premi «Apri da Google Drive» per leggere i dati.'); stato('Premi «Apri da Google Drive»'); } }
+  }
+  async function leggiDrive(cambia, auto){
     let id = cambia ? '' : cartellaDrive();
     if(!id){ id = chiediCartella(); if(!id) return; }
     try{
-      messaggio('Accesso a Google Drive…'); stato('Accesso a Google Drive…');
+      if(!auto || !DB.recs.length){ messaggio('Accesso a Google Drive…'); stato('Accesso a Google Drive…'); }
       await accedi(false);
       const info = await api(`files/${id}?fields=name&supportsAllDrives=true`);
       const lista = await elencaDrive(id, 0, []);
+      if(auto && DB.recs.length && calcolaFirma(lista)===firma){ fonte('Aggiornato il '+quandoTxt(Date.now())); return; }   // niente di nuovo: la pagina resta com'è
       if(!lista.length){ messaggio('Nella cartella Drive «'+info.name+'» non ci sono file Excel.'); stato('Nessun file Excel in «'+esc(info.name)+'»'); return; }
       // scaricamento in parallelo (6 file alla volta); i file già in copia locale e non modificati non si riscaricano
       const files = new Array(lista.length); let fatti = 0, prossimo = 0;
@@ -2002,10 +2153,12 @@ const CARTELLA = (()=>{
         }
       }
       avanza(); await Promise.all(Array.from({length:Math.min(6,lista.length)}, lavora));
-      const vivi = new Set(lista.map(f=>f.id)); for(const k of (await cache('keys'))||[]) if(!vivi.has(k)) await cache('del', k);
+      const vivi = new Set(lista.map(f=>f.id)); for(const k of (await cache('keys'))||[]) if(!vivi.has(k) && k!=='__lista') await cache('del', k);
+      await cache('put','__lista',{id, nome:info.name, quando:Date.now(), files:lista.map(f=>({id:f.id, name:f.name, m:f.modifiedTime}))});
       modo = 'drive'; try{ localStorage.setItem('tarsModo','drive'); }catch(e){}
-      await elabora(files, info.name);
-    }catch(e){ console.error(e); messaggio(e.message); stato('Google Drive: '+esc(e.message)); alert('Lettura da Google Drive non riuscita.\n\n'+e.message); }
+      await elabora(files, info.name); firma = calcolaFirma(lista); fonte('Aggiornato il '+quandoTxt(Date.now())); evidenzia(false);
+      if(!utente()) api('about?fields=user(emailAddress)').then(a=>localStorage.setItem('tarsDriveUtente', a.user.emailAddress)).catch(()=>{});   // evita la scelta dell'account le volte successive
+    }catch(e){ if(auto) throw e; console.error(e); messaggio(e.message); stato('Google Drive: '+esc(e.message)); alert('Lettura da Google Drive non riuscita.\n\n'+e.message); }
   }
   const stato = h => { if(!DB.recs.length) document.querySelectorAll('[data-cartella=stat]').forEach(s=>s.innerHTML = h); };
   const idb = () => new Promise((ok,ko)=>{ const o = indexedDB.open('tarsOL',1);
@@ -2059,7 +2212,7 @@ const CARTELLA = (()=>{
     DB.ultimi = ultimo ? [...new Set(ultimo.recs.map(r=>r.g))].sort() : DB.giorni.slice(-1);
     DB.cartella = nome; DB.nFile = nOL; DB.log = log;
     document.querySelectorAll('[data-cartella=stat]').forEach(s=>s.innerHTML =
-      '<div><b>'+esc(nome)+'</b></div><div>'+nOL+' export · '+DB.recs.length+' OL</div><div>Dati dal '+ggmmaaaa(DB.giorni[0])+' al '+ggmmaaaa(DB.giorni[DB.giorni.length-1])+'</div>');
+      '<div><b>'+esc(nome)+'</b></div><div>'+nOL+' export · '+DB.recs.length+' OL</div><div>Dati dal '+ggmmaaaa(DB.giorni[0])+' al '+ggmmaaaa(DB.giorni[DB.giorni.length-1])+'</div><div>'+(cfgFile ? esc(cfgFile.nome)+' del '+new Date(cfgFile.data).toLocaleDateString('it-IT') : 'Impostazione.xlsx non trovata')+'</div>');
     document.querySelectorAll('[data-cartella=aggiorna]').forEach(b=>b.classList.toggle('hide', !dir && modo!=='drive'));
     document.querySelectorAll('[data-cartella=driveCambia]').forEach(b=>b.classList.toggle('hide', modo!=='drive'));
     document.querySelectorAll('[data-cartella=stat]').forEach(s=>s.insertAdjacentHTML('afterbegin', modo==='drive'?'<div class="src">Google Drive</div>':''));
@@ -2079,6 +2232,9 @@ const CARTELLA = (()=>{
       document.querySelectorAll('.drv').forEach(p=>p.classList.remove('hide'));
       document.querySelectorAll('[data-cartella=scegli]').forEach(b=>{ b.classList.remove('pri'); b.textContent = 'Apri cartella locale'; });
     }
+    const modoSalvato = (()=>{ try{ return localStorage.getItem('tarsModo'); }catch(e){ return null; } })();
+    const pronta = () => new Promise(ok=>document.readyState==='complete' ? ok() : addEventListener('load', ()=>ok(), {once:true}));
+    if(driveAttivo() && modoSalvato==='drive') pronta().then(avvioDrive);
     document.getElementById('dirInput').onchange = e=>{
       const fs = [...e.target.files].filter(f=>/\.(xlsx|xlsm|xls)$/i.test(f.name) && !f.name.startsWith('~$'));
       const n = fs.length && fs[0].webkitRelativePath ? fs[0].webkitRelativePath.split('/')[0] : 'Cartella';
@@ -2087,7 +2243,9 @@ const CARTELLA = (()=>{
     if(!window.showDirectoryPicker){ messaggio('Questo browser non ricorda la cartella: con Chrome o Edge basta sceglierla una volta.'); return; }
     const h = await recupera();
     if(h){ dir = h; document.querySelectorAll('[data-cartella=riapri]').forEach(b=>{
-      b.textContent = 'Apri «'+h.name+'»'; b.parentElement.classList.remove('hide'); }); }
+      b.textContent = 'Apri «'+h.name+'»'; b.parentElement.classList.remove('hide'); });
+      // cartella locale già autorizzata nel browser: si apre da sola
+      if(modoSalvato==='locale'){ try{ if((await h.queryPermission({mode:'read'}))==='granted'){ await pronta(); await leggi(); } }catch(e){ console.warn(e); } } }
   }
   return {init, quandoPronta: fn=>ascolta.push(fn)};
 })();
@@ -2588,6 +2746,7 @@ function scarica(bytes, nome){
     document.querySelectorAll('header .hdr').forEach(h=>h.classList.toggle('hide', h.dataset.app!==a));
     document.querySelectorAll('main .modulo').forEach(m=>m.classList.toggle('hide', m.id!=='mod-'+a));
     if(a==='carico' && typeof CARICO!=='undefined') CARICO.render();
+    if(a==='ripro' && typeof RIPRO!=='undefined') RIPRO.render();
   });
 })();
 </script>
@@ -5251,9 +5410,10 @@ function renderImpostazioni(){
   ${avv}<p class="cr-hint">${fonte} La configurazione vale per tutti se sta nella sottocartella <b>${esc(CFG_DIR)}</b> della cartella degli export: TARS la rilegge a ogni apertura della cartella. Le modifiche fatte qui si salvano subito in questo browser ma <b>vengono sostituite alla lettura successiva</b>: per renderle valide per tutti usa <b>Esporta Impostazione.xlsx</b> e sostituisci il file in quella sottocartella.</p>
   <section class="cr-av"><h3>Imprese</h3>
   <p class="cr-hint">Le modifiche si salvano subito in questo browser. La capacità osservata si calcola dalla pagina <button class="lnk" id="crLoadSto">Storico gestiti</button>${obs?` · ultimo calcolo ${esc(obs.quando)} su ${obs.files} file`:''}. Lo scarto viene evidenziato quando supera il 25%.</p>
-  <div class="cr-tw"><table class="cr-t ed"><thead><tr><th>Impresa</th><th>Attiva</th><th>Capacità/giorno</th><th>Osservata (mediana · giornata piena)</th><th>C&D</th><th>AGF</th><th>A&B</th><th>Cestello</th><th>Scala alta</th><th>Note</th></tr></thead><tbody>
+  <div class="cr-tw"><table class="cr-t ed"><thead><tr><th>Impresa</th><th>Attiva</th><th>Squadre</th><th>Impianti / giorno</th><th>Osservata (mediana · giornata piena)</th><th>C&D</th><th>AGF</th><th>A&B</th><th>Cestello</th><th>Scala alta</th><th>Note</th></tr></thead><tbody>
   ${cfg.imprese.map((i,n)=>{const ob=o[i.nome];const warn=ob&&i.cap&&Math.abs(ob.mediana-i.cap)/i.cap>0.25;
    return `<tr><td><b>${esc(i.nome)}</b></td><td><input type="checkbox" data-i="${n}" data-f="attiva" ${i.attiva?'checked':''}></td>
+   <td><input type="number" min="0" step="1" data-i="${n}" data-f="squadre" value="${i.squadre||''}"></td>
    <td><input type="number" min="0" step="1" data-i="${n}" data-f="cap" value="${i.cap}"></td>
    <td class="${warn?'warn':''}">${ob?`${ob.mediana} · ${ob.piena} <small>(${ob.giorni} gg)</small>${warn?' ⚠':''}`:'<span class="cr-mut">—</span>'}</td>
    ${['C&D','AGF','A&B'].map(c=>`<td><input type="checkbox" data-i="${n}" data-c="${c}" ${(i.cluster||[]).includes(c)?'checked':''}></td>`).join('')}
@@ -5284,7 +5444,7 @@ function saveCfg(rerender){lsSet(LS_CFG,cfg);if(OL.length)plan=buildPlan();if(DB
 function bindImp(){
   $$('[data-i]').forEach(el=>el.onchange=()=>{const i=cfg.imprese[+el.dataset.i];
     if(el.dataset.c){const s=new Set(i.cluster||[]);el.checked?s.add(el.dataset.c):s.delete(el.dataset.c);i.cluster=['C&D','AGF','A&B'].filter(x=>s.has(x));}
-    else{const f=el.dataset.f;i[f]=el.type==='checkbox'?el.checked:f==='cap'?+el.value:el.value;}saveCfg(false);});
+    else{const f=el.dataset.f;i[f]=el.type==='checkbox'?el.checked:f==='cap'||f==='squadre'?+el.value:el.value;}saveCfg(false);});
   $$('[data-v]').forEach(el=>el.onchange=()=>{const v=cfg.variazioni[+el.dataset.v];v[el.dataset.f]=el.dataset.f==='cap'?+el.value:el.value;saveCfg(false);});
   $$('[data-c2]').forEach(el=>el.onchange=()=>{cfg.comuni[+el.dataset.c2][el.dataset.f]=el.value;saveCfg(false);});
   $$('[data-a]').forEach(el=>el.onchange=()=>{cfg.alias[+el.dataset.a][el.dataset.f]=el.value;saveCfg(false);});
@@ -5314,9 +5474,9 @@ function cfgFromWb(wb){
   const v=(r,i)=>i<0?'':String(r[i]==null?'':r[i]).trim();
   const avvisi=[];
   const sqR=sh('Dettaglio Squadre');
-  const S=colonne(sqR,'Dettaglio Squadre',[['nome',['IMPRESA'],1],['cap',['IMPIANTI','CAPACITA'],1],['cl',['CLUSTER','A&B / C&D / AGF','C&D / AGF','C&D'],1],['scavo',['SCAVO'],0],['cest',['CESTELLO'],0],['scala',['SCALA ALTA','SCALA'],0]]);
+  const S=colonne(sqR,'Dettaglio Squadre',[['nome',['IMPRESA'],1],['cap',['IMPIANTI','CAPACITA'],1],['sq',['SQUADRE','NUMERO SQUADRE','N. SQUADRE'],0],['cl',['CLUSTER','A&B / C&D / AGF','C&D / AGF','C&D'],1],['scavo',['SCAVO'],0],['cest',['CESTELLO'],0],['scala',['SCALA ALTA','SCALA'],0]]);
   const imprese=sqR.slice(1).filter(r=>v(r,S.nome)).map(r=>{const cap=parseFloat(v(r,S.cap));const sc=v(r,S.scavo).toUpperCase();const cl=v(r,S.cl).toUpperCase();
-    return {nome:v(r,S.nome).toUpperCase(),cap:isNaN(cap)?0:cap,cluster:['C&D','AGF','A&B'].filter(c=>cl.includes(c)),scavo:sc.startsWith('S'),
+    return {nome:v(r,S.nome).toUpperCase(),cap:isNaN(cap)?0:cap,squadre:parseInt(v(r,S.sq),10)||0,cluster:['C&D','AGF','A&B'].filter(c=>cl.includes(c)),scavo:sc.startsWith('S'),
       cestello:v(r,S.cest).toUpperCase().startsWith('S'),scala:v(r,S.scala).toUpperCase().startsWith('S'),attiva:!sc.includes('SOLO')&&!isNaN(cap)&&cap>0,nota:v(r,S.scavo).includes('(')||sc.includes('SOLO')?v(r,S.scavo):''};});
   const coR=sh('Associazione Comune');
   const C=colonne(coR,'Associazione Comune-Squadra',[['comune',['COMUNE'],1],['prov',['PROV'],0],['cl',['CLUSTER'],1],['ass',['ASSEGNAZIONE'],1],['zona',['ZONA'],0]]);
@@ -5334,7 +5494,7 @@ function exportCfg(){
   const wb=XLSX.utils.book_new();
   const yn=b=>b?'Si':'No';
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['COMUNE','PROV.','CLUSTER','ASSEGNAZIONE','ZONA'],...cfg.comuni.map(c=>[c.comune,c.prov,c.cluster,c.assegnazione,c.zona||''])]),'Associazione Comune-Squadra');
-  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Impresa','Impianti / Giorno','C&D / AGF','Scavo (SI / NO)','Cestello (SI / NO)','Scala alta (SI / NO)'],...cfg.imprese.map(i=>[i.nome,i.attiva?i.cap:(i.cap||'-'),(i.cluster||[]).join(' / '),i.nota||yn(i.scavo),yn(i.cestello),yn(i.scala)])]),'Dettaglio Squadre');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Impresa','Squadre','Impianti / Giorno','C&D / AGF','Scavo (SI / NO)','Cestello (SI / NO)','Scala alta (SI / NO)'],...cfg.imprese.map(i=>[i.nome,i.squadre||'',i.attiva?i.cap:(i.cap||'-'),(i.cluster||[]).join(' / '),i.nota||yn(i.scavo),yn(i.cestello),yn(i.scala)])]),'Dettaglio Squadre');
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Impresa','Dal','Al','Capacità'],...cfg.variazioni.map(v=>[v.impresa,v.dal,v.al,v.cap])]),'Variazioni');
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Regole di assegnazione'],['Assegnazione con più imprese separate da "+": l\'ordine è la priorità.'],['Se un comune ha solo C&D o solo AGF, l\'altro cluster va alla stessa impresa.'],['Distanza massima suggerimenti (km)',+(cfg.maxKm||10)],[],[],["Nome nell'export",'Comune attuale'],...cfg.alias.map(a=>[a.da,a.a])]),'Regole e alias');
   XLSX.writeFile(wb,'Impostazione.xlsx');
@@ -5350,6 +5510,7 @@ function loadExport(){
     try{OL=readExport(wbs[0]);}catch(e){alert('Errore nella lettura: '+e.message);return;}
     if(!OL.length){alert('Nessun OL trovato: è l\'estrazione corretta?');return;}
     fileName=files[0].name; view.sel=null; if(view.tab==='imp')view.tab='car'; recompute();
+    if(typeof RIPRO!=='undefined')RIPRO.riceviFile(files[0]);   // lo stesso file serve anche a Riprogrammazione
   });
 }
 function init(){
@@ -5358,9 +5519,313 @@ function init(){
   render();
 }
 init();
-return {render, aggiornaStorico, _dbg:()=>({OL,plan,obs,cfg})};
+// usate dalla pagina Riprogrammazione: stessa configurazione e stesso file degli OL
+function riceviOL(bytes,nome){try{const l=readExport(XLSX.read(bytes,{type:'array',cellDates:true}));if(!l.length)return;OL=l;fileName=nome;view.sel=null;plan=buildPlan();}catch(e){console.error(e);}}
+function salvaImprese(l,nz){l.forEach(x=>{let i=cfg.imprese.find(k=>nz(k.nome)===x.nome);
+  if(!i){i={nome:x.nome,cap:0,cluster:['C&D','AGF'],scavo:true,cestello:false,scala:false,attiva:true,nota:''};cfg.imprese.push(i);}
+  i.cap=x.cap;i.squadre=x.squadre;if(x.extra)i.attiva=true;});saveCfg(false);}
+return {render, aggiornaStorico, config:()=>cfg, capOf, riceviOL, salvaImprese, _dbg:()=>({OL,plan,obs,cfg})};
 })();
-CARTELLA.quandoPronta(()=>CARICO.aggiornaStorico());
+/* ============ RIPROGRAMMAZIONE (Pianificazione · Como e Lecco) ============
+   Calendario per impresa e giorno: gli OL che non rientrano nelle squadre o negli impianti al giorno e i posti liberi dove spostarli.
+   Imprese, squadre e comuni arrivano dalla configurazione di Carico imprese (Impostazione.xlsx). */
+const RIPRO = (function(){
+'use strict';
+/* Logica: lettura dei file, carico, proposte */
+const FASCE = ['08:30', '11:30', '14:30', '16:30'];
+const REGOLE0 = { vicino: 85, lontano: 50, giorni: 6, olSquadra: 3, olVeloci: 4, sollecito: 2 };
+const norm = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/['’`.]/g, ' ').replace(/\s+/g, ' ').trim();
+const testo = (v) => String(v ?? '').trim();
+const isoDaSeriale = (n) => new Date(Math.round((n - 25569) * 86400000 / 60000) * 60000).toISOString();
+function dataOra(v) {
+  if (typeof v === 'number') { const s = isoDaSeriale(v); return { g: s.slice(0, 10), h: s.slice(11, 16) }; }
+  let m = /^(\d{4})-(\d\d)-(\d\d)[T ]?(\d\d:\d\d)?/.exec(testo(v)); if (m) return { g: m[1] + '-' + m[2] + '-' + m[3], h: m[4] || '' };
+  m = /^(\d\d?)\/(\d\d?)\/(\d{4})\s*(\d\d?:\d\d)?/.exec(testo(v)); if (m) return { g: m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0'), h: (m[4] || '').padStart(m[4] ? 5 : 0, '0') };
+  return null;
+}
+const piuGiorni = (g, n) => new Date(Date.parse(g + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+const diffGiorni = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+const gmese = (g) => g.slice(8, 10) + '/' + g.slice(5, 7);
+const GG = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
+const gBreve = (g) => GG[new Date(g + 'T00:00:00Z').getUTCDay()] + ' ' + gmese(g);
+function pasquetta(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = b >> 2, e = b % 4, f = Math.floor((b + 8) / 25), k = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - k + 15) % 30, i = c >> 2, j = c % 4, l = (32 + 2 * e + 2 * i - h - j) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114; return piuGiorni(y + '-' + String(Math.floor(n / 31)).padStart(2, '0') + '-' + String(n % 31 + 1).padStart(2, '0'), 1); }
+const FESTE = ['01-01', '01-06', '04-25', '05-01', '06-02', '08-15', '11-01', '12-08', '12-25', '12-26'];
+const lavorativo = (g) => new Date(g + 'T00:00:00Z').getUTCDay() !== 0 && !FESTE.includes(g.slice(5)) && g !== pasquetta(+g.slice(0, 4));
+function prossimoLav(g) { do g = piuGiorni(g, 1); while (!lavorativo(g)); return g; }
+
+function confDa(cfg) {
+  return { imprese: cfg.imprese.filter((i) => i.attiva && +i.cap > 0).map((i) => ({ nome: norm(i.nome), cap: +i.cap, squadre: +i.squadre > 0 ? +i.squadre : null })),
+    comuni: cfg.comuni.filter((c) => norm(c.comune)).map((c) => ({ comune: norm(c.comune), cluster: norm(c.cluster).replace(/\s/g, '').split('+'), imprese: String(c.assegnazione || '').split('+').map(norm).filter(Boolean) })),
+    alias: Object.fromEntries(cfg.alias.filter((a) => a.da && a.a).map((a) => [norm(a.da), norm(a.a)])) };
+}
+
+function leggiDis2(t, g, h, gFile) {
+  const s = norm(String(t).replace(/(\d)\.(\d)/g, '$1:$2'));
+  const T = String(t).toUpperCase();
+  const ora = (/(?:H|ORE)\s*(\d{1,2})[:.](\d\d)/.exec(T) || []).slice(1);
+  const hh = ora.length ? ora[0].padStart(2, '0') + ':' + ora[1] : '';
+  if (/\bATTIVATO IL\b/.test(s)) return { tipo: 'FUORI', txt: testo(t) };
+  const m = /(?:RIMODULAT[OA]|ANTICIPAT[OA]|SPOSTAT[OA]|INTERVENGONO)\s*(?:AL|IL)?\s*(\d{1,2})\/(\d{1,2})/.exec(T) || /^(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?\s*(?:ORE|H)\s*\d/.exec(T);
+  if (m) {
+    let d = g.slice(0, 4) + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+    if (diffGiorni(d, g) > 180) d = (+g.slice(0, 4) + 1) + d.slice(4); else if (diffGiorni(g, d) > 180) d = (+g.slice(0, 4) - 1) + d.slice(4);
+    const f = FASCE.includes(hh) ? hh : h;
+    if (d === g && f === h) return { tipo: 'P', txt: 'Data confermata' };
+    if (d < gFile) return { tipo: 'V', txt: 'Nota superata: ' + testo(t) };
+    if (d === gFile && d !== g) return { tipo: 'FUORI', txt: testo(t) };
+    return { tipo: 'MOSSO', g: d, h: f, txt: testo(t) };
+  }
+  if (/RIPROGRAMMARE|DISDICE|ALTRA DATA|NUOVO APPUNTAMENTO/.test(s)) return { tipo: 'S', txt: 'Chiede altra data' };
+  if (/RIFIUTA SPOSTAMENTO/.test(s)) return { tipo: 'R', txt: 'Ha rifiutato lo spostamento' };
+  if (/NON RISPONDE|SEGRETERIA/.test(s)) return { tipo: 'N', txt: 'Non risponde' };
+  if (/PRESENTE/.test(s) && !/NON (E )?PRESENTE/.test(s)) return { tipo: 'P', txt: testo(t).length > 40 ? 'Presente' : testo(t).charAt(0) + testo(t).slice(1).toLowerCase() };
+  return s ? { tipo: 'A', txt: 'Nota in Dis. 2' } : { tipo: 'V', txt: 'Da contattare' };
+}
+
+const COLONNE = ['Stato', 'Descrizione OLO', 'Descr. Squadra', 'Località', 'Indirizzo', 'Tipo Lavor.', 'Appuntamento', 'Dispaccio', 'Dis.', 'Dis. 2', 'Desc. Lavorazione'];
+function leggiOL(wb, X, conf, conta0 = {}) {
+  const ws = wb.Sheets[wb.SheetNames[0]], rng = X.utils.decode_range(ws['!ref']);
+  const cel = (r, c) => ws[X.utils.encode_cell({ r, c })], col = {};
+  for (let c = rng.s.c; c <= rng.e.c; c++) { const v = cel(0, c); if (v) col[testo(v.v)] = c; }
+  const manca = COLONNE.filter((c) => !(c in col));
+  if (manca.length) throw new Error('Nel file mancano le colonne: ' + manca.join(', ') + '.');
+  const righe = []; let gFile = '', colori = 0, senzaStile = 0;
+  for (let r = 1; r <= rng.e.r; r++) {
+    const v = (n) => cel(r, col[n])?.v, olo = testo(v('Descrizione OLO')); if (!olo) continue;
+    const a = dataOra(v('Appuntamento')); const d = dataOra(v('Dispaccio')); if (d && d.g > gFile) gFile = d.g;
+    const s = cel(r, col['Stato'])?.s, rgb = s?.fgColor?.rgb?.slice(-6).toUpperCase(); if (!s) senzaStile++;
+    const rin = !!rgb && s.patternType === 'solid' && ['FFD700', 'FFA500', 'FFFF00'].includes(rgb); if (rin) colori++;
+    righe.push({ olo, a, rin, sq: norm(v('Descr. Squadra')), com: norm(v('Località')), cl: norm(v('Tipo Lavor.')).replace('/', '&'), ind: testo(v('Indirizzo')), stato: testo(v('Stato')), dis: testo(v('Dis.')), dis2: testo(v('Dis. 2')), lav: testo(v('Desc. Lavorazione')) });
+  }
+  const conta = { tot: righe.length, senzaData: 0, sertori: 0, sociali: 0, senzaImpresa: 0, previsti: 0, colori, senzaColori: senzaStile === righe.length };
+  const ol = [], extra = {}, vedi = [];
+  righe.forEach((x) => {
+    if (!x.a || !x.a.g || !FASCE.includes(x.a.h)) { conta.senzaData++; return; }
+    if (/^SERTORI/.test(x.sq)) { conta.sertori++; return; }
+    if (/^SQ(UADRA)?\b/.test(x.sq)) { conta.sociali++; return; }
+    let d2 = leggiDis2(x.dis2, x.a.g, x.a.h, gFile); const smentita = ['FUORI', 'MOSSO'].includes(d2.tipo) && conta0[x.olo] === x.dis2;
+    if (smentita) d2 = { tipo: 'V', txt: 'Da contattare' };
+    const veloce = /MIGRAZIONE/i.test(x.lav) || /\bCI?VICO ATTIVO/i.test(x.dis);
+    const o = { olo: x.olo, g0: x.a.g, h0: x.a.h, g: d2.g || x.a.g, h: d2.h || x.a.h, rin: x.rin, com: conf.alias[x.com] || x.com, cl: x.cl, ind: x.ind, stato: x.stato, smentita, dis: x.dis, dis2: x.dis2, d2, veloce, previsto: false, imp: '' };
+    if (x.sq) {
+      const c = conf.imprese.filter((i) => x.sq === i.nome || x.sq.startsWith(i.nome + ' ')).sort((p, q) => q.nome.length - p.nome.length)[0];
+      o.imp = c ? c.nome : x.sq; if (!c) extra[x.sq] = 1;
+    } else vedi.push(o);
+    ol.push(o);
+  });
+  const nomi = new Set(conf.imprese.map((i) => i.nome)), capOf = Object.fromEntries(conf.imprese.map((i) => [i.nome, i.cap]));
+  const n = {}; ol.forEach((o) => { if (o.imp && o.d2.tipo !== 'FUORI') n[o.imp + o.g] = (n[o.imp + o.g] || 0) + 1; });
+  vedi.sort((p, q) => p.g < q.g ? -1 : p.g > q.g ? 1 : p.olo < q.olo ? -1 : 1).forEach((o) => {
+    const r = conf.comuni.filter((c) => c.comune === o.com), e = r.find((c) => c.cluster.includes(o.cl)) || (o.cl === 'A&B' ? null : r.find((c) => !c.cluster.includes('A&B')));
+    const l = e ? e.imprese.filter((i) => nomi.has(i)) : [];
+    if (!l.length) { conta.senzaImpresa++; return; }
+    o.imp = l.find((i) => (n[i + o.g] || 0) < capOf[i]) || l[l.length - 1]; o.previsto = true; conta.previsti++; n[o.imp + o.g] = (n[o.imp + o.g] || 0) + 1;
+  });
+  return { gFile, ol, conta, extra: Object.keys(extra), senza: ol.filter((o) => !o.imp).map((o) => ({ olo: o.olo, com: o.com, cl: o.cl, g: o.g })) };
+}
+
+/* S = { dati, imprese:{nome:{cap,std}}, variazioni:{'IMPRESA|giorno':n}, esiti:{olo:{...}}, man:{'olo|giorno':true/false}, regole } */
+const kVar = (i, g) => i + '|' + g;
+const peso = (o, S) => o.veloce ? S.regole.olSquadra / S.regole.olVeloci : 1;
+const squadreDi = (S, i, g) => S.variazioni[kVar(i, g)] ?? S.imprese[i].std;
+const limiteDi = (S, i, g) => (S.capDi ? S.capDi(i, g) : S.imprese[i].cap) * squadreDi(S, i, g) / S.imprese[i].std;
+function dove(o, S) { const e = S.esiti[o.olo]; return e && e.tipo === 'OK' && e.g0 === o.g0 && e.h0 === o.h0 ? { g: e.g, h: e.h } : { g: o.g, h: o.h }; }
+function delGiorno(S, i, g, escluso) { return S.dati.ol.filter((o) => o.imp === i && o.olo !== escluso && o.d2.tipo !== 'FUORI' && dove(o, S).g === g); }
+const perFascia = (l, S) => FASCE.map((h) => l.filter((o) => dove(o, S).h === h).length);
+const EPS = 1e-6;
+
+function analizza(S, i, g) {
+  const sq = squadreDi(S, i, g), lim = limiteDi(S, i, g), pr = { S: 0, N: 1, V: 2, A: 2, P: 3 };
+  const qui = delGiorno(S, i, g), esito = (o) => S.esiti[o.olo];
+  const libero = (o) => !(esito(o) && esito(o).tipo === 'OK') && o.d2.tipo !== 'MOSSO';
+  // carico di partenza, senza gli esiti: tiene ferme le proposte mentre si lavora
+  const base = S.dati.ol.filter((o) => o.imp === i && o.d2.tipo !== 'FUORI' && o.g === g), pf0 = FASCE.map((h) => base.filter((o) => o.h === h).length);
+  const man = (o) => S.man[o.olo + '|' + g];
+  const ord = (a, b) => (pr[a.d2.tipo] + (a.rin ? 10 : 0)) - (pr[b.d2.tipo] + (b.rin ? 10 : 0)) || pf0[FASCE.indexOf(b.h)] - pf0[FASCE.indexOf(a.h)] || (a.olo < b.olo ? -1 : 1);
+  const prop = {}; let carico = qui.reduce((t, o) => t + peso(o, S), 0); const pf = perFascia(qui, S);
+  const caricoVero = carico;
+  const via = (o, tipo) => { prop[o.olo] = tipo; if (tipo === 'data') { carico -= peso(o, S); pf[FASCE.indexOf(dove(o, S).h)]--; } };
+  qui.filter((o) => libero(o) && man(o) === true).sort(ord).forEach((o) => via(o, 'data'));
+  const cand = qui.filter((o) => libero(o) && man(o) === undefined && esito(o)?.tipo !== 'NO' && o.d2.tipo !== 'R').sort(ord);
+  cand.filter((o) => o.d2.tipo === 'S').forEach((o) => via(o, 'data'));
+  for (const o of cand) { if (carico <= lim + EPS) break; if (!prop[o.olo]) via(o, 'data'); }
+  FASCE.forEach((h, f) => { for (const o of cand) { if (pf[f] <= sq) break; if (prop[o.olo] || dove(o, S).h !== h) continue;
+    const t = pf.map((n, k) => ({ n, k })).filter((x) => x.k !== f && x.n < sq).sort((a, b) => Math.abs(a.k - f) - Math.abs(b.k - f) || a.n - b.n)[0];
+    if (t) { prop[o.olo] = 'fascia'; pf[f]--; pf[t.k]++; } else via(o, 'data'); } });
+  const restaGiorno = carico > lim + EPS, restaFascia = pf.some((n) => n > sq);
+  return { sq, lim, qui, prop, carico: caricoVero, pf: perFascia(qui, S), n: qui.length, daFare: Object.keys(prop).length, scoperto: restaGiorno || restaFascia };
+}
+
+function posti(S, o, g) { // posto nelle quattro fasce di un giorno, per l'OL indicato
+  const i = o.imp, sq = squadreDi(S, i, g), q = diffGiorni(S.dati.gFile, g) <= S.regole.giorni ? S.regole.vicino : S.regole.lontano, stesso = g === dove(o, S).g;
+  const l = delGiorno(S, i, g, o.olo), pf = perFascia(l, S), car = l.reduce((t, x) => t + peso(x, S), 0), lim = limiteDi(S, i, g) * (stesso ? 1 : q / 100);
+  const giorno = stesso || car + peso(o, S) <= lim + EPS;
+  return { g, n: l.length, stesso, fasce: FASCE.map((h, f) => ({ h, ok: giorno && pf[f] < sq && !(stesso && h === dove(o, S).h) })) };
+}
+// solo i giorni con almeno una fascia libera
+function calendario(S, o, quanti = 8) {
+  const out = []; let g = prossimoLav(S.dati.gFile);
+  for (let n = 0; n < 60 && out.length < quanti; n++, g = prossimoLav(g)) { if (g === dove(o, S).g) continue; const p = posti(S, o, g); if (p.fasce.some((f) => f.ok)) out.push(p); }
+  return out;
+}
+/* Al nuovo file: chiude gli esiti che risultano allineati */
+function allinea(S) {
+  const per = Object.fromEntries(S.dati.ol.map((o) => [o.olo, o])), r = { confermati: 0, usciti: 0, attesa: [] };
+  Object.entries(S.esiti).forEach(([k, e]) => {
+    if (e.chiuso) return; const o = per[k];
+    if (!o) { e.chiuso = 'Non più nel file'; r.usciti++; return; }
+    if (e.tipo === 'OK') {
+      if (o.g0 === e.g && o.h0 === e.h) { e.chiuso = 'Confermato a sistema'; r.confermati++; }
+      else if (o.g0 !== e.g0 || o.h0 !== e.h0) e.chiuso = 'Data diversa a sistema: ' + gmese(o.g0) + ' ' + o.h0;
+      else if (diffGiorni(e.quando.slice(0, 10), S.dati.gFile) >= S.regole.sollecito) r.attesa.push(k);
+    } else if (o.g0 !== e.g0 || o.h0 !== e.h0) e.chiuso = 'Data cambiata a sistema';
+  });
+  return r;
+}
+
+const root = document.getElementById('mod-ripro');
+const $ = (s) => root.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const CH = 'tarsRip.v1';
+const S = { dati: null, wb: null, imprese: {}, variazioni: {}, esiti: {}, man: {}, conta: {}, regole: { ...REGOLE0 }, imp: null, g: null, sel: null, scelta: null };
+S.capDi = (i, g) => { const v = S.imprese[i].orig ? CARICO.capOf(S.imprese[i].orig, g) : 0; return v > 0 ? v : S.imprese[i].cap; };
+try { const p = JSON.parse(localStorage.getItem(CH) || '{}'); ['variazioni', 'esiti', 'man', 'conta'].forEach((k) => { if (p[k]) S[k] = p[k]; }); if (p.regole) S.regole = { ...REGOLE0, ...p.regole }; } catch (e) {}
+function salva() { try { const { variazioni, esiti, man, conta, regole } = S; localStorage.setItem(CH, JSON.stringify({ variazioni, esiti, man, conta, regole })); } catch (e) { avviso('Il browser non permette di salvare: esporta le chiamate prima di chiudere.', true); } }
+function avviso(t, err) { const a = $('#avviso'); a.textContent = t; a.className = err ? 'err' : 'ok'; a.hidden = !t; if (t && !err) { clearTimeout(avviso.t); avviso.t = setTimeout(() => { a.hidden = true; }, 7000); } }
+const tit = (s) => s.toLowerCase().replace(/(^|[\s'-])([a-zà-ù])/g, (m, a, b) => a + b.toUpperCase());
+const num = (n) => (Math.round(n * 100) / 100).toLocaleString('it-IT');
+function componi(conf) {
+  S.imprese = {};
+  const orig = Object.fromEntries(CARICO.config().imprese.map((i) => [norm(i.nome), i.nome]));
+  conf.imprese.forEach((i) => { S.imprese[i.nome] = { orig: orig[i.nome], cap: i.cap, std: i.squadre || Math.max(1, Math.round(i.cap / S.regole.olSquadra)), stimata: !i.squadre }; });
+  S.dati.extra.forEach((n) => { S.imprese[n] = { cap: S.regole.olSquadra, std: 1, stimata: true, extra: true }; });
+}
+function elabora() { const conf = confDa(CARICO.config()); S.dati = leggiOL(S.wb, XLSX, conf, S.conta); componi(conf); if (!S.imprese[S.imp]) S.imp = Object.keys(S.imprese)[0]; }
+async function apriOL(f, daCarico) {
+  try {
+    if (!confDa(CARICO.config()).imprese.length) throw new Error('Manca la configurazione delle imprese: apri prima la cartella degli export (Google Drive o cartella locale), oppure importa Impostazione.xlsx da Carico imprese, scheda Impostazioni.');
+    const buf = await f.arrayBuffer(); S.wb = XLSX.read(new Uint8Array(buf), { type: 'array', cellStyles: true }); elabora();
+    const r = allinea(S); S.esitoFile = r; salva(); S.nome = f.name;
+    S.g = prossimoLav(S.dati.gFile); S.sel = S.scelta = null;
+    avviso(S.dati.conta.senzaColori ? 'Attenzione: il file non contiene i colori della colonna Stato. Carica l\'Excel originale di XME.' : 'File caricato: ' + S.dati.conta.tot + ' OL.' + (r.confermati ? ' Spostamenti confermati a sistema: ' + r.confermati + '.' : ''), S.dati.conta.senzaColori);
+    if (!daCarico) CARICO.riceviOL(new Uint8Array(buf), f.name);
+    disegna();
+  } catch (e) { S.dati = S.wb = null; if (!daCarico) avviso(e.message, true); disegna(); }
+}
+function testoEsito(e) { return e.tipo === 'OK' ? 'RIMODULATO ' + gmese(e.g) + ' H ' + e.h : e.tipo === 'NR' ? 'NON RISPONDE' : 'RIFIUTA SPOSTAMENTO'; }
+async function copia(t) { try { await navigator.clipboard.writeText(t); } catch (e) { const x = document.createElement('textarea'); x.value = t; document.body.append(x); x.select(); document.execCommand('copy'); x.remove(); } avviso('Copiato: ' + t); }
+
+function disegna() {
+  $('#avvio').hidden = !!S.dati; $('#app').hidden = !S.dati;
+  document.getElementById('rpInfo').textContent = S.dati ? 'Dati del ' + gmese(S.dati.gFile) + ' · ' + S.dati.conta.tot + ' OL' : '';
+  $('#stConf').textContent = confDa(CARICO.config()).imprese.length ? 'Configurazione delle imprese pronta. Usa «Carica file OL» in alto: serve l\'Excel originale di XME, con gli appuntamenti dei prossimi giorni.' : 'Prima apri la cartella degli export con i pulsanti in basso a sinistra: TARS legge da lì Impostazione.xlsx. Poi usa «Carica file OL» in alto.';
+  if (!S.dati) return;
+  const giorni = [...new Set([prossimoLav(S.dati.gFile), ...S.dati.ol.map((o) => dove(o, S).g)])].filter((g) => g > S.dati.gFile).sort();
+  if (!giorni.includes(S.g)) giorni.push(S.g);
+  $('#giorno').innerHTML = giorni.map((g) => `<option value="${g}"${g === S.g ? ' selected' : ''}>${gBreve(g)}</option>`).join('');
+  const an = {}; let td = 0, tf = 0, tn = 0; Object.keys(S.imprese).forEach((i) => { const a = an[i] = analizza(S, i, S.g); Object.values(a.prop).forEach((x) => x === 'data' ? td++ : tf++); tn += a.n; });
+  $('#tot').innerHTML = `<b>${tn}</b> OL in programma. Da spostare: <b class="rosso">${td}</b> ad altra data, <b class="blu">${tf}</b> di fascia`;
+  $('#imprese').innerHTML = Object.keys(S.imprese).map((i) => { const a = an[i]; return `<button type="button" data-imp="${esc(i)}" aria-pressed="${i === S.imp}"><span>${esc(i)}</span><span class="tag ${a.daFare || a.scoperto ? 'r' : a.n ? 'v' : 'g'}">${a.daFare ? a.daFare + ' da chiamare' : a.scoperto ? 'oltre' : a.n ? 'ok' : 'nessun OL'}</span></button>`; }).join('');
+  const A = an[S.imp], I = S.imprese[S.imp];
+  $('#barra').innerHTML = `<div class="nome">${esc(S.imp)}</div><div class="sq">Squadre ${gBreve(S.g)} <button type="button" data-sq="-1" aria-label="Togli una squadra">−</button><b>${A.sq}</b><button type="button" data-sq="1" aria-label="Aggiungi una squadra">+</button><span class="gr">standard ${I.std}${I.stimata ? ', stimata' : ''}</span></div>
+    <div><b>${A.n}</b> OL, carico <b class="${A.carico > A.lim + EPS ? 'rosso' : ''}">${num(A.carico)}</b> su ${num(A.lim)}</div>${A.scoperto ? '<div class="rosso"><b>Resta oltre capacità anche con le proposte</b></div>' : ''}`;
+  if (S.sel && !S.dati.ol.some((o) => o.olo === S.sel && o.imp === S.imp && (o.g0 === S.g || dove(o, S).g === S.g))) S.sel = null;
+  if (!S.sel) { S.sel = Object.keys(A.prop)[0] || A.qui[0]?.olo || null; S.scelta = null; }
+  // gli OL spostati via restano visibili in verde nel giorno di partenza
+  const usciti = S.dati.ol.filter((o) => o.imp === S.imp && o.g === S.g && o.d2.tipo !== 'FUORI' && !A.qui.includes(o));
+  const fuori = S.dati.ol.filter((o) => o.imp === S.imp && o.g0 === S.g && (o.d2.tipo === 'FUORI' || (o.d2.tipo === 'MOSSO' && o.g !== S.g)));
+  $('#cal').innerHTML = FASCE.map((h, f) => {
+    const l = [...A.qui.filter((o) => dove(o, S).h === h).map((o) => carta(o, A)), ...usciti.filter((o) => o.h === h).map((o) => carta(o, A, 'via')), ...fuori.filter((o) => o.h0 === h).map((o) => carta(o, A, 'fuori'))].sort((a, b) => a[0] - b[0]);
+    return `<div class="col"><div class="testa"><div class="ora">${h}</div><div class="${A.pf[f] > A.sq ? 'rosso' : 'gr'}">${A.pf[f]} OL per ${A.sq} ${A.sq === 1 ? 'squadra' : 'squadre'}</div></div>${l.map((x) => x[1]).join('') || '<div class="gr vuoto">Nessun OL</div>'}</div>`;
+  }).join('');
+  dettaglio(A); segnalazioni();
+}
+function carta(o, A, modo) {
+  const e = S.esiti[o.olo], p = A.prop[o.olo], ok = e?.tipo === 'OK' && !modo && dove(o, S).g === S.g;
+  let c = '', t = o.d2.txt, k = 3;
+  if (modo === 'fuori') { c = 'fuori'; t = 'Dis. 2: ' + o.dis2.toLowerCase(); k = 6; } else if (modo === 'via') { c = 'fatto'; t = 'Spostato al ' + gmese(e.g) + ' ' + e.h; k = 5; }
+  else if (ok) { c = 'fatto'; t = o.g === e.g ? 'Spostato dalle ' + o.h : 'In arrivo dal ' + gmese(o.g); k = 4; }
+  else if (o.d2.tipo === 'MOSSO') { c = 'fatto'; t = 'Rimodulato qui, da allineare'; k = 4; }
+  else if (p === 'data') { c = 'data'; t = 'Da spostare ad altra data'; k = 0; } else if (p === 'fascia') { c = 'fascia'; t = 'Da spostare di fascia'; k = 1; }
+  const s = !modo && !ok && e ? (e.tipo === 'NR' ? 'Chiamato: non risponde' : 'Chiamato: rifiuta') : '';
+  return [k, `<button type="button" class="ol ${c}" data-olo="${esc(o.olo)}" aria-pressed="${o.olo === S.sel}"><span class="r1"><b>${esc(tit(o.com))}</b><span>${esc(o.cl)}</span></span><span class="rc">${esc(o.olo)}</span><span class="ri">${esc(tit(o.ind))}</span><span class="r2">${esc(t)}</span>${s ? `<span class="r3">${s}</span>` : ''}<span class="tags">${o.rin ? '<i class="rin">Già rinviato</i>' : ''}${o.veloce ? '<i class="vel">Veloce</i>' : ''}${o.previsto ? '<i class="pre">Prevista</i>' : ''}${o.smentita ? '<i class="pre">Rimesso in programma</i>' : ''}</span></button>`];
+}
+function dettaglio(A) {
+  const o = S.dati.ol.find((x) => x.olo === S.sel), D = $('#det'); if (!o) { D.innerHTML = '<p class="gr">Nessun OL in questo giorno.</p>'; return; }
+  const e = S.esiti[o.olo], d = dove(o, S), p = A.prop[o.olo], fuori = o.d2.tipo === 'FUORI' || o.d2.tipo === 'MOSSO';
+  let h = `<h2>${esc(tit(o.com))}, ${gBreve(o.g0)} ore ${o.h0}</h2><div class="cod"><b>${esc(o.olo)}</b><button type="button" data-copia="${esc(o.olo)}">Copia codice</button></div>
+    <dl><dt>Indirizzo</dt><dd>${esc(tit(o.ind))}</dd><dt>Cluster</dt><dd>${esc(o.cl)}</dd><dt>Lavoro (Dis.)</dt><dd>${esc(o.dis || 'non indicato')}</dd><dt>Dis. 2</dt><dd>${esc(o.dis2 || 'vuoto')}</dd><dt>Rinvii</dt><dd>${o.rin ? 'Già rimodulato o sospeso' : 'Mai rinviato'}</dd></dl>`;
+  if (fuori) h += `<p class="nota">${o.d2.tipo === 'FUORI' ? 'Dis. 2 indica che non è più da fare in questo giorno: non occupa posto.' : 'Dis. 2 indica ' + gmese(o.g) + ' ore ' + o.h + ', ma a sistema la data è ancora ' + gmese(o.g0) + '.'} Lo stato in XME è ancora ${esc(o.stato.toLowerCase())}: va verificato.</p><button type="button" class="sec" data-smentisci>La nota non è corretta: rimetti in programma</button>`;
+  else if (e?.tipo === 'OK') h += `<p class="nota ver"><b>Concordato: ${gBreve(e.g)} ore ${e.h}</b><br>In attesa della conferma OF/OLO.</p>${testoDis(e)}<button type="button" class="sec" data-annulla>Annulla lo spostamento</button>`;
+  else {
+    const oggi = posti(S, o, d.g), cal = [...(oggi.fasce.some((f) => f.ok) ? [oggi] : []), ...calendario(S, o)];
+    if (!S.scelta) { const c = (p === 'fascia' ? cal : cal.filter((x) => !x.stesso))[0]; if (c) S.scelta = { g: c.g, h: (c.fasce.find((f) => f.ok && f.h === d.h) || c.fasce.find((f) => f.ok)).h }; }
+    h += `<button type="button" class="sec" data-man>${p ? 'Tieni in programma' : 'Segna da spostare'}</button><h3>Dove c'è posto</h3><div class="posti">${cal.map((c) => `<div class="pg"><div><b>${gBreve(c.g)}</b><span class="gr">${c.stesso ? 'stesso giorno' : c.n + ' OL'}</span></div>${c.fasce.map((f) => `<button type="button" data-g="${c.g}" data-h="${f.h}"${f.ok ? '' : ' disabled'} aria-pressed="${!!S.scelta && S.scelta.g === c.g && S.scelta.h === f.h}">${f.h}</button>`).join('')}</div>`).join('') || '<p class="nota">Nessun posto nei prossimi giorni: servono più squadre o un\'altra impresa.</p>'}</div>
+      <div class="azioni"><button type="button" class="pri" data-esito="OK"${S.scelta ? '' : ' disabled'}>Cliente accetta${S.scelta ? ' ' + gmese(S.scelta.g) + ' ore ' + S.scelta.h : ''}</button><button type="button" class="sec" data-esito="NR">Non risponde</button><button type="button" class="sec" data-esito="NO">Rifiuta</button></div>${e ? testoDis(e) : ''}`;
+  }
+  D.innerHTML = h;
+}
+const testoDis = (e) => `<div class="dis2"><span>Testo per Dis. 2 su XME</span><b>${testoEsito(e)}</b><button type="button" data-copia="${testoEsito(e)}">Copia</button></div>`;
+function segnalazioni() {
+  const c = S.dati.conta, l = [], stim = Object.entries(S.imprese).filter((x) => x[1].stimata).length, all = S.dati.ol.filter((o) => ['FUORI', 'MOSSO'].includes(o.d2.tipo));
+  if (stim) l.push(`<b>${stim} imprese con squadre stimate</b> (impianti al giorno diviso ${S.regole.olSquadra}): manca il valore nella colonna Squadre di Impostazione.xlsx.`);
+  if (S.dati.extra.length) l.push(`<b>Non presenti in Impostazione:</b> ${S.dati.extra.map(esc).join(', ')}. Capacità provvisoria.`);
+  if (all.length) l.push(`<b>${all.length} OL da verificare</b>: Dis. 2 dice che sono già attivati o spostati, ma in XME sono ancora aperti a quella data: ${all.map((o) => esc(o.olo)).join(', ')}.`);
+  if (S.esitoFile?.attesa.length) l.push(`<b>${S.esitoFile.attesa.length} spostamenti da sollecitare</b>, data non ancora cambiata: ${S.esitoFile.attesa.map(esc).join(', ')}.`);
+  if (c.previsti) l.push(`<b>${c.previsti} OL senza impresa</b>, attribuiti in base al comune e segnati "Prevista".`);
+  if (c.senzaImpresa) l.push(`<b>${c.senzaImpresa} OL non attribuibili</b>, esclusi dal carico: ${S.dati.senza.map((x) => esc(x.olo + ' (' + tit(x.com) + ')')).join(', ')}.`);
+  if (c.sertori || c.sociali) l.push(`Esclusi: ${c.sertori} di Sertori Spa, ${c.sociali} di squadra sociale o generica.`);
+  if (c.senzaData) l.push(`<b>${c.senzaData} OL senza data o con fascia non standard</b>, esclusi.`);
+  $('#segn').innerHTML = l.map((x) => `<li>${x}</li>`).join('');
+}
+function impostazioni() {
+  const L = S.dati ? S.imprese : Object.fromEntries(confDa(CARICO.config()).imprese.map((i) => [i.nome, { cap: i.cap, std: i.squadre || Math.max(1, Math.round(i.cap / S.regole.olSquadra)), stimata: !i.squadre }]));
+  $('#tabImp').innerHTML = Object.entries(L).map(([n, i]) => `<tr data-riga="${esc(n)}"${i.extra ? ' data-extra' : ''}><th scope="row">${esc(n)}</th><td><input type="number" min="1" max="60" step="1" data-k="squadre" value="${i.extra ? '' : i.std}" placeholder="${i.std}" aria-label="Squadre ${esc(n)}"></td><td><input type="number" min="1" max="200" step="1" data-k="cap" value="${i.extra ? '' : i.cap}" placeholder="${i.cap}" aria-label="Impianti al giorno ${esc(n)}"></td><td class="gr">${i.extra ? 'da compilare' : i.stimata ? 'squadre stimate' : ''}</td></tr>`).join('');
+  ['vicino', 'lontano', 'giorni'].forEach((k) => { $('#r_' + k).value = S.regole[k]; }); $('#imposta').showModal();
+}
+function esporta() {
+  const stato = (e) => e.chiuso || (e.tipo === 'OK' ? 'Da confermare con OF/OLO' : 'Aperto');
+  const r = Object.entries(S.esiti).map(([k, e]) => ({ 'Codice OLO': k, Impresa: e.imp, Comune: tit(e.com || ''), 'Data originale': gmese(e.g0) + '/' + e.g0.slice(0, 4), 'Fascia originale': e.h0, Motivo: e.motivo, Esito: e.tipo === 'OK' ? 'Accetta' : e.tipo === 'NR' ? 'Non risponde' : 'Rifiuta', 'Nuova data': e.g ? gmese(e.g) + '/' + e.g.slice(0, 4) : '', 'Nuova fascia': e.h || '', 'Testo Dis. 2': testoEsito(e), Stato: stato(e), Registrato: e.quando.replace('T', ' ') }));
+  if (!r.length) return avviso('Non ci sono ancora chiamate da esportare.', true);
+  const w = XLSX.utils.book_new(), s = XLSX.utils.json_to_sheet(r); s['!cols'] = Object.keys(r[0]).map((k) => ({ wch: Math.max(k.length, 16) })); XLSX.utils.book_append_sheet(w, s, 'Chiamate'); XLSX.writeFile(w, 'TARS_Riprogrammazione_chiamate.xlsx');
+}
+const adesso = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
+root.addEventListener('click', (ev) => {
+  const b = ev.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset, o = S.dati?.ol.find((x) => x.olo === S.sel);
+  if (d.copia !== undefined) return copia(d.copia);
+  if (d.imp) { S.imp = d.imp; S.sel = S.scelta = null; }
+  else if (d.sq) { const v = Math.max(0, squadreDi(S, S.imp, S.g) + +d.sq); if (v === S.imprese[S.imp].std) delete S.variazioni[kVar(S.imp, S.g)]; else S.variazioni[kVar(S.imp, S.g)] = v; S.sel = S.scelta = null; }
+  else if (d.olo) { S.sel = d.olo; S.scelta = null; }
+  else if (d.g) S.scelta = { g: d.g, h: d.h };
+  else if ('man' in d) { const p = analizza(S, S.imp, S.g).prop[o.olo], k = o.olo + '|' + S.g; S.man[k] = !p; S.scelta = null; }
+  else if ('smentisci' in d) { S.conta[o.olo] = o.dis2; elabora(); S.scelta = null; }
+  else if ('annulla' in d) { delete S.esiti[S.sel]; S.scelta = null; }
+  else if (d.esito) {
+    const p = analizza(S, S.imp, S.g).prop[o.olo];
+    const motivo = o.d2.tipo === 'S' ? 'Richiesta cliente' : p === 'fascia' ? 'Fascia oltre le squadre' : p === 'data' && S.man[o.olo + '|' + S.g] !== true ? 'Impresa oltre capacità' : 'Scelta operatore';
+    const e = { tipo: d.esito, g0: o.g0, h0: o.h0, imp: o.imp, com: o.com, motivo, quando: adesso() }; if (d.esito === 'OK') Object.assign(e, S.scelta);
+    S.esiti[o.olo] = e; S.scelta = null;
+  } else return;
+  salva(); const y = $('#det').scrollTop; disegna(); $('#det').scrollTop = d.olo || d.imp ? 0 : y;
+});
+const H = (id) => document.getElementById(id);
+$('#fOL').onchange = (e) => { if (e.target.files[0]) apriOL(e.target.files[0]); e.target.value = ''; };
+H('rpLoad').onclick = () => $('#fOL').click(); H('rpImp').onclick = impostazioni; H('rpEsp').onclick = esporta;
+$('#giorno').onchange = (e) => { S.g = e.target.value; S.sel = S.scelta = null; disegna(); };
+$('#chiudi').onclick = () => $('#imposta').close();
+$('#salvaImp').onclick = () => {
+  const l = [...root.querySelectorAll('[data-riga]')].map((t) => ({ nome: t.dataset.riga, squadre: Math.round(+t.querySelector('[data-k=squadre]').value), cap: Math.round(+t.querySelector('[data-k=cap]').value), extra: 'extra' in t.dataset }));
+  const male = l.find((x) => !(x.squadre > 0 && x.cap > 0) && !(x.extra && !x.squadre && !x.cap));
+  if (male) { $('#errImp').textContent = 'Controlla ' + male.nome + ': servono sia le squadre sia gli impianti al giorno, maggiori di zero.'; return; }
+  $('#errImp').textContent = '';
+  [['vicino', 1, 100], ['lontano', 1, 100], ['giorni', 1, 30]].forEach(([k, a, b]) => { const v = +$('#r_' + k).value; if (v >= a && v <= b) S.regole[k] = v; });
+  CARICO.salvaImprese(l.filter((x) => x.squadre > 0), norm); salva(); $('#imposta').close(); S.sel = S.scelta = null; if (S.wb) elabora(); disegna(); avviso('Impostazioni salvate in questo browser.');
+};
+function configCambiata() { if (S.wb) { try { elabora(); S.sel = S.scelta = null; } catch (e) { S.dati = null; } } disegna(); }
+disegna();
+return { render: configCambiata, riceviFile: (f) => apriOL(f, true), _dbg: () => S };
+})();
+CARTELLA.quandoPronta(()=>{CARICO.aggiornaStorico();RIPRO.render();});
 
 </script>
 </body>
