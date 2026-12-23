@@ -1698,6 +1698,152 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-ripro #segn{margin:0;padding-left:18px;font-size:13px;overflow-wrap:anywhere}
 #mod-ripro #segn li{margin:4px 0}
 #mod-ripro h2.t{font-size:16px;margin:0 0 8px}
+
+/* Presa appuntamento */
+.hdr[data-app=presa]{align-items:center;gap:8px 24px}
+.hdr[data-app=presa] .ptit{margin-right:0}
+.hdr[data-app=presa] [hidden]{display:none!important}
+#paViste{display:flex;gap:24px}
+#paViste button{font:inherit;font-size:16px;color:#4A5768;background:none;border:0;border-radius:0;min-height:42px;padding:0 2px;cursor:pointer}
+#paViste button[aria-pressed=true]{color:#16202E;font-weight:600;box-shadow:inset 0 -3px 0 #1F4E8C}
+#paDati{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:13px;color:#4A5768}
+#paDati b{color:#16202E;font-weight:600}
+#paDati .manca{color:#9A2A20;font-weight:600}
+#paDati button,#paAltro summary{font:inherit;font-weight:600;color:#16202E;background:#fff;border:1px solid #B8C3D1;border-radius:6px;min-height:38px;padding:0 14px;cursor:pointer}
+#paAltro{position:relative;font-size:13.5px}
+#paAltro summary{display:flex;align-items:center;list-style:none}
+#paAltro summary::-webkit-details-marker{display:none}
+#paAltro div{position:absolute;right:0;top:calc(100% + 4px);z-index:30;background:#fff;border:1px solid #B8C3D1;border-radius:8px;padding:6px;display:flex;flex-direction:column;min-width:200px;box-shadow:0 6px 20px rgba(15,34,56,.16)}
+#paAltro div button{font:inherit;text-align:left;border:0;background:none;border-radius:5px;min-height:38px;padding:0 10px;cursor:pointer;color:#16202E}
+#paAltro div button:hover{background:#F4F6F9}
+#mod-presa{position:relative;margin:0 -32px -18px;background:#F3F5F8;border-top:1px solid #DDE3EB;color:#16202E;font-size:15px;line-height:1.45}
+.colonna:has(#mod-presa:not(.hide))>header,.colonna:has(#mod-presa:not(.hide))>main{max-width:none}
+#mod-presa button,#mod-presa input{font:inherit;color:inherit}
+#mod-presa button{cursor:pointer}
+#mod-presa button:disabled{cursor:default}
+#mod-presa [hidden]{display:none!important}
+#mod-presa :focus-visible,.hdr[data-app=presa] :focus-visible{outline:3px solid #7FA6EA;outline-offset:2px}
+#mod-presa h2,#mod-presa h3,#mod-presa p,#mod-presa dl,#mod-presa dd{margin:0}
+#mod-presa .lk{border:0;background:none;color:#1F4E8C;text-decoration:underline;padding:4px;border-radius:4px;font-size:14px;font-weight:400}
+#mod-presa .rosso{color:#9A2A20;font-weight:600}
+#mod-presa .vuoto{padding:18px 20px;color:#4A5768}
+#mod-presa #paAvviso{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:20;max-width:min(680px,90%);padding:12px 18px;border-radius:8px;box-shadow:0 6px 20px rgba(15,34,56,.18)}
+#mod-presa #paAvviso.ok{background:#16202E;color:#fff}
+#mod-presa #paAvviso.err{background:#9A2A20;color:#fff}
+#mod-presa #paVuoto{margin:auto;padding:40px 24px;text-align:center}
+#mod-presa #paVuoto h2{font-size:22px}
+#mod-presa #paVuoto p{max-width:54ch;margin:10px auto 20px;color:#4A5768}
+#mod-presa #paVuoto button{background:#1F4E8C;color:#fff;border:0;border-radius:8px;min-height:48px;padding:0 24px;font-weight:600}
+#mod-presa #paApp{flex:1;min-height:0;display:flex;flex-direction:column}
+#mod-presa #paDue{flex:1;min-height:0;width:100%;max-width:1244px;margin:0 auto;box-sizing:border-box;padding:20px 32px 0;display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:20px}
+#mod-presa #paCoda{min-height:0;margin-bottom:20px;background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+#mod-presa .cel{padding:18px 20px 14px}
+#mod-presa .cel h2{font-size:18px;letter-spacing:-.01em;margin-bottom:12px}
+#mod-presa .cerca{position:relative;color:#4A5768}
+#mod-presa .cerca svg{position:absolute;left:13px;top:14px;pointer-events:none}
+#mod-presa #paCerca{width:100%;box-sizing:border-box;height:46px;border:1px solid #8FA0B3;border-radius:8px;background:#fff;color:#16202E;padding:0 10px 0 40px}
+#mod-presa #paLista{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+#mod-presa #paLista h3{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;gap:10px;padding:10px 20px;font-size:16px;font-weight:700;color:#3A4656;background:#E3E6EB;font-variant-numeric:tabular-nums}
+#mod-presa #paLista h3.r{color:#8A1F16;background:#FADBD7}
+#mod-presa #paLista h3.a{color:#5E3A00;background:#FCE7BF}
+#mod-presa #paLista h3.b{color:#1F3A5F;background:#DCE6F2}
+#mod-presa .ol{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;box-sizing:border-box;text-align:left;border:0;border-bottom:1px solid #E3E8EF;border-radius:0;background:#fff;padding:11px 20px 12px;font-size:14px;line-height:1.35}
+#mod-presa .ol:hover{background:#F0F4F9}
+#mod-presa .ol b{font-size:15px;font-weight:600}
+#mod-presa .ol span{grid-column:1/-1;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#mod-presa .ol .dx{grid-column:auto;font-weight:600}
+#mod-presa .ol .t{color:#4A5768}
+#mod-presa .ol[aria-pressed=true]{background:#1F4E8C;color:#fff}
+#mod-presa .ol[aria-pressed=true] .t{color:#DCE7F5}
+#mod-presa .ol:focus-visible{outline-offset:-3px}
+#mod-presa .ctrl{display:block;width:100%;border:0;border-radius:0;background:#9A2A20;color:#fff;font-weight:600;text-align:left;padding:12px 20px}
+#mod-presa .altrove{padding:12px 20px;font-size:14px;color:#4A5768}
+#mod-presa .pie{border-top:1px solid #DDE3EB;padding:8px 16px 10px;font-size:12.5px;color:#4A5768}
+#mod-presa #paElenchi{display:flex;flex-wrap:wrap;gap:0 10px}
+#mod-presa #paNote{margin:4px 4px 0;padding:0;list-style:none}
+#mod-presa #paDet{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:20px}
+#mod-presa .carta{background:#fff;border-radius:12px;overflow:hidden}
+#mod-presa .testa{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;padding:24px 30px 20px;color:#4A5768}
+#mod-presa .testa>div:first-child{flex:1 1 260px;min-width:0}
+#mod-presa .testa h2,#mod-presa .tel b{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:#16202E}
+#mod-presa .testa p{margin-top:5px}
+#mod-presa .testa .g{font-size:17px;color:#16202E;margin-top:7px}
+#mod-presa .tel b{letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+#mod-presa .tel div+div b{font-size:20px}
+#mod-presa .codice{font-size:14px;font-variant-numeric:tabular-nums}
+#mod-presa .sc{font-weight:600;color:#16202E}
+#mod-presa .pan{padding:22px 30px 24px;background:#EDF1F8}
+#mod-presa .pan.ver{background:#EDF6F0}
+#mod-presa .pan.err{background:#FBE9E7}
+#mod-presa .pan.riga{padding:12px 30px;color:#7A1B14}
+#mod-presa .et{color:#17512F;font-weight:600}
+#mod-presa .err .et{color:#8A1F16}
+#mod-presa .data{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-top:3px}
+#mod-presa .pan p{margin-top:6px;color:#35473D}
+#mod-presa .pan .cosa{margin-top:16px;font-size:17px;font-weight:600;color:#16202E}
+#mod-presa .campi{display:flex;flex-wrap:wrap;gap:12px 40px;background:#fff;border-radius:8px;padding:12px 16px;margin-top:10px!important}
+#mod-presa .campi dt{font-size:14px;color:#4A5768}
+#mod-presa .campi dd{font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+#mod-presa .tasti{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#mod-presa .tasti button{flex:1 1 120px;min-height:56px;border:1px solid #B8C3D1;border-radius:8px;background:#fff;font-weight:600;padding:4px 14px}
+#mod-presa .tasti .pri,#mod-presa .tasti .blu{flex:2.2 1 220px;border:0;background:#17663A;color:#fff;font-size:17px}
+#mod-presa .tasti .blu{background:#1F4E8C}
+#mod-presa .tasti .pri:disabled{background:#D3DAE3;color:#4A5768}
+#mod-presa .date{padding:18px 30px 14px}
+#mod-presa .dtit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}
+#mod-presa .dtit h3{font-size:19px;letter-spacing:-.01em}
+#mod-presa .dtit>div{display:flex;align-items:center;gap:8px}
+#mod-presa .dtit>div span{min-width:132px;text-align:center;font-weight:600}
+#mod-presa .fr{width:44px;height:44px;border:1px solid #B8C3D1;border-radius:8px;background:#fff;display:grid;place-items:center;padding:0}
+#mod-presa .fr:disabled{opacity:.4}
+#mod-presa .griglia{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:14px 8px;margin-top:14px}
+#mod-presa .griglia>div{display:flex;flex-direction:column;gap:8px}
+#mod-presa .griglia>p{color:#4A5768}
+#mod-presa .gg{text-align:center;font-size:14px;color:#4A5768}
+#mod-presa .gg b{display:block;font-size:19px;line-height:1.3;color:#16202E}
+#mod-presa .griglia button{min-height:46px;border:1px solid #8FA0B3;border-radius:8px;background:#fff;font-weight:600;font-variant-numeric:tabular-nums;padding:0}
+#mod-presa .griglia button:hover:not(:disabled){background:#F0F4F9}
+#mod-presa .griglia .cons,#mod-presa .leg i{border:2px solid #17663A;background:#EDF6F0}
+#mod-presa .griglia button[aria-pressed=true],#mod-presa .griglia button[aria-pressed=true]:hover{border-color:#17663A;background:#17663A;color:#fff}
+#mod-presa .griglia button:disabled{border-color:transparent;background:#F1F4F8;color:#5F6D7E;font-weight:400;text-decoration:line-through}
+#mod-presa .leg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;margin-top:14px;min-height:32px;font-size:14px;color:#4A5768}
+#mod-presa .leg span{display:flex;align-items:center;gap:8px}
+#mod-presa .leg i{width:18px;height:18px;box-sizing:border-box;border-radius:5px}
+#mod-presa details{border-top:1px solid #E3E8EF;padding:10px 30px 14px}
+#mod-presa summary{cursor:pointer;color:#1F4E8C;padding:6px 0}
+#mod-presa .altri{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;padding:6px 0}
+#mod-presa .altri dt{color:#4A5768}
+#mod-presa .altri dd{overflow-wrap:anywhere}
+#mod-presa #paCal{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px 32px 28px}
+#mod-presa #paCal>*{max-width:1180px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+#mod-presa .ctit{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#mod-presa .ctit h2{font-size:26px;letter-spacing:-.02em;margin:0 4px 0 8px}
+#mod-presa .ctit>span{font-size:16px;color:#4A5768}
+#mod-presa .ctit label{margin-left:auto;display:flex;align-items:center;gap:8px;color:#4A5768}
+#mod-presa .ctit input{height:44px;box-sizing:border-box;border:1px solid #B8C3D1;border-radius:8px;background:#fff;padding:0 10px;color:#16202E}
+#mod-presa .pa-chip{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#mod-presa .pa-chip button{min-height:44px;border:1px solid #B8C3D1;border-radius:8px;background:#fff;padding:0 16px;font-weight:600}
+#mod-presa .pa-chip span{font-weight:400;margin-left:4px}
+#mod-presa .pa-chip button[aria-pressed=true]{background:#1F4E8C;border-color:#1F4E8C;color:#fff}
+#mod-presa section .ft{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-bottom:8px}
+#mod-presa #paCal section{background:#fff;border-radius:12px;padding:16px 26px 12px;margin-top:16px;overflow-x:auto}
+#mod-presa .ft h3{font-size:21px;letter-spacing:-.01em}
+#mod-presa .ft span{font-weight:600;color:#4A5768}
+#mod-presa .ft span.rosso{color:#9A2A20}
+#mod-presa #paCal section p{color:#4A5768;padding-bottom:8px}
+#mod-presa #paCal table{width:100%;min-width:680px;border-collapse:collapse;table-layout:fixed;font-size:15px}
+#mod-presa #paCal th,#mod-presa #paCal td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border:0;border-top:1px solid #E4E9F0;line-height:1.45;height:auto;position:static;box-shadow:none;background:none;color:inherit;font-size:15px;font-weight:400;white-space:normal;text-transform:none;letter-spacing:0;overflow-wrap:break-word}
+#mod-presa #paCal th{width:20%;font-weight:600}
+#mod-presa #paCal td:nth-child(2){width:26%}
+#mod-presa #paCal td:nth-child(4){width:14%;color:#4A5768}
+#mod-presa #paCal td:nth-child(5){width:20%;color:#4A5768;text-align:right;font-size:14px;font-variant-numeric:tabular-nums;padding-right:0}
+#mod-presa #paCal .op{font-weight:600}
+#mod-presa #paCal small{display:block;font-size:13px;font-weight:400;color:#4A5768}
+#mod-presa #paCal .nostro small{color:#17663A;font-weight:600}
+#mod-presa #paCal .tenue>*{color:#4A5768;font-weight:400}
+@media (max-width:1280px){#mod-presa{margin-inline:-20px}#mod-presa #paDue{padding-inline:20px;gap:16px;grid-template-columns:300px minmax(0,1fr)}#mod-presa #paCal{padding-inline:20px}#mod-presa .testa,#mod-presa .pan,#mod-presa .date,#mod-presa details{padding-inline:22px}}
+@media (max-width:920px){#mod-presa #paApp{overflow:auto}#mod-presa #paDue{flex:none;grid-template-columns:minmax(0,1fr)}#mod-presa #paCoda{margin:0;max-height:420px}#mod-presa #paDet{overflow:visible}#mod-presa #paCal{flex:none;overflow:visible}}
+@media (max-width:1400px){.hdr[data-app=presa]{gap:8px 12px}#paViste{gap:16px}#paDati{gap:0 12px;font-size:12.5px}.hdr[data-app=presa] #paDati:has(button){display:grid;grid-auto-flow:column;grid-template-rows:auto auto;justify-items:start}#paDati button{grid-row:1/3}}
 @media(max-width:1080px){#mod-ripro .due{grid-template-columns:1fr}
 #mod-ripro #det{position:static}}
 @media(max-width:700px){#mod-ripro #cal{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1761,6 +1907,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="grp">Pianificazione</div>
     <button data-app="carico">Carico imprese</button>
     <button data-app="ripro">Riprogrammazione</button>
+    <button data-app="presa">Presa appuntamento</button>
   </nav>
   <div class="cartella">
     <div class="ct">Dati da Google Drive</div>
@@ -1799,6 +1946,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
   </div>
   <div class="hdr hide" data-app="impo">
     <div class="ptit"><small>Imprese, squadre, comuni · vale per Carico imprese e Riprogrammazione</small><h1>Impostazioni</h1></div>
+  </div>
+  <div class="hdr hide" data-app="presa">
+    <div class="ptit"><small>C&amp;D e AGF di Como e Lecco</small><h1>Presa appuntamento</h1></div>
+    <nav id="paViste" aria-label="Viste" hidden><button type="button" data-vista="chiamate" aria-pressed="true">Chiamate</button><button type="button" data-vista="cal" aria-pressed="false">Calendario</button></nav>
+    <div id="paDati"></div>
+    <details id="paAltro"><summary>Altro</summary><div><button type="button" id="paXme">Collegamento XME</button><button type="button" id="paEsporta" title="Esiti delle chiamate, senza dati dei clienti. Lo stesso file si può ricaricare su un altro PC">Esporta registro</button></div></details>
+    <button class="primary" id="paCarica" title="DOM, Qlik Sense e Romolo: si possono selezionare insieme">Carica file</button>
   </div>
   <div class="hdr hide" data-app="ripro">
     <div class="ptit"><small>Pianificazione · Como e Lecco</small><h1>Riprogrammazione</h1></div>
@@ -1941,6 +2095,19 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <div class="due"><section class="box" aria-label="Calendario"><div class="leg"><span style="--b:#fbe3e1;--c:#b3261e">Altra data</span><span style="--b:#e6eefb;--c:#2458b8">Altra fascia</span><span style="--b:#e4f3ea;--c:#17663a">Concordato</span><span style="--b:#ffd700;--c:#ffd700">Già rinviato</span></div><div id="cal"></div></section><aside class="box" id="det" aria-label="Dettaglio OL"></aside></div>
 <section class="box"><h2 class="t">Da controllare</h2><ul id="segn"></ul></section>
 </div>
+  </div>
+ </div>
+ <!-- ================= PRESA APPUNTAMENTO ================= -->
+ <div class="modulo hide" id="mod-presa">
+  <input type="file" id="paFile" accept=".xlsx,.xls" multiple hidden>
+  <div id="paAvviso" role="status" hidden></div>
+  <div id="paVuoto"><h2>Presa appuntamento</h2><p id="paVuotoTxt"></p><button type="button" data-carica>Carica file</button></div>
+  <div id="paApp" hidden>
+   <div id="paDue">
+    <section id="paCoda" aria-labelledby="paTit"><div class="cel"><h2 id="paTit"></h2><div class="cerca"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7.5" cy="7.5" r="5.5"/><path d="m12 12 4 4"/></svg><input type="search" id="paCerca" aria-label="Cerca un OL per comune, indirizzo, impresa, nome, telefono o codice" placeholder="Cerca un OL" autocomplete="off"></div></div><div id="paLista"></div><div class="pie"><div id="paElenchi" role="group" aria-label="Altri elenchi"></div><ul id="paNote"></ul></div></section>
+    <section id="paDet" aria-label="Cliente"></section>
+   </div>
+   <div id="paCal" hidden></div>
   </div>
  </div>
 </main>
@@ -2175,7 +2342,9 @@ const CARTELLA = (()=>{
   }
 
   function init(){ document.querySelectorAll('[data-cartella=carica]').forEach(b=>b.onclick = leggiDrive); }
-  return {init, quandoPronta: fn=>ascolta.push(fn)};
+  // accesso già attivo, oppure (se richiesto da un tasto) nuovo accesso
+  const token = async chiedi => GD.token && Date.now() < GD.scade-60000 ? GD.token : chiedi ? accedi(true) : null;
+  return {init, token, quandoPronta: fn=>ascolta.push(fn)};
 })();
 
 // legge un export OL: un record per riga COMPLETATA o SOSPESA, con la logica della Resa
@@ -2675,6 +2844,7 @@ function scarica(bytes, nome){
     document.querySelectorAll('main .modulo').forEach(m=>m.classList.toggle('hide', m.id!=='mod-'+a));
     if(a==='carico' && typeof CARICO!=='undefined') CARICO.render();
     if(a==='ripro' && typeof RIPRO!=='undefined') RIPRO.render();
+    if(a==='presa' && typeof PRESA!=='undefined') PRESA.render();
     if(a==='impo' && typeof CARICO!=='undefined') CARICO.renderImp();
   };
   window.vaiA = vai;
@@ -5379,6 +5549,8 @@ function renderImpostazioni(){
   Distanza massima: <input type="number" min="1" max="100" id="crMaxKm" value="${cfg.maxKm||10}" style="width:70px"> km</section>
   <section class="cr-av"><h3>Riprogrammazione: quanto riempire i giorni futuri</h3><p class="cr-hint">Nei giorni lontani arriveranno altri OL: TARS propone nuove date solo fino a queste percentuali degli impianti al giorno. Questi tre valori restano salvati in questo browser. Civici attivi e migrazioni pesano 0,75.</p>
   ${[['vicino','Giorni vicini: riempi fino al','%',100],['lontano','Giorni lontani: riempi fino al','%',100],['giorni','Un giorno è vicino fino a','giorni',30]].map(([k,l,u,mx])=>`<label class="rg">${l} <input type="number" min="1" max="${mx}" data-rg="${k}" value="${RIPRO.regola(k)}"> ${u}</label>`).join('')}</section>
+  <section class="cr-av"><h3>Presa appuntamento</h3><p class="cr-hint">La quota lascia spazio agli appuntamenti fissati da Open Fiber. Questi valori restano salvati in questo browser.</p>
+  ${[['quota','Riempi ogni giorno al massimo fino al','%',100],['ore','Un OL resta sulla nostra coda per','ore',120],['anticipo','Prima data proponibile: tra','giorni lavorativi',10],['mh','Una squadra scava in media','metri in un’ora',50]].map(([k,l,u,mx])=>`<label class="rg">${l} <input type="number" min="1" max="${mx}" step="any" data-rg="pa.${k}" value="${typeof PRESA==='undefined'?'':PRESA.regola(k)}"> ${u}</label>`).join('')}</section>
   <section class="cr-av"><h3>Variazioni temporanee di capacità</h3><p class="cr-hint">Valgono solo nel periodo indicato; alla scadenza torna la capacità di base.</p>
   <table class="cr-t ed"><thead><tr><th>Impresa</th><th>Dal</th><th>Al</th><th>Capacità</th><th></th></tr></thead><tbody>
   ${cfg.variazioni.map((v,n)=>`<tr class="${v.al&&v.al<today?'cr-mut':''}"><td><select data-v="${n}" data-f="impresa">${cfg.imprese.map(i=>`<option ${i.nome===v.impresa?'selected':''}>${esc(i.nome)}</option>`).join('')}</select></td>
@@ -5420,7 +5592,7 @@ function bindImp(){
   $('#crExpCfg').onclick=exportCfg;
   const rc=$('#crResetCfg');if(rc)rc.onclick=()=>{if(confirm('Rileggere la configurazione dalla cartella? Le modifiche fatte qui e non esportate andranno perse.')&&applicaCfgCartella())saveCfg(true);};
   $('#crLoadSto').onclick=()=>{view.tab='sto';vaiA('carico');};
-  $$('[data-rg]').forEach(el=>el.onchange=()=>{el.value=RIPRO.regola(el.dataset.rg,+el.value);});
+  $$('[data-rg]').forEach(el=>el.onchange=()=>{el.value=el.dataset.rg.startsWith('pa.')?PRESA.regola(el.dataset.rg.slice(3),+el.value):RIPRO.regola(el.dataset.rg,+el.value);});
 }
 function cfgFromWb(wb){
   const sh=n=>{const k=wb.SheetNames.find(s=>nrm(s).startsWith(nrm(n)));if(!k)throw new Error('manca il foglio "'+n+'"');return XLSX.utils.sheet_to_json(wb.Sheets[k],{header:1,defval:''});};
@@ -5556,8 +5728,11 @@ function leggiOL(wb, X, conf) {
     const a = dataOra(v('Appuntamento')); const d = dataOra(v('Dispaccio')); if (d && d.g > gFile) gFile = d.g;
     const s = cel(r, col['Stato'])?.s, rgb = s?.fgColor?.rgb?.slice(-6).toUpperCase(); if (!s) senzaStile++;
     const rin = !!rgb && s.patternType === 'solid' && ['FFD700', 'FFA500', 'FFFF00'].includes(rgb); if (rin) colori++;
-    righe.push({ olo, a, rin, sq: norm(v('Descr. Squadra')), com: norm(v('Località')), cl: norm(v('Tipo Lavor.')).replace('/', '&'), ind: testo(v('Indirizzo')), stato: testo(v('Stato')), dis: testo(v('Dis.')), dis2: testo(v('Dis. 2')), lav: testo(v('Desc. Lavorazione')) });
+    righe.push({ olo, a, rin, sq: norm(v('Descr. Squadra')), com: norm(v('Località')), cl: norm(v('Tipo Lavor.')).replace('/', '&'), ind: testo(v('Indirizzo')), stato: testo(v('Stato')), sqc: testo(cel(r, col['Sq.'])?.v), dis: testo(v('Dis.')), dis2: testo(v('Dis. 2')), lav: testo(v('Desc. Lavorazione')) });
   }
+  return smista(righe, gFile, conf, colori, senzaStile);
+}
+function smista(righe, gFile, conf, colori, senzaStile) {
   const conta = { tot: righe.length, senzaData: 0, sertori: 0, sociali: 0, senzaImpresa: 0, previsti: 0, colori, senzaColori: senzaStile === righe.length };
   const ol = [], extra = {}, vedi = [];
   righe.forEach((x) => {
@@ -5565,8 +5740,8 @@ function leggiOL(wb, X, conf) {
     if (/^SERTORI/.test(x.sq)) { conta.sertori++; return; }
     if (/^SQ(UADRA)?\b/.test(x.sq)) { conta.sociali++; return; }
     const d2 = leggiDis2(x.dis2, x.a.g, x.a.h, gFile);
-    const veloce = /MIGRAZIONE/i.test(x.lav) || /\bCI?VICO ATTIVO/i.test(x.dis);
-    const o = { olo: x.olo, g0: x.a.g, h0: x.a.h, g: x.a.g, h: x.a.h, rin: x.rin, com: conf.alias[x.com] || x.com, cl: x.cl, ind: x.ind, stato: x.stato, dis: x.dis, dis2: x.dis2, d2, veloce, previsto: false, imp: '' };
+    const veloce = !!x.v || /MIGRAZIONE/i.test(x.lav) || /\bCI?VICO ATTIVO/i.test(x.dis);
+    const o = { olo: x.olo, g0: x.a.g, h0: x.a.h, g: x.a.g, h: x.a.h, rin: x.rin, com: conf.alias[x.com] || x.com, cl: x.cl, ind: x.ind, stato: x.stato, sqc: x.sqc, dis: x.dis, dis2: x.dis2, d2, veloce, mig: !!x.v || /MIGRAZIONE/i.test(x.lav), previsto: false, imp: '' };
     if (x.sq) {
       const c = conf.imprese.filter((i) => x.sq === i.nome || x.sq.startsWith(i.nome + ' ')).sort((p, q) => q.nome.length - p.nome.length)[0];
       o.imp = c ? c.nome : x.sq; if (!c) extra[x.sq] = 1;
@@ -5654,11 +5829,11 @@ function salva() { try { const { variazioni, esiti, man, regole } = S; localStor
 function avviso(t, err) { const a = $('#avviso'); a.textContent = t; a.className = err ? 'err' : 'ok'; a.hidden = !t; if (t && !err) { clearTimeout(avviso.t); avviso.t = setTimeout(() => { a.hidden = true; }, 7000); } }
 const tit = (s) => s.toLowerCase().replace(/(^|[\s'-])([a-zà-ù])/g, (m, a, b) => a + b.toUpperCase());
 const num = (n) => (Math.round(n * 100) / 100).toLocaleString('it-IT');
-function componi(conf) {
-  S.imprese = {};
+function componi(conf, T = S) {
+  T.imprese = {};
   const orig = Object.fromEntries(CARICO.config().imprese.map((i) => [norm(i.nome), i.nome]));
-  conf.imprese.forEach((i) => { S.imprese[i.nome] = { orig: orig[i.nome], cap: i.cap, std: i.squadre || Math.max(1, Math.round(i.cap / S.regole.olSquadra)), stimata: !i.squadre }; });
-  S.dati.extra.forEach((n) => { S.imprese[n] = { cap: S.regole.olSquadra, std: 1, stimata: true, extra: true }; });
+  conf.imprese.forEach((i) => { T.imprese[i.nome] = { orig: orig[i.nome], cap: i.cap, std: i.squadre || Math.max(1, Math.round(i.cap / S.regole.olSquadra)), stimata: !i.squadre }; });
+  T.dati.extra.forEach((n) => { T.imprese[n] = { cap: S.regole.olSquadra, std: 1, stimata: true, extra: true }; });
 }
 function elabora() { const conf = confDa(CARICO.config()); S.dati = leggiOL(S.wb, XLSX, conf); componi(conf); if (!S.imprese[S.imp]) S.imp = Object.keys(S.imprese)[0]; }
 async function apriOL(f, daCarico) {
@@ -5771,9 +5946,472 @@ $('#giorno').onchange = (e) => { S.g = e.target.value; S.sel = S.scelta = null; 
 function configCambiata() { if (S.wb) { try { elabora(); S.sel = S.scelta = null; } catch (e) { S.dati = null; } } disegna(); }
 disegna();
 function regola(k, v) { const lim = { vicino: 100, lontano: 100, giorni: 30 }; if (v >= 1 && v <= lim[k]) { S.regole[k] = Math.round(v); salva(); } return S.regole[k]; }
-return { render: configCambiata, regola, riceviFile: (f) => apriOL(f, true), _dbg: () => S };
+// agenda letta direttamente da XME: stato a parte, le pagine che usano il file non cambiano
+function daXme(l, oggi) {
+  const conf = confDa(CARICO.config()), righe = l.map((x) => ({ olo: x.olo, a: dataOra(x.a), rin: false, sq: norm(x.ns), com: norm(x.com), cl: norm(x.cl).replace('/', '&'), ind: '', stato: x.st, sqc: x.sq, dis: '', dis2: '', lav: '', v: x.v }));
+  const T = { dati: smista(righe, oggi, conf, 0, 0), imprese: {}, variazioni: S.variazioni, esiti: S.esiti, man: {}, regole: S.regole };
+  T.capDi = (i, g) => { const v = T.imprese[i].orig ? CARICO.capOf(T.imprese[i].orig, g) : 0; return v > 0 ? v : T.imprese[i].cap; };
+  componi(conf, T); return T;
+}
+return { daXme, render: configCambiata, regola, riceviFile: (f) => apriOL(f, true), stato: S, conf: () => confDa(CARICO.config()),
+  util: { FASCE, norm, testo, piuGiorni, diffGiorni, gmese, gBreve, prossimoLav, lavorativo, dataOra, peso, perFascia, delGiorno, squadreDi, limiteDi, dove, tit, num }, _dbg: () => S };
 })();
-CARTELLA.quandoPronta(()=>{CARICO.aggiornaStorico();RIPRO.render();});
+/* ============ PRESA APPUNTAMENTO (Pianificazione · Como e Lecco) ============
+   Legge DOM (chi chiamare), Qlik Sense e Romolo (che lavoro è), XME (dove c'è posto): analizza ogni OL e propone giorno e fascia.
+   Nome e telefono dei clienti restano in memoria finché la pagina è aperta: non vengono salvati né esportati. */
+const PRESA = (function(){
+'use strict';
+const root = document.getElementById('mod-presa'), H = (id) => document.getElementById(id);
+const $ = (s) => root.querySelector(s);
+const { FASCE, norm, testo, piuGiorni, diffGiorni, gmese, gBreve, prossimoLav, lavorativo, dataOra, dove, delGiorno, squadreDi, limiteDi, tit, num } = RIPRO.util;
+let R = RIPRO.stato;   // agenda dal file XME, oppure letta da XME con il collegamento
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const CH = 'tarsPresa.v1', EPS = 1e-6;
+const REG0 = { quota: 85, ore: 48, anticipo: 2, max: 30, km: 10, tentativi: 3, mh: 12.5 };
+const ORE_POSTO = 3, ORE_BASE = 1;   // un posto dura circa 3 ore, di cui 1 per l'attivazione
+const P = { file: {}, dom: null, qlik: null, rom: null, geo: null, esiti: {}, sblocchi: {}, reg: { ...REG0 }, url: '', tab: 'chiama', sel: null, scelta: null, pag: null, fatto: null, q: '', vivo: {}, xme: { stato: '', ora: '' } };
+try { const s = JSON.parse(localStorage.getItem(CH) || '{}'); ['esiti', 'sblocchi'].forEach((k) => { if (s[k]) P[k] = s[k]; }); if (s.reg) P.reg = { ...REG0, ...s.reg }; P.url = s.url || ''; if (!localStorage.getItem(CH)) { const v = JSON.parse(localStorage.getItem('tarsTest.presa.v1') || '{}'); if (v.url) P.url = v.url; if (v.reg) P.reg = { ...REG0, ...v.reg }; } } catch (e) {}
+function salva() { try { localStorage.setItem(CH, JSON.stringify({ esiti: P.esiti, sblocchi: P.sblocchi, reg: P.reg, url: P.url })); } catch (e) { avviso('Il browser non permette di salvare: esporta il registro prima di chiudere.', true); } }
+function avviso(t, err) { const a = $('#paAvviso'); a.textContent = t; a.className = err ? 'err' : 'ok'; a.hidden = !t; clearTimeout(avviso.t); if (t && !err) avviso.t = setTimeout(() => { a.hidden = true; }, 7000); }
+const adesso = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
+const oggi = () => adesso().slice(0, 10);
+const minuti = (a, b) => Math.round((Date.parse(b + ':00Z') - Date.parse(a + ':00Z')) / 60000);
+const piuMin = (t, m) => new Date(Date.parse(t + ':00Z') + m * 60000).toISOString().slice(0, 16);
+const quandoTxt = (t) => (t.slice(0, 10) === oggi() ? 'oggi' : t.slice(0, 10) === piuGiorni(oggi(), 1) ? 'domani' : t.slice(0, 10) === piuGiorni(oggi(), -1) ? 'ieri' : gmese(t)) + ' ' + t.slice(11, 16);
+
+/* ---------- lettura dei file: il tipo si riconosce dalle colonne ---------- */
+const chiave = (s) => norm(s).toLowerCase();
+function righeFoglio(buf) {
+  const wb = XLSX.read(new Uint8Array(buf), { type: 'array', dense: false }); const ws = wb.Sheets[wb.SheetNames[0]];
+  return XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' });
+}
+function righeHtml(buf) {
+  const t = new TextDecoder('windows-1252').decode(buf), d = new DOMParser().parseFromString('<i></i>', 'text/html').documentElement, out = [];
+  const pul = (s) => { if (!/[<&]/.test(s)) return s.trim(); d.innerHTML = s.replace(/<[^>]*>/g, ' '); return d.textContent.trim(); };
+  for (const r of t.split(/<tr[^>]*>/i).slice(1)) out.push([...r.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((m) => pul(m[1])));
+  return out;
+}
+const TIPI = { dom: ['codice ordine olo', 'nome task', 'data creazione task', 'coda'], qlik: ['codice ordine olo', 'flg cliente attivato', 'esito sopralluogo'], rom: ['codice ordine olo', 'riferimento', 'quantita'], xme: ['descrizione olo', 'appuntamento', 'localita'], reg: ['registro presa appuntamento'] };
+const NOMI = { dom: 'DOM', qlik: 'Qlik Sense', rom: 'Romolo', xme: 'XME' };
+const numero = (v) => typeof v === 'number' ? v : parseFloat(testo(v).replace(/\./g, '').replace(',', '.')) || 0;
+async function leggi(f) {
+  const buf = await f.arrayBuffer(), ini = new TextDecoder('latin1').decode(buf.slice(0, 600));
+  const righe = /<(table|html|head|meta)/i.test(ini) ? righeHtml(buf) : righeFoglio(buf);
+  const t = righe[0] || [], ix = {}; t.forEach((x, i) => { const k = chiave(x); if (k && !(k in ix)) ix[k] = i; });
+  const tipo = Object.keys(TIPI).find((k) => TIPI[k].every((c) => c in ix));
+  if (!tipo) throw new Error('«' + f.name + '» non è un file DOM, Qlik Sense, Romolo o XME.');
+  const v = (r, c) => { const i = ix[c]; return i === undefined ? '' : r[i]; }, s = (r, c) => { const x = testo(v(r, c)); return /^(n\/a|nan|-)$/i.test(x) ? '' : x; };
+  const corpo = righe.slice(1);
+  if (tipo === 'xme') { await RIPRO.riceviFile(f); if (!RIPRO.stato.dati) throw new Error('Il file XME non è stato letto: controlla che sia l\'Excel originale e che le impostazioni siano caricate.'); P.vivo = {}; R = RIPRO.stato; P.lista = null; }
+  if (tipo === 'dom') {
+    P.dom = []; P.scarti = { task: 0, zona: 0 };
+    corpo.forEach((r) => {
+      const olo = s(r, 'codice ordine olo'); if (!olo) return;
+      if (!/PRESA APPUNTAMENTO/.test(norm(v(r, 'nome task')))) { P.scarti.task++; return; }
+      const cl = norm(v(r, 'cluster')).replace(/[^A-Z]/g, ''), pr = norm(v(r, 'provincia'));
+      if (!['CD', 'AGF'].includes(cl) || !['COMO', 'LECCO'].includes(pr)) { P.scarti.zona++; return; }
+      const d = dataOra(v(r, 'data creazione task'));
+      P.dom.push({ olo, com: s(r, 'comune'), cl: cl === 'CD' ? 'C&D' : 'AGF', ind: s(r, 'indirizzo sede'), bld: s(r, 'id building'), dal: d ? d.g + 'T' + (d.h || '00:00') : '', prec: s(r, 'motivo di chiusura'), op: s(r, 'operatore') });
+    });
+  }
+  if (tipo === 'qlik') {
+    P.qlik = new Map(); P.att = new Map(); P.base = new Map();
+    corpo.forEach((r) => {
+      const olo = s(r, 'codice ordine olo'); if (!olo) return; const att = s(r, 'flg cliente attivato').toUpperCase() === 'S';
+      if (att) P.att.set(olo, s(r, 'esito sopralluogo'));
+      if (['COMO', 'LECCO'].includes(norm(v(r, 'provincia')))) P.base.set(olo, { ind: [s(r, 'particella toponomastica'), s(r, 'indirizzo')].filter(Boolean).join(' ') + (s(r, 'numero civico') ? ', ' + s(r, 'numero civico') : ''), esito: s(r, 'esito sopralluogo') });
+      if (!/PRESA APPUNTAMENTO|COMPLETAMENTO RETE|RESERVATION|VERIFICA|COMPLETION|INVENTORY|PRECONF|SOSPESO|BLOCCO|ATTESA/.test(norm(v(r, 'stato dom')))) return;
+      const enti = [1, 2, 3].map((n) => ({ e: s(r, 'ente permesso ' + n), st: s(r, 'stato permesso ' + n) })).filter((x) => x.e);
+      P.qlik.set(olo, { att, esito: s(r, 'esito sopralluogo'), prev: s(r, 'stato preventivo'), enti, nome: [s(r, 'nome cliente'), s(r, 'cognome cliente')].filter(Boolean).join(' '), tel: [s(r, 'recapito telefonico cliente 1'), s(r, 'recapito telefonico cliente 2')].filter((x, i, a) => x && a.indexOf(x) === i), sosp: numero(v(r, 'n sosp tot')), easy: s(r, 'building in deliveryfacile').toUpperCase() === 'Y' });
+    });
+  }
+  if (tipo === 'rom') { P.rom = new Map(); corpo.forEach((r) => { const o = s(r, 'codice ordine olo'), c = s(r, 'riferimento'); if (o && c) (P.rom.get(o) || P.rom.set(o, []).get(o)).push([c, numero(v(r, 'quantita'))]); }); }
+  if (tipo === 'reg') return riprendi(corpo, ix);
+  P.file[tipo] = { nome: f.name, ora: new Date((f.lastModified || Date.now()) - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) };
+  return NOMI[tipo];
+}
+async function carica(files) {
+  const l = [...files], fatti = [], err = []; if (!l.length) return;
+  avviso('Lettura dei file in corso…'); clearTimeout(avviso.t); await new Promise((r) => setTimeout(r, 40));
+  for (const f of l) { try { fatti.push(await leggi(f)); } catch (e) { console.error(e); err.push(e.message); } }
+  if (P.dom && !P.fatto && !P.dom.some((o) => o.olo === P.sel)) { P.sel = null; P.scelta = null; }
+  const c = allinea(); salva(); disegna();
+  if (err.length) avviso(err.join(' '), true); else avviso('Letti: ' + fatti.join(', ') + '.' + (c ? ' Appuntamenti confermati in XME: ' + c + '.' : ''));
+  if (P.url) collega(false);
+}
+
+/* ---------- analisi del lavoro ---------- */
+const opereDi = (l, esito) => !!(l.scavo || l.mlt || l.mcr || l.rete || /OPERE CIVILI/.test(norm(esito)) && !/SENZA PERMESSI/.test(norm(esito)));
+// civico attivo: cliente già attivato sul civico secondo Qlik Sense e nessuna opera prevista
+const civico = (olo) => !!P.att?.has(olo) && !opereDi(lavoro(olo), P.att.get(olo));
+function lavoro(olo) {
+  const v = P.rom?.get(olo) || [], q = (c) => v.filter((x) => x[0] === c).reduce((t, x) => t + x[1], 0), ha = (c) => v.some((x) => x[0] === c);
+  const l = { scavo: 0, solo: '', mlt: 0, mltSolo: false, mcr: q('C-1.1.2') + q('C-1.2.2'), pav: q('B-2.9') * 2, secondo: ha('B-5.8'), altre: [], voci: v.length };
+  if (ha('D-OP.CIV.2')) l.scavo += 10; l.scavo += q('D-OP.CIV.1') + q('D-OP.CIV.3');
+  if (l.scavo && !ha('D-OP.CIV.3')) l.solo = ha('D-OP.CIV.2') ? 'fino a 10 m' : 'fino a 3 m';
+  if (ha('D-OTT.MLT.1')) l.mlt += 50; if (ha('D-OTT.MLT.2')) l.mlt += 100; l.mlt += q('D-OTT.MLT.3'); l.mltSolo = !ha('D-OTT.MLT.3');
+  const note = /^(D-OP\.CIV\.[123]|D-OTT\.MLT\.[123]|C-1\.[12]\.2|B-2\.9|B-5\.8|D-PRG\.GPON\.\d)$/;
+  l.altre = v.filter((x) => !note.test(x[0]));
+  l.rete = l.altre.some((x) => /^(C-|D-AMP)/.test(x[0]));
+  return l;
+}
+const OTT = /^OTTENUTO/;
+const nomeLavoro = (l, opere) => l.scavo > 10 ? 'Scavo ' + num(l.scavo) + ' m' : l.scavo ? 'Scavo ' + (l.solo || num(l.scavo) + ' m') : l.mlt ? 'MLT ' + (l.mltSolo ? 'fino a ' : '') + num(l.mlt) + ' m' : l.secondo ? 'Secondo OL' : l.rete ? 'Lavori di rete' : opere ? 'Opere da verificare' : 'Senza opere';
+function analizza(o) {
+  const q = P.qlik?.get(o.olo), l = lavoro(o.olo), imp = impresaDi(o), via = !!P.sblocchi[o.olo], perche = [];
+  let gr = 'pronto', tipo = '';
+  const opere = opereDi(l, q?.esito);
+  tipo = nomeLavoro(l, opere);
+  if (!q) { gr = 'verifica'; perche.push(P.qlik ? 'Non è ancora in Qlik Sense: controlla il tipo di lavoro prima di chiamare.' : 'Manca il file Qlik Sense.'); }
+  else {
+    if (q.att && !opere) { gr = 'civico'; tipo = 'Civico attivo'; perche.push('Cliente già attivato sul civico e nessuna opera: resta a Open Fiber.'); }
+    const neg = q.enti.filter((e) => /^RIFIUTATO/.test(norm(e.st))), att = q.enti.filter((e) => /^(RICHIESTO|IN ATTESA)/.test(norm(e.st))), sen = q.enti.filter((e) => !e.st);
+    if (gr === 'pronto') {
+      if (/NON ESPLETABILE/.test(norm(q.esito))) { gr = 'fermo'; perche.push('Il sopralluogo dice «non espletabile».'); }
+      if (neg.length) { gr = 'fermo'; perche.push('Permesso rifiutato: ' + neg.map((e) => tit(e.e)).join(', ') + '.'); }
+      if (att.length) { gr = 'fermo'; perche.push('Permesso non ancora ottenuto: ' + att.map((e) => tit(e.e)).join(', ') + '.'); }
+      if (/DA (PRE )?APPROVARE|DA INSERIRE|DA MODIFICARE|RIFIUTATO/.test(norm(q.prev).replace(/-/g, ' '))) { gr = 'fermo'; perche.push('Preventivo: ' + q.prev.toLowerCase() + '.'); }
+      if (gr === 'pronto' && sen.length) { gr = 'verifica'; perche.push('Manca lo stato del permesso: ' + sen.map((e) => tit(e.e)).join(', ') + '.'); }
+      if (gr === 'pronto' && opere && !l.voci) { gr = 'verifica'; perche.push('Il sopralluogo prevede opere, ma in Romolo non c\'è il preventivo.'); }
+    }
+  }
+  const fuori = imp ? '' : altroPresidio(o);
+  if (fuori) { gr = 'presidio'; perche.length = 0; perche.push(fuori + ': non lo chiamiamo noi.'); }
+  else if (gr !== 'civico' && R.dati && !imp) { gr = 'zona'; perche.unshift('Comune senza impresa in Impostazioni: TARS non può proporre una data.'); }
+  if (via && gr !== 'zona' && gr !== 'presidio') gr = 'pronto';
+  return { o, q, l, tipo, gr, perche, imp, via, scade: o.dal ? piuMin(o.dal, P.reg.ore * 60) : '' };
+}
+function altroPresidio(o) {
+  const f = (CARICO.config().fogliAltri || []).find((x) => norm(x.n).startsWith('FUORI PERIMETRO')); if (!f) return '';
+  const c = norm(o.com), r = f.r.slice(1).find((x) => norm(x[0]) === c); return r ? testo(r[f.r[0].findIndex((h) => norm(h) === 'MOTIVO')]) || 'Fuori perimetro' : '';
+}
+function impresaDi(o) {
+  if (!R.dati) return ''; const c = RIPRO.conf(), com = c.alias[norm(o.com)] || norm(o.com), r = c.comuni.filter((x) => x.comune === com);
+  const e = r.find((x) => x.cluster.includes(o.cl)) || r.find((x) => !x.cluster.includes('A&B')); return e ? e.imprese.find((i) => R.imprese[i]) || '' : '';
+}
+
+/* ---------- posti e proposte ---------- */
+const geo = (com) => CARICO_GEO[norm(com).replace(/-/g, ' ')];
+const km = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+const aperti = () => Object.entries(P.esiti).filter(([, e]) => e.tipo === 'OK' && !e.chiuso);
+// ore e posti di uno scavo: i lunghi occupano più fasce di seguito
+const oreDi = (l) => l.scavo ? ORE_BASE + l.scavo / P.reg.mh : 0;
+const postiVeri = (l) => Math.max(1, Math.ceil(oreDi(l) / ORE_POSTO - 1e-9)), postiDi = (olo) => Math.min(3, postiVeri(lavoro(olo)));
+const pesoDi = (x) => postiDi(x.olo) > 1 ? postiDi(x.olo) : x.mig || civico(x.olo) ? R.regole.olSquadra / R.regole.olVeloci : 1;   // pesano meno le migrazioni (Desc. Lavorazione di XME) e i civici attivi (Qlik Sense)
+const tardi = (A) => A.o.cl === 'C&D' || A.l.scavo > 0;   // alle 16:30 solo AGF senza scavo
+function giornata(A, g) {
+  const i = A.imp, l = delGiorno(R, i, g, A.o.olo), pf = FASCE.map(() => 0), occupa = (olo, h, n = postiDi(olo)) => { const s = FASCE.indexOf(h); for (let k = s; k < Math.min(4, s + n); k++) pf[k]++; }, w = postiDi(A.o.olo), nel = new Set(l.map((x) => x.olo));
+  l.forEach((x) => occupa(x.olo, dove(x, R).h)); let quanti = l.length;
+  let car = l.reduce((t, x) => t + pesoDi(x), 0); const coms = l.map((x) => x.com);
+  const vivo = P.vivo[i]?.[g];
+  if (vivo) { // XME adesso contro il file caricato: conta solo la differenza
+    const f0 = FASCE.map((h) => l.filter((x) => !x.previsto && x.g === g && x.h === h).length);
+    FASCE.forEach((h, f) => { if (!(h in vivo)) return; const d = vivo[h] - f0[f]; pf[f] = Math.max(0, pf[f] + d); car = Math.max(0, car + d); quanti = Math.max(0, quanti + d); });
+  }
+  const oraFile = P.file.xme?.ora || R.dati.gFile + 'T23:59';
+  Object.entries(P.esiti).forEach(([k, e]) => { if (e.tipo !== 'OK' || k === A.o.olo || e.imp !== i || e.g !== g || nel.has(k) || e.chiuso && oraFile > e.quando) return; coms.push(norm(e.com)); if (vivo && e.h in vivo && e.visto) return; occupa(k, e.h); car += postiDi(k); quanti++; });
+  const sq = squadreDi(R, i, g), lim = limiteDi(R, i, g) * P.reg.quota / 100, c = R.dati ? (RIPRO.conf().alias[norm(A.o.com)] || norm(A.o.com)) : '', p = geo(c);
+  const stesso = coms.filter((x) => x === c).length; let vic = 0, dmin = 99;
+  if (p) coms.forEach((x) => { if (x === c) return; const q = geo(x); if (!q) return; const d = km(p, q); if (d <= P.reg.km) { vic++; if (d < dmin) dmin = d; } });
+  const ok = car + w <= lim + EPS || w > 1 && !car && w <= limiteDi(R, i, g) + EPS;   // uno scavo lungo può prendersi una giornata vuota anche oltre la quota
+  return { g, w, n: quanti, car, lim, stesso, vic, dmin, vivo: vivo || {}, fasce: FASCE.map((h, f) => ({ h, n: pf[f], ok: ok && f + w <= (w > 1 ? 3 : 4) && pf.slice(f, f + w).every((n) => n < sq) && !(f === 3 && tardi(A)) })) };
+}
+function giorniUtili() {
+  const out = []; let g = oggi(); for (let n = 0; n < P.reg.anticipo; n++) g = prossimoLav(g);
+  const fine = piuGiorni(oggi(), P.reg.max);
+  while (g <= fine) { out.push(g); g = prossimoLav(g); } return out;
+}
+const fOk = (f) => f.ok;
+const migliore = (x) => x.fasce.filter(fOk).sort((a, b) => a.n - b.n)[0];
+const liberi = (x) => { const n = Math.max(0, Math.floor(x.lim - x.car + EPS)); return n === 1 ? '1 posto' : n ? n + ' posti' : 'giornata vuota'; };
+function proposte(A) {
+  if (!A.imp) return { tutti: [], top: [] };
+  const tutti = giorniUtili().map((g) => giornata(A, g)), t0 = oggi();
+  const top = tutti.filter((x) => x.fasce.some(fOk)).map((x) => ({ x, v: (x.stesso ? 5 + Math.min(x.stesso, 3) : 0) + Math.min(x.vic, 3) * 1.2 - diffGiorni(t0, x.g) * 0.45 - 3 * x.car / Math.max(x.lim, 1) })).sort((a, b) => b.v - a.v || (a.x.g < b.x.g ? -1 : 1)).slice(0, 3)
+    .map(({ x }) => ({ g: x.g, h: migliore(x).h, posti: liberi(x), vicini: x.stesso ? (x.stesso === 1 ? '1 OL già in questo comune' : x.stesso + ' OL già in questo comune') : x.vic ? x.vic + ' OL entro ' + P.reg.km + ' km' + (x.dmin < 99 ? ', il più vicino a ' + Math.max(1, Math.round(x.dmin)) + ' km' : '') : 'Nessun OL vicino' }));
+  return { tutti, top };
+}
+
+/* ---------- riscontro con XME ---------- */
+function allinea() {
+  let n = 0; if (!R.dati) return 0; const per = new Map(R.dati.ol.map((o) => [o.olo, o])), ora = P.file.xme?.ora || '';
+  aperti().forEach(([k, e]) => { const o = per.get(k); if (!o) { e.manca = ora > piuMin(e.quando, 30); return; } if (ora && ora < e.quando) return; if (o.g0 === e.g && o.h0 === e.h) { conferma(e); n++; } else { e.diversa = gBreve(o.g0) + ' ' + o.h0; e.manca = false; } });
+  return n;
+}
+function conferma(e) { e.chiuso = 'Confermato in XME'; e.visto = true; delete e.diversa; delete e.manca; }
+async function chiama(corpo, chiedi) {
+  const token = await CARTELLA.token(chiedi); if (!token) throw Object.assign(new Error('Accesso Google scaduto.'), { token: 1 });
+  const r = await fetch(P.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token, ...corpo }) });
+  const j = await r.json(); if (!j.ok) throw new Error(j.errore || 'Risposta non valida.'); return j;
+}
+const codici = (i) => [...new Set(R.dati.ol.filter((o) => o.imp === i && !o.previsto && o.sqc).map((o) => o.sqc))].slice(0, 4);
+const segna = (i, j) => { const v = P.vivo[i] || (P.vivo[i] = {}); j.caselle.forEach((x) => { (v[x.g] || (v[x.g] = {}))[x.h] = x.n; }); };
+// legge l'agenda da XME; se non riesce resta valida l'ultima lettura o il file
+async function collega(chiedi) {
+  if (!P.url) return; if (collega.corso) return; collega.corso = true; P.xme.stato = 'lettura'; barraXme();
+  try {
+    if (!RIPRO.conf().imprese.length) throw new Error('prima premi «Carica dati»');
+    const j = await chiama({ azione: 'elenco' }, chiedi); if (!j.ol.length) throw new Error('XME non ha restituito OL');
+    P.lista = j.ol; R = RIPRO.daXme(j.ol, oggi()); P.vivo = {}; const ora = adesso(); P.file.xme = { nome: 'XME', ora, vivo: true }; allinea(); salva(); P.xme = { stato: 'ok', ora: ora.slice(11, 16) };
+  } catch (e) { P.xme = { stato: 'err', msg: e.token ? 'premi «Aggiorna da XME»' : /non riconosciuta\.$/.test(e.message) && /Richiesta/.test(e.message) ? 'aggiorna il deployment dello script' : e.message, ora: P.xme.ora }; }
+  collega.corso = false; disegna(true);
+}
+const vecchia = () => !P.file.xme?.vivo || minuti(P.file.xme.ora, adesso()) >= 10;
+
+/* ---------- elenco ---------- */
+const TAB = [['chiama', 'Da chiamare'], ['verifica', 'Da verificare'], ['fissati', 'Fissati'], ['chiusi', 'Chiusi'], ['altri', 'Non da chiamare']];
+function tabDi(A) { const e = P.esiti[A.o.olo]; if (P.fatto && P.fatto === A.o.olo) return 'chiama'; if (e?.tipo === 'OK') return 'fissati'; if (e && e.tipo !== 'NR') return 'chiusi'; return A.gr === 'pronto' ? 'chiama' : A.gr === 'verifica' || A.gr === 'zona' ? 'verifica' : 'altri'; }
+const trova = (olo) => { const o = P.dom?.find((x) => x.olo === olo) || (P.esiti[olo] ? { olo, com: P.esiti[olo].com, cl: P.esiti[olo].cl, ind: '', bld: '', dal: '', uscito: true } : null); return o && analizza(o); };
+function liste() {
+  const L = { chiama: [], verifica: [], fissati: [], chiusi: [], altri: [] }, visti = new Set();
+  (P.dom || []).forEach((o) => { visti.add(o.olo); const A = analizza(o); L[tabDi(A)].push(A); });
+  Object.keys(P.esiti).forEach((k) => { if (visti.has(k) || P.esiti[k].tipo === 'NR') return; const A = trova(k); L[tabDi(A)].push(A); });
+  const at = (A) => daPoco(P.esiti[A.o.olo]) ? 1 : 0;
+  ['chiama', 'verifica', 'altri'].forEach((k) => L[k].sort((a, b) => at(a) - at(b) || (a.scade < b.scade ? -1 : a.scade > b.scade ? 1 : 0)));
+  ['fissati', 'chiusi'].forEach((k) => L[k].sort((a, b) => P.esiti[a.o.olo].quando < P.esiti[b.o.olo].quando ? 1 : -1));
+  return L;
+}
+/* ---------- elenco degli OL ---------- */
+const GIORNI = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'], MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+const gLungo = (g) => GIORNI[new Date(g + 'T12:00:00Z').getUTCDay()] + ' ' + +g.slice(8) + ' ' + MESI[+g.slice(5, 7) - 1];
+const gCorto = (g) => +g.slice(8) + ' ' + MESI[+g.slice(5, 7) - 1].slice(0, 3);
+const it = (g) => g.split('-').reverse().join('/');
+const NEG = { NO: ['Il cliente rifiuta', 'Rinuncia'], IRR: ['Cliente irreperibile', 'Non Reperibile'] };
+const ATTESA = 120;   // minuti prima di riproporre chi non ha risposto
+const daPoco = (e) => e?.tipo === 'NR' && minuti(e.quando, adesso()) < ATTESA;
+function gruppoDi(A) { // titolo, ordine e colore della fascia
+  const e = P.esiti[A.o.olo], t = tabDi(A);
+  if (t === 'fissati') return e.chiuso ? ['Confermati in XME', 3, 'b'] : e.manca || e.diversa ? ['Da controllare', 0, 'r'] : ['Attendono XME', 1, 'a'];
+  if (t === 'chiusi') return e.tipo === 'NO' ? ['Rifiutano', 0, ''] : ['Irreperibili', 1, ''];
+  if (t === 'altri') return A.gr === 'civico' ? ['Civici attivi, a Open Fiber', 1, ''] : A.gr === 'presidio' ? ['Altro presidio', 2, ''] : ['Fermi', 0, ''];
+  if (daPoco(e)) return ['Non hanno risposto, da richiamare', 99, ''];
+  if (!A.scade) return ['Senza scadenza', 98, '']; const g = A.scade.slice(0, 10);
+  return minuti(adesso(), A.scade) <= 0 ? ['Tempo scaduto', 0, 'r'] : g === oggi() ? ['Entro oggi', 1, 'r'] : g === piuGiorni(oggi(), 1) ? ['Entro domani', 2, 'a'] : ['Entro ' + gLungo(g).toLowerCase(), 2 + diffGiorni(oggi(), g), 'b'];
+}
+const TITOLI = { chiama: 'da chiamare', verifica: 'da verificare', fissati: 'con appuntamento', chiusi: 'chiusi', altri: 'da non chiamare' };
+const via = (A) => A.o.ind ? tit(A.o.ind) : P.base?.get(A.o.olo)?.ind ? tit(P.base.get(A.o.olo).ind) : '';
+function trovato(A) {
+  const q = norm(P.q); if (!q) return true; const n = q.replace(/\s/g, '');
+  return [A.o.com, via(A), A.imp, A.q?.nome, A.tipo, A.o.olo].some((x) => x && norm(x).includes(q)) || /^\d{3,}$/.test(n) && (A.q?.tel || []).some((x) => x.replace(/\D/g, '').includes(n));
+}
+function riga(A) {
+  const e = P.esiti[A.o.olo], n = e?.volte?.length || 0, ok = e?.tipo === 'OK';
+  const dx = ok ? gBreve(e.g) + ' ' + e.h : e && e.tipo !== 'NR' ? gmese(e.quando) : A.scade ? A.scade.slice(11, 16) : '';
+  const nota = ok ? (e.diversa ? 'Altra data in XME' : e.manca ? 'Non risulta in XME' : '') : e?.tipo === 'NR' ? n + (n === 1 ? ' tentativo' : ' tentativi') + ', ultimo ' + quandoTxt(e.quando) : '';
+  return `<button type="button" class="ol" data-olo="${esc(A.o.olo)}" aria-pressed="${A.o.olo === P.sel}"><b>${esc(tit(A.o.com))}</b><span class="dx">${dx}</span>${[via(A) || (A.o.uscito ? '' : 'Indirizzo non presente'), A.o.uscito && !P.rom ? '' : A.tipo, A.o.olo, nota].map((x, i) => x ? `<span class="${i ? 't' : ''}">${esc(x)}</span>` : '').join('')}</button>`;
+}
+function elenco(L) {
+  const l = L[P.tab].filter(trovato), gr = new Map(); l.forEach((A) => { const [n, o, c] = gruppoDi(A); (gr.get(n) || gr.set(n, { o, c, l: [] }).get(n)).l.push(A); });
+  $('#paTit').textContent = L[P.tab].length + ' OL ' + TITOLI[P.tab];
+  const altrove = P.q ? TAB.filter(([k]) => k !== P.tab).map(([k, n]) => [k, n, L[k].filter(trovato).length]).filter((x) => x[2]) : [], qui = P.q && !l.length;
+  const ctrl = aperti().filter(([, e]) => e.manca || e.diversa).length;
+  $('#paLista').innerHTML = (ctrl && P.tab !== 'fissati' ? `<button type="button" class="ctrl" data-tab="fissati">${ctrl} ${ctrl === 1 ? 'appuntamento' : 'appuntamenti'} da controllare in XME</button>` : '')
+    + [...gr].sort((a, b) => a[1].o - b[1].o).map(([n, x]) => `<h3 class="${x.c}"><span>${n}</span><span>${x.l.length}</span></h3>${x.l.map(riga).join('')}`).join('')
+    + (l.length ? '' : `<p class="vuoto">${qui ? 'Nessun OL ' + TITOLI[P.tab] + ' con questa ricerca.' : 'Nessun OL in questo elenco.'}</p>`)
+    + (altrove.length ? `<div class="altrove">Trovati anche in: ${altrove.map(([k, n, c]) => `<button type="button" class="lk" data-tab="${k}">${n} (${c})</button>`).join('')}</div>` : '');
+  $('#paElenchi').innerHTML = TAB.filter(([k]) => k !== P.tab && (L[k].length || k === 'chiama')).map(([k, n]) => `<button type="button" class="lk" data-tab="${k}">${n} (${L[k].length})</button>`).join('');
+}
+function mostra() { // porta in vista l'OL scelto, sotto la fascia che resta bloccata in alto
+  const l = $('#paLista'), b = l.querySelector('.ol[aria-pressed=true]'); if (!b) return; const y = b.offsetTop - l.offsetTop, f = 46;
+  if (y - f < l.scrollTop) l.scrollTop = y - f; else if (y + b.offsetHeight > l.scrollTop + l.clientHeight) l.scrollTop = y + b.offsetHeight - l.clientHeight;
+}
+function barraXme() {
+  const f = P.file, x = P.xme, out = [], man = ['dom', 'qlik', 'rom'].filter((k) => !f[k]).map((k) => NOMI[k]), ora = (t) => t.slice(0, 10) === oggi() ? 'alle ' + t.slice(11, 16) : quandoTxt(t);
+  if (P.dom || R.dati) {
+    if (P.url) out.push(x.stato === 'lettura' ? '<span>Lettura di XME…</span>' : x.stato === 'err' ? `<span class="manca">XME: ${esc(x.msg)}</span>` : x.ora ? `<span>XME alle <b>${x.ora}</b></span>` : '<span>XME collegato</span>');
+    if (f.xme && !f.xme.vivo) out.push(`<span>File XME <b>${ora(f.xme.ora)}</b></span>`);
+    if (f.dom) out.push(minuti(f.dom.ora, adesso()) > 120 ? `<span class="manca">DOM ${ora(f.dom.ora)}, da ricaricare</span>` : `<span>DOM <b>${ora(f.dom.ora)}</b></span>`);
+    if (man.length) out.push(`<span class="manca">Manca ${man.join(', ')}</span>`);
+  }
+  H('paDati').title = ['dom', 'qlik', 'rom'].map((k) => NOMI[k] + ': ' + (f[k] ? quandoTxt(f[k].ora) : 'da caricare')).concat(P.lista ? ['XME: ' + P.lista.length + ' OL'] : []).join('\n');
+  H('paDati').innerHTML = out.join('') + (P.url ? '<button type="button" data-agg>Aggiorna da XME</button>' : '');
+}
+function disegna(tieni) {
+  const att = document.activeElement, fuoco = root.contains(att) && !att.id && Object.entries(att.dataset || {}).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`).join('');
+  barraXme(); const pronto = !!P.dom || !!R.dati; $('#paVuoto').hidden = pronto || Object.keys(P.esiti).length > 0; $('#paApp').hidden = !$('#paVuoto').hidden;
+  $('#paVuotoTxt').textContent = RIPRO.conf().imprese.length ? (P.url ? 'Seleziona insieme DOM, Qlik Sense e Romolo. L\'agenda viene letta da XME.' : 'Seleziona insieme DOM, Qlik Sense, Romolo e il file XME degli OL: TARS li riconosce da solo. Con «Collegamento XME» il quarto file non serve.') : 'Premi prima «Carica dati» in basso a sinistra, per leggere imprese e squadre. Poi carica DOM, Qlik Sense e Romolo.';
+  H('paViste').hidden = $('#paApp').hidden; if ($('#paApp').hidden) return;
+  const cal = P.vista === 'cal'; H('paViste').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.vista === 'cal') === cal));
+  $('#paDue').hidden = cal; $('#paCal').hidden = !cal; if (cal) calendario();
+  else {
+    const L = liste(), l = L[P.tab]; if (!P.sel || !(l.some((A) => A.o.olo === P.sel) || tieni)) { const p = l.filter(trovato), n = p.length ? p : l; P.sel = (n.find((A) => !daPoco(P.esiti[A.o.olo])) || n[0])?.o.olo || null; P.scelta = null; P.pag = null; }
+    const altro = scheda.di !== P.sel; elenco(L); scheda(); note(); if (altro) mostra();
+  }
+  if (fuoco) root.querySelector(fuoco)?.focus({ preventScroll: true });
+}
+
+/* ---------- scheda del cliente ---------- */
+function frase(A) {
+  const { l, q } = A, n = postiVeri(l), en = q?.enti || [], ott = en.length && en.every((e) => OTT.test(norm(e.st)));
+  return [A.tipo, n > 3 ? 'oltre una giornata' : n === 3 ? 'tutta la giornata' : n === 2 ? 'occupa 2 fasce' : '', ott ? (en.length > 1 ? 'permessi ottenuti' : 'permesso ottenuto') : '', A.imp].filter(Boolean).join(', ');
+}
+function dettagli(A) {
+  const { l, q } = A, out = [], M = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  if (l.scavo) out.push(['Scavo', (l.solo || num(l.scavo) + ' m') + ', circa ' + num(Math.round(oreDi(l) * 2) / 2) + ' ore con l\'attivazione']);
+  if (l.scavo && l.mlt) out.push(['MLT', (l.mltSolo ? 'fino a ' : '') + num(l.mlt) + ' m']); if (l.mcr) out.push(['MCR', num(l.mcr) + ' m']); if (l.pav) out.push(['Pavimentazione pregiata', num(l.pav) + ' m']);
+  if (q) out.push(['Permessi', q.enti.length ? [...new Set(q.enti.map((e) => tit(e.e) + ', ' + (e.st || 'stato mancante').toLowerCase()))].join('; ') : 'Nessuno'], ['Preventivo', q.prev ? M(q.prev.toLowerCase().replace(/^preventivo /, '')) : 'Nessuno'], ['Sopralluogo', q.esito || 'Non presente']);
+  if (l.secondo) out.push(['Nota', 'Secondo OL']); if (l.altre.length) out.push(['Altre voci Romolo', l.altre.map((x) => x[0] + (x[1] > 1 ? ' × ' + num(x[1]) : '')).join(', ')]);
+  if (q?.easy) out.push(['Easy Delivery', 'Sì']); if (q?.sosp) out.push(['Sospensioni', String(q.sosp)]);
+  if (A.o.prec) out.push(['Blocco precedente', A.o.prec.replace(/^[A-Z]\d+ - /, '')]); return out;
+}
+const copiaB = (t, n) => `<button type="button" class="lk" data-copia="${esc(t)}" aria-label="Copia ${n}">Copia</button>`;
+const freccia = (d) => `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="${d < 0 ? 'M10 3 5 8l5 5' : 'm6 3 5 5-5 5'}"/></svg>`;
+const campi = (l) => `<dl class="campi">${l.map(([k, v, c]) => `<div><dt>${k}</dt><dd>${esc(v)}${c ? ' ' + copiaB(v, 'codice OLO') : ''}</dd></div>`).join('')}</dl>`;
+function motivo(x) {
+  const p = Math.max(0, Math.floor(x.lim - x.car + EPS)), v = x.stesso ? (x.stesso === 1 ? 'C\'è già un OL in questo comune.' : 'Ci sono già ' + x.stesso + ' OL in questo comune.') : x.vic ? 'C\'è già ' + (x.vic === 1 ? 'un OL' : 'una squadra in zona, l\'OL più vicino è') + ' a ' + Math.max(1, Math.round(x.dmin)) + ' km.' : 'Nessun altro OL in zona quel giorno.';
+  return v + ' ' + (p ? p + (p === 1 ? ' posto libero.' : ' posti liberi.') : 'Giornata vuota, dedicata a questo lavoro.');
+}
+function scheda() {
+  const D = $('#paDet'), A = P.sel && trova(P.sel); if (scheda.di !== P.sel) { D.scrollTop = 0; scheda.di = P.sel; }
+  if (!A) { D.innerHTML = `<div class="carta"><div class="testa"><h2>${P.tab === 'chiama' ? 'Nessun cliente da chiamare' : 'Nessun OL in questo elenco'}</h2></div>${P.tab === 'chiama' ? '<div class="pan"><p>Quando DOM si aggiorna, ricarica il file per vedere i nuovi OL.</p></div>' : ''}</div>`; return; }
+  const { o, q } = A, e = P.esiti[o.olo], t = tabDi(A), n = e?.volte?.length || 0, finito = e && e.tipo !== 'NR';
+  const m = A.scade ? minuti(adesso(), A.scade) : 0, sc = !A.scade || finito && !P.fatto ? '' : m <= 0 ? 'Tempo scaduto ' + quandoTxt(A.scade).replace(' ', ' alle ') : 'Entro ' + (A.scade.slice(0, 10) === oggi() ? 'oggi' : A.scade.slice(0, 10) === piuGiorni(oggi(), 1) ? 'domani' : gLungo(A.scade.slice(0, 10)).toLowerCase()) + ' alle ' + A.scade.slice(11, 16);
+  let h = `<div class="testa"><div><h2>${esc(tit(o.com))}</h2><p class="g">${esc(via(A) || 'Indirizzo non presente')}</p><p>${esc(o.uscito && !P.rom ? A.imp : frase(A))}</p><p class="codice">${esc(o.olo)} ${copiaB(o.olo, 'codice OLO')}</p></div>`;
+  if (t !== 'altri' && !o.uscito || q && t !== 'altri') h += `<div class="tel">${(q?.tel || []).map((x) => `<div><b>${esc(x)}</b> ${copiaB(x, 'telefono')}</div>`).join('') || '<div class="g">Telefono non presente</div>'}<p class="g">${esc(q?.nome ? tit(q.nome) : 'Nome non presente')}</p>${sc ? `<p class="${m < 1440 && A.scade.slice(0, 10) <= oggi() ? 'rosso' : 'sc'}">${sc}</p>` : ''}${n && !finito ? `<p>${n} ${n === 1 ? 'tentativo' : 'tentativi'}, ultimo ${quandoTxt(e.quando)}</p>` : ''}</div>`;
+  h += '</div>';
+  if (e?.tipo === 'OK') h += schedaFissato(A, e);
+  else if (finito) h += `<div class="pan"><div class="data">${NEG[e.tipo][0]}</div><p class="cosa">${P.fatto ? 'Ora chiudilo' : 'Va chiuso'} come ${NEG[e.tipo][1]} sul portale Open Fiber</p>${campi([['Codice OLO', o.olo, 1]])}<div class="tasti">${P.fatto ? '<button type="button" class="blu" data-avanti>Chiuso, prossimo cliente</button>' : ''}<button type="button" data-annulla>${P.fatto ? 'Annulla' : 'Riapri'}</button></div></div>`;
+  else if (A.gr !== 'pronto') h += `<div class="pan ${A.gr === 'fermo' ? 'err' : ''}"><div class="data">${{ verifica: 'Da verificare', zona: 'Da verificare', fermo: 'Per ora non si può chiamare' }[A.gr] || 'Non lo chiamiamo noi'}</div><p>${A.perche.map(esc).join('<br>')}</p>${['civico', 'fermo', 'verifica'].includes(A.gr) ? `<div class="tasti"><button type="button" data-sblocca>${A.gr === 'verifica' ? 'Verificato, si può chiamare' : 'Metti tra gli OL da chiamare'}</button></div>` : ''}</div>`;
+  else if (!R.dati) h += `<div class="pan err"><div class="data">Manca l'agenda</div><p>Premi «Aggiorna da XME» in alto, oppure carica il file XME degli OL.</p>${tasti(e, false)}</div>`;
+  else h += schedaProposta(A, e);
+  if (!o.uscito) { const x = dettagli(A); if (x.length) h += `<details${P.aperto ? ' open' : ''}><summary>Dettagli del lavoro</summary><dl class="altri">${x.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>`; }
+  D.innerHTML = `<div class="carta">${h}</div>`;
+}
+function schedaFissato(A, e) {
+  const n = postiDi(A.o.olo), et = e.chiuso ? 'Confermato in XME' : e.diversa || e.manca ? 'Da controllare' : 'Posto occupato in agenda', no = !e.chiuso && (e.diversa || e.manca);
+  return `<div class="pan ${no ? 'err' : 'ver'}"><div class="et">${et}</div><div class="data">${gLungo(e.g)}, ore ${e.h}</div>${e.diversa && !e.chiuso ? `<p>In XME risulta un'altra data (${esc(e.diversa)}): controlla il portale Open Fiber.</p>` : e.manca && !e.chiuso ? '<p>Dopo 30 minuti non è ancora in XME: controlla di averlo inserito sul portale Open Fiber.</p>' : ''}`
+    + (e.chiuso ? '' : `<p class="cosa">${P.fatto ? 'Ora inseriscilo sul portale Open Fiber' : 'Dati da inserire sul portale Open Fiber'}</p>${campi([['Codice OLO', A.o.olo, 1], ['Data', it(e.g)], ['Fascia', e.h + (n > 1 ? ', occupa ' + n + ' fasce' : '')]])}<div class="tasti">${P.fatto ? '<button type="button" class="blu" data-avanti>Inserito, prossimo cliente</button>' : ''}<button type="button" data-annulla>${P.fatto ? 'Annulla' : 'Annulla l\'appuntamento'}</button></div>`) + '</div>';
+}
+const pagDi = (g) => Math.min(PAGINE - 1, Math.max(0, Math.floor((diffGiorni(oggi(), g) - 1) / 10))), PAGINE = 3;
+function schedaProposta(A, e) {
+  const p = proposte(A), S0 = P.scelta, posti = postiVeri(A.l), aus = (S) => p.tutti.find((x) => x.g === S.g && x.fasce.some((f) => f.h === S.h && f.ok));
+  if (S0 && !aus(S0)) P.scelta = null;
+  if (!P.scelta && p.top[0]) P.scelta = { g: p.top[0].g, h: p.top[0].h, auto: true };
+  const S = P.scelta; let h = '';
+  if (posti > 3) h += `<div class="pan err riga"><b>Oltre una giornata:</b> ${num(A.l.scavo)} m sono circa ${Math.round(oreDi(A.l))} ore. TARS riserva una giornata intera a una squadra: valuta con l'impresa due squadre o due giorni.</div>`;
+  if (!S) return h + `<div class="pan err"><div class="data">Nessun posto libero</div><p>L'agenda dell'impresa è piena per i prossimi ${P.reg.max} giorni.</p>${tasti(e, false)}</div>`;
+  h += `<div class="pan ver"><div class="et">${S.auto ? 'Proponi al cliente' : 'Data scelta dal cliente'}</div><div class="data">${gLungo(S.g)}, ore ${S.h}</div><p>${esc(motivo(aus(S)))}</p>${tasti(e, true)}</div>`;
+  if (P.pag == null) P.pag = pagDi(S.g);
+  const gg = p.tutti.filter((x) => pagDi(x.g) === P.pag), sera = p.tutti.some((x) => x.fasce[3].ok), da = gg.length ? gg[0].g : '', a = gg.length ? gg[gg.length - 1].g : '';
+  const nav = (d, no) => `<button type="button" class="fr" data-pag="${P.pag + d}" aria-label="Dieci giorni ${d < 0 ? 'prima' : 'dopo'}"${no ? ' disabled' : ''}>${freccia(d)}</button>`;
+  h += `<div class="date"><div class="dtit"><h3>Oppure un'altra data</h3><div>${nav(-1, P.pag <= 0)}<span>${da ? gCorto(da) + (a !== da ? ' - ' + gCorto(a) : '') : 'Nessun giorno'}</span>${nav(1, P.pag >= PAGINE - 1)}</div></div><div class="griglia">${gg.map((x) => `<div><div class="gg">${GIORNI[new Date(x.g + 'T12:00:00Z').getUTCDay()].slice(0, 3)}<b>${+x.g.slice(8)}</b></div>${x.fasce.filter((f, i) => i < 3 || sera).map((f) => { const su = S.g === x.g && S.h === f.h; return `<button type="button" data-g="${x.g}" data-h="${f.h}" aria-pressed="${su}" class="${p.top.some((y) => y.g === x.g && y.h === f.h) ? 'cons' : ''}" aria-label="${gLungo(x.g)} ore ${f.h}${f.ok ? '' : ', non disponibile'}"${f.ok ? '' : ' disabled'}>${f.h}</button>`; }).join('')}</div>`).join('') || '<p>In questi giorni non si possono proporre appuntamenti.</p>'}</div>
+    <div class="leg"><span><i aria-hidden="true"></i>Consigliate: meno strada e giornata meno piena</span>${S.auto ? '' : '<button type="button" class="lk" data-torna>Torna alla data proposta</button>'}</div></div>`;
+  return h;
+}
+function tasti(e, ok) {
+  const n = e?.volte?.length || 0, s = trova(P.sel)?.scade, fine = s && minuti(adesso(), s) < 240;   // vicino alla scadenza si può chiudere anche con meno tentativi
+  return `<div class="tasti"><button type="button" class="pri" data-esito="OK"${ok ? '' : ' disabled'}>Il cliente accetta</button><button type="button" data-esito="NR">Non risponde</button><button type="button" data-esito="NO">Rifiuta</button>${n >= P.reg.tentativi || n && fine ? '<button type="button" data-esito="IRR">Irreperibile, chiudi</button>' : ''}</div>`;
+}
+function note() {
+  const l = [], s = P.scarti;
+  if (s?.zona) l.push(`${s.zona} OL di DOM esclusi: fuori da C&amp;D e AGF di Como e Lecco.`); if (s?.task) l.push(`${s.task} OL di DOM con un task diverso da Presa Appuntamento.`);
+  if (P.dom && !P.rom) l.push('<b>Manca Romolo:</b> metri di scavo e MLT non sono visibili.'); if (P.dom && !R.dati) l.push('<b>Manca l\'agenda di XME:</b> TARS non può proporre date.');
+  $('#paNote').innerHTML = l.map((x) => `<li>${x}</li>`).join(''); $('#paNote').hidden = !l.length;
+}
+
+/* ---------- calendario: gli OL in appuntamento, giorno per giorno ---------- */
+function agendaDi(g) { // OL in agenda più quelli fissati da noi e non ancora arrivati in XME
+  const l = R.dati.ol.filter((o) => o.g0 === g).map((o) => ({ olo: o.olo, com: o.com, cl: o.cl, h: o.h0, imp: o.imp, mig: o.mig, previsto: o.previsto, ind: o.ind })), c = new Set(R.dati.ol.map((o) => o.olo));
+  aperti().forEach(([k, e]) => { if (e.g === g && !c.has(k)) l.push({ olo: k, com: e.com, cl: e.cl, h: e.h, imp: e.imp, nostro: true }); });
+  return l;
+}
+function lavoroAgenda(x) {
+  const b = P.base?.get(x.olo), l = lavoro(x.olo), op = opereDi(l, b?.esito), t = nomeLavoro(l, op);
+  if (x.mig) return op ? 'Migrazione, ' + t.toLowerCase() : 'Migrazione'; if (civico(x.olo)) return 'Civico attivo';
+  if (op || l.secondo) return t; if (!P.qlik) return 'Carica Qlik Sense'; if (!b) return 'Non ancora in Qlik Sense';
+  return /NON ESPLETABILE/.test(norm(b.esito)) ? 'Non espletabile' : 'Senza opere';
+}
+const CAT = ['Scavo', 'MLT', 'Civico attivo', 'Migrazione', 'Senza opere', 'Altro'];
+const catDi = (t) => /^Migrazione/.test(t) ? 'Migrazione' : /^Scavo/.test(t) ? 'Scavo' : /^MLT/.test(t) ? 'MLT' : /^Civico/.test(t) ? 'Civico attivo' : /senza opere$/i.test(t) ? 'Senza opere' : 'Altro';
+const segui = (h, n) => { const s = FASCE.indexOf(h); return FASCE.slice(s, s + n); };
+function calendario() { // un giorno alla volta, fascia per fascia
+  const C = $('#paCal'); if (!R.dati) { C.innerHTML = '<p class="vuoto">Manca l\'agenda: premi «Aggiorna da XME» oppure carica il file XME degli OL.</p>'; return; }
+  const min = oggi(); if (!P.gCal || P.gCal < min) P.gCal = prossimoLav(min);
+  const tutti = agendaDi(P.gCal).map((x) => ({ ...x, imp: x.imp || '-', lav: lavoroAgenda(x) })), nomi = [...new Set(R.dati.ol.map((o) => o.imp).filter(Boolean))].sort();
+  if (tutti.some((x) => x.imp === '-')) nomi.push('-'); if (P.iCal && !nomi.includes(P.iCal)) P.iCal = '';
+  const l = tutti.filter((x) => !P.iCal || x.imp === P.iCal), sq = P.iCal && P.iCal !== '-' && R.imprese[P.iCal] ? squadreDi(R, P.iCal, P.gCal) : 0;
+  const sosp = P.iCal || !P.lista ? 0 : P.lista.filter((x) => x.a.slice(0, 10) === P.gCal && /^SERTORI/.test(norm(x.ns))).length;
+  let prima = piuGiorni(P.gCal, -1); while (prima > min && !lavorativo(prima)) prima = piuGiorni(prima, -1); const ok = prima >= min && lavorativo(prima);
+  const fr = (d, g, si) => `<button type="button" class="fr" data-gcal="${g}" data-verso="${d}" aria-label="Giorno ${d < 0 ? 'precedente' : 'successivo'}"${si ? '' : ' disabled'}>${freccia(d)}</button>`;
+  C.innerHTML = `<div class="ctit">${fr(-1, prima, ok)}${fr(1, prossimoLav(P.gCal), true)}<h2>${gLungo(P.gCal)}</h2><span>${l.length} OL${sosp ? `, esclusi ${sosp} assegnati a Sertori Spa` : ''}</span><label>Vai al giorno <input type="date" id="paGcal" value="${P.gCal}" min="${min}"></label></div>
+    <div class="pa-chip" role="group" aria-label="Impresa">${['', ...nomi].map((n) => `<button type="button" data-ical="${esc(n)}" aria-pressed="${(P.iCal || '') === n}">${esc(n === '-' ? 'Senza impresa' : n || 'Tutte')} <span>${tutti.filter((x) => !n || x.imp === n).length}</span></button>`).join('')}</div>`
+    + FASCE.map((h, i) => {
+      const f = l.filter((x) => x.h === h).sort((a, b) => a.com.localeCompare(b.com) || a.imp.localeCompare(b.imp)), cont = l.filter((x) => x.h !== h && segui(x.h, postiDi(x.olo)).includes(h)), occ = f.length + cont.length; if (i === 3 && !occ) return '';
+      const lib = sq - occ, t = f.length + ' OL' + (cont.length ? ' e ' + cont.length + ' in corso' : '') + (!sq ? '' : lib > 0 ? ', ' + lib + (lib === 1 ? ' squadra libera' : ' squadre libere') : lib ? ' per ' + sq + (sq === 1 ? ' squadra' : ' squadre') + ', troppi' : ' per ' + sq + (sq === 1 ? ' squadra' : ' squadre') + ', piena');
+      return `<section><div class="ft"><h3>${h}</h3><span class="${sq && lib <= 0 ? 'rosso' : ''}">${t}</span></div>${f.length || cont.length ? `<table><tbody>${f.map(vocaAgenda).join('')}${cont.map((x) => vocaAgenda(x, 'prosegue dalle ' + x.h)).join('')}</tbody></table>` : '<p>Nessun OL in questa fascia.</p>'}</section>`;
+    }).join('');
+}
+function vocaAgenda(x, segue) {
+  const ind = P.base?.get(x.olo)?.ind || P.dom?.find((o) => o.olo === x.olo)?.ind || x.ind, n = postiDi(x.olo), k = catDi(x.lav), pro = typeof segue === 'string' ? segue : '';
+  return `<tr class="${x.nostro ? 'nostro' : ''}${pro ? ' tenue' : ''}"><th scope="row">${esc(tit(x.com))}</th><td>${ind ? esc(tit(ind)) : 'Indirizzo non disponibile'}</td><td class="${k === 'Scavo' || k === 'MLT' || /, (scavo|mlt)/.test(x.lav) ? 'op' : ''}">${esc(x.lav)}${pro ? ', ' + pro : n > 1 ? ', ' + n + ' fasce' : ''}${x.nostro ? '<small>Fissato da noi, attende XME</small>' : ''}</td><td>${esc(x.imp === '-' ? '' : x.imp)}${x.previsto && x.imp !== '-' ? '<small>prevista, non ancora assegnata</small>' : ''}</td><td>${esc(x.olo)}</td></tr>`;
+}
+
+/* ---------- registro ---------- */
+const COL = ['Registro presa appuntamento', 'Comune', 'Cluster', 'Impresa', 'Esito', 'Data', 'Fascia', 'Tentativi', 'Registrato', 'Stato'];
+function esporta() {
+  const n = { OK: 'Appuntamento', NR: 'Non risponde', NO: 'Rifiuta', IRR: 'Irreperibile' }, r = Object.entries(P.esiti).map(([k, e]) => [k, tit(e.com), e.cl, e.imp, n[e.tipo], e.g || '', e.h || '', (e.volte || []).join(' '), e.quando, e.chiuso || '']);
+  if (!r.length) return avviso('Il registro è ancora vuoto.', true);
+  const w = XLSX.utils.book_new(), s = XLSX.utils.aoa_to_sheet([COL, ...r]); s['!cols'] = COL.map((c) => ({ wch: Math.max(14, c.length) })); XLSX.utils.book_append_sheet(w, s, 'Registro'); XLSX.writeFile(w, 'TARS_Presa_appuntamento_registro_' + oggi() + '.xlsx');
+}
+function riprendi(corpo, ix) {
+  const n = { Appuntamento: 'OK', 'Non risponde': 'NR', Rifiuta: 'NO', Irreperibile: 'IRR' }; let c = 0;
+  corpo.forEach((r) => { const k = testo(r[0]), v = (x) => testo(r[ix[chiave(x)]]), tipo = n[v('Esito')], q = v('Registrato'); if (!k || !tipo || !/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(q) || (P.esiti[k] && P.esiti[k].quando >= q)) return;
+    if (tipo === 'OK' && !(/^\d{4}-\d\d-\d\d$/.test(v('Data')) && FASCE.includes(v('Fascia')))) return;
+    const e = { tipo, com: v('Comune'), cl: v('Cluster'), imp: v('Impresa'), quando: q, volte: v('Tentativi').split(' ').filter(Boolean) }; if (tipo === 'OK') Object.assign(e, { g: v('Data'), h: v('Fascia') }); if (v('Stato')) conferma(e); P.esiti[k] = e; c++; });
+  return 'Registro (' + c + ' righe riprese)';
+}
+async function copia(t) { try { await navigator.clipboard.writeText(t); } catch (e) { const x = document.createElement('textarea'); x.value = t; document.body.append(x); x.select(); document.execCommand('copy'); x.remove(); } avviso('Copiato.'); }
+
+/* ---------- comandi ---------- */
+const testata = document.querySelector('.hdr[data-app=presa]');
+const comandi = (ev) => {
+  const b = ev.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset; let nuovo = false;
+  if (d.copia !== undefined) return copia(d.copia);
+  if ('carica' in d) return $('#paFile').click();
+  if ('agg' in d) return collega(true);
+  if (d.vista) { P.vista = d.vista; return disegna(true); }
+  if (d.pag !== undefined) { P.pag = +d.pag; return disegna(true); }
+  if (d.ical !== undefined) { P.iCal = d.ical; return disegna(true); }
+  if ('avanti' in d) { P.fatto = null; P.sel = null; P.tab = 'chiama'; P.q = $('#paCerca').value = ''; nuovo = true; }
+  else if ('torna' in d) { P.scelta = null; P.pag = null; }
+  else   if (d.gcal) { P.gCal = d.gcal; return disegna(true); }
+  else if (d.tab) { P.tab = d.tab; P.fatto = null; P.sel = null; nuovo = true; }
+  else if (d.olo) { if (d.olo === P.sel) return; P.fatto = null; P.sel = d.olo; P.scelta = null; P.pag = null; nuovo = true; }
+  else if (d.g) P.scelta = { g: d.g, h: d.h };
+  else if ('sblocca' in d) { P.sblocchi[P.sel] = adesso(); P.tab = 'chiama'; }
+  else if ('annulla' in d) { P.fatto = null; const e = P.esiti[P.sel]; if (e.volte?.length) P.esiti[P.sel] = { tipo: 'NR', com: e.com, cl: e.cl, imp: e.imp, volte: e.volte, quando: e.volte[e.volte.length - 1] }; else delete P.esiti[P.sel]; P.scelta = null; P.tab = tabDi(trova(P.sel) || { o: { olo: '' }, gr: 'pronto' }); }
+  else if (d.esito) return registra(d.esito);
+  else return;
+  salva(); disegna(); if (nuovo && P.url && P.xme.stato !== 'err' && vecchia()) collega(false);
+};
+root.addEventListener('click', comandi); testata.addEventListener('click', comandi);
+document.addEventListener('click', (ev) => { const m = H('paAltro'); if (m.open && (!m.contains(ev.target) || ev.target.closest('button'))) m.open = false; });
+async function registra(tipo) {
+  if (registra.corso) return; registra.corso = true; try { await registraEsito(tipo); } finally { registra.corso = false; }
+}
+async function registraEsito(tipo) {
+  const A = trova(P.sel), v = P.esiti[P.sel]?.volte || [], q = adesso(), olo = P.sel, S = P.scelta && { g: P.scelta.g, h: P.scelta.h }; if (tipo === 'OK' && !S) return;
+  if (tipo === 'OK' && P.url) { // un ultimo sguardo a XME prima di occupare il posto
+    try { avviso('Controllo il posto in XME…'); const j = await chiama({ azione: 'posti', squadre: codici(A.imp), caselle: [S], subito: true }, false); segna(A.imp, j); P.xme = { stato: 'ok', ora: j.ora.slice(11, 16) };
+      if (!giornata(A, S.g).fasce.find((f) => f.h === S.h).ok) { P.scelta = null; disegna(true); return avviso('Il posto del ' + gBreve(S.g) + ' ore ' + S.h + ' è appena stato occupato: proponi un\'altra data.', true); } } catch (e) { P.xme = { stato: 'err', msg: e.token ? 'premi «Aggiorna da XME»' : e.message, ora: P.xme.ora }; }
+  }
+  const e = { tipo, com: norm(A.o.com), cl: A.o.cl, imp: A.imp, quando: q, volte: tipo === 'NR' ? [...v, q] : v }; if (tipo === 'OK') Object.assign(e, S);
+  P.esiti[olo] = e; P.scelta = null; P.pag = null; if (tipo === 'NR') { P.sel = null; P.q = $('#paCerca').value = ''; } else P.fatto = olo; salva(); disegna(tipo !== 'NR');
+  avviso(tipo === 'NR' ? tit(A.o.com) + ': non risponde. È in fondo all\'elenco, da richiamare.' : '');
+}
+root.addEventListener('change', (ev) => { if (ev.target.id === 'paGcal') { if (ev.target.value) { P.gCal = ev.target.value; disegna(true); } return; } });
+$('#paCerca').addEventListener('input', (ev) => { P.q = ev.target.value; elenco(liste()); $('#paLista').scrollTop = 0; });
+$('#paCerca').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') $('#paLista .ol')?.click(); });
+root.addEventListener('toggle', (ev) => { if (ev.target.tagName === 'DETAILS') P.aperto = ev.target.open; }, true);
+$('#paFile').onchange = async (e) => { const f = [...e.target.files]; e.target.value = ''; await carica(f); };
+H('paCarica').onclick = () => $('#paFile').click(); H('paEsporta').onclick = esporta;
+H('paXme').onclick = () => { const u = prompt('Indirizzo del collegamento XME (termina con /exec). Lascia vuoto per usare solo il file.', P.url); if (u === null) return; const x = u.trim(); if (x && !/^https:\/\/script\.google\.com\/[\w./-]+\/exec$/.test(x)) return avviso('L\'indirizzo non è valido: deve iniziare con https://script.google.com/ e finire con /exec.', true); P.url = x; P.vivo = {}; P.xme = { stato: '', ora: '' }; salva(); disegna(); if (x) collega(true); };
+setInterval(() => { if (!root.classList.contains('hide') && P.dom) { if (P.url && P.xme.stato !== 'err' && vecchia() && aperti().length) collega(false); else barraXme(); } }, 300000);
+disegna();
+function regola(k, v) { const m = { mh: [1, 50], quota: [10, 100], ore: [12, 120], anticipo: [1, 10] }[k]; if (m && v >= m[0] && v <= m[1]) { P.reg[k] = k === 'mh' ? v : Math.round(v); salva(); } return P.reg[k]; }
+return { render: () => { if (P.lista) R = RIPRO.daXme(P.lista, oggi()); disegna(true); }, regola, _dbg: () => ({ postiDi, postiVeri, lavoro, civico, agendaDi, lavoroAgenda, stato: () => R, P, liste, proposte, analizza, trova, giornata, carica, collega }) };
+})();
+CARTELLA.quandoPronta(()=>{CARICO.aggiornaStorico();RIPRO.render();PRESA.render();});
 
 </script>
 </body>
