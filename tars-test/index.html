@@ -5502,7 +5502,7 @@ function renderImpostazioni(){
   <section class="cr-av"><h3>Riprogrammazione: quanto riempire i giorni futuri</h3><p class="cr-hint">Nei giorni lontani arriveranno altri OL: TARS propone nuove date solo fino a queste percentuali degli impianti al giorno. Questi tre valori restano salvati in questo browser. Civici attivi e migrazioni pesano 0,75.</p>
   ${[['vicino','Giorni vicini: riempi fino al','%',100],['lontano','Giorni lontani: riempi fino al','%',100],['giorni','Un giorno è vicino fino a','giorni',30]].map(([k,l,u,mx])=>`<label class="rg">${l} <input type="number" min="1" max="${mx}" data-rg="${k}" value="${RIPRO.regola(k)}"> ${u}</label>`).join('')}</section>
   <section class="cr-av"><h3>Presa appuntamento</h3><p class="cr-hint">La quota lascia spazio agli appuntamenti fissati da Open Fiber. Questi valori restano salvati in questo browser.</p>
-  ${[['quota','Riempi ogni giorno al massimo fino al','%',100],['ore','Un OL resta sulla nostra coda per','ore',120],['anticipo','Prima data proponibile: tra','giorni lavorativi',10]].map(([k,l,u,mx])=>`<label class="rg">${l} <input type="number" min="1" max="${mx}" data-rg="pa.${k}" value="${typeof PRESA==='undefined'?'':PRESA.regola(k)}"> ${u}</label>`).join('')}</section>
+  ${[['quota','Riempi ogni giorno al massimo fino al','%',100],['ore','Un OL resta sulla nostra coda per','ore',120],['anticipo','Prima data proponibile: tra','giorni lavorativi',10],['mh','Una squadra scava in media','metri in un’ora',50]].map(([k,l,u,mx])=>`<label class="rg">${l} <input type="number" min="1" max="${mx}" step="any" data-rg="pa.${k}" value="${typeof PRESA==='undefined'?'':PRESA.regola(k)}"> ${u}</label>`).join('')}</section>
   <section class="cr-av"><h3>Variazioni temporanee di capacità</h3><p class="cr-hint">Valgono solo nel periodo indicato; alla scadenza torna la capacità di base.</p>
   <table class="cr-t ed"><thead><tr><th>Impresa</th><th>Dal</th><th>Al</th><th>Capacità</th><th></th></tr></thead><tbody>
   ${cfg.variazioni.map((v,n)=>`<tr class="${v.al&&v.al<today?'cr-mut':''}"><td><select data-v="${n}" data-f="impresa">${cfg.imprese.map(i=>`<option ${i.nome===v.impresa?'selected':''}>${esc(i.nome)}</option>`).join('')}</select></td>
@@ -5906,7 +5906,7 @@ function daXme(l, oggi) {
   componi(conf, T); return T;
 }
 return { daXme, render: configCambiata, regola, riceviFile: (f) => apriOL(f, true), stato: S, conf: () => confDa(CARICO.config()),
-  util: { FASCE, norm, testo, piuGiorni, diffGiorni, gmese, gBreve, prossimoLav, lavorativo, dataOra, peso, perFascia, delGiorno, squadreDi, limiteDi, tit, num }, _dbg: () => S };
+  util: { FASCE, norm, testo, piuGiorni, diffGiorni, gmese, gBreve, prossimoLav, lavorativo, dataOra, peso, perFascia, delGiorno, squadreDi, limiteDi, dove, tit, num }, _dbg: () => S };
 })();
 /* ============ PRESA APPUNTAMENTO (Pianificazione · Como e Lecco) ============
    Legge DOM (chi chiamare), Qlik Sense e Romolo (che lavoro è), XME (dove c'è posto): analizza ogni OL e propone giorno e fascia.
@@ -5915,11 +5915,12 @@ const PRESA = (function(){
 'use strict';
 const root = document.getElementById('mod-presa'), H = (id) => document.getElementById(id);
 const $ = (s) => root.querySelector(s);
-const { FASCE, norm, testo, piuGiorni, diffGiorni, gmese, gBreve, prossimoLav, lavorativo, dataOra, perFascia, delGiorno, squadreDi, limiteDi, tit, num } = RIPRO.util;
+const { FASCE, norm, testo, piuGiorni, diffGiorni, gmese, gBreve, prossimoLav, lavorativo, dataOra, dove, delGiorno, squadreDi, limiteDi, tit, num } = RIPRO.util;
 let R = RIPRO.stato;   // agenda dal file XME, oppure letta da XME con il collegamento
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const CH = 'tarsTest.presa.v1', EPS = 1e-6;
-const REG0 = { quota: 85, ore: 48, anticipo: 2, max: 30, km: 10, tentativi: 3 };
+const REG0 = { quota: 85, ore: 48, anticipo: 2, max: 30, km: 10, tentativi: 3, mh: 12.5 };
+const ORE_POSTO = 3, ORE_BASE = 1;   // un posto dura circa 3 ore, di cui 1 per l'attivazione
 const P = { file: {}, dom: null, qlik: null, rom: null, geo: null, esiti: {}, sblocchi: {}, reg: { ...REG0 }, url: '', tab: 'chiama', sel: null, scelta: null, vinc: { m: true, p: true, dal: '' }, vivo: {}, xme: { stato: '', ora: '' } };
 try { const s = JSON.parse(localStorage.getItem(CH) || '{}'); ['esiti', 'sblocchi'].forEach((k) => { if (s[k]) P[k] = s[k]; }); if (s.reg) P.reg = { ...REG0, ...s.reg }; P.url = s.url || ''; } catch (e) {}
 function salva() { try { localStorage.setItem(CH, JSON.stringify({ esiti: P.esiti, sblocchi: P.sblocchi, reg: P.reg, url: P.url })); } catch (e) { avviso('Il browser non permette di salvare: esporta il registro prima di chiudere.', true); } }
@@ -6045,23 +6046,27 @@ function impresaDi(o) {
 const geo = (com) => CARICO_GEO[norm(com).replace(/-/g, ' ')];
 const km = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
 const aperti = () => Object.entries(P.esiti).filter(([, e]) => e.tipo === 'OK' && !e.chiuso);
-const pesoDi = (x) => x.mig || civico(x.olo) ? R.regole.olSquadra / R.regole.olVeloci : 1;   // pesano meno le migrazioni (Desc. Lavorazione di XME) e i civici attivi (Qlik Sense)
+// ore e posti di uno scavo: i lunghi occupano più fasce di seguito
+const oreDi = (l) => l.scavo ? ORE_BASE + l.scavo / P.reg.mh : 0;
+const postiVeri = (l) => Math.max(1, Math.ceil(oreDi(l) / ORE_POSTO - 1e-9)), postiDi = (olo) => Math.min(3, postiVeri(lavoro(olo)));
+const pesoDi = (x) => postiDi(x.olo) > 1 ? postiDi(x.olo) : x.mig || civico(x.olo) ? R.regole.olSquadra / R.regole.olVeloci : 1;   // pesano meno le migrazioni (Desc. Lavorazione di XME) e i civici attivi (Qlik Sense)
 const tardi = (A) => A.o.cl === 'C&D' || A.l.scavo > 0;   // alle 16:30 solo AGF senza scavo
 function giornata(A, g) {
-  const i = A.imp, l = delGiorno(R, i, g, A.o.olo), pf = perFascia(l, R), nel = new Set(l.map((x) => x.olo));
+  const i = A.imp, l = delGiorno(R, i, g, A.o.olo), pf = FASCE.map(() => 0), occupa = (olo, h, n = postiDi(olo)) => { const s = FASCE.indexOf(h); for (let k = s; k < Math.min(4, s + n); k++) pf[k]++; }, w = postiDi(A.o.olo), nel = new Set(l.map((x) => x.olo));
+  l.forEach((x) => occupa(x.olo, dove(x, R).h)); let quanti = l.length;
   let car = l.reduce((t, x) => t + pesoDi(x), 0); const coms = l.map((x) => x.com);
   const vivo = P.vivo[i]?.[g];
   if (vivo) { // XME adesso contro il file caricato: conta solo la differenza
     const f0 = FASCE.map((h) => l.filter((x) => !x.previsto && x.g === g && x.h === h).length);
-    FASCE.forEach((h, f) => { if (!(h in vivo)) return; const d = vivo[h] - f0[f]; pf[f] = Math.max(0, pf[f] + d); car = Math.max(0, car + d); });
+    FASCE.forEach((h, f) => { if (!(h in vivo)) return; const d = vivo[h] - f0[f]; pf[f] = Math.max(0, pf[f] + d); car = Math.max(0, car + d); quanti = Math.max(0, quanti + d); });
   }
   const oraFile = P.file.xme?.ora || R.dati.gFile + 'T23:59';
-  Object.entries(P.esiti).forEach(([k, e]) => { if (e.tipo !== 'OK' || k === A.o.olo || e.imp !== i || e.g !== g || nel.has(k) || e.chiuso && oraFile > e.quando) return; coms.push(norm(e.com)); if (vivo && e.h in vivo && e.visto) return; pf[FASCE.indexOf(e.h)]++; car++; });
+  Object.entries(P.esiti).forEach(([k, e]) => { if (e.tipo !== 'OK' || k === A.o.olo || e.imp !== i || e.g !== g || nel.has(k) || e.chiuso && oraFile > e.quando) return; coms.push(norm(e.com)); if (vivo && e.h in vivo && e.visto) return; occupa(k, e.h); car += postiDi(k); quanti++; });
   const sq = squadreDi(R, i, g), lim = limiteDi(R, i, g) * P.reg.quota / 100, c = R.dati ? (RIPRO.conf().alias[norm(A.o.com)] || norm(A.o.com)) : '', p = geo(c);
   const stesso = coms.filter((x) => x === c).length; let vic = 0, dmin = 99;
   if (p) coms.forEach((x) => { if (x === c) return; const q = geo(x); if (!q) return; const d = km(p, q); if (d <= P.reg.km) { vic++; if (d < dmin) dmin = d; } });
-  const ok = car + 1 <= lim + EPS;
-  return { g, n: pf.reduce((a, b) => a + b, 0), car, lim, stesso, vic, dmin, vivo: vivo || {}, fasce: FASCE.map((h, f) => ({ h, n: pf[f], ok: ok && pf[f] < sq && !(f === 3 && tardi(A)) })) };
+  const ok = car + w <= lim + EPS || w > 1 && !car && w <= limiteDi(R, i, g) + EPS;   // uno scavo lungo può prendersi una giornata vuota anche oltre la quota
+  return { g, w, n: quanti, car, lim, stesso, vic, dmin, vivo: vivo || {}, fasce: FASCE.map((h, f) => ({ h, n: pf[f], ok: ok && f + w <= (w > 1 ? 3 : 4) && pf.slice(f, f + w).every((n) => n < sq) && !(f === 3 && tardi(A)) })) };
 }
 function giorniUtili() {
   const out = []; let g = oggi(); for (let n = 0; n < P.reg.anticipo; n++) g = prossimoLav(g);
@@ -6074,7 +6079,7 @@ function proposte(A) {
   const tutti = giorniUtili().map((g) => giornata(A, g)), t0 = oggi();
   const top = tutti.filter((x) => x.fasce.some(fOk)).map((x) => ({ x, v: (x.stesso ? 5 + Math.min(x.stesso, 3) : 0) + Math.min(x.vic, 3) * 1.2 - diffGiorni(t0, x.g) * 0.45 - 3 * x.car / Math.max(x.lim, 1) })).sort((a, b) => b.v - a.v || (a.x.g < b.x.g ? -1 : 1)).slice(0, 3)
     .map(({ x }) => { const f = x.fasce.filter(fOk).sort((a, b) => a.n - b.n)[0], pl = Math.max(0, Math.floor(x.lim - x.car + EPS));
-      const m = [x.stesso ? (x.stesso === 1 ? '1 OL già in questo comune' : x.stesso + ' OL già in questo comune') : x.vic ? x.vic + ' OL entro ' + P.reg.km + ' km' + (x.dmin < 99 ? ', il più vicino a ' + Math.max(1, Math.round(x.dmin)) + ' km' : '') : 'nessun OL vicino', pl === 1 ? '1 posto libero' : pl + ' posti liberi'];
+      const m = [x.stesso ? (x.stesso === 1 ? '1 OL già in questo comune' : x.stesso + ' OL già in questo comune') : x.vic ? x.vic + ' OL entro ' + P.reg.km + ' km' + (x.dmin < 99 ? ', il più vicino a ' + Math.max(1, Math.round(x.dmin)) + ' km' : '') : 'nessun OL vicino', pl === 1 ? '1 posto libero' : pl ? pl + ' posti liberi' : 'giornata vuota'];
       return { g: x.g, h: f.h, perche: m.join(' · ') }; });
   return { tutti, top };
 }
@@ -6145,7 +6150,7 @@ function disegna(tieni) {
 }
 function righeLavoro(A) {
   const { l, q } = A, out = [];
-  if (l.scavo) out.push(['Scavo', l.solo || num(l.scavo) + ' m']); if (l.mlt) out.push(['MLT', (l.mltSolo ? 'fino a ' : '') + num(l.mlt) + ' m']); if (l.mcr) out.push(['MCR', num(l.mcr) + ' m']); if (l.pav) out.push(['Pavimentazione pregiata', num(l.pav) + ' m']);
+  if (l.scavo) out.push(['Scavo', (l.solo || num(l.scavo) + ' m') + (postiVeri(l) > 1 ? ', circa ' + Math.round(oreDi(l)) + ' ore di lavoro' : '')]); if (l.mlt) out.push(['MLT', (l.mltSolo ? 'fino a ' : '') + num(l.mlt) + ' m']); if (l.mcr) out.push(['MCR', num(l.mcr) + ' m']); if (l.pav) out.push(['Pavimentazione pregiata', num(l.pav) + ' m']);
   if (l.secondo) out.push(['Nota', 'Secondo OL']); if (l.altre.length) out.push(['Altre voci Romolo', l.altre.map((x) => x[0] + (x[1] > 1 ? ' × ' + num(x[1]) : '')).join(', ')]);
   if (q) { out.push(['Sopralluogo', q.esito || 'non presente']); if (q.enti.length) out.push(['Permessi', q.enti.map((e) => tit(e.e) + ': ' + (e.st || 'stato mancante').toLowerCase()).join('; ')]); if (q.prev) out.push(['Preventivo', q.prev.toLowerCase()]); if (q.easy) out.push(['Easy Delivery', 'sì']); if (q.sosp) out.push(['Sospensioni', String(q.sosp)]); }
   if (A.o.prec) out.push(['Blocco precedente', A.o.prec.replace(/^[A-Z]\d+ - /, '')]); return out;
@@ -6161,7 +6166,7 @@ function dettaglio() {
   if (e?.tipo === 'OK') {
     const x = rigaEsito(e);
     h += `<p class="nota ${x[0] === 'v' ? 'ver' : x[0] === 'r' ? 'err' : ''}"><b>${gBreve(e.g)} ore ${e.h}</b><br>${e.chiuso ? 'Confermato in XME.' : e.diversa ? 'In XME risulta una data diversa (' + esc(e.diversa) + '): controlla il portale Open Fiber.' : e.manca ? 'Dopo 30 minuti non è ancora in XME: controlla di averlo inserito sul portale Open Fiber.' : 'Posto occupato in agenda. Inseriscilo ora sul portale Open Fiber: arriva in XME in 5-10 minuti.'}</p>${e.chiuso ? '' : '<button type="button" data-annulla>Annulla l\'appuntamento</button>'}`;
-  } else if (e && e.tipo !== 'NR') h += `<p class="nota"><b>${NEG[e.tipo]}</b><br>Chiudi l'OL come Negativo sul portale Open Fiber.</p><button type="button" data-annulla>Riapri</button>`;
+  } else if (e && e.tipo !== 'NR') h += `<p class="nota"><b>${NEG[e.tipo]}</b><br>${e.tipo === 'IRR' ? 'Sul portale Open Fiber chiudilo come Non Reperibile: Open Fiber certifica la chiusura. Se invece lo lasci scadere, passa alla loro coda.' : 'Sul portale Open Fiber chiudilo come Rinuncia: Open Fiber certifica la chiusura.'}</p><button type="button" data-annulla>Riapri</button>`;
   else if (A.gr === 'civico' || A.gr === 'fermo' || A.gr === 'verifica') h += `<button type="button" data-sblocca>${A.gr === 'verifica' ? 'Verificato: si può chiamare' : 'Metti tra gli OL da chiamare'}</button>`;
   else if (A.gr === 'pronto' && !R.dati) h += '<p class="nota">Manca l\'agenda: premi «Aggiorna da XME» oppure carica il file XME degli OL.</p>' + azioni(e, false);
   else if (A.gr === 'pronto') {
@@ -6169,6 +6174,7 @@ function dettaglio() {
     if (sel && !p.tutti.some((x) => x.g === sel.g && x.fasce.some((f) => f.h === sel.h && fOk(f)))) P.scelta = null;
     if (!P.scelta && p.top[0]) P.scelta = { g: p.top[0].g, h: p.top[0].h };
     const S = P.scelta, on = (g, hh) => !!S && S.g === g && S.h === hh;
+    const np = postiVeri(A.l); if (np > 1) h += `<p class="nota${np > 3 ? ' err' : ''}">${np > 3 ? `<b>Oltre una giornata:</b> ${num(A.l.scavo)} m sono circa ${Math.round(oreDi(A.l))} ore. TARS riserva l'intera giornata a una squadra: valuta con l'impresa due squadre o due giorni.` : np === 3 ? '<b>Occupa tutta la giornata</b> di una squadra.' : '<b>Occupa 2 fasce di seguito</b> di una squadra.'}</p>`;
     h += `<h3>Date da proporre</h3><div class="top">${p.top.map((x) => `<button type="button" data-g="${x.g}" data-h="${x.h}" aria-pressed="${on(x.g, x.h)}"><b>${gBreve(x.g)} ore ${x.h}</b><span>${esc(x.perche)}</span></button>`).join('') || '<p class="nota err">Nessun posto con queste condizioni nei prossimi ' + P.reg.max + ' giorni.</p>'}</div>
       <div class="vinc"><span>Il cliente può</span><button type="button" data-v="m" aria-pressed="${P.vinc.m}">Mattina</button><button type="button" data-v="p" aria-pressed="${P.vinc.p}">Pomeriggio</button><label>dal <input type="date" id="paDal" value="${P.vinc.dal}" min="${oggi()}" max="${piuGiorni(oggi(), P.reg.max)}"></label></div>
       <details${P.aperto ? ' open' : ''}><summary>Tutti i giorni</summary><div class="posti">${p.tutti.filter((x) => x.fasce.some((f) => f.ok)).map((x) => `<div class="pg"><div><b>${gBreve(x.g)}</b><span class="gr">${x.stesso ? x.stesso + ' in comune' : x.vic ? x.vic + ' vicini' : x.n + ' OL'}</span></div>${x.fasce.map((f) => `<button type="button" data-g="${x.g}" data-h="${f.h}"${fOk(f) ? '' : ' disabled'} aria-pressed="${on(x.g, f.h)}">${f.h}</button>`).join('')}</div>`).join('')}</div></details>` + azioni(e, !!P.scelta);
@@ -6212,11 +6218,12 @@ function calendario() {
     <div class="pa-filtri"><label>Altro giorno <input type="date" id="paGcal" value="${P.gCal}" min="${oggi()}"></label><label>Impresa <select id="paIcal"><option value="">Tutte</option>${imprese.map((i) => `<option${i === P.iCal ? ' selected' : ''}>${esc(i)}</option>`).join('')}</select></label></div></div>
     <h2>${gBreve(P.gCal)}: ${l.length} OL in appuntamento${P.iCal ? ' <span class="gr">' + esc(tit(P.iCal)) + (sq ? ', ' + sq + (sq === 1 ? ' squadra' : ' squadre') : '') + '</span>' : ''}${sosp ? ` <span class="gr">esclusi ${sosp} assegnati a Sertori Spa</span>` : ''}</h2>
     <div class="fasce">${FASCE.map((h) => { const f = l.filter((x) => x.h === h).sort((a, b) => a.imp.localeCompare(b.imp) || a.com.localeCompare(b.com));
-      return `<section class="col" aria-label="Fascia ${h}"><div class="testaf"><b>${h}</b><span class="${sq && f.length > sq ? 'rosso' : ''}">${f.length} OL${sq ? ' per ' + sq + (sq === 1 ? ' squadra' : ' squadre') : ''}</span></div>${f.map(cartaAgenda).join('') || '<p class="gr">Nessun OL</p>'}</section>`; }).join('')}</div>`;
+      const k = FASCE.indexOf(h), cont = l.filter((x) => { const s = FASCE.indexOf(x.h); return s < k && s + postiDi(x.olo) > k; }).length;
+      return `<section class="col" aria-label="Fascia ${h}"><div class="testaf"><b>${h}</b><span class="${sq && f.length + cont > sq ? 'rosso' : ''}">${f.length} OL${cont ? ' + ' + cont + ' in corso' : ''}${sq ? ' per ' + sq + (sq === 1 ? ' squadra' : ' squadre') : ''}</span></div>${f.map(cartaAgenda).join('') || '<p class="gr">Nessun OL</p>'}</section>`; }).join('')}</div>`;
 }
 function cartaAgenda(x) {
   const ind = P.base?.get(x.olo)?.ind || P.dom?.find((o) => o.olo === x.olo)?.ind || x.ind;
-  return `<article class="oc${x.nostro ? ' nostro' : ''}"><div class="r1"><b>${esc(tit(x.com))}</b><span>${esc(x.cl)}</span></div><div class="ind">${ind ? esc(tit(ind)) : 'Indirizzo non disponibile'}</div><div class="lav">${esc(lavoroAgenda(x))}</div><div class="codo">${esc(x.olo)}</div><div class="r2">${x.imp ? esc(tit(x.imp)) + (x.previsto ? ' (prevista)' : '') : 'Senza impresa'}${x.nostro ? ' · fissato da noi, attende XME' : ''}</div></article>`;
+  return `<article class="oc${x.nostro ? ' nostro' : ''}"><div class="r1"><b>${esc(tit(x.com))}</b><span>${esc(x.cl)}</span></div><div class="ind">${ind ? esc(tit(ind)) : 'Indirizzo non disponibile'}</div><div class="lav">${esc(lavoroAgenda(x))}${postiDi(x.olo) > 1 ? ' · occupa ' + postiDi(x.olo) + ' fasce' : ''}</div><div class="codo">${esc(x.olo)}</div><div class="r2">${x.imp ? esc(tit(x.imp)) + (x.previsto ? ' (prevista)' : '') : 'Senza impresa'}${x.nostro ? ' · fissato da noi, attende XME' : ''}</div></article>`;
 }
 
 /* ---------- registro ---------- */
@@ -6274,8 +6281,8 @@ H('paCarica').onclick = () => $('#paFile').click(); H('paEsporta').onclick = esp
 H('paXme').onclick = () => { const u = prompt('Indirizzo del collegamento XME (termina con /exec). Lascia vuoto per usare solo il file.', P.url); if (u === null) return; const x = u.trim(); if (x && !/^https:\/\/script\.google\.com\/[\w./-]+\/exec$/.test(x)) return avviso('L\'indirizzo non è valido: deve iniziare con https://script.google.com/ e finire con /exec.', true); P.url = x; P.vivo = {}; P.xme = { stato: '', ora: '' }; salva(); disegna(); if (x) collega(true); };
 setInterval(() => { if (!root.classList.contains('hide') && P.dom) { if (P.url && P.xme.stato !== 'err' && vecchia() && aperti().length) collega(false); else barraXme(); } }, 300000);
 disegna();
-function regola(k, v) { const m = { quota: [10, 100], ore: [12, 120], anticipo: [1, 10] }[k]; if (m && v >= m[0] && v <= m[1]) { P.reg[k] = Math.round(v); salva(); } return P.reg[k]; }
-return { render: () => { if (P.lista) R = RIPRO.daXme(P.lista, oggi()); disegna(true); }, regola, _dbg: () => ({ civico, agendaDi, lavoroAgenda, stato: () => R, P, liste, proposte, analizza, trova, giornata, carica, collega }) };
+function regola(k, v) { const m = { mh: [1, 50], quota: [10, 100], ore: [12, 120], anticipo: [1, 10] }[k]; if (m && v >= m[0] && v <= m[1]) { P.reg[k] = k === 'mh' ? v : Math.round(v); salva(); } return P.reg[k]; }
+return { render: () => { if (P.lista) R = RIPRO.daXme(P.lista, oggi()); disegna(true); }, regola, _dbg: () => ({ postiDi, postiVeri, lavoro, civico, agendaDi, lavoroAgenda, stato: () => R, P, liste, proposte, analizza, trova, giornata, carica, collega }) };
 })();
 CARTELLA.quandoPronta(()=>{CARICO.aggiornaStorico();RIPRO.render();PRESA.render();});
 
