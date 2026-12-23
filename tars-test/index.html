@@ -6300,8 +6300,9 @@ function dettagli(A) {
   if (q?.easy) out.push(['Easy Delivery', 'Sì']); if (q?.sosp) out.push(['Sospensioni', String(q.sosp)]);
   if (A.o.prec) out.push(['Blocco precedente', A.o.prec.replace(/^[A-Z]\d+ - /, '')]); return out;
 }
+const copiaB = (t) => `<button type="button" class="lk" data-copia="${esc(t)}" aria-label="Copia codice OLO">Copia</button>`;
 const freccia = (d) => `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="${d < 0 ? 'M10 3 5 8l5 5' : 'm6 3 5 5-5 5'}"/></svg>`;
-const campi = (l) => `<dl class="campi">${l.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+const campi = (l) => `<dl class="campi">${l.map(([k, v, c]) => `<div><dt>${k}</dt><dd>${esc(v)}${c ? ' ' + copiaB(v) : ''}</dd></div>`).join('')}</dl>`;
 function motivo(x) {
   const p = Math.max(0, Math.floor(x.lim - x.car + EPS)), v = x.stesso ? (x.stesso === 1 ? 'C\'è già un OL in questo comune.' : 'Ci sono già ' + x.stesso + ' OL in questo comune.') : x.vic ? 'C\'è già ' + (x.vic === 1 ? 'un OL' : 'una squadra in zona, l\'OL più vicino è') + ' a ' + Math.max(1, Math.round(x.dmin)) + ' km.' : 'Nessun altro OL in zona quel giorno.';
   return v + ' ' + (p ? p + (p === 1 ? ' posto libero.' : ' posti liberi.') : 'Giornata vuota, dedicata a questo lavoro.');
@@ -6311,11 +6312,11 @@ function scheda() {
   if (!A) { D.innerHTML = `<div class="carta"><div class="testa"><h2>${P.tab === 'chiama' ? 'Nessun cliente da chiamare' : 'Nessun OL in questo elenco'}</h2></div>${P.tab === 'chiama' ? '<div class="pan"><p>Quando DOM si aggiorna, ricarica il file per vedere i nuovi OL.</p></div>' : ''}</div>`; return; }
   const { o, q } = A, e = P.esiti[o.olo], t = tabDi(A), n = e?.volte?.length || 0, finito = e && e.tipo !== 'NR';
   const m = A.scade ? minuti(adesso(), A.scade) : 0, sc = !A.scade || finito && !P.fatto ? '' : m <= 0 ? 'Tempo scaduto ' + quandoTxt(A.scade).replace(' ', ' alle ') : 'Entro ' + (A.scade.slice(0, 10) === oggi() ? 'oggi' : A.scade.slice(0, 10) === piuGiorni(oggi(), 1) ? 'domani' : gLungo(A.scade.slice(0, 10)).toLowerCase()) + ' alle ' + A.scade.slice(11, 16);
-  let h = `<div class="testa"><div><h2>${esc(tit(o.com))}</h2><p class="g">${esc(via(A) || 'Indirizzo non presente')}</p><p>${esc(o.uscito && !P.rom ? A.imp : frase(A))}</p><p class="codice">${esc(o.olo)}</p></div>`;
+  let h = `<div class="testa"><div><h2>${esc(tit(o.com))}</h2><p class="g">${esc(via(A) || 'Indirizzo non presente')}</p><p>${esc(o.uscito && !P.rom ? A.imp : frase(A))}</p><p class="codice">${esc(o.olo)} ${copiaB(o.olo)}</p></div>`;
   if (t !== 'altri' && !o.uscito || q && t !== 'altri') h += `<div class="tel">${(q?.tel || []).map((x) => `<div><b>${esc(x)}</b></div>`).join('') || '<div class="g">Telefono non presente</div>'}<p class="g">${esc(q?.nome ? tit(q.nome) : 'Nome non presente')}</p>${sc ? `<p class="${m < 1440 && A.scade.slice(0, 10) <= oggi() ? 'rosso' : 'sc'}">${sc}</p>` : ''}${n && !finito ? `<p>${n} ${n === 1 ? 'tentativo' : 'tentativi'}, ultimo ${quandoTxt(e.quando)}</p>` : ''}</div>`;
   h += '</div>';
   if (e?.tipo === 'OK') h += schedaFissato(A, e);
-  else if (finito) h += `<div class="pan"><div class="data">${NEG[e.tipo][0]}</div><p class="cosa">${P.fatto ? 'Ora chiudilo' : 'Va chiuso'} come ${NEG[e.tipo][1]} sul portale Open Fiber</p>${campi([['Codice OLO', o.olo]])}<div class="tasti">${P.fatto ? '<button type="button" class="blu" data-avanti>Chiuso, prossimo cliente</button>' : ''}<button type="button" data-annulla>${P.fatto ? 'Annulla' : 'Riapri'}</button></div></div>`;
+  else if (finito) h += `<div class="pan"><div class="data">${NEG[e.tipo][0]}</div><p class="cosa">${P.fatto ? 'Ora chiudilo' : 'Va chiuso'} come ${NEG[e.tipo][1]} sul portale Open Fiber</p>${campi([['Codice OLO', o.olo, 1]])}<div class="tasti">${P.fatto ? '<button type="button" class="blu" data-avanti>Chiuso, prossimo cliente</button>' : ''}<button type="button" data-annulla>${P.fatto ? 'Annulla' : 'Riapri'}</button></div></div>`;
   else if (A.gr !== 'pronto') h += `<div class="pan ${A.gr === 'fermo' ? 'err' : ''}"><div class="data">${{ verifica: 'Da verificare', zona: 'Da verificare', fermo: 'Per ora non si può chiamare' }[A.gr] || 'Non lo chiamiamo noi'}</div><p>${A.perche.map(esc).join('<br>')}</p>${['civico', 'fermo', 'verifica'].includes(A.gr) ? `<div class="tasti"><button type="button" data-sblocca>${A.gr === 'verifica' ? 'Verificato, si può chiamare' : 'Metti tra gli OL da chiamare'}</button></div>` : ''}</div>`;
   else if (!R.dati) h += `<div class="pan err"><div class="data">Manca l'agenda</div><p>Premi «Aggiorna da XME» in alto, oppure carica il file XME degli OL.</p>${tasti(e, false)}</div>`;
   else h += schedaProposta(A, e);
@@ -6337,7 +6338,7 @@ function adatta() {
 function schedaFissato(A, e) {
   const n = postiDi(A.o.olo), et = e.chiuso ? 'Confermato in XME' : e.diversa || e.manca ? 'Da controllare' : 'Posto occupato in agenda', no = !e.chiuso && (e.diversa || e.manca);
   return `<div class="pan ${no ? 'err' : 'ver'}"><div class="et">${et}</div><div class="data">${gLungo(e.g)}, ore ${e.h}</div>${e.diversa && !e.chiuso ? `<p>In XME risulta un'altra data (${esc(e.diversa)}): controlla il portale Open Fiber.</p>` : e.manca && !e.chiuso ? '<p>Dopo 30 minuti non è ancora in XME: controlla di averlo inserito sul portale Open Fiber.</p>' : ''}`
-    + (e.chiuso ? '' : `<p class="cosa">${P.fatto ? 'Ora inseriscilo sul portale Open Fiber' : 'Dati da inserire sul portale Open Fiber'}</p>${campi([['Codice OLO', A.o.olo], ['Data', it(e.g)], ['Fascia', e.h + (n > 1 ? ', occupa ' + n + ' fasce' : '')]])}<div class="tasti">${P.fatto ? '<button type="button" class="blu" data-avanti>Inserito, prossimo cliente</button>' : ''}<button type="button" data-annulla>${P.fatto ? 'Annulla' : 'Annulla l\'appuntamento'}</button></div>`) + '</div>';
+    + (e.chiuso ? '' : `<p class="cosa">${P.fatto ? 'Ora inseriscilo sul portale Open Fiber' : 'Dati da inserire sul portale Open Fiber'}</p>${campi([['Codice OLO', A.o.olo, 1], ['Data', it(e.g)], ['Fascia', e.h + (n > 1 ? ', occupa ' + n + ' fasce' : '')]])}<div class="tasti">${P.fatto ? '<button type="button" class="blu" data-avanti>Inserito, prossimo cliente</button>' : ''}<button type="button" data-annulla>${P.fatto ? 'Annulla' : 'Annulla l\'appuntamento'}</button></div>`) + '</div>';
 }
 const pagDi = (g) => Math.min(PAGINE - 1, Math.max(0, Math.floor((diffGiorni(oggi(), g) - 1) / 10))), PAGINE = 3;
 function schedaProposta(A, e) {
@@ -6418,10 +6419,13 @@ function riprendi(corpo, ix) {
   return 'Registro (' + c + ' righe riprese)';
 }
 
+async function copia(t) { try { await navigator.clipboard.writeText(t); } catch (e) { const x = document.createElement('textarea'); x.value = t; document.body.append(x); x.select(); document.execCommand('copy'); x.remove(); } avviso('Codice OLO copiato.'); }
+
 /* ---------- comandi ---------- */
 const testata = document.querySelector('.hdr[data-app=presa]');
 const comandi = (ev) => {
   const b = ev.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset; let nuovo = false;
+  if (d.copia !== undefined) return copia(d.copia);
   if ('carica' in d) return $('#paFile').click();
   if ('agg' in d) return collega(true);
   if (d.vista) { P.vista = d.vista; return disegna(true); }
