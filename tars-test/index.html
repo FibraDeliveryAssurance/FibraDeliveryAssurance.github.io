@@ -5658,6 +5658,9 @@ function leggiOL(wb, X, conf) {
     const rin = !!rgb && s.patternType === 'solid' && ['FFD700', 'FFA500', 'FFFF00'].includes(rgb); if (rin) colori++;
     righe.push({ olo, a, rin, sq: norm(v('Descr. Squadra')), com: norm(v('Località')), cl: norm(v('Tipo Lavor.')).replace('/', '&'), ind: testo(v('Indirizzo')), stato: testo(v('Stato')), sqc: testo(cel(r, col['Sq.'])?.v), dis: testo(v('Dis.')), dis2: testo(v('Dis. 2')), lav: testo(v('Desc. Lavorazione')) });
   }
+  return smista(righe, gFile, conf, colori, senzaStile);
+}
+function smista(righe, gFile, conf, colori, senzaStile) {
   const conta = { tot: righe.length, senzaData: 0, sertori: 0, sociali: 0, senzaImpresa: 0, previsti: 0, colori, senzaColori: senzaStile === righe.length };
   const ol = [], extra = {}, vedi = [];
   righe.forEach((x) => {
@@ -5665,7 +5668,7 @@ function leggiOL(wb, X, conf) {
     if (/^SERTORI/.test(x.sq)) { conta.sertori++; return; }
     if (/^SQ(UADRA)?\b/.test(x.sq)) { conta.sociali++; return; }
     const d2 = leggiDis2(x.dis2, x.a.g, x.a.h, gFile);
-    const veloce = /MIGRAZIONE/i.test(x.lav) || /\bCI?VICO ATTIVO/i.test(x.dis);
+    const veloce = !!x.v || /MIGRAZIONE/i.test(x.lav) || /\bCI?VICO ATTIVO/i.test(x.dis);
     const o = { olo: x.olo, g0: x.a.g, h0: x.a.h, g: x.a.g, h: x.a.h, rin: x.rin, com: conf.alias[x.com] || x.com, cl: x.cl, ind: x.ind, stato: x.stato, sqc: x.sqc, dis: x.dis, dis2: x.dis2, d2, veloce, previsto: false, imp: '' };
     if (x.sq) {
       const c = conf.imprese.filter((i) => x.sq === i.nome || x.sq.startsWith(i.nome + ' ')).sort((p, q) => q.nome.length - p.nome.length)[0];
@@ -5754,11 +5757,11 @@ function salva() { try { const { variazioni, esiti, man, regole } = S; localStor
 function avviso(t, err) { const a = $('#avviso'); a.textContent = t; a.className = err ? 'err' : 'ok'; a.hidden = !t; if (t && !err) { clearTimeout(avviso.t); avviso.t = setTimeout(() => { a.hidden = true; }, 7000); } }
 const tit = (s) => s.toLowerCase().replace(/(^|[\s'-])([a-zà-ù])/g, (m, a, b) => a + b.toUpperCase());
 const num = (n) => (Math.round(n * 100) / 100).toLocaleString('it-IT');
-function componi(conf) {
-  S.imprese = {};
+function componi(conf, T = S) {
+  T.imprese = {};
   const orig = Object.fromEntries(CARICO.config().imprese.map((i) => [norm(i.nome), i.nome]));
-  conf.imprese.forEach((i) => { S.imprese[i.nome] = { orig: orig[i.nome], cap: i.cap, std: i.squadre || Math.max(1, Math.round(i.cap / S.regole.olSquadra)), stimata: !i.squadre }; });
-  S.dati.extra.forEach((n) => { S.imprese[n] = { cap: S.regole.olSquadra, std: 1, stimata: true, extra: true }; });
+  conf.imprese.forEach((i) => { T.imprese[i.nome] = { orig: orig[i.nome], cap: i.cap, std: i.squadre || Math.max(1, Math.round(i.cap / S.regole.olSquadra)), stimata: !i.squadre }; });
+  T.dati.extra.forEach((n) => { T.imprese[n] = { cap: S.regole.olSquadra, std: 1, stimata: true, extra: true }; });
 }
 function elabora() { const conf = confDa(CARICO.config()); S.dati = leggiOL(S.wb, XLSX, conf); componi(conf); if (!S.imprese[S.imp]) S.imp = Object.keys(S.imprese)[0]; }
 async function apriOL(f, daCarico) {
@@ -5871,7 +5874,14 @@ $('#giorno').onchange = (e) => { S.g = e.target.value; S.sel = S.scelta = null; 
 function configCambiata() { if (S.wb) { try { elabora(); S.sel = S.scelta = null; } catch (e) { S.dati = null; } } disegna(); }
 disegna();
 function regola(k, v) { const lim = { vicino: 100, lontano: 100, giorni: 30 }; if (v >= 1 && v <= lim[k]) { S.regole[k] = Math.round(v); salva(); } return S.regole[k]; }
-return { render: configCambiata, regola, riceviFile: (f) => apriOL(f, true), stato: S, conf: () => confDa(CARICO.config()),
+// agenda letta direttamente da XME: stato a parte, le pagine che usano il file non cambiano
+function daXme(l, oggi) {
+  const conf = confDa(CARICO.config()), righe = l.map((x) => ({ olo: x.olo, a: dataOra(x.a), rin: false, sq: norm(x.ns), com: norm(x.com), cl: norm(x.cl).replace('/', '&'), ind: '', stato: x.st, sqc: x.sq, dis: '', dis2: '', lav: '', v: x.v }));
+  const T = { dati: smista(righe, oggi, conf, 0, 0), imprese: {}, variazioni: S.variazioni, esiti: S.esiti, man: {}, regole: S.regole };
+  T.capDi = (i, g) => { const v = T.imprese[i].orig ? CARICO.capOf(T.imprese[i].orig, g) : 0; return v > 0 ? v : T.imprese[i].cap; };
+  componi(conf, T); return T;
+}
+return { daXme, render: configCambiata, regola, riceviFile: (f) => apriOL(f, true), stato: S, conf: () => confDa(CARICO.config()),
   util: { FASCE, norm, testo, piuGiorni, diffGiorni, gmese, gBreve, prossimoLav, lavorativo, dataOra, peso, perFascia, delGiorno, squadreDi, limiteDi, tit, num }, _dbg: () => S };
 })();
 /* ============ PRESA APPUNTAMENTO (Pianificazione · Como e Lecco) ============
@@ -5882,7 +5892,7 @@ const PRESA = (function(){
 const root = document.getElementById('mod-presa'), H = (id) => document.getElementById(id);
 const $ = (s) => root.querySelector(s);
 const { FASCE, norm, testo, piuGiorni, diffGiorni, gmese, gBreve, prossimoLav, lavorativo, dataOra, peso, perFascia, delGiorno, squadreDi, limiteDi, tit, num } = RIPRO.util;
-const R = RIPRO.stato;
+let R = RIPRO.stato;   // agenda dal file XME, oppure letta da XME con il collegamento
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const CH = 'tarsTest.presa.v1', EPS = 1e-6;
 const REG0 = { quota: 85, ore: 48, anticipo: 2, max: 30, km: 10, tentativi: 3 };
@@ -5919,7 +5929,7 @@ async function leggi(f) {
   if (!tipo) throw new Error('«' + f.name + '» non è un file DOM, Qlik Sense, Romolo o XME.');
   const v = (r, c) => { const i = ix[c]; return i === undefined ? '' : r[i]; }, s = (r, c) => { const x = testo(v(r, c)); return /^(n\/a|nan|-)$/i.test(x) ? '' : x; };
   const corpo = righe.slice(1);
-  if (tipo === 'xme') { await RIPRO.riceviFile(f); if (!R.dati) throw new Error('Il file XME non è stato letto: controlla che sia l\'Excel originale e che le impostazioni siano caricate.'); P.vivo = {}; }
+  if (tipo === 'xme') { await RIPRO.riceviFile(f); if (!RIPRO.stato.dati) throw new Error('Il file XME non è stato letto: controlla che sia l\'Excel originale e che le impostazioni siano caricate.'); P.vivo = {}; R = RIPRO.stato; P.lista = null; }
   if (tipo === 'dom') {
     P.dom = []; P.scarti = { task: 0, zona: 0 };
     corpo.forEach((r) => {
@@ -6035,7 +6045,7 @@ function proposte(A) {
   const top = tutti.filter((x) => x.fasce.some(fOk)).map((x) => ({ x, v: (x.stesso ? 5 + Math.min(x.stesso, 3) : 0) + Math.min(x.vic, 3) * 1.2 - diffGiorni(t0, x.g) * 0.45 - 3 * x.car / Math.max(x.lim, 1) })).sort((a, b) => b.v - a.v || (a.x.g < b.x.g ? -1 : 1)).slice(0, 3)
     .map(({ x }) => { const f = x.fasce.filter(fOk).sort((a, b) => a.n - b.n)[0], pl = Math.max(0, Math.floor(x.lim - x.car + EPS));
       const m = [x.stesso ? (x.stesso === 1 ? '1 OL già in questo comune' : x.stesso + ' OL già in questo comune') : x.vic ? x.vic + ' OL entro ' + P.reg.km + ' km' + (x.dmin < 99 ? ', il più vicino a ' + Math.max(1, Math.round(x.dmin)) + ' km' : '') : 'nessun OL vicino', pl === 1 ? '1 posto libero' : pl + ' posti liberi'];
-      return { g: x.g, h: f.h, perche: m.join(' · '), visto: f.h in x.vivo }; });
+      return { g: x.g, h: f.h, perche: m.join(' · ') }; });
   return { tutti, top };
 }
 
@@ -6053,18 +6063,17 @@ async function chiama(corpo, chiedi) {
 }
 const codici = (i) => [...new Set(R.dati.ol.filter((o) => o.imp === i && !o.previsto && o.sqc).map((o) => o.sqc))].slice(0, 4);
 const segna = (i, j) => { const v = P.vivo[i] || (P.vivo[i] = {}); j.caselle.forEach((x) => { (v[x.g] || (v[x.g] = {}))[x.h] = x.n; }); };
-async function collega(chiedi, subito) {   // posti dell'impresa aperta + appuntamenti ancora da vedere in XME
-  if (!P.url || !R.dati) return; const giro = collega.n = (collega.n || 0) + 1, A = P.sel && trova(P.sel); P.xme.stato = 'lettura'; barraXme();
+// legge l'agenda da XME; se non riesce resta valida l'ultima lettura o il file
+async function collega(chiedi) {
+  if (!P.url) return; if (collega.corso) return; collega.corso = true; P.xme.stato = 'lettura'; barraXme();
   try {
-    const att = aperti().filter(([, e]) => minuti(e.quando, adesso()) >= 3).slice(0, 10); let j = null;
-    if (att.length) { j = await chiama({ azione: 'verifica', ol: att.map(([olo, e]) => ({ olo, g: e.g, h: e.h })) }, chiedi);
-      att.forEach(([k, e]) => { const x = j.esiti[k]; if (x === 'OK') conferma(e); else if (x === 'ALTRA') { e.diversa = 'altra data'; e.manca = false; } else if (x === 'NO') { delete e.diversa; e.manca = minuti(e.quando, adesso()) > 30; } }); salva(); }
-    if (A && A.imp) { const sq = codici(A.imp), v = P.vivo[A.imp] || {}, cs = tabDi(A) === 'chiama' ? proposte(A).top.filter((x) => subito || !(v[x.g] && x.h in v[x.g])).map((x) => ({ g: x.g, h: x.h })) : []; if (sq.length && cs.length) { j = await chiama({ azione: 'posti', squadre: sq, caselle: cs, subito: !!subito }, chiedi); segna(A.imp, j); } }
-    if (!j) j = await chiama({ azione: 'prova' }, chiedi);
-    P.xme = { stato: 'ok', ora: j.ora.slice(11, 16) };
-  } catch (e) { P.xme = { stato: 'err', msg: e.token ? 'premi «Aggiorna da XME»' : e.message, ora: P.xme.ora }; }
-  if (giro === collega.n) disegna(true);
+    if (!RIPRO.conf().imprese.length) throw new Error('prima premi «Carica dati»');
+    const j = await chiama({ azione: 'elenco' }, chiedi); if (!j.ol.length) throw new Error('XME non ha restituito OL');
+    P.lista = j.ol; R = RIPRO.daXme(j.ol, oggi()); P.vivo = {}; const ora = adesso(); P.file.xme = { nome: 'XME', ora, vivo: true }; allinea(); salva(); P.xme = { stato: 'ok', ora: ora.slice(11, 16) };
+  } catch (e) { P.xme = { stato: 'err', msg: e.token ? 'premi «Aggiorna da XME»' : /non riconosciuta\.$/.test(e.message) && /Richiesta/.test(e.message) ? 'aggiorna il deployment dello script' : e.message, ora: P.xme.ora }; }
+  collega.corso = false; disegna(true);
 }
+const vecchia = () => !P.file.xme?.vivo || minuti(P.file.xme.ora, adesso()) >= 10;
 
 /* ---------- elenco ---------- */
 const TAB = [['chiama', 'Da chiamare'], ['verifica', 'Da verificare'], ['fissati', 'Fissati'], ['chiusi', 'Chiusi'], ['altri', 'Non da chiamare']];
@@ -6088,12 +6097,12 @@ function carta(A) {
 }
 function barraXme() {
   const f = P.file, v = (k) => f[k] ? `<span><b>${NOMI[k]}</b> ${quandoTxt(f[k].ora)}</span>` : `<span class="manca"><b>${NOMI[k]}</b> da caricare</span>`, x = P.xme, vecchio = f.dom && minuti(f.dom.ora, adesso()) > 120;
-  const xf = R.dati && !f.xme ? `<span><b>XME</b> file del ${gmese(R.dati.gFile)}</span>` : v('xme');
-  $('#paDati').innerHTML = v('dom') + v('qlik') + v('rom') + xf + (P.url ? `<span class="${x.stato === 'err' ? 'manca' : ''}"><b>Collegamento XME</b> ${x.stato === 'lettura' ? 'lettura…' : x.stato === 'err' ? esc(x.msg) : x.ora ? 'aggiornato ' + x.ora : 'attivo'}</span><button type="button" data-agg>Aggiorna da XME</button>` : '') + (vecchio ? '<span class="manca">DOM ha più di 2 ore: ricaricalo</span>' : '');
+  const xf = f.xme?.vivo ? '' : P.url && !f.xme && !R.dati ? '' : R.dati && !f.xme ? `<span><b>XME</b> file del ${gmese(R.dati.gFile)}</span>` : v('xme');
+  $('#paDati').innerHTML = v('dom') + v('qlik') + v('rom') + xf + (P.url ? `<span class="${x.stato === 'err' ? 'manca' : ''}"><b>Collegamento XME</b> ${x.stato === 'lettura' ? 'lettura…' : x.stato === 'err' ? esc(x.msg) : x.ora ? (P.lista ? P.lista.length + ' OL, letti alle ' : 'aggiornato ') + x.ora : 'attivo'}</span><button type="button" data-agg>Aggiorna da XME</button>` : '') + (vecchio ? '<span class="manca">DOM ha più di 2 ore: ricaricalo</span>' : '');
 }
 function disegna(tieni) {
   barraXme(); const pronto = !!P.dom; $('#paVuoto').hidden = pronto || Object.keys(P.esiti).length > 0; $('#paApp').hidden = !$('#paVuoto').hidden;
-  $('#paVuotoTxt').textContent = RIPRO.conf().imprese.length ? 'Seleziona insieme DOM, Qlik Sense, Romolo e il file XME degli OL: TARS li riconosce da solo.' : 'Premi prima «Carica dati» in basso a sinistra, per leggere imprese e squadre. Poi seleziona insieme DOM, Qlik Sense, Romolo e il file XME degli OL.';
+  $('#paVuotoTxt').textContent = RIPRO.conf().imprese.length ? (P.url ? 'Seleziona insieme DOM, Qlik Sense e Romolo. L\'agenda viene letta da XME.' : 'Seleziona insieme DOM, Qlik Sense, Romolo e il file XME degli OL: TARS li riconosce da solo. Con «Collegamento XME» il quarto file non serve.') : 'Premi prima «Carica dati» in basso a sinistra, per leggere imprese e squadre. Poi carica DOM, Qlik Sense e Romolo.';
   if ($('#paApp').hidden) return;
   const L = liste(), t = adesso(), sc = L.chiama.concat(L.verifica).filter((A) => A.scade && A.scade.slice(0, 10) <= oggi()).length, fo = Object.values(P.esiti).filter((e) => e.tipo === 'OK' && e.quando.slice(0, 10) === oggi()).length;
   const ctrl = aperti().filter(([, e]) => e.manca || e.diversa).length;
@@ -6123,13 +6132,13 @@ function dettaglio() {
     h += `<p class="nota ${x[0] === 'v' ? 'ver' : x[0] === 'r' ? 'err' : ''}"><b>${gBreve(e.g)} ore ${e.h}</b><br>${e.chiuso ? 'Confermato in XME.' : e.diversa ? 'In XME risulta una data diversa (' + esc(e.diversa) + '): controlla il portale Open Fiber.' : e.manca ? 'Dopo 30 minuti non è ancora in XME: controlla di averlo inserito sul portale Open Fiber.' : 'Posto occupato in agenda. Inseriscilo ora sul portale Open Fiber: arriva in XME in 5-10 minuti.'}</p>${e.chiuso ? '' : '<button type="button" data-annulla>Annulla l\'appuntamento</button>'}`;
   } else if (e && e.tipo !== 'NR') h += `<p class="nota"><b>${NEG[e.tipo]}</b><br>Chiudi l'OL come Negativo sul portale Open Fiber.</p><button type="button" data-annulla>Riapri</button>`;
   else if (A.gr === 'civico' || A.gr === 'fermo' || A.gr === 'verifica') h += `<button type="button" data-sblocca>${A.gr === 'verifica' ? 'Verificato: si può chiamare' : 'Metti tra gli OL da chiamare'}</button>`;
-  else if (A.gr === 'pronto' && !R.dati) h += '<p class="nota">Carica il file XME degli OL per vedere le date con posto.</p>' + azioni(e, false);
+  else if (A.gr === 'pronto' && !R.dati) h += '<p class="nota">Manca l\'agenda: premi «Aggiorna da XME» oppure carica il file XME degli OL.</p>' + azioni(e, false);
   else if (A.gr === 'pronto') {
     const p = proposte(A), sel = P.scelta;
     if (sel && !p.tutti.some((x) => x.g === sel.g && x.fasce.some((f) => f.h === sel.h && fOk(f)))) P.scelta = null;
     if (!P.scelta && p.top[0]) P.scelta = { g: p.top[0].g, h: p.top[0].h };
     const S = P.scelta, on = (g, hh) => !!S && S.g === g && S.h === hh;
-    h += `<h3>Date da proporre</h3><div class="top">${p.top.map((x) => `<button type="button" data-g="${x.g}" data-h="${x.h}" aria-pressed="${on(x.g, x.h)}"><b>${gBreve(x.g)} ore ${x.h}</b><span>${esc(x.perche)}</span>${x.visto ? '<span class="ok">Verificato in XME</span>' : ''}</button>`).join('') || '<p class="nota err">Nessun posto con queste condizioni nei prossimi ' + P.reg.max + ' giorni.</p>'}</div>
+    h += `<h3>Date da proporre</h3><div class="top">${p.top.map((x) => `<button type="button" data-g="${x.g}" data-h="${x.h}" aria-pressed="${on(x.g, x.h)}"><b>${gBreve(x.g)} ore ${x.h}</b><span>${esc(x.perche)}</span></button>`).join('') || '<p class="nota err">Nessun posto con queste condizioni nei prossimi ' + P.reg.max + ' giorni.</p>'}</div>
       <div class="vinc"><span>Il cliente può</span><button type="button" data-v="m" aria-pressed="${P.vinc.m}">Mattina</button><button type="button" data-v="p" aria-pressed="${P.vinc.p}">Pomeriggio</button><label>dal <input type="date" id="paDal" value="${P.vinc.dal}" min="${oggi()}" max="${piuGiorni(oggi(), P.reg.max)}"></label></div>
       <details${P.aperto ? ' open' : ''}><summary>Tutti i giorni</summary><div class="posti">${p.tutti.filter((x) => x.fasce.some((f) => f.ok)).map((x) => `<div class="pg"><div><b>${gBreve(x.g)}</b><span class="gr">${x.stesso ? x.stesso + ' in comune' : x.vic ? x.vic + ' vicini' : x.n + ' OL'}</span></div>${x.fasce.map((f) => `<button type="button" data-g="${x.g}" data-h="${f.h}"${fOk(f) ? '' : ' disabled'} aria-pressed="${on(x.g, f.h)}">${f.h}</button>`).join('')}</div>`).join('')}</div></details>` + azioni(e, !!P.scelta);
   }
@@ -6142,7 +6151,7 @@ function azioni(e, ok) {
 function note() {
   const l = [], s = P.scarti;
   if (s?.zona) l.push(`${s.zona} OL di DOM esclusi: fuori da C&amp;D e AGF di Como e Lecco.`); if (s?.task) l.push(`${s.task} OL di DOM con un task diverso da Presa Appuntamento.`);
-  const pre = (P.dom || []).filter((o) => analizza(o).gr === 'presidio').length; if (pre) l.push(`${pre} OL di un altro presidio: sono in «Non da chiamare».`); if (P.dom && !P.rom) l.push('<b>Manca Romolo:</b> metri di scavo e MLT non sono visibili.'); if (P.dom && !R.dati) l.push('<b>Manca il file XME:</b> TARS non può proporre date.');
+  const pre = (P.dom || []).filter((o) => analizza(o).gr === 'presidio').length; if (pre) l.push(`${pre} OL di un altro presidio: sono in «Non da chiamare».`); if (P.dom && !P.rom) l.push('<b>Manca Romolo:</b> metri di scavo e MLT non sono visibili.'); if (P.dom && !R.dati) l.push('<b>Manca l\'agenda di XME:</b> TARS non può proporre date.');
   $('#paNote').innerHTML = l.map((x) => `<li>${x}</li>`).join(''); $('#paNote').hidden = !l.length;
 }
 
@@ -6167,7 +6176,7 @@ root.addEventListener('click', (ev) => {
   const b = ev.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset; let nuovo = false;
   if (d.copia !== undefined) return copia(d.copia);
   if ('carica' in d) return $('#paFile').click();
-  if ('agg' in d) return collega(true, true);
+  if ('agg' in d) return collega(true);
   if (d.tab) { P.tab = d.tab; P.sel = null; nuovo = true; }
   else if (d.olo) { P.sel = d.olo; P.scelta = null; P.vinc = { m: true, p: true, dal: '' }; nuovo = true; }
   else if (d.g) P.scelta = { g: d.g, h: d.h };
@@ -6176,7 +6185,7 @@ root.addEventListener('click', (ev) => {
   else if ('annulla' in d) { const e = P.esiti[P.sel]; if (e.volte?.length) P.esiti[P.sel] = { tipo: 'NR', com: e.com, cl: e.cl, imp: e.imp, volte: e.volte, quando: e.volte[e.volte.length - 1] }; else delete P.esiti[P.sel]; P.scelta = null; P.tab = tabDi(trova(P.sel) || { o: { olo: '' }, gr: 'pronto' }); }
   else if (d.esito) return registra(d.esito);
   else return;
-  salva(); disegna(); if (nuovo && P.url && P.sel) collega(false);
+  salva(); disegna(); if (nuovo && P.url && P.xme.stato !== 'err' && vecchia()) collega(false);
 });
 async function registra(tipo) {
   if (registra.corso) return; registra.corso = true; try { await registraEsito(tipo); } finally { registra.corso = false; }
@@ -6195,11 +6204,11 @@ root.addEventListener('change', (ev) => { if (ev.target.id === 'paDal') { P.vinc
 root.addEventListener('toggle', (ev) => { if (ev.target.tagName === 'DETAILS') P.aperto = ev.target.open; }, true);
 $('#paFile').onchange = async (e) => { const f = [...e.target.files]; e.target.value = ''; await carica(f); };
 H('paCarica').onclick = () => $('#paFile').click(); H('paEsporta').onclick = esporta;
-H('paXme').onclick = () => { const u = prompt('Indirizzo del collegamento XME (termina con /exec). Lascia vuoto per usare solo il file.', P.url); if (u === null) return; const x = u.trim(); if (x && !/^https:\/\/script\.google\.com\/[\w./-]+\/exec$/.test(x)) return avviso('L\'indirizzo non è valido: deve iniziare con https://script.google.com/ e finire con /exec.', true); P.url = x; P.vivo = {}; P.xme = { stato: '', ora: '' }; salva(); disegna(); if (x) collega(true, true); };
-setInterval(() => { if (!root.classList.contains('hide') && P.dom) { if (P.url && aperti().length) collega(false); else barraXme(); } }, 300000);
+H('paXme').onclick = () => { const u = prompt('Indirizzo del collegamento XME (termina con /exec). Lascia vuoto per usare solo il file.', P.url); if (u === null) return; const x = u.trim(); if (x && !/^https:\/\/script\.google\.com\/[\w./-]+\/exec$/.test(x)) return avviso('L\'indirizzo non è valido: deve iniziare con https://script.google.com/ e finire con /exec.', true); P.url = x; P.vivo = {}; P.xme = { stato: '', ora: '' }; salva(); disegna(); if (x) collega(true); };
+setInterval(() => { if (!root.classList.contains('hide') && P.dom) { if (P.url && P.xme.stato !== 'err' && vecchia() && aperti().length) collega(false); else barraXme(); } }, 300000);
 disegna();
 function regola(k, v) { const m = { quota: [10, 100], ore: [12, 120], anticipo: [1, 10] }[k]; if (m && v >= m[0] && v <= m[1]) { P.reg[k] = Math.round(v); salva(); } return P.reg[k]; }
-return { render: () => disegna(true), regola, _dbg: () => ({ P, liste, proposte, analizza, trova, giornata, carica, collega }) };
+return { render: () => { if (P.lista) R = RIPRO.daXme(P.lista, oggi()); disegna(true); }, regola, _dbg: () => ({ P, liste, proposte, analizza, trova, giornata, carica, collega }) };
 })();
 CARTELLA.quandoPronta(()=>{CARICO.aggiornaStorico();RIPRO.render();PRESA.render();});
 
