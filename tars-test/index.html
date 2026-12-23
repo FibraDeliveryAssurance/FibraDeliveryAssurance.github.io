@@ -5944,8 +5944,8 @@ async function leggi(f) {
   if (tipo === 'qlik') {
     P.qlik = new Map(); P.att = new Map();
     corpo.forEach((r) => {
-      const olo = s(r, 'codice ordine olo'); if (!olo) return; const att = s(r, 'flg cliente attivato').toUpperCase() === 'S', b = s(r, 'id building');
-      if (att && b) P.att.set(b, (P.att.get(b) || 0) + 1);
+      const olo = s(r, 'codice ordine olo'); if (!olo) return; const att = s(r, 'flg cliente attivato').toUpperCase() === 'S';
+      if (att) P.att.set(olo, s(r, 'esito sopralluogo'));
       if (!/PRESA APPUNTAMENTO|COMPLETAMENTO RETE|RESERVATION|VERIFICA|COMPLETION|INVENTORY|PRECONF|SOSPESO|BLOCCO|ATTESA/.test(norm(v(r, 'stato dom')))) return;
       const enti = [1, 2, 3].map((n) => ({ e: s(r, 'ente permesso ' + n), st: s(r, 'stato permesso ' + n) })).filter((x) => x.e);
       P.qlik.set(olo, { att, esito: s(r, 'esito sopralluogo'), prev: s(r, 'stato preventivo'), enti, nome: [s(r, 'nome cliente'), s(r, 'cognome cliente')].filter(Boolean).join(' '), tel: [s(r, 'recapito telefonico cliente 1'), s(r, 'recapito telefonico cliente 2')].filter((x, i, a) => x && a.indexOf(x) === i), sosp: numero(v(r, 'n sosp tot')), easy: s(r, 'building in deliveryfacile').toUpperCase() === 'Y' });
@@ -5967,6 +5967,9 @@ async function carica(files) {
 }
 
 /* ---------- analisi del lavoro ---------- */
+const opereDi = (l, esito) => !!(l.scavo || l.mlt || l.mcr || l.rete || /OPERE CIVILI/.test(norm(esito)) && !/SENZA PERMESSI/.test(norm(esito)));
+// civico attivo: cliente già attivato sul civico secondo Qlik Sense e nessuna opera prevista
+const civico = (olo) => !!P.att?.has(olo) && !opereDi(lavoro(olo), P.att.get(olo));
 function lavoro(olo) {
   const v = P.rom?.get(olo) || [], q = (c) => v.filter((x) => x[0] === c).reduce((t, x) => t + x[1], 0), ha = (c) => v.some((x) => x[0] === c);
   const l = { scavo: 0, solo: '', mlt: 0, mltSolo: false, mcr: q('C-1.1.2') + q('C-1.2.2'), pav: q('B-2.9') * 2, secondo: ha('B-5.8'), altre: [], voci: v.length };
@@ -5982,7 +5985,7 @@ const OTT = /^OTTENUTO/;
 function analizza(o) {
   const q = P.qlik?.get(o.olo), l = lavoro(o.olo), imp = impresaDi(o), via = !!P.sblocchi[o.olo], perche = [];
   let gr = 'pronto', tipo = '';
-  const opere = l.scavo || l.mlt || l.mcr || l.rete || /OPERE CIVILI/.test(norm(q?.esito)) && !/SENZA PERMESSI/.test(norm(q?.esito));
+  const opere = opereDi(l, q?.esito);
   tipo = l.scavo > 10 ? 'Scavo ' + num(l.scavo) + ' m' : l.scavo ? 'Scavo ' + (l.solo || num(l.scavo) + ' m') : l.mlt ? 'MLT ' + (l.mltSolo ? 'fino a ' : '') + num(l.mlt) + ' m' : l.secondo ? 'Secondo OL' : l.rete ? 'Lavori di rete' : opere ? 'Opere da verificare' : 'Senza opere';
   if (!q) { gr = 'verifica'; perche.push(P.qlik ? 'Non è ancora in Qlik Sense: controlla il tipo di lavoro prima di chiamare.' : 'Manca il file Qlik Sense.'); }
   else {
@@ -6016,7 +6019,7 @@ function impresaDi(o) {
 const geo = (com) => CARICO_GEO[norm(com).replace(/-/g, ' ')];
 const km = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
 const aperti = () => Object.entries(P.esiti).filter(([, e]) => e.tipo === 'OK' && !e.chiuso);
-const pesoDi = (x) => x.mig ? R.regole.olSquadra / R.regole.olVeloci : 1;   // solo le migrazioni pesano meno, da Desc. Lavorazione
+const pesoDi = (x) => x.mig || civico(x.olo) ? R.regole.olSquadra / R.regole.olVeloci : 1;   // pesano meno le migrazioni (Desc. Lavorazione di XME) e i civici attivi (Qlik Sense)
 const tardi = (A) => A.o.cl === 'C&D' || A.l.scavo > 0;   // alle 16:30 solo AGF senza scavo
 function giornata(A, g) {
   const i = A.imp, l = delGiorno(R, i, g, A.o.olo), pf = perFascia(l, R), nel = new Set(l.map((x) => x.olo));
@@ -6209,7 +6212,7 @@ H('paXme').onclick = () => { const u = prompt('Indirizzo del collegamento XME (t
 setInterval(() => { if (!root.classList.contains('hide') && P.dom) { if (P.url && P.xme.stato !== 'err' && vecchia() && aperti().length) collega(false); else barraXme(); } }, 300000);
 disegna();
 function regola(k, v) { const m = { quota: [10, 100], ore: [12, 120], anticipo: [1, 10] }[k]; if (m && v >= m[0] && v <= m[1]) { P.reg[k] = Math.round(v); salva(); } return P.reg[k]; }
-return { render: () => { if (P.lista) R = RIPRO.daXme(P.lista, oggi()); disegna(true); }, regola, _dbg: () => ({ P, liste, proposte, analizza, trova, giornata, carica, collega }) };
+return { render: () => { if (P.lista) R = RIPRO.daXme(P.lista, oggi()); disegna(true); }, regola, _dbg: () => ({ civico, P, liste, proposte, analizza, trova, giornata, carica, collega }) };
 })();
 CARTELLA.quandoPronta(()=>{CARICO.aggiornaStorico();RIPRO.render();PRESA.render();});
 
