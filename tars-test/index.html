@@ -1700,104 +1700,177 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-ripro h2.t{font-size:16px;margin:0 0 8px}
 
 /* Presa appuntamento */
-#mod-presa .pa-scroll>*{flex-shrink:0}
+.hdr[data-app=presa]{align-items:center;gap:8px 24px}
+.hdr[data-app=presa] .ptit{margin-right:0}
+.hdr[data-app=presa] [hidden]{display:none!important}
+#paViste{display:flex;gap:20px}
+#paViste button{font:inherit;font-size:14.5px;color:#4A5768;background:none;border:0;border-radius:0;min-height:42px;padding:0 2px;cursor:pointer}
+#paViste button[aria-pressed=true]{color:#16202E;font-weight:600;box-shadow:inset 0 -3px 0 #1F4E8C}
+#paDati{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:13px;color:#4A5768}
+#paDati b{color:#16202E;font-weight:600}
+#paDati .manca{color:#9A2A20;font-weight:600}
+#paDati button,#paAltro summary{font:inherit;font-weight:600;color:#16202E;background:#fff;border:1px solid #B8C3D1;border-radius:6px;min-height:38px;padding:0 14px;cursor:pointer}
+#paAltro{position:relative;font-size:13.5px}
+#paAltro summary{display:flex;align-items:center;list-style:none}
+#paAltro summary::-webkit-details-marker{display:none}
+#paAltro div{position:absolute;right:0;top:calc(100% + 4px);z-index:30;background:#fff;border:1px solid #B8C3D1;border-radius:8px;padding:6px;display:flex;flex-direction:column;min-width:200px;box-shadow:0 6px 20px rgba(15,34,56,.16)}
+#paAltro div button{font:inherit;text-align:left;border:0;background:none;border-radius:5px;min-height:38px;padding:0 10px;cursor:pointer;color:#16202E}
+#paAltro div button:hover{background:#F4F6F9}
+.colonna:has(#mod-presa:not(.hide))>header,.colonna:has(#mod-presa:not(.hide))>main{max-width:none}
+#mod-presa{position:relative;margin:0 -32px -18px;background:#fff;border-top:1px solid #DDE3EB;color:#16202E;font-size:14px;line-height:1.4}
 #mod-presa button,#mod-presa input,#mod-presa select{font:inherit;color:inherit}
+#mod-presa button{cursor:pointer}
+#mod-presa button:disabled{cursor:default}
 #mod-presa [hidden]{display:none!important}
-#mod-presa button{cursor:pointer;border:1px solid #c5cfdf;background:#fff;border-radius:8px;min-height:38px;padding:0 14px}
-#mod-presa button:disabled{cursor:default;background:#eef1f6;color:#6a7588;border-color:#eef1f6}
-#mod-presa :focus-visible{outline:3px solid #7fa6ea;outline-offset:2px}
-#mod-presa .pa-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:4px 14px 32px 4px;display:flex;flex-direction:column;gap:14px}
-#mod-presa .gr{color:#53617a;font-size:12.5px;font-weight:400}
-#mod-presa #paAvviso{padding:10px 14px;border-radius:8px}
-#mod-presa #paAvviso.ok{background:#e4f3ea;color:#17512f}
-#mod-presa #paAvviso.err{background:#fbe3e1;color:#8a1d17}
-#mod-presa #paVuoto{background:#fff;border-radius:10px;padding:48px 24px;text-align:center}
-#mod-presa #paVuoto p{max-width:56ch;margin:8px auto 18px;color:#45536d}
-#mod-presa .pri{background:#1F4E8C;border-color:#1F4E8C;color:#fff;font-weight:600}
-#mod-presa #paApp{display:flex;flex-direction:column;gap:14px}
-#mod-presa #paDati{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-size:13px;color:#45536d}
-#mod-presa #paDati b{color:#1B2533}
-#mod-presa #paDati .manca,#mod-presa #paDati .manca b{color:#8a1d17}
-#mod-presa #paDati button{min-height:32px;font-size:13px}
-#mod-presa #paKpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-#mod-presa .kpi{background:#fff;border-radius:10px;padding:12px 16px;display:flex;align-items:baseline;gap:10px}
-#mod-presa .kpi b{font-size:24px;font-variant-numeric:tabular-nums}
-#mod-presa .kpi b.r{color:#a5231c}
-#mod-presa .kpi span{color:#45536d;font-size:13px}
-#mod-presa #paTabs{display:flex;flex-wrap:wrap;gap:6px}
-#mod-presa #paTabs button{font-weight:600;display:flex;align-items:center;gap:8px}
-#mod-presa #paTabs button.on{background:#1F4E8C;border-color:#1F4E8C;color:#fff}
-#mod-presa #paTabs b{font-size:12px;padding:1px 7px;border-radius:5px;background:#e9edf4;color:#45536d}
-#mod-presa .due{display:grid;grid-template-columns:minmax(270px,360px) minmax(0,1fr);gap:14px;align-items:start}
-#mod-presa #paLista{display:flex;flex-direction:column;gap:8px}
-#mod-presa .ol{text-align:left;padding:10px 12px;display:flex;flex-direction:column;gap:4px;border-color:#d5ddea}
-#mod-presa .ol[aria-pressed=true]{border-color:#1F4E8C;box-shadow:0 0 0 2px #1F4E8C}
-#mod-presa .r1{display:flex;justify-content:space-between;gap:8px}
-#mod-presa .r1>span,#mod-presa .r2{color:#45536d;font-size:13px}
-#mod-presa .tags{display:flex;flex-wrap:wrap;gap:5px}
-#mod-presa .tags i,#mod-presa i.tag{font-style:normal;font-size:12px;font-weight:600;padding:2px 7px;border-radius:5px;white-space:nowrap}
-#mod-presa i.r{background:#fbe3e1;color:#8a1d17}
-#mod-presa i.a{background:#fcf0d8;color:#6d4300}
-#mod-presa i.g{background:#e9edf4;color:#45536d}
-#mod-presa i.v{background:#e4f3ea;color:#17512f}
-#mod-presa #paDet{background:#fff;border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;max-width:760px}
-#mod-presa #paDet>button{align-self:flex-start}
-#mod-presa .testa{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-#mod-presa h2{font-size:19px;margin:0}
-#mod-presa h3{font-size:15px;margin:4px 0 -4px}
-#mod-presa .cod,#mod-presa .cli{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;overflow-wrap:anywhere}
-#mod-presa .cod button,#mod-presa .cli button{min-height:30px;font-size:13px;padding:0 10px}
-#mod-presa .cli{background:#EAF1FA;border-radius:8px;padding:10px 14px}
-#mod-presa .cli b{font-size:18px;font-variant-numeric:tabular-nums}
-#mod-presa dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:13.5px}
-#mod-presa dt{color:#53617a}
-#mod-presa dd{margin:0;overflow-wrap:anywhere}
-#mod-presa .nota{margin:0;background:#eef1f6;border-radius:8px;padding:10px 14px;font-size:13.5px}
-#mod-presa .nota.ver{background:#e4f3ea;color:#17512f}
-#mod-presa .nota.err{background:#fbe3e1;color:#8a1d17}
-#mod-presa .top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-#mod-presa .top .nota{grid-column:1/-1}
-#mod-presa .top button{text-align:left;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
-#mod-presa .top button span{font-size:12.5px;color:#45536d}
-#mod-presa .top button .ok{color:#17663a;font-weight:600}
-#mod-presa .top button[aria-pressed=true]{border-color:#17663a;box-shadow:0 0 0 2px #17663a;background:#f1f9f4}
-#mod-presa .vinc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px}
-#mod-presa .vinc button{min-height:32px}
-#mod-presa .vinc button[aria-pressed=true]{background:#EAF1FA;border-color:#1F4E8C;font-weight:600}
-#mod-presa .vinc input{min-height:32px;border:1px solid #c5cfdf;border-radius:8px;padding:0 8px;background:#fff}
-#mod-presa summary{cursor:pointer;font-weight:600;font-size:13.5px;padding:4px 0}
-#mod-presa .posti{display:flex;flex-direction:column;gap:5px;padding-top:6px}
-#mod-presa .pg{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:6px;align-items:center}
-#mod-presa .pg>div{display:flex;flex-direction:column;font-size:13px;line-height:1.25}
-#mod-presa .pg button{padding:0;min-height:32px;font-size:13px}
-#mod-presa .pg button[aria-pressed=true]{background:#17663a;border-color:#17663a;color:#fff;font-weight:600}
-#mod-presa .azioni{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#mod-presa .azioni .pri,#mod-presa .azioni .lar{grid-column:1/-1}
-#mod-presa .azioni .pri:not(:disabled){background:#17663a;border-color:#17663a}
-#mod-presa #paNote{margin:0;padding-left:18px;font-size:13px;color:#45536d}
-#mod-presa #paCal{display:flex;flex-direction:column;gap:14px}
-#mod-presa .barra{display:flex;flex-direction:column;gap:10px}
-#mod-presa .giorni{display:flex;flex-wrap:wrap;gap:6px}
-#mod-presa .giorni button{display:flex;flex-direction:column;align-items:flex-start;padding:6px 12px;line-height:1.3}
-#mod-presa .giorni button span{font-size:12px;color:#45536d}
-#mod-presa .giorni button[aria-pressed=true]{background:#1F4E8C;border-color:#1F4E8C;color:#fff}
-#mod-presa .giorni button[aria-pressed=true] span{color:#fff}
-#mod-presa .pa-filtri label{display:flex;align-items:center}
-#mod-presa .pa-filtri{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.5px}
-#mod-presa .pa-filtri input,#mod-presa .pa-filtri select{min-height:34px;border:1px solid #c5cfdf;border-radius:8px;background:#fff;padding:0 8px;margin-left:6px}
-#mod-presa .fasce{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
-#mod-presa .col{display:flex;flex-direction:column;gap:8px;min-width:0}
-#mod-presa .testaf{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:2px solid #c5cfdf;padding:6px 2px;position:sticky;top:0;background:var(--bg);z-index:1}
-#mod-presa .testaf b{font-size:17px}
-#mod-presa .testaf span{font-size:13px;color:#45536d}
-#mod-presa .testaf .rosso{color:#a5231c;font-weight:600}
-#mod-presa .oc{background:#fff;border:1px solid #d5ddea;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere;font-size:13px}
-#mod-presa .oc.nostro{border:2px solid #17663a}
-#mod-presa .oc .r1{font-size:14px}
-#mod-presa .oc .lav{font-weight:600;color:#1F4E8C}
-#mod-presa .oc .codo{font-variant-numeric:tabular-nums}
-#mod-presa .oc .r2,#mod-presa .oc .ind{color:#45536d}
-@media (max-width:1100px){#mod-presa .fasce{grid-template-columns:1fr 1fr}#mod-presa .due,#mod-presa .top{grid-template-columns:1fr}#mod-presa #paKpi{grid-template-columns:1fr 1fr}#mod-presa #paDet{position:static}}
+#mod-presa :focus-visible,.hdr[data-app=presa] :focus-visible{outline:3px solid #7FA6EA;outline-offset:2px}
+#mod-presa h2,#mod-presa h3,#mod-presa h4,#mod-presa p,#mod-presa dl,#mod-presa dd{margin:0}
+#mod-presa .lk{border:0;background:none;color:#1F4E8C;text-decoration:underline;padding:4px 6px;border-radius:4px}
+#mod-presa .gr{color:#4A5768;font-size:13.5px}
+#mod-presa .rosso{color:#9A2A20;font-weight:600}
+#mod-presa .vuoto{padding:20px;color:#4A5768}
+#mod-presa #paAvviso{position:absolute;bottom:100px;left:50%;transform:translateX(-50%);z-index:20;max-width:min(680px,90%);padding:11px 18px;border-radius:8px;box-shadow:0 6px 20px rgba(15,34,56,.18)}
+#mod-presa #paAvviso.ok{background:#16202E;color:#fff}
+#mod-presa #paAvviso.err{background:#9A2A20;color:#fff}
+#mod-presa #paVuoto{margin:auto;padding:40px 24px;text-align:center}
+#mod-presa #paVuoto h2{font-size:22px}
+#mod-presa #paVuoto p{max-width:54ch;margin:10px auto 20px;color:#4A5768}
+#mod-presa #paVuoto button{background:#1F4E8C;color:#fff;border:0;border-radius:6px;min-height:46px;padding:0 24px;font-weight:600}
+#mod-presa #paApp{flex:1;min-height:0;display:flex;flex-direction:column}
+#mod-presa #paDue{flex:1;min-height:0;display:grid;grid-template-columns:292px minmax(0,1fr) 324px}
+#mod-presa #paCoda{overflow:auto;overscroll-behavior:contain;background:#F4F6F9;border-right:1px solid #DDE3EB;padding:14px 0 20px}
+#mod-presa .cel{padding:0 16px 4px}
+#mod-presa #paElenco{width:100%;min-height:42px;border:1px solid #B8C3D1;border-radius:6px;background:#fff;padding:0 10px;font-size:15px;font-weight:600}
+#mod-presa .avv{display:block;border:0;background:none;color:#1F4E8C;text-decoration:underline;padding:8px 0 0;font-size:13px;text-align:left}
+#mod-presa #paLista h3{display:flex;justify-content:space-between;padding:14px 20px 5px;font-size:13px;font-weight:600;color:#4A5768}
+#mod-presa #paLista h3.r{color:#9A2A20}
+#mod-presa #paLista h3.a{color:#6D4300}
+#mod-presa .ol{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;width:100%;text-align:left;border:0;background:none;padding:8px 20px;border-radius:0}
+#mod-presa .ol:hover{background:#E8EDF3}
+#mod-presa .ol b{font-weight:600}
+#mod-presa .ol .dx{text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+#mod-presa .ol .t{font-size:13px;color:#4A5768;overflow-wrap:anywhere}
+#mod-presa .ol[aria-pressed=true]{background:#1F4E8C;color:#fff}
+#mod-presa .ol[aria-pressed=true] .t{color:#DCE7F5}
+#mod-presa .ol:focus-visible{outline-offset:-3px}
+#mod-presa #paNote{margin:16px 20px 0;padding:12px 0 0;border-top:1px solid #DDE3EB;list-style:none;font-size:12.5px;color:#4A5768;display:flex;flex-direction:column;gap:6px}
+#mod-presa #paDet{min-width:0;min-height:0;display:flex;flex-direction:column}
+#mod-presa #paCorpo{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px 30px 26px;display:flex;flex-direction:column;gap:18px}
+#mod-presa #paCorpo>*{flex-shrink:0}
+#mod-presa .testa{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 24px}
+#mod-presa .testa>div:first-child{flex:1 1 190px;min-width:0}
+#mod-presa .testa h2,#mod-presa .tel b{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+#mod-presa .testa p{margin-top:4px;color:#4A5768}
+#mod-presa .testa .codice{margin-top:0;font-variant-numeric:tabular-nums}
+#mod-presa .tel{text-align:right}
+#mod-presa .tel b{letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+#mod-presa .tel div+div b{font-size:18px}
+#mod-presa .fatti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;padding:12px 0;border-top:1px solid #DDE3EB;border-bottom:1px solid #DDE3EB}
+#mod-presa dt{font-size:13px;color:#4A5768}
+#mod-presa .fatti dd{margin-top:2px;font-weight:600;overflow-wrap:anywhere}
+#mod-presa details:not(#x){margin-top:-8px}
+#mod-presa summary{cursor:pointer;color:#1F4E8C;font-size:13.5px;padding:3px 0}
+#mod-presa .altri{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding-top:6px;font-size:13.5px}
+#mod-presa .altri dd{overflow-wrap:anywhere}
+#mod-presa .nota{background:#F0F3F7;border-radius:8px;padding:11px 15px}
+#mod-presa .nota.ver{background:#E4F3EA;color:#17512F}
+#mod-presa .nota.att{background:#FCF0D8;color:#5C3900}
+#mod-presa .nota.err{background:#FBE3E1;color:#8A1D17}
+#mod-presa .gr2{display:block;font-size:18px;margin-bottom:3px}
+#mod-presa .sec{align-self:flex-start;border:1px solid #B8C3D1;background:#fff;border-radius:6px;min-height:44px;padding:0 18px;font-weight:600}
+#mod-presa .qtit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:-8px}
+#mod-presa .qtit h3{font-size:18px;letter-spacing:-.01em}
+#mod-presa .seg{display:flex;border:1px solid #B8C3D1;border-radius:6px;overflow:hidden}
+#mod-presa .seg>*{display:flex;align-items:center;gap:6px;min-height:40px;border:0;border-radius:0;padding:0 13px;background:#fff}
+#mod-presa .seg>*+*{border-left:1px solid #B8C3D1}
+#mod-presa .seg button[aria-pressed=true],#mod-presa .seg label.on{background:#16202E;color:#fff;font-weight:600}
+#mod-presa .seg input{border:0;background:none;width:118px;min-height:36px}
+#mod-presa .seg label.on input{color-scheme:dark}
+#mod-presa .seg :focus-visible{outline-offset:-3px}
+#mod-presa .top{border:1px solid #B8C3D1;border-radius:8px;overflow:hidden}
+#mod-presa .top button{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:0;background:#fff;padding:12px 16px;color:#4A5768}
+#mod-presa .top button+button{border-top:1px solid #DDE3EB}
+#mod-presa .top b{display:block;font-size:16px;font-weight:600;color:#16202E}
+#mod-presa .top .n{font-weight:600;color:#16202E}
+#mod-presa .top i{width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:2px solid #7B8898;background:#fff}
+#mod-presa .top button[aria-pressed=true]{background:#EDF6F0}
+#mod-presa .top button[aria-pressed=true] i{border:6px solid #17663A}
+#mod-presa .top :focus-visible{outline-offset:-3px}
+#mod-presa h4{font-size:14px;margin-bottom:-10px!important}
+#mod-presa .altrig{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px}
+#mod-presa .altrig button{border:1px solid #DDE3EB;border-radius:6px;background:#fff;padding:7px 10px;text-align:left;font-size:13px;color:#4A5768}
+#mod-presa .altrig b{display:block;font-weight:600;color:#16202E}
+#mod-presa .altrig button[aria-pressed=true]{background:#EDF6F0;border-color:#17663A;box-shadow:0 0 0 1px #17663A}
+#mod-presa #paCorpo>.lk{align-self:flex-start;margin-top:-10px;padding-left:0}
+#mod-presa #paAzioni{display:flex;flex-wrap:wrap;gap:10px;padding:14px 30px;background:#F4F6F9;border-top:1px solid #DDE3EB}
+#mod-presa #paAzioni button{flex:1 1 84px;min-height:56px;border:1px solid #B8C3D1;border-radius:6px;background:#fff;font-weight:600;padding:4px 12px}
+#mod-presa #paAzioni button span{display:block;font-size:13px;font-weight:500}
+#mod-presa #paAzioni .pri{flex:2.4 1 190px;border:0;background:#17663A;color:#fff;font-size:16px}
+#mod-presa #paAzioni .pri span{font-size:14px}
+#mod-presa #paAzioni .pri:disabled{background:#DDE3EB;color:#4A5768}
+#mod-presa #paGiorno{overflow:auto;overscroll-behavior:contain;border-left:1px solid #DDE3EB;padding:22px 22px 24px;display:flex;flex-direction:column;gap:16px}
+#mod-presa #paGiorno>*{flex-shrink:0}
+#mod-presa #paGiorno h2{font-size:18px;letter-spacing:-.01em}
+#mod-presa #paGiorno h2+p{margin-top:-13px}
+#mod-presa .ft{display:flex;align-items:center;gap:8px;min-height:32px;border-bottom:1px solid #DDE3EB;font-size:13px;color:#4A5768;margin-bottom:3px}
+#mod-presa .ft b{font-size:15px;color:#16202E;font-variant-numeric:tabular-nums;margin-right:auto}
+#mod-presa .ft .lk{padding:4px 0;font-size:13px}
+#mod-presa .celle{display:flex;gap:3px}
+#mod-presa .celle i{width:13px;height:13px;box-sizing:border-box;border-radius:3px;border:1.5px solid #9AA7B7}
+#mod-presa .celle .p{background:#5B7391;border:0}
+#mod-presa .celle .q{background:#17663A;border:0}
+#mod-presa .v,#mod-presa .mio{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0}
+#mod-presa .v span+span,#mod-presa .mio span+span{text-align:right}
+#mod-presa .v.tenue{color:#4A5768}
+#mod-presa .mio{background:#17663A;color:#fff;font-weight:600;border-radius:4px;padding:6px 8px;margin:4px 0}
+#mod-presa #paCal{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 32px 32px}
+#mod-presa .giorni{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px}
+#mod-presa .giorni button{border:0;border-radius:6px;background:none;padding:8px 10px;text-align:left}
+#mod-presa .giorni button:hover{background:#F0F3F7}
+#mod-presa .giorni b{display:block;font-weight:600}
+#mod-presa .giorni span{display:block;font-size:13px;color:#4A5768}
+#mod-presa .giorni i{display:block;height:4px;border-radius:2px;background:#DDE3EB;margin-top:5px;overflow:hidden}
+#mod-presa .giorni i i{margin:0;background:#5B7391}
+#mod-presa .giorni i i.x{background:#B4532A}
+#mod-presa .giorni button[aria-pressed=true]{background:#1F4E8C;color:#fff}
+#mod-presa .giorni button[aria-pressed=true] span{color:#DCE7F5}
+#mod-presa .giorni button[aria-pressed=true] i{background:#4B76AE}
+#mod-presa .giorni button[aria-pressed=true] i i{background:#fff}
+#mod-presa .ctit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:16px 0 14px}
+#mod-presa .ctit h2{font-size:21px;letter-spacing:-.015em}
+#mod-presa .ctit h2 span{font-size:14px;font-weight:400;letter-spacing:0;color:#4A5768}
+#mod-presa .pa-filtri{display:flex;flex-wrap:wrap;gap:8px 16px}
+#mod-presa .pa-filtri label{display:flex;align-items:center;gap:8px}
+#mod-presa .pa-filtri input,#mod-presa .pa-filtri select{min-height:40px;border:1px solid #B8C3D1;border-radius:6px;background:#fff;padding:0 8px}
+#mod-presa .ag{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #B8C3D1;border-radius:8px;font-size:13.5px;table-layout:fixed}
+#mod-presa .ag th,#mod-presa .ag td{text-align:left;vertical-align:top;padding:11px 14px;border:0;border-bottom:1px solid #DDE3EB;font-weight:400;color:inherit;text-transform:none;letter-spacing:0;white-space:normal}
+#mod-presa .ag thead th{position:sticky;top:-14px;z-index:2;background:#F4F6F9;font-weight:600;font-size:14px;border-bottom-color:#B8C3D1}
+#mod-presa .ag thead span{font-weight:400;font-size:13px;color:#4A5768;margin-left:6px}
+#mod-presa .ag thead th:first-child{width:150px;border-top-left-radius:7px}
+#mod-presa .ag thead th:last-child{border-top-right-radius:7px}
+#mod-presa .ag tbody th{background:#F4F6F9}
+#mod-presa .ag tbody td{background:#fff}
+#mod-presa .ag thead th:nth-child(5){width:17%}
+#mod-presa .cn>span{font-weight:400}
+#mod-presa .oc .s span:last-child:not(:first-child){white-space:nowrap}
+#mod-presa .ag tbody th b{display:block;font-size:14.5px}
+#mod-presa .ag tbody th span{font-size:13px;color:#4A5768}
+#mod-presa .ag tbody tr:last-child>*{border-bottom:0}
+#mod-presa .ag tbody tr:last-child th{border-bottom-left-radius:7px}
+#mod-presa .ag td,#mod-presa .ag thead th+th{border-left:1px solid #DDE3EB}
+#mod-presa .cn{font-size:13px;font-weight:600;color:#4A5768;margin-bottom:3px}
+#mod-presa .cn.p{color:#9A2A20}
+#mod-presa .oc{padding:5px 0}
+#mod-presa .oc>div{display:flex;justify-content:space-between;gap:10px}
+#mod-presa .oc b{font-weight:600}
+#mod-presa .oc div>span:last-child:not(:first-child),#mod-presa .oc b+span{text-align:right}
+#mod-presa .oc .op{color:#8A4B00;font-weight:600}
+#mod-presa .oc .s{font-size:12.5px;color:#4A5768;overflow-wrap:anywhere}
+#mod-presa .oc .ver{color:#17663A;font-weight:600}
+#mod-presa .oc.nostro{background:#EDF6F0;border-radius:5px;margin:2px -8px;padding:5px 8px}
+@media (max-width:1400px){.hdr[data-app=presa]{gap:8px 14px}#paViste{gap:14px}#mod-presa #paDue{grid-template-columns:256px minmax(0,1fr) 284px}#mod-presa #paCorpo{padding-inline:22px}#mod-presa #paAzioni{padding-inline:22px}#mod-presa #paGiorno{padding-inline:16px}#mod-presa .seg>*{padding:0 10px}}
+@media (max-width:1200px){#mod-presa #paApp{overflow:auto}#mod-presa #paDue{flex:none;min-height:100%;grid-template-columns:250px minmax(0,1fr)}#mod-presa #paCoda{grid-row:1/3}#mod-presa #paCoda,#mod-presa #paCorpo,#mod-presa #paGiorno{overflow:visible}#mod-presa #paGiorno{border-left:0;border-top:1px solid #DDE3EB}#mod-presa #paAzioni{position:sticky;bottom:0}#mod-presa .ag{min-width:860px}}
+@media (max-width:760px){#mod-presa #paDue{grid-template-columns:minmax(0,1fr)}#mod-presa #paCoda{grid-row:auto;max-height:320px;overflow:auto;border-right:0;border-bottom:1px solid #DDE3EB}#mod-presa .fatti{grid-template-columns:1fr;gap:8px}#mod-presa .tel{text-align:left}#mod-presa .seg{flex-wrap:wrap}}
+@media (max-width:1280px){#mod-presa{margin-inline:-20px}}
 @media(max-width:1080px){#mod-ripro .due{grid-template-columns:1fr}
 #mod-ripro #det{position:static}}
 @media(max-width:700px){#mod-ripro #cal{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1902,10 +1975,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="ptit"><small>Imprese, squadre, comuni · vale per Carico imprese e Riprogrammazione</small><h1>Impostazioni</h1></div>
   </div>
   <div class="hdr hide" data-app="presa">
-    <div class="ptit"><small>Pianificazione · C&amp;D e AGF di Como e Lecco</small><h1>Presa appuntamento</h1></div>
-    <button class="ghost" id="paXme">Collegamento XME</button>
-    <button class="ghost" id="paEsporta" title="Esiti delle chiamate, senza dati dei clienti. Lo stesso file si può ricaricare su un altro PC">Esporta registro</button>
-    <button class="primary" id="paCarica" title="DOM, Qlik Sense, Romolo e XME: si possono selezionare insieme">Carica file</button>
+    <div class="ptit"><small>C&amp;D e AGF di Como e Lecco</small><h1>Presa appuntamento</h1></div>
+    <nav id="paViste" aria-label="Viste" hidden><button type="button" data-vista="chiamate" aria-pressed="true">Chiamate</button><button type="button" data-vista="cal" aria-pressed="false">Calendario</button></nav>
+    <div id="paDati"></div>
+    <details id="paAltro"><summary>Altro</summary><div><button type="button" id="paXme">Collegamento XME</button><button type="button" id="paEsporta" title="Esiti delle chiamate, senza dati dei clienti. Lo stesso file si può ricaricare su un altro PC">Esporta registro</button></div></details>
+    <button class="primary" id="paCarica" title="DOM, Qlik Sense e Romolo: si possono selezionare insieme">Carica file</button>
   </div>
   <div class="hdr hide" data-app="ripro">
     <div class="ptit"><small>Pianificazione · Como e Lecco</small><h1>Riprogrammazione</h1></div>
@@ -2051,17 +2125,19 @@ svg.leaflet-image-layer.leaflet-interactive path {
   </div>
  </div>
  <!-- ================= PRESA APPUNTAMENTO ================= -->
- <div class="modulo hide" id="mod-presa"><div class="cr-scroll pa-scroll">
+ <div class="modulo hide" id="mod-presa">
   <input type="file" id="paFile" accept=".xlsx,.xls" multiple hidden>
   <div id="paAvviso" role="status" hidden></div>
-  <div id="paVuoto"><h2>Presa appuntamento</h2><p id="paVuotoTxt"></p><button type="button" class="pri" data-carica>Carica file</button></div>
+  <div id="paVuoto"><h2>Presa appuntamento</h2><p id="paVuotoTxt"></p><button type="button" data-carica>Carica file</button></div>
   <div id="paApp" hidden>
-   <div id="paDati"></div><div id="paKpi"></div><nav id="paTabs" aria-label="Elenchi"></nav>
-   <div class="due" id="paDue"><div id="paLista"></div><section id="paDet" aria-label="Dettaglio OL"></section></div>
+   <div id="paDue">
+    <section id="paCoda" aria-label="Coda delle chiamate"><div class="cel"><select id="paElenco" aria-label="Elenco"></select><div id="paAvvisi"></div></div><div id="paLista"></div><ul id="paNote"></ul></section>
+    <section id="paDet" aria-label="Cliente"><div id="paCorpo"></div><div id="paAzioni"></div></section>
+    <aside id="paGiorno" aria-label="Giornata dell'impresa"></aside>
+   </div>
    <div id="paCal" hidden></div>
-   <ul id="paNote"></ul>
   </div>
- </div></div>
+ </div>
 </main>
 </div>
 
@@ -6074,13 +6150,13 @@ function giorniUtili() {
   while (g <= fine) { out.push(g); g = prossimoLav(g); } return out;
 }
 const fOk = (f) => f.ok && (FASCE.indexOf(f.h) < 2 ? P.vinc.m : P.vinc.p);
+const migliore = (x) => x.fasce.filter(fOk).sort((a, b) => a.n - b.n)[0];
+const liberi = (x) => { const n = Math.max(0, Math.floor(x.lim - x.car + EPS)); return n === 1 ? '1 posto' : n ? n + ' posti' : 'giornata vuota'; };
 function proposte(A) {
   if (!A.imp) return { tutti: [], top: [] };
   const tutti = giorniUtili().map((g) => giornata(A, g)), t0 = oggi();
   const top = tutti.filter((x) => x.fasce.some(fOk)).map((x) => ({ x, v: (x.stesso ? 5 + Math.min(x.stesso, 3) : 0) + Math.min(x.vic, 3) * 1.2 - diffGiorni(t0, x.g) * 0.45 - 3 * x.car / Math.max(x.lim, 1) })).sort((a, b) => b.v - a.v || (a.x.g < b.x.g ? -1 : 1)).slice(0, 3)
-    .map(({ x }) => { const f = x.fasce.filter(fOk).sort((a, b) => a.n - b.n)[0], pl = Math.max(0, Math.floor(x.lim - x.car + EPS));
-      const m = [x.stesso ? (x.stesso === 1 ? '1 OL già in questo comune' : x.stesso + ' OL già in questo comune') : x.vic ? x.vic + ' OL entro ' + P.reg.km + ' km' + (x.dmin < 99 ? ', il più vicino a ' + Math.max(1, Math.round(x.dmin)) + ' km' : '') : 'nessun OL vicino', pl === 1 ? '1 posto libero' : pl ? pl + ' posti liberi' : 'giornata vuota'];
-      return { g: x.g, h: f.h, perche: m.join(' · ') }; });
+    .map(({ x }) => ({ g: x.g, h: migliore(x).h, posti: liberi(x), vicini: x.stesso ? (x.stesso === 1 ? '1 OL già in questo comune' : x.stesso + ' OL già in questo comune') : x.vic ? x.vic + ' OL entro ' + P.reg.km + ' km' + (x.dmin < 99 ? ', il più vicino a ' + Math.max(1, Math.round(x.dmin)) + ' km' : '') : 'Nessun OL vicino' }));
   return { tutti, top };
 }
 
@@ -6111,7 +6187,7 @@ async function collega(chiedi) {
 const vecchia = () => !P.file.xme?.vivo || minuti(P.file.xme.ora, adesso()) >= 10;
 
 /* ---------- elenco ---------- */
-const TAB = [['chiama', 'Da chiamare'], ['verifica', 'Da verificare'], ['fissati', 'Fissati'], ['chiusi', 'Chiusi'], ['altri', 'Non da chiamare'], ['cal', 'Calendario']];
+const TAB = [['chiama', 'Da chiamare'], ['verifica', 'Da verificare'], ['fissati', 'Fissati'], ['chiusi', 'Chiusi'], ['altri', 'Non da chiamare']];
 function tabDi(A) { const e = P.esiti[A.o.olo]; if (e?.tipo === 'OK') return 'fissati'; if (e && e.tipo !== 'NR') return 'chiusi'; return A.gr === 'pronto' ? 'chiama' : A.gr === 'verifica' || A.gr === 'zona' ? 'verifica' : 'altri'; }
 const trova = (olo) => { const o = P.dom?.find((x) => x.olo === olo) || (P.esiti[olo] ? { olo, com: P.esiti[olo].com, cl: P.esiti[olo].cl, ind: '', bld: '', dal: '', uscito: true } : null); return o && analizza(o); };
 function liste() {
@@ -6123,70 +6199,117 @@ function liste() {
   ['fissati', 'chiusi'].forEach((k) => L[k].sort((a, b) => P.esiti[a.o.olo].quando < P.esiti[b.o.olo].quando ? 1 : -1));
   return L;
 }
-function scadenza(A) { if (!A.scade) return ['', '']; const m = minuti(adesso(), A.scade); return m <= 0 ? ['r', 'Tempo scaduto ' + quandoTxt(A.scade)] : m < 240 ? ['r', 'Scade tra ' + (m < 60 ? m + ' min' : Math.floor(m / 60) + ' h')] : [m < 1440 ? 'a' : 'g', 'Scade ' + quandoTxt(A.scade)]; }
+function gruppoDi(A) { // titolo e colore del gruppo nella coda
+  const e = P.esiti[A.o.olo], t = tabDi(A);
+  if (t === 'fissati') return e.chiuso ? ['Confermati in XME', 3] : e.manca || e.diversa ? ['Da controllare', 0, 'r'] : ['Attendono XME', 1, 'a'];
+  if (t === 'chiusi') return e.tipo === 'NO' ? ['Rifiutano', 0] : ['Irreperibili', 1];
+  if (t === 'altri') return A.gr === 'civico' ? ['Civici attivi, a Open Fiber', 1] : A.gr === 'presidio' ? ['Altro presidio', 2] : ['Fermi', 0];
+  if (e?.tipo === 'NR' && minuti(e.quando, adesso()) < 120) return ['Provati da poco', 9];
+  if (!A.scade) return ['Senza scadenza', 8]; const m = minuti(adesso(), A.scade), g = A.scade.slice(0, 10);
+  return m <= 0 ? ['Tempo scaduto', 0, 'r'] : g === oggi() ? ['Scadono oggi', 1, 'r'] : g === piuGiorni(oggi(), 1) ? ['Scadono domani', 2, 'a'] : ['Scadono ' + gLungo(g).toLowerCase(), 3 + Math.min(4, diffGiorni(oggi(), g))];
+}
+const GIORNI = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'], MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+const gLungo = (g) => GIORNI[new Date(g + 'T12:00:00Z').getUTCDay()] + ' ' + +g.slice(8) + ' ' + MESI[+g.slice(5, 7) - 1];
 const NEG = { NO: 'Rifiuta', IRR: 'Irreperibile' };
-function rigaEsito(e) { return e.tipo === 'OK' ? (e.chiuso ? ['v', gBreve(e.g) + ' ' + e.h + ' · in XME'] : e.diversa ? ['r', 'In XME: ' + e.diversa] : e.manca ? ['r', 'Non ancora in XME'] : ['a', gBreve(e.g) + ' ' + e.h + ' · attende XME']) : e.tipo === 'NR' ? ['a', e.volte.length + (e.volte.length === 1 ? ' tentativo' : ' tentativi') + ', ultimo ' + quandoTxt(e.quando)] : ['g', NEG[e.tipo]]; }
-function carta(A) {
-  const e = P.esiti[A.o.olo], t = tabDi(A), [cs, sc] = scadenza(A), x = e ? rigaEsito(e) : null;
-  return `<button type="button" class="ol" data-olo="${esc(A.o.olo)}" aria-pressed="${A.o.olo === P.sel}"><span class="r1"><b>${esc(tit(A.o.com))}</b><span>${esc(A.o.cl)}</span></span><span class="r2">${esc(A.o.uscito ? A.o.olo : A.tipo)}</span><span class="tags">${sc && !['fissati', 'chiusi'].includes(t) ? `<i class="${cs}">${sc}</i>` : ''}${x ? `<i class="${x[0]}">${esc(x[1])}</i>` : ''}</span></button>`;
+function riga(A) {
+  const e = P.esiti[A.o.olo], ok = e?.tipo === 'OK', n = e?.volte?.length || 0;
+  const dx = ok ? gmese(e.g) + ' ' + e.h : e && e.tipo !== 'NR' ? gmese(e.quando) : A.scade ? A.scade.slice(11, 16) : '', nota = ok ? (e.diversa ? 'altra data in XME' : e.manca ? 'non in XME' : '') : n ? n + (n === 1 ? ' tentativo' : ' tentativi') : '';
+  return `<button type="button" class="ol" data-olo="${esc(A.o.olo)}" aria-pressed="${A.o.olo === P.sel}"><b>${esc(tit(A.o.com))}</b><span class="dx">${dx}</span><span class="t">${esc(A.o.uscito ? A.o.olo : A.tipo)}</span><span class="t dx">${nota}</span></button>`;
+}
+function coda(L) {
+  const l = L[P.tab], gr = new Map(); l.forEach((A) => { const [n, o, c] = gruppoDi(A); (gr.get(n) || gr.set(n, { o, c: c || '', l: [] }).get(n)).l.push(A); });
+  $('#paElenco').innerHTML = TAB.map(([k, n]) => `<option value="${k}"${k === P.tab ? ' selected' : ''}>${n} (${L[k].length})</option>`).join('');
+  const ctrl = aperti().filter(([, e]) => e.manca || e.diversa).length, av = [];
+  if (ctrl && P.tab !== 'fissati') av.push(`<button type="button" class="avv" data-tab="fissati">${ctrl} da controllare in XME</button>`);
+  if (L.verifica.length && P.tab === 'chiama') av.push(`<button type="button" class="avv" data-tab="verifica">${L.verifica.length} da verificare prima di chiamare</button>`);
+  if (P.tab !== 'chiama') av.push('<button type="button" class="avv" data-tab="chiama">Torna a chi chiamare</button>');
+  $('#paAvvisi').innerHTML = av.join('');
+  $('#paLista').innerHTML = [...gr].sort((a, b) => a[1].o - b[1].o).map(([n, x]) => `<h3 class="${x.c}">${n}<span>${x.l.length}</span></h3>${x.l.map(riga).join('')}`).join('') || '<p class="vuoto">Nessun OL in questo elenco.</p>';
 }
 function barraXme() {
-  const f = P.file, v = (k) => f[k] ? `<span><b>${NOMI[k]}</b> ${quandoTxt(f[k].ora)}</span>` : `<span class="manca"><b>${NOMI[k]}</b> da caricare</span>`, x = P.xme, vecchio = f.dom && minuti(f.dom.ora, adesso()) > 120;
-  const xf = f.xme?.vivo ? '' : P.url && !f.xme && !R.dati ? '' : R.dati && !f.xme ? `<span><b>XME</b> file del ${gmese(R.dati.gFile)}</span>` : v('xme');
-  $('#paDati').innerHTML = v('dom') + v('qlik') + v('rom') + xf + (P.url ? `<span class="${x.stato === 'err' ? 'manca' : ''}"><b>Collegamento XME</b> ${x.stato === 'lettura' ? 'lettura…' : x.stato === 'err' ? esc(x.msg) : x.ora ? (P.lista ? P.lista.length + ' OL, letti alle ' : 'aggiornato ') + x.ora : 'attivo'}</span><button type="button" data-agg>Aggiorna da XME</button>` : '') + (vecchio ? '<span class="manca">DOM ha più di 2 ore: ricaricalo</span>' : '');
+  const f = P.file, x = P.xme, out = [], man = ['dom', 'qlik', 'rom'].filter((k) => !f[k]).map((k) => NOMI[k]), ora = (t) => t.slice(0, 10) === oggi() ? 'alle ' + t.slice(11, 16) : quandoTxt(t);
+  if (P.dom || R.dati) {
+    if (P.url) out.push(x.stato === 'lettura' ? '<span>Lettura di XME…</span>' : x.stato === 'err' ? `<span class="manca">XME: ${esc(x.msg)}</span>` : x.ora ? `<span>XME letto alle <b>${x.ora}</b></span>` : '<span>XME collegato</span>');
+    if (f.xme && !f.xme.vivo) out.push(`<span>File XME <b>${ora(f.xme.ora)}</b></span>`);
+    if (f.dom) out.push(minuti(f.dom.ora, adesso()) > 120 ? `<span class="manca">DOM ${ora(f.dom.ora)}, da ricaricare</span>` : `<span>DOM <b>${ora(f.dom.ora)}</b></span>`);
+    if (man.length) out.push(`<span class="manca">Manca ${man.join(', ')}</span>`);
+  }
+  H('paDati').title = ['dom', 'qlik', 'rom'].map((k) => NOMI[k] + ': ' + (f[k] ? quandoTxt(f[k].ora) : 'da caricare')).concat(P.lista ? ['XME: ' + P.lista.length + ' OL'] : []).join('\n');
+  H('paDati').innerHTML = out.join('') + (P.url ? '<button type="button" data-agg>Aggiorna da XME</button>' : '');
 }
 function disegna(tieni) {
+  const att = document.activeElement, fuoco = root.contains(att) && Object.entries(att.dataset || {}).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`).join('');
   barraXme(); const pronto = !!P.dom || !!R.dati; $('#paVuoto').hidden = pronto || Object.keys(P.esiti).length > 0; $('#paApp').hidden = !$('#paVuoto').hidden;
   $('#paVuotoTxt').textContent = RIPRO.conf().imprese.length ? (P.url ? 'Seleziona insieme DOM, Qlik Sense e Romolo. L\'agenda viene letta da XME.' : 'Seleziona insieme DOM, Qlik Sense, Romolo e il file XME degli OL: TARS li riconosce da solo. Con «Collegamento XME» il quarto file non serve.') : 'Premi prima «Carica dati» in basso a sinistra, per leggere imprese e squadre. Poi carica DOM, Qlik Sense e Romolo.';
-  if ($('#paApp').hidden) return;
-  const L = liste(), t = adesso(), sc = L.chiama.concat(L.verifica).filter((A) => A.scade && A.scade.slice(0, 10) <= oggi()).length, fo = Object.values(P.esiti).filter((e) => e.tipo === 'OK' && e.quando.slice(0, 10) === oggi()).length;
-  const ctrl = aperti().filter(([, e]) => e.manca || e.diversa).length;
-  $('#paKpi').innerHTML = [['Da chiamare', L.chiama.length, ''], ['Scadono entro oggi', sc, sc ? 'r' : ''], ['Fissati oggi', fo, ''], ['Da controllare in XME', ctrl, ctrl ? 'r' : '']].map((k) => `<div class="kpi"><b class="${k[2]}">${k[1]}</b><span>${k[0]}</span></div>`).join('');
-  $('#paTabs').innerHTML = TAB.map(([k, n]) => `<button type="button" data-tab="${k}" class="${P.tab === k ? 'on' : ''}">${n}${L[k] ? `<b>${L[k].length}</b>` : ''}</button>`).join('');
-  const cal = P.tab === 'cal'; $('#paDue').hidden = cal; $('#paCal').hidden = !cal; $('#paKpi').hidden = cal; if (cal) { calendario(); note(); return; }
-  const l = L[P.tab]; if (!P.sel || !(l.some((A) => A.o.olo === P.sel) || tieni)) { P.sel = l[0]?.o.olo || null; P.scelta = null; P.vinc = { m: true, p: true, dal: '' }; }
-  $('#paLista').innerHTML = l.map(carta).join('') || '<p class="gr">Nessun OL in questo elenco.</p>';
-  dettaglio(); note();
+  H('paViste').hidden = $('#paApp').hidden; if ($('#paApp').hidden) return;
+  const cal = P.vista === 'cal'; H('paViste').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.vista === 'cal') === cal));
+  $('#paDue').hidden = cal; $('#paCal').hidden = !cal; if (cal) calendario();
+  else {
+    const L = liste(), l = L[P.tab]; if (!P.sel || !(l.some((A) => A.o.olo === P.sel) || tieni)) { P.sel = l[0]?.o.olo || null; P.scelta = null; P.vinc = { m: true, p: true, dal: '' }; }
+    coda(L); dettaglio(); note();
+  }
+  if (fuoco) root.querySelector(fuoco)?.focus({ preventScroll: true });
 }
-function righeLavoro(A) {
+function fatti(A) { // le tre cose da sapere prima di chiamare; il resto sta nei dettagli
+  const { l, q } = A, n = postiVeri(l);
+  const lav = A.tipo + (n > 3 ? `, circa ${Math.round(oreDi(l))} ore` : n === 3 ? ', tutta la giornata' : n === 2 ? ', 2 fasce' : '');
+  return [['Lavoro', lav], ['Permessi', !q ? 'Non ancora in Qlik' : q.enti.length ? [...new Set(q.enti.map((e) => tit(e.e) + ', ' + (e.st || 'stato mancante').toLowerCase()))].join('; ') : 'Nessuno'], ['Preventivo', !q ? 'Non ancora in Qlik' : q.prev ? ((t) => t.charAt(0).toUpperCase() + t.slice(1))(q.prev.toLowerCase().replace(/^preventivo /, '')) : 'Nessuno']];
+}
+function dettagli(A) {
   const { l, q } = A, out = [];
-  if (l.scavo) out.push(['Scavo', (l.solo || num(l.scavo) + ' m') + (postiVeri(l) > 1 ? ', circa ' + Math.round(oreDi(l)) + ' ore di lavoro' : '')]); if (l.mlt) out.push(['MLT', (l.mltSolo ? 'fino a ' : '') + num(l.mlt) + ' m']); if (l.mcr) out.push(['MCR', num(l.mcr) + ' m']); if (l.pav) out.push(['Pavimentazione pregiata', num(l.pav) + ' m']);
+  if (l.scavo && l.mlt) out.push(['MLT', (l.mltSolo ? 'fino a ' : '') + num(l.mlt) + ' m']); if (l.mcr) out.push(['MCR', num(l.mcr) + ' m']); if (l.pav) out.push(['Pavimentazione pregiata', num(l.pav) + ' m']);
   if (l.secondo) out.push(['Nota', 'Secondo OL']); if (l.altre.length) out.push(['Altre voci Romolo', l.altre.map((x) => x[0] + (x[1] > 1 ? ' × ' + num(x[1]) : '')).join(', ')]);
-  if (q) { out.push(['Sopralluogo', q.esito || 'non presente']); if (q.enti.length) out.push(['Permessi', q.enti.map((e) => tit(e.e) + ': ' + (e.st || 'stato mancante').toLowerCase()).join('; ')]); if (q.prev) out.push(['Preventivo', q.prev.toLowerCase()]); if (q.easy) out.push(['Easy Delivery', 'sì']); if (q.sosp) out.push(['Sospensioni', String(q.sosp)]); }
+  if (q) { out.push(['Sopralluogo', q.esito || 'non presente']); if (q.easy) out.push(['Easy Delivery', 'sì']); if (q.sosp) out.push(['Sospensioni', String(q.sosp)]); }
   if (A.o.prec) out.push(['Blocco precedente', A.o.prec.replace(/^[A-Z]\d+ - /, '')]); return out;
 }
 function dettaglio() {
-  const D = $('#paDet'), A = P.sel && trova(P.sel); if (!A) { D.innerHTML = '<p class="gr">Scegli un OL dall\'elenco.</p>'; return; }
-  const { o, q } = A, e = P.esiti[o.olo], [cs, sc] = scadenza(A), t = tabDi(A);
-  let h = `<div class="testa"><div><h2>${esc(tit(o.com))} <span class="gr">${esc(o.cl)}${A.imp ? ' · ' + esc(tit(A.imp)) : ''}</span></h2><div class="gr">${esc(tit(o.ind))}</div></div>${sc && t !== 'fissati' && t !== 'chiusi' ? `<i class="tag ${cs}">${sc}</i>` : ''}</div>
-    <div class="cod"><b>${esc(o.olo)}</b><button type="button" data-copia="${esc(o.olo)}">Copia codice</button></div>`;
-  if (q && t !== 'altri') h += `<div class="cli"><span>${esc(tit(q.nome || 'Nome non presente'))}</span>${q.tel.map((x) => `<b>${esc(x)}</b><button type="button" data-copia="${esc(x)}">Copia</button>`).join('') || '<b>Telefono non presente</b>'}</div>`;
-  if (!o.uscito) h += `<h3>${esc(A.tipo)}</h3><dl>${righeLavoro(A).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+  const D = $('#paCorpo'), Z = $('#paAzioni'), A = P.sel && trova(P.sel), G = $('#paGiorno'); Z.innerHTML = ''; Z.hidden = true;
+  if (dettaglio.di !== P.sel) { D.scrollTop = 0; G.scrollTop = 0; dettaglio.di = P.sel; }
+  if (!A) { D.innerHTML = '<p class="vuoto">Scegli un OL dall\'elenco.</p>'; G.innerHTML = ''; return; }
+  const { o, q } = A, e = P.esiti[o.olo], t = tabDi(A);
+  let h = `<div class="testa"><div><h2>${esc(tit(o.com))}</h2><p>${[o.ind && tit(o.ind), o.cl, A.imp].filter(Boolean).map(esc).join(' · ')}</p><p class="codice">${esc(o.olo)} <button type="button" class="lk" data-copia="${esc(o.olo)}">Copia</button></p></div>`;
+  if (q && t !== 'altri') h += `<div class="tel">${q.tel.map((x) => `<div><b>${esc(x)}</b> <button type="button" class="lk" data-copia="${esc(x)}">Copia</button></div>`).join('') || '<div>Telefono non presente</div>'}<p>${esc(tit(q.nome || 'Nome non presente'))}</p></div>`;
+  h += '</div>';
+  if (!o.uscito) { const x = dettagli(A); h += `<dl class="fatti">${fatti(A).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${x.length ? `<details${P.aperto ? ' open' : ''}><summary>Altri dettagli del lavoro</summary><dl class="altri">${x.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>` : ''}`; }
   if (A.perche.length) h += `<p class="nota ${A.gr === 'fermo' ? 'err' : ''}">${A.perche.map(esc).join('<br>')}${A.via ? '<br><b>Sbloccato a mano.</b>' : ''}</p>`;
+  let g = null;
   if (e?.tipo === 'OK') {
-    const x = rigaEsito(e);
-    h += `<p class="nota ${x[0] === 'v' ? 'ver' : x[0] === 'r' ? 'err' : ''}"><b>${gBreve(e.g)} ore ${e.h}</b><br>${e.chiuso ? 'Confermato in XME.' : e.diversa ? 'In XME risulta una data diversa (' + esc(e.diversa) + '): controlla il portale Open Fiber.' : e.manca ? 'Dopo 30 minuti non è ancora in XME: controlla di averlo inserito sul portale Open Fiber.' : 'Posto occupato in agenda. Inseriscilo ora sul portale Open Fiber: arriva in XME in 5-10 minuti.'}</p>${e.chiuso ? '' : '<button type="button" data-annulla>Annulla l\'appuntamento</button>'}`;
-  } else if (e && e.tipo !== 'NR') h += `<p class="nota"><b>${NEG[e.tipo]}</b><br>${e.tipo === 'IRR' ? 'Sul portale Open Fiber chiudilo come Non Reperibile: Open Fiber certifica la chiusura.' : 'Sul portale Open Fiber chiudilo come Rinuncia: Open Fiber certifica la chiusura.'}</p><button type="button" data-annulla>Riapri</button>`;
-  else if (A.gr === 'civico' || A.gr === 'fermo' || A.gr === 'verifica') h += `<button type="button" data-sblocca>${A.gr === 'verifica' ? 'Verificato: si può chiamare' : 'Metti tra gli OL da chiamare'}</button>`;
-  else if (A.gr === 'pronto' && !R.dati) h += '<p class="nota">Manca l\'agenda: premi «Aggiorna da XME» oppure carica il file XME degli OL.</p>' + azioni(e, false);
+    g = { g: e.g, h: e.h };
+    h += `<div class="nota ${e.chiuso ? 'ver' : e.diversa || e.manca ? 'err' : 'att'}"><b class="gr2">${gLungo(e.g)}, ore ${e.h}</b>${e.chiuso ? 'Confermato in XME.' : e.diversa ? 'In XME risulta una data diversa (' + esc(e.diversa) + '): controlla il portale Open Fiber.' : e.manca ? 'Dopo 30 minuti non è ancora in XME: controlla di averlo inserito sul portale Open Fiber.' : 'Posto occupato in agenda. Inseriscilo ora sul portale Open Fiber: arriva in XME in 5-10 minuti.'}</div>${e.chiuso ? '' : '<button type="button" class="sec" data-annulla>Annulla l\'appuntamento</button>'}`;
+  } else if (e && e.tipo !== 'NR') h += `<div class="nota"><b class="gr2">${NEG[e.tipo]}</b>Sul portale Open Fiber chiudilo come ${e.tipo === 'IRR' ? 'Non Reperibile' : 'Rinuncia'}: Open Fiber certifica la chiusura.</div><button type="button" class="sec" data-annulla>Riapri</button>`;
+  else if (A.gr === 'civico' || A.gr === 'fermo' || A.gr === 'verifica') h += `<button type="button" class="sec" data-sblocca>${A.gr === 'verifica' ? 'Verificato: si può chiamare' : 'Metti tra gli OL da chiamare'}</button>`;
+  else if (A.gr === 'pronto' && !R.dati) { h += '<p class="nota">Manca l\'agenda: premi «Aggiorna da XME» oppure carica il file XME degli OL.</p>'; azioni(e, false); }
   else if (A.gr === 'pronto') {
-    const p = proposte(A), sel = P.scelta;
-    if (sel && !p.tutti.some((x) => x.g === sel.g && x.fasce.some((f) => f.h === sel.h && fOk(f)))) P.scelta = null;
+    const p = proposte(A), S0 = P.scelta;
+    if (S0 && !p.tutti.some((x) => x.g === S0.g && x.fasce.some((f) => f.h === S0.h && fOk(f)))) P.scelta = null;
     if (!P.scelta && p.top[0]) P.scelta = { g: p.top[0].g, h: p.top[0].h };
-    const S = P.scelta, on = (g, hh) => !!S && S.g === g && S.h === hh;
-    const np = postiVeri(A.l); if (np > 1) h += `<p class="nota${np > 3 ? ' err' : ''}">${np > 3 ? `<b>Oltre una giornata:</b> ${num(A.l.scavo)} m sono circa ${Math.round(oreDi(A.l))} ore. TARS riserva l'intera giornata a una squadra: valuta con l'impresa due squadre o due giorni.` : np === 3 ? '<b>Occupa tutta la giornata</b> di una squadra.' : '<b>Occupa 2 fasce di seguito</b> di una squadra.'}</p>`;
-    h += `<h3>Date da proporre</h3><div class="top">${p.top.map((x) => `<button type="button" data-g="${x.g}" data-h="${x.h}" aria-pressed="${on(x.g, x.h)}"><b>${gBreve(x.g)} ore ${x.h}</b><span>${esc(x.perche)}</span></button>`).join('') || '<p class="nota err">Nessun posto con queste condizioni nei prossimi ' + P.reg.max + ' giorni.</p>'}</div>
-      <div class="vinc"><span>Il cliente può</span><button type="button" data-v="m" aria-pressed="${P.vinc.m}">Mattina</button><button type="button" data-v="p" aria-pressed="${P.vinc.p}">Pomeriggio</button><label>dal <input type="date" id="paDal" value="${P.vinc.dal}" min="${oggi()}" max="${piuGiorni(oggi(), P.reg.max)}"></label></div>
-      <details${P.aperto ? ' open' : ''}><summary>Tutti i giorni</summary><div class="posti">${p.tutti.filter((x) => x.fasce.some((f) => f.ok)).map((x) => `<div class="pg"><div><b>${gBreve(x.g)}</b><span class="gr">${x.stesso ? x.stesso + ' in comune' : x.vic ? x.vic + ' vicini' : x.n + ' OL'}</span></div>${x.fasce.map((f) => `<button type="button" data-g="${x.g}" data-h="${f.h}"${fOk(f) ? '' : ' disabled'} aria-pressed="${on(x.g, f.h)}">${f.h}</button>`).join('')}</div>`).join('')}</div></details>` + azioni(e, !!P.scelta);
+    const S = g = P.scelta, n = postiVeri(A.l), sempre = P.vinc.m && P.vinc.p && !P.vinc.dal;
+    if (n > 3) h += `<p class="nota err"><b>Oltre una giornata:</b> ${num(A.l.scavo)} m sono circa ${Math.round(oreDi(A.l))} ore. TARS riserva l'intera giornata a una squadra: valuta con l'impresa due squadre o due giorni.</p>`;
+    const v = (k, t, on) => `<button type="button" data-v="${k}" aria-pressed="${on}">${t}</button>`;
+    h += `<div class="qtit"><h3>Quando proporre</h3><div class="seg" role="group" aria-label="Disponibilità del cliente">${v('s', 'Sempre', sempre)}${v('m', 'Mattina', P.vinc.m && !P.vinc.p)}${v('p', 'Pomeriggio', P.vinc.p && !P.vinc.m)}<label class="${P.vinc.dal ? 'on' : ''}">Dal <input type="date" id="paDal" value="${P.vinc.dal}" min="${oggi()}" max="${piuGiorni(oggi(), P.reg.max)}"></label></div></div>`;
+    h += p.top.length ? `<div class="top">${p.top.map((x) => { const on = S.g === x.g; return `<button type="button" data-g="${x.g}" data-h="${on ? S.h : x.h}" aria-pressed="${on}"><i aria-hidden="true"></i><span><b>${gLungo(x.g)}, ore ${on ? S.h : x.h}</b>${esc(x.vicini)}</span><span class="n">${x.posti}</span></button>`; }).join('')}</div>` : `<p class="nota err">Nessun posto con queste condizioni nei prossimi ${P.reg.max} giorni.</p>`;
+    const alt = p.tutti.filter((x) => x.fasce.some(fOk) && !p.top.some((y) => y.g === x.g)), k = P.tuttiG || alt.findIndex((x) => x.g === S?.g) >= 8 ? alt.length : 8;
+    if (alt.length) h += `<h4>Altri giorni con posto</h4><div class="altrig">${alt.slice(0, k).map((x) => { const m = migliore(x); return `<button type="button" data-g="${x.g}" data-h="${S.g === x.g ? S.h : m.h}" aria-pressed="${S.g === x.g}"><b>${gBreve(x.g)}</b><span>${liberi(x)}</span></button>`; }).join('')}</div>${alt.length > k ? `<button type="button" class="lk" data-tuttig>Mostra altri ${alt.length - k} giorni</button>` : ''}`;
+    azioni(e, !!P.scelta);
   }
-  D.innerHTML = h; ancora();
+  D.innerHTML = h; giornataImpresa(A, g, e);
 }
-// se il pannello è più alto della finestra si aggancia in basso, così i tasti restano raggiungibili
-function ancora() { const D = $('#paDet'), s = $('.pa-scroll'); D.style.top = Math.min(0, s.clientHeight - D.offsetHeight) + 'px'; }
-addEventListener('resize', ancora);
+const segui = (h, n) => { const s = FASCE.indexOf(h); return FASCE.slice(s, s + n); };
+// a destra: la giornata dell'impresa, con il punto in cui finisce questo OL
+function giornataImpresa(A, s, e) {
+  const G = $('#paGiorno'); if (!s || !A.imp || !R.dati) { G.innerHTML = `<p class="vuoto">${!R.dati ? 'Qui vedrai la giornata dell\'impresa, appena letta l\'agenda.' : 'Nessuna data da mostrare per questo OL.'}</p>`; return; }
+  const x = giornata(A, s.g), sq = squadreDi(R, A.imp, s.g), l = agendaDi(s.g).filter((o) => o.imp === A.imp && o.olo !== A.o.olo), w = postiDi(A.o.olo), mie = segui(s.h, w), fissato = !!e && e.tipo === 'OK';
+  const pieno = x.car + w > x.lim + EPS && !fissato;
+  G.innerHTML = `<h2>${gLungo(s.g)}</h2><p class="gr">${esc(A.imp)}, ${sq} ${sq === 1 ? 'squadra' : 'squadre'} · ${x.n} OL${fissato ? '' : ' prima di questo'}</p>` + FASCE.map((h, i) => {
+    const f = x.fasce[i], qui = mie.includes(h), di = l.filter((o) => o.h === h), cont = l.filter((o) => o.h !== h && segui(o.h, postiDi(o.olo)).includes(h)); if (i === 3 && !di.length && !cont.length && !qui && !f.ok) return '';
+    const n = f.n + (qui ? 1 : 0), lib = sq - n, testo = lib < 0 ? -lib + ' oltre le squadre' : !lib ? 'piena' : lib + (lib === 1 ? ' libera' : ' libere'), scegli = !fissato && fOk(f) && s.h !== h;
+    return `<section aria-label="Fascia ${h}"><div class="ft"><b>${h}</b>${sq <= 9 ? `<span class="celle" aria-hidden="true">${Array.from({ length: sq }, (_, k) => `<i class="${k < Math.min(f.n, sq - (qui ? 1 : 0)) ? 'p' : qui && k === Math.min(f.n, sq - 1) ? 'q' : ''}"></i>`).join('')}</span>` : ''}<span class="${lib < 0 ? 'rosso' : ''}">${testo}</span>${scegli ? `<button type="button" class="lk" data-g="${s.g}" data-h="${h}" aria-label="Sposta alle ${h}">Scegli</button>` : ''}</div>`
+      + (qui ? `<div class="mio"><span>${esc(tit(A.o.com))}</span><span>${esc(h === s.h ? A.tipo : 'prosegue')}</span></div>` : '') + di.map((o) => `<div class="v"><span>${esc(tit(o.com))}</span><span>${esc(lavoroAgenda(o))}</span></div>`).join('') + cont.map((o) => `<div class="v tenue"><span>${esc(tit(o.com))}</span><span>prosegue dalle ${o.h}</span></div>`).join('') + '</section>';
+  }).join('') + (pieno ? '<p class="gr">Giornata vuota dedicata a questo lavoro, oltre la quota.</p>' : '');
+}
 function azioni(e, ok) {
-  const n = e?.volte?.length || 0, s = trova(P.sel)?.scade, fine = s && minuti(adesso(), s) < 240;   // vicino alla scadenza si può chiudere anche con meno tentativi
-  return `<div class="azioni"><button type="button" class="pri" data-esito="OK"${ok ? '' : ' disabled'}>Appuntamento preso${ok ? ': ' + gBreve(P.scelta.g) + ' ore ' + P.scelta.h : ''}</button><button type="button" data-esito="NR">Non risponde${n ? ' (' + n + ')' : ''}</button><button type="button" data-esito="NO">Rifiuta</button>${n >= P.reg.tentativi || n && fine ? '<button type="button" class="lar" data-esito="IRR">Chiudi come irreperibile</button>' : ''}</div>`;
+  const n = e?.volte?.length || 0, s = trova(P.sel)?.scade, fine = s && minuti(adesso(), s) < 240, Z = $('#paAzioni');   // vicino alla scadenza si può chiudere anche con meno tentativi
+  Z.hidden = false; Z.innerHTML = `<button type="button" class="pri" data-esito="OK"${ok ? '' : ' disabled'}>Appuntamento preso${ok ? `<span>${gBreve(P.scelta.g)} ore ${P.scelta.h}</span>` : ''}</button><button type="button" data-esito="NR">Non risponde${n ? `<span>${n} ${n === 1 ? 'tentativo' : 'tentativi'}</span>` : ''}</button><button type="button" data-esito="NO">Rifiuta</button>${n >= P.reg.tentativi || n && fine ? '<button type="button" data-esito="IRR">Irreperibile<span>chiudi l\'OL</span></button>' : ''}`;
 }
 function note() {
   const l = [], s = P.scarti;
@@ -6205,25 +6328,35 @@ function lavoroAgenda(x) {
   const b = P.base?.get(x.olo), l = lavoro(x.olo), op = opereDi(l, b?.esito), t = nomeLavoro(l, op);
   if (x.mig) return op ? 'Migrazione, ' + t.toLowerCase() : 'Migrazione'; if (civico(x.olo)) return 'Civico attivo';
   if (op || l.secondo) return t; if (!P.qlik) return 'Carica Qlik Sense'; if (!b) return 'Non ancora in Qlik Sense';
-  return /NON ESPLETABILE/.test(norm(b.esito)) ? 'Non espletabile' : 'Attivazione senza opere';
+  return /NON ESPLETABILE/.test(norm(b.esito)) ? 'Non espletabile' : 'Senza opere';
+}
+const CAT = ['Scavo', 'MLT', 'Civico attivo', 'Migrazione', 'Senza opere', 'Altro'];
+const catDi = (t) => /^Migrazione/.test(t) ? 'Migrazione' : /^Scavo/.test(t) ? 'Scavo' : /^MLT/.test(t) ? 'MLT' : /^Civico/.test(t) ? 'Civico attivo' : /senza opere$/i.test(t) ? 'Senza opere' : 'Altro';
+function pieno(g, imp) { // quanto è piena la giornata rispetto alla capacità delle imprese
+  const l = agendaDi(g).filter((x) => x.imp && (!imp || x.imp === imp)), cap = Object.keys(R.imprese).filter((i) => !imp || i === imp).reduce((t, i) => t + (limiteDi(R, i, g) || 0), 0);
+  return cap ? l.reduce((t, x) => t + pesoDi(x), 0) / cap : 0;
 }
 function calendario() {
   const C = $('#paCal'); if (!R.dati) { C.innerHTML = '<p class="nota">Manca l\'agenda: premi «Aggiorna da XME» oppure carica il file XME degli OL.</p>'; return; }
   const gg = []; let g = lavorativo(oggi()) ? oggi() : prossimoLav(oggi()); for (let n = 0; n < 10; n++) { gg.push(g); g = prossimoLav(g); }
   if (!P.gCal || P.gCal < oggi()) P.gCal = gg[1];
   const imprese = [...new Set(R.dati.ol.map((o) => o.imp).filter(Boolean))].sort(); if (P.iCal && !imprese.includes(P.iCal)) P.iCal = '';
-  const di = (g) => agendaDi(g).filter((x) => !P.iCal || x.imp === P.iCal), l = di(P.gCal), sq = P.iCal && R.imprese[P.iCal] ? squadreDi(R, P.iCal, P.gCal) : 0;
+  const di = (g) => agendaDi(g).filter((x) => !P.iCal || x.imp === P.iCal), tutti = di(P.gCal).map((x) => ({ ...x, lav: lavoroAgenda(x) })), l = tutti.filter((x) => !P.lCal || catDi(x.lav) === P.lCal);
   const sosp = P.iCal || !P.lista ? 0 : P.lista.filter((x) => x.a.slice(0, 10) === P.gCal && /^SERTORI/.test(norm(x.ns))).length;
-  C.innerHTML = `<div class="barra"><div class="giorni">${gg.map((g) => `<button type="button" data-gcal="${g}" aria-pressed="${g === P.gCal}"><b>${gBreve(g)}</b><span>${di(g).length} OL</span></button>`).join('')}</div>
-    <div class="pa-filtri"><label>Altro giorno <input type="date" id="paGcal" value="${P.gCal}" min="${oggi()}"></label><label>Impresa <select id="paIcal"><option value="">Tutte</option>${imprese.map((i) => `<option${i === P.iCal ? ' selected' : ''}>${esc(i)}</option>`).join('')}</select></label></div></div>
-    <h2>${gBreve(P.gCal)}: ${l.length} OL in appuntamento${P.iCal ? ' <span class="gr">' + esc(tit(P.iCal)) + (sq ? ', ' + sq + (sq === 1 ? ' squadra' : ' squadre') : '') + '</span>' : ''}${sosp ? ` <span class="gr">esclusi ${sosp} assegnati a Sertori Spa</span>` : ''}</h2>
-    <div class="fasce">${FASCE.map((h) => { const f = l.filter((x) => x.h === h).sort((a, b) => a.imp.localeCompare(b.imp) || a.com.localeCompare(b.com));
-      const k = FASCE.indexOf(h), cont = l.filter((x) => { const s = FASCE.indexOf(x.h); return s < k && s + postiDi(x.olo) > k; }).length;
-      return `<section class="col" aria-label="Fascia ${h}"><div class="testaf"><b>${h}</b><span class="${sq && f.length + cont > sq ? 'rosso' : ''}">${f.length} OL${cont ? ' + ' + cont + ' in corso' : ''}${sq ? ' per ' + sq + (sq === 1 ? ' squadra' : ' squadre') : ''}</span></div>${f.map(cartaAgenda).join('') || '<p class="gr">Nessun OL</p>'}</section>`; }).join('')}</div>`;
+  const righe = [...new Set(l.map((x) => x.imp))].sort((a, b) => !a - !b || a.localeCompare(b)), fasce = FASCE.filter((h, i) => i < 3 || tutti.some((x) => x.h === h));
+  const op = (v, s, t) => `<option value="${esc(v)}"${v === s ? ' selected' : ''}>${esc(t || v)}</option>`;
+  C.innerHTML = `<div class="giorni" role="group" aria-label="Giorno">${gg.map((g) => { const n = di(g).length, p = pieno(g, P.iCal); return `<button type="button" data-gcal="${g}" aria-pressed="${g === P.gCal}" title="Pieno al ${Math.round(p * 100)}%"><b>${gBreve(g)}</b><span>${n} OL</span><i aria-hidden="true"><i class="${p >= 1 - EPS ? 'x' : ''}" style="width:${Math.min(100, Math.round(p * 100))}%"></i></i></button>`; }).join('')}</div>
+    <div class="ctit"><h2>${gLungo(P.gCal)} <span>${l.length} OL ${P.lCal ? 'con questa lavorazione' : 'in appuntamento'}${sosp ? `, esclusi ${sosp} assegnati a Sertori Spa` : ''}</span></h2>
+    <div class="pa-filtri"><label>Altro giorno <input type="date" id="paGcal" value="${P.gCal}" min="${oggi()}"></label><label>Impresa <select id="paIcal">${op('', P.iCal || '', 'Tutte')}${imprese.map((i) => op(i, P.iCal)).join('')}</select></label><label>Lavorazione <select id="paLcal">${op('', P.lCal || '', 'Tutte')}${CAT.map((i) => op(i, P.lCal)).join('')}</select></label></div></div>
+    ${righe.length ? `<table class="ag"><thead><tr><th scope="col">Impresa</th>${fasce.map((h) => `<th scope="col">${h} <span>${l.filter((x) => x.h === h).length} OL</span></th>`).join('')}</tr></thead><tbody>${righe.map((i) => {
+      const mia = tutti.filter((x) => x.imp === i), sq = i && R.imprese[i] ? squadreDi(R, i, P.gCal) : 0;
+      return `<tr><th scope="row"><b>${esc(i || 'Senza impresa')}</b><span>${sq ? sq + (sq === 1 ? ' squadra' : ' squadre') + ' · ' : ''}${mia.length} OL</span></th>${fasce.map((h) => {
+        const f = l.filter((x) => x.imp === i && x.h === h).sort((a, b) => a.com.localeCompare(b.com)), cont = mia.filter((x) => x.h !== h && segui(x.h, postiDi(x.olo)).includes(h)).length, occ = mia.filter((x) => x.h === h).length + cont;
+        return `<td><div class="cn${sq && occ >= sq ? ' p' : ''}">${f.length ? f.length + ' OL' : '<span>Nessun OL</span>'}${cont ? ', ' + cont + ' in corso' : ''}${sq && occ > sq ? ', ' + (occ - sq) + ' oltre le squadre' : sq && occ === sq ? ', piena' : ''}</div>${f.map(vocaAgenda).join('')}</td>`; }).join('')}</tr>`; }).join('')}</tbody></table>` : '<p class="vuoto">Nessun OL in questo giorno con i filtri scelti.</p>'}`;
 }
-function cartaAgenda(x) {
-  const ind = P.base?.get(x.olo)?.ind || P.dom?.find((o) => o.olo === x.olo)?.ind || x.ind;
-  return `<article class="oc${x.nostro ? ' nostro' : ''}"><div class="r1"><b>${esc(tit(x.com))}</b><span>${esc(x.cl)}</span></div><div class="ind">${ind ? esc(tit(ind)) : 'Indirizzo non disponibile'}</div><div class="lav">${esc(lavoroAgenda(x))}${postiDi(x.olo) > 1 ? ' · occupa ' + postiDi(x.olo) + ' fasce' : ''}</div><div class="codo">${esc(x.olo)}</div><div class="r2">${x.imp ? esc(tit(x.imp)) + (x.previsto ? ' (prevista)' : '') : 'Senza impresa'}${x.nostro ? ' · fissato da noi, attende XME' : ''}</div></article>`;
+function vocaAgenda(x) {
+  const ind = P.base?.get(x.olo)?.ind || P.dom?.find((o) => o.olo === x.olo)?.ind || x.ind, n = postiDi(x.olo), k = catDi(x.lav);
+  return `<div class="oc${x.nostro ? ' nostro' : ''}"><div><b>${esc(tit(x.com))}</b><span class="${k === 'Scavo' || k === 'MLT' || /, (scavo|mlt)/.test(x.lav) ? 'op' : ''}">${esc(x.lav)}${n > 1 ? ', ' + n + ' fasce' : ''}</span></div><div class="s"><span>${ind ? esc(tit(ind)) : 'Indirizzo non disponibile'}</span><span>${esc(x.olo)}</span></div>${x.nostro ? '<div class="s ver">Fissato da noi, attende XME</div>' : x.previsto && x.imp ? '<div class="s">Impresa prevista, non ancora assegnata</div>' : ''}</div>`;
 }
 
 /* ---------- registro ---------- */
@@ -6243,22 +6376,27 @@ function riprendi(corpo, ix) {
 async function copia(t) { try { await navigator.clipboard.writeText(t); } catch (e) { const x = document.createElement('textarea'); x.value = t; document.body.append(x); x.select(); document.execCommand('copy'); x.remove(); } avviso('Copiato.'); }
 
 /* ---------- comandi ---------- */
-root.addEventListener('click', (ev) => {
+const testata = document.querySelector('.hdr[data-app=presa]');
+const comandi = (ev) => {
   const b = ev.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset; let nuovo = false;
   if (d.copia !== undefined) return copia(d.copia);
   if ('carica' in d) return $('#paFile').click();
   if ('agg' in d) return collega(true);
+  if (d.vista) { P.vista = d.vista; return disegna(true); }
+  if ('tuttig' in d) { P.tuttiG = true; return disegna(true); }
   if (d.gcal) { P.gCal = d.gcal; return disegna(true); }
   if (d.tab) { P.tab = d.tab; P.sel = null; nuovo = true; }
-  else if (d.olo) { P.sel = d.olo; P.scelta = null; P.vinc = { m: true, p: true, dal: '' }; nuovo = true; }
+  else if (d.olo) { P.sel = d.olo; P.scelta = null; P.tuttiG = false; P.vinc = { m: true, p: true, dal: '' }; nuovo = true; }
   else if (d.g) P.scelta = { g: d.g, h: d.h };
-  else if (d.v) { P.vinc[d.v] = !P.vinc[d.v]; if (!P.vinc.m && !P.vinc.p) P.vinc[d.v === 'm' ? 'p' : 'm'] = true; P.scelta = null; }
+  else if (d.v) { P.vinc = { m: d.v !== 'p', p: d.v !== 'm', dal: d.v === 's' ? '' : P.vinc.dal }; P.scelta = null; }
   else if ('sblocca' in d) { P.sblocchi[P.sel] = adesso(); P.tab = 'chiama'; }
   else if ('annulla' in d) { const e = P.esiti[P.sel]; if (e.volte?.length) P.esiti[P.sel] = { tipo: 'NR', com: e.com, cl: e.cl, imp: e.imp, volte: e.volte, quando: e.volte[e.volte.length - 1] }; else delete P.esiti[P.sel]; P.scelta = null; P.tab = tabDi(trova(P.sel) || { o: { olo: '' }, gr: 'pronto' }); }
   else if (d.esito) return registra(d.esito);
   else return;
   salva(); disegna(); if (nuovo && P.url && P.xme.stato !== 'err' && vecchia()) collega(false);
-});
+};
+root.addEventListener('click', comandi); testata.addEventListener('click', comandi);
+document.addEventListener('click', (ev) => { const m = H('paAltro'); if (m.open && (!m.contains(ev.target) || ev.target.closest('button'))) m.open = false; });
 async function registra(tipo) {
   if (registra.corso) return; registra.corso = true; try { await registraEsito(tipo); } finally { registra.corso = false; }
 }
@@ -6273,6 +6411,8 @@ async function registraEsito(tipo) {
   if (tipo === 'NR') disegna(); if (tipo === 'OK') avviso('Posto occupato in agenda. Ora inserisci l\'appuntamento sul portale Open Fiber.');
 }
 root.addEventListener('change', (ev) => { if (ev.target.id === 'paGcal') { if (ev.target.value) { P.gCal = ev.target.value; disegna(true); } return; }
+  if (ev.target.id === 'paElenco') { P.tab = ev.target.value; P.sel = null; return disegna(); }
+  if (ev.target.id === 'paLcal') { P.lCal = ev.target.value; return disegna(true); }
   if (ev.target.id === 'paIcal') { P.iCal = ev.target.value; return disegna(true); }
   if (ev.target.id === 'paDal') { P.vinc.dal = ev.target.value; P.scelta = null; disegna(); } });
 root.addEventListener('toggle', (ev) => { if (ev.target.tagName === 'DETAILS') P.aperto = ev.target.open; }, true);
