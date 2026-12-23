@@ -1735,7 +1735,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-presa #paVuoto p{max-width:54ch;margin:10px auto 20px;color:#4A5768}
 #mod-presa #paVuoto button{background:#1F4E8C;color:#fff;border:0;border-radius:8px;min-height:48px;padding:0 24px;font-weight:600}
 #mod-presa #paApp{flex:1;min-height:0;display:flex;flex-direction:column}
-#mod-presa #paDue{flex:1;min-height:0;width:100%;max-width:1244px;margin:0 auto;box-sizing:border-box;padding:20px 32px 0;display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:20px}
+#mod-presa #paDue{flex:1;min-height:0;width:100%;max-width:1504px;margin:0 auto;box-sizing:border-box;padding:20px 32px 0;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:20px}
 #mod-presa #paCoda{min-height:0;margin-bottom:20px;background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 #mod-presa .cel{padding:18px 20px 14px}
 #mod-presa .cel h2{font-size:18px;letter-spacing:-.01em;margin-bottom:12px}
@@ -1796,9 +1796,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-presa .dtit>div span{min-width:132px;text-align:center;font-weight:600}
 #mod-presa .fr{width:44px;height:44px;border:1px solid #B8C3D1;border-radius:8px;background:#fff;display:grid;place-items:center;padding:0}
 #mod-presa .fr:disabled{opacity:.4}
-#mod-presa .griglia{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:14px 8px;margin-top:14px}
+#mod-presa .griglia{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px 8px;margin-top:14px}
 #mod-presa .griglia>div{display:flex;flex-direction:column;gap:8px}
-#mod-presa .griglia>p{color:#4A5768}
+#mod-presa .griglia>p{grid-column:1/-1;color:#4A5768}
 #mod-presa .gg{text-align:center;font-size:14px;color:#4A5768}
 #mod-presa .gg b{display:block;font-size:19px;line-height:1.3;color:#16202E}
 #mod-presa .griglia button{min-height:46px;border:1px solid #8FA0B3;border-radius:8px;background:#fff;font-weight:600;font-variant-numeric:tabular-nums;padding:0}
@@ -1815,7 +1815,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-presa .altri dt{color:#4A5768}
 #mod-presa .altri dd{overflow-wrap:anywhere}
 #mod-presa #paCal{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px 32px 28px}
-#mod-presa #paCal>*{max-width:1180px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+#mod-presa #paCal>*{max-width:1440px;margin-left:auto;margin-right:auto;box-sizing:border-box}
 #mod-presa .ctit{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 #mod-presa .ctit h2{font-size:26px;letter-spacing:-.02em;margin:0 4px 0 8px}
 #mod-presa .ctit>span{font-size:16px;color:#4A5768}
@@ -1841,9 +1841,55 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-presa #paCal small{display:block;font-size:13px;font-weight:400;color:#4A5768}
 #mod-presa #paCal .nostro small{color:#17663A;font-weight:600}
 #mod-presa #paCal .tenue>*{color:#4A5768;font-weight:400}
+#mod-presa .liv1{padding-bottom:16px}
+#mod-presa .liv1 .testa{padding-top:16px;padding-bottom:14px;gap:8px 32px}
+#mod-presa .liv1 .testa h2,#mod-presa .liv1 .tel b{font-size:26px}
+#mod-presa .liv1 .testa p,#mod-presa .liv1 .testa .g{margin-top:3px;font-size:15px}
+#mod-presa .liv1 .testa>div:first-child p:not(.g){display:inline;margin-right:14px}
+#mod-presa .liv1 .testa .lk{padding:0 4px}
+#mod-presa .liv1 .pan.riga{padding-top:8px;padding-bottom:8px;font-size:14px}
+#mod-presa .liv1 .date{padding-top:12px;padding-bottom:10px;position:relative}
+#mod-presa .liv1 .fr{width:38px;height:38px}
+#mod-presa .liv1 .griglia{margin-top:8px;gap:8px}
+#mod-presa .liv1 .griglia>div{gap:6px}
+#mod-presa .liv1 .griglia button{min-height:40px}
+#mod-presa .liv1 .gg b{font-size:17px;line-height:1.2}
+#mod-presa .liv1 .leg{margin-top:8px;min-height:24px}
+#mod-presa .liv1 .leg .lk{padding:0}
+#mod-presa .liv1 details{padding-top:4px;padding-bottom:6px}
+#mod-presa .liv2{padding-bottom:12px}
+#mod-presa .liv2 .testa{padding-top:10px;padding-bottom:10px}
+#mod-presa .liv2 .testa h2,#mod-presa .liv2 .tel b{font-size:22px}
+#mod-presa .liv2 .testa p,#mod-presa .liv2 .testa .g{margin-top:1px;font-size:14px}
+#mod-presa .liv2 .date{padding-top:8px;padding-bottom:6px}
+#mod-presa .liv2 .fr{width:32px;height:32px}
+#mod-presa .liv2 .dtit h3{font-size:17px}
+#mod-presa .liv2 .griglia{margin-top:4px}
+#mod-presa .liv2 .griglia>div{gap:4px}
+#mod-presa .liv2 .griglia button{min-height:32px;font-size:15px}
+#mod-presa .liv2 .gg{display:flex;justify-content:center;align-items:baseline;gap:5px}
+#mod-presa .liv2 .gg b{font-size:16px}
+#mod-presa .liv2 .leg{margin-top:4px;font-size:13px}
+#mod-presa .liv2 details{padding-top:0;padding-bottom:2px}
+#mod-presa .liv3 .testa{padding-top:8px;padding-bottom:6px}
+#mod-presa .liv3 .griglia button{min-height:30px}
+#mod-presa .liv3 .pan.riga{padding-top:4px;padding-bottom:4px;font-size:13px;line-height:1.3}
+#mod-presa .liv3 summary{padding:3px 0}
+#mod-presa .leg em{font-style:normal}
+#mod-presa .leg span{gap:0}#mod-presa .leg i{margin-right:8px}
+#mod-presa #paDue:has(.liv3){padding-top:10px}
+#mod-presa .liv3 .date{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:16px}
+#mod-presa .liv3 .dtit{display:contents}
+#mod-presa .liv3 .dtit>div{grid-column:3;grid-row:1}
+#mod-presa .liv3 .dtit>div span{min-width:104px;font-size:14px}
+#mod-presa .liv3 .griglia{grid-column:1/-1}
+#mod-presa .liv3 .leg{grid-column:2;grid-row:1;margin:0;justify-content:flex-start}
+#mod-presa .liv3 .leg em{display:none}
+#mod-presa .liv3{padding-bottom:10px}
+#mod-presa #paDet .griglia button{height:var(--ora,auto)}
+@media (max-width:1400px){#mod-presa #paDue{grid-template-columns:320px minmax(0,1fr)}.hdr[data-app=presa]{gap:8px 12px}#paViste{gap:16px}#paDati{gap:0 12px;font-size:12.5px}.hdr[data-app=presa] #paDati:has(button){display:grid;grid-auto-flow:column;grid-template-rows:auto auto;justify-items:start}#paDati button{grid-row:1/3}}
 @media (max-width:1280px){#mod-presa{margin-inline:-20px}#mod-presa #paDue{padding-inline:20px;gap:16px;grid-template-columns:300px minmax(0,1fr)}#mod-presa #paCal{padding-inline:20px}#mod-presa .testa,#mod-presa .pan,#mod-presa .date,#mod-presa details{padding-inline:22px}}
-@media (max-width:920px){#mod-presa #paApp{overflow:auto}#mod-presa #paDue{flex:none;grid-template-columns:minmax(0,1fr)}#mod-presa #paCoda{margin:0;max-height:420px}#mod-presa #paDet{overflow:visible}#mod-presa #paCal{flex:none;overflow:visible}}
-@media (max-width:1400px){.hdr[data-app=presa]{gap:8px 12px}#paViste{gap:16px}#paDati{gap:0 12px;font-size:12.5px}.hdr[data-app=presa] #paDati:has(button){display:grid;grid-auto-flow:column;grid-template-rows:auto auto;justify-items:start}#paDati button{grid-row:1/3}}
+@media (max-width:920px){#mod-presa .griglia{grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}#mod-presa #paApp{overflow:auto}#mod-presa #paDue{flex:none;grid-template-columns:minmax(0,1fr)}#mod-presa #paCoda{margin:0;max-height:420px}#mod-presa #paDet{overflow:visible}#mod-presa #paCal{flex:none;overflow:visible}}
 @media(max-width:1080px){#mod-ripro .due{grid-template-columns:1fr}
 #mod-ripro #det{position:static}}
 @media(max-width:700px){#mod-ripro #cal{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -6247,40 +6293,51 @@ function frase(A) {
 }
 function dettagli(A) {
   const { l, q } = A, out = [], M = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-  if (l.scavo) out.push(['Scavo', (l.solo || num(l.scavo) + ' m') + ', circa ' + num(Math.round(oreDi(l) * 2) / 2) + ' ore con l\'attivazione']);
+  if (l.scavo) out.push(['Scavo', (l.solo || num(l.scavo) + ' m') + ', circa ' + ((o) => num(o) + (o === 1 ? ' ora' : ' ore'))(Math.round(oreDi(l) * 2) / 2) + ' con l\'attivazione']);
   if (l.scavo && l.mlt) out.push(['MLT', (l.mltSolo ? 'fino a ' : '') + num(l.mlt) + ' m']); if (l.mcr) out.push(['MCR', num(l.mcr) + ' m']); if (l.pav) out.push(['Pavimentazione pregiata', num(l.pav) + ' m']);
   if (q) out.push(['Permessi', q.enti.length ? [...new Set(q.enti.map((e) => tit(e.e) + ', ' + (e.st || 'stato mancante').toLowerCase()))].join('; ') : 'Nessuno'], ['Preventivo', q.prev ? M(q.prev.toLowerCase().replace(/^preventivo /, '')) : 'Nessuno'], ['Sopralluogo', q.esito || 'Non presente']);
   if (l.secondo) out.push(['Nota', 'Secondo OL']); if (l.altre.length) out.push(['Altre voci Romolo', l.altre.map((x) => x[0] + (x[1] > 1 ? ' × ' + num(x[1]) : '')).join(', ')]);
   if (q?.easy) out.push(['Easy Delivery', 'Sì']); if (q?.sosp) out.push(['Sospensioni', String(q.sosp)]);
   if (A.o.prec) out.push(['Blocco precedente', A.o.prec.replace(/^[A-Z]\d+ - /, '')]); return out;
 }
-const copiaB = (t, n) => `<button type="button" class="lk" data-copia="${esc(t)}" aria-label="Copia ${n}">Copia</button>`;
 const freccia = (d) => `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="${d < 0 ? 'M10 3 5 8l5 5' : 'm6 3 5 5-5 5'}"/></svg>`;
-const campi = (l) => `<dl class="campi">${l.map(([k, v, c]) => `<div><dt>${k}</dt><dd>${esc(v)}${c ? ' ' + copiaB(v, 'codice OLO') : ''}</dd></div>`).join('')}</dl>`;
+const campi = (l) => `<dl class="campi">${l.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
 function motivo(x) {
   const p = Math.max(0, Math.floor(x.lim - x.car + EPS)), v = x.stesso ? (x.stesso === 1 ? 'C\'è già un OL in questo comune.' : 'Ci sono già ' + x.stesso + ' OL in questo comune.') : x.vic ? 'C\'è già ' + (x.vic === 1 ? 'un OL' : 'una squadra in zona, l\'OL più vicino è') + ' a ' + Math.max(1, Math.round(x.dmin)) + ' km.' : 'Nessun altro OL in zona quel giorno.';
   return v + ' ' + (p ? p + (p === 1 ? ' posto libero.' : ' posti liberi.') : 'Giornata vuota, dedicata a questo lavoro.');
 }
 function scheda() {
-  const D = $('#paDet'), A = P.sel && trova(P.sel); if (scheda.di !== P.sel) { D.scrollTop = 0; scheda.di = P.sel; }
+  const D = $('#paDet'), A = P.sel && trova(P.sel); if (scheda.di !== P.sel) { D.scrollTop = 0; scheda.di = P.sel; P.aperto = false; }
   if (!A) { D.innerHTML = `<div class="carta"><div class="testa"><h2>${P.tab === 'chiama' ? 'Nessun cliente da chiamare' : 'Nessun OL in questo elenco'}</h2></div>${P.tab === 'chiama' ? '<div class="pan"><p>Quando DOM si aggiorna, ricarica il file per vedere i nuovi OL.</p></div>' : ''}</div>`; return; }
   const { o, q } = A, e = P.esiti[o.olo], t = tabDi(A), n = e?.volte?.length || 0, finito = e && e.tipo !== 'NR';
   const m = A.scade ? minuti(adesso(), A.scade) : 0, sc = !A.scade || finito && !P.fatto ? '' : m <= 0 ? 'Tempo scaduto ' + quandoTxt(A.scade).replace(' ', ' alle ') : 'Entro ' + (A.scade.slice(0, 10) === oggi() ? 'oggi' : A.scade.slice(0, 10) === piuGiorni(oggi(), 1) ? 'domani' : gLungo(A.scade.slice(0, 10)).toLowerCase()) + ' alle ' + A.scade.slice(11, 16);
-  let h = `<div class="testa"><div><h2>${esc(tit(o.com))}</h2><p class="g">${esc(via(A) || 'Indirizzo non presente')}</p><p>${esc(o.uscito && !P.rom ? A.imp : frase(A))}</p><p class="codice">${esc(o.olo)} ${copiaB(o.olo, 'codice OLO')}</p></div>`;
-  if (t !== 'altri' && !o.uscito || q && t !== 'altri') h += `<div class="tel">${(q?.tel || []).map((x) => `<div><b>${esc(x)}</b> ${copiaB(x, 'telefono')}</div>`).join('') || '<div class="g">Telefono non presente</div>'}<p class="g">${esc(q?.nome ? tit(q.nome) : 'Nome non presente')}</p>${sc ? `<p class="${m < 1440 && A.scade.slice(0, 10) <= oggi() ? 'rosso' : 'sc'}">${sc}</p>` : ''}${n && !finito ? `<p>${n} ${n === 1 ? 'tentativo' : 'tentativi'}, ultimo ${quandoTxt(e.quando)}</p>` : ''}</div>`;
+  let h = `<div class="testa"><div><h2>${esc(tit(o.com))}</h2><p class="g">${esc(via(A) || 'Indirizzo non presente')}</p><p>${esc(o.uscito && !P.rom ? A.imp : frase(A))}</p><p class="codice">${esc(o.olo)}</p></div>`;
+  if (t !== 'altri' && !o.uscito || q && t !== 'altri') h += `<div class="tel">${(q?.tel || []).map((x) => `<div><b>${esc(x)}</b></div>`).join('') || '<div class="g">Telefono non presente</div>'}<p class="g">${esc(q?.nome ? tit(q.nome) : 'Nome non presente')}</p>${sc ? `<p class="${m < 1440 && A.scade.slice(0, 10) <= oggi() ? 'rosso' : 'sc'}">${sc}</p>` : ''}${n && !finito ? `<p>${n} ${n === 1 ? 'tentativo' : 'tentativi'}, ultimo ${quandoTxt(e.quando)}</p>` : ''}</div>`;
   h += '</div>';
   if (e?.tipo === 'OK') h += schedaFissato(A, e);
-  else if (finito) h += `<div class="pan"><div class="data">${NEG[e.tipo][0]}</div><p class="cosa">${P.fatto ? 'Ora chiudilo' : 'Va chiuso'} come ${NEG[e.tipo][1]} sul portale Open Fiber</p>${campi([['Codice OLO', o.olo, 1]])}<div class="tasti">${P.fatto ? '<button type="button" class="blu" data-avanti>Chiuso, prossimo cliente</button>' : ''}<button type="button" data-annulla>${P.fatto ? 'Annulla' : 'Riapri'}</button></div></div>`;
+  else if (finito) h += `<div class="pan"><div class="data">${NEG[e.tipo][0]}</div><p class="cosa">${P.fatto ? 'Ora chiudilo' : 'Va chiuso'} come ${NEG[e.tipo][1]} sul portale Open Fiber</p>${campi([['Codice OLO', o.olo]])}<div class="tasti">${P.fatto ? '<button type="button" class="blu" data-avanti>Chiuso, prossimo cliente</button>' : ''}<button type="button" data-annulla>${P.fatto ? 'Annulla' : 'Riapri'}</button></div></div>`;
   else if (A.gr !== 'pronto') h += `<div class="pan ${A.gr === 'fermo' ? 'err' : ''}"><div class="data">${{ verifica: 'Da verificare', zona: 'Da verificare', fermo: 'Per ora non si può chiamare' }[A.gr] || 'Non lo chiamiamo noi'}</div><p>${A.perche.map(esc).join('<br>')}</p>${['civico', 'fermo', 'verifica'].includes(A.gr) ? `<div class="tasti"><button type="button" data-sblocca>${A.gr === 'verifica' ? 'Verificato, si può chiamare' : 'Metti tra gli OL da chiamare'}</button></div>` : ''}</div>`;
   else if (!R.dati) h += `<div class="pan err"><div class="data">Manca l'agenda</div><p>Premi «Aggiorna da XME» in alto, oppure carica il file XME degli OL.</p>${tasti(e, false)}</div>`;
   else h += schedaProposta(A, e);
   if (!o.uscito) { const x = dettagli(A); if (x.length) h += `<details${P.aperto ? ' open' : ''}><summary>Dettagli del lavoro</summary><dl class="altri">${x.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>`; }
-  D.innerHTML = `<div class="carta">${h}</div>`;
+  D.innerHTML = `<div class="carta">${h}</div>`; adatta();
+}
+// la scheda sta tutta nello schermo: se manca altezza si stringono gli spazi (liv 1, 2 e 3). La barra compare solo con i dettagli aperti.
+// Il livello resta uguale da un cliente all'altro, così i tasti non cambiano posto; si ricalcola se cambia la finestra.
+function adatta() {
+  const D = $('#paDet'), dim = innerWidth + 'x' + innerHeight, d = D.querySelector('details'); if (!D.clientHeight) return;
+  if (adatta.dim !== dim) { adatta.dim = dim; adatta.liv = 0; }
+  if (d) d.open = false; D.classList.add('misura'); D.querySelector('.griglia')?.style.removeProperty('--ora');
+  const metti = () => { D.classList.toggle('liv1', adatta.liv > 0); D.classList.toggle('liv2', adatta.liv > 1); D.classList.toggle('liv3', adatta.liv > 2); };
+  metti(); while (adatta.liv < 3 && D.scrollHeight > D.clientHeight + 1) { adatta.liv++; metti(); }
+  const c = D.querySelector('.carta'), b = D.querySelector('.griglia button');   // lo spazio che avanza va agli orari, fino in fondo alla colonna dell'elenco
+  if (b) { const G = b.closest('.griglia'), h = b.offsetHeight, x = (D.clientHeight - 20 - c.offsetHeight) / b.parentElement.querySelectorAll('button').length; if (x > 0) G.style.setProperty('--ora', Math.floor(Math.min(72, h + x)) + 'px'); }
+  D.classList.remove('misura'); if (d) d.open = !!P.aperto;
 }
 function schedaFissato(A, e) {
   const n = postiDi(A.o.olo), et = e.chiuso ? 'Confermato in XME' : e.diversa || e.manca ? 'Da controllare' : 'Posto occupato in agenda', no = !e.chiuso && (e.diversa || e.manca);
   return `<div class="pan ${no ? 'err' : 'ver'}"><div class="et">${et}</div><div class="data">${gLungo(e.g)}, ore ${e.h}</div>${e.diversa && !e.chiuso ? `<p>In XME risulta un'altra data (${esc(e.diversa)}): controlla il portale Open Fiber.</p>` : e.manca && !e.chiuso ? '<p>Dopo 30 minuti non è ancora in XME: controlla di averlo inserito sul portale Open Fiber.</p>' : ''}`
-    + (e.chiuso ? '' : `<p class="cosa">${P.fatto ? 'Ora inseriscilo sul portale Open Fiber' : 'Dati da inserire sul portale Open Fiber'}</p>${campi([['Codice OLO', A.o.olo, 1], ['Data', it(e.g)], ['Fascia', e.h + (n > 1 ? ', occupa ' + n + ' fasce' : '')]])}<div class="tasti">${P.fatto ? '<button type="button" class="blu" data-avanti>Inserito, prossimo cliente</button>' : ''}<button type="button" data-annulla>${P.fatto ? 'Annulla' : 'Annulla l\'appuntamento'}</button></div>`) + '</div>';
+    + (e.chiuso ? '' : `<p class="cosa">${P.fatto ? 'Ora inseriscilo sul portale Open Fiber' : 'Dati da inserire sul portale Open Fiber'}</p>${campi([['Codice OLO', A.o.olo], ['Data', it(e.g)], ['Fascia', e.h + (n > 1 ? ', occupa ' + n + ' fasce' : '')]])}<div class="tasti">${P.fatto ? '<button type="button" class="blu" data-avanti>Inserito, prossimo cliente</button>' : ''}<button type="button" data-annulla>${P.fatto ? 'Annulla' : 'Annulla l\'appuntamento'}</button></div>`) + '</div>';
 }
 const pagDi = (g) => Math.min(PAGINE - 1, Math.max(0, Math.floor((diffGiorni(oggi(), g) - 1) / 10))), PAGINE = 3;
 function schedaProposta(A, e) {
@@ -6294,8 +6351,8 @@ function schedaProposta(A, e) {
   if (P.pag == null) P.pag = pagDi(S.g);
   const gg = p.tutti.filter((x) => pagDi(x.g) === P.pag), sera = p.tutti.some((x) => x.fasce[3].ok), da = gg.length ? gg[0].g : '', a = gg.length ? gg[gg.length - 1].g : '';
   const nav = (d, no) => `<button type="button" class="fr" data-pag="${P.pag + d}" aria-label="Dieci giorni ${d < 0 ? 'prima' : 'dopo'}"${no ? ' disabled' : ''}>${freccia(d)}</button>`;
-  h += `<div class="date"><div class="dtit"><h3>Oppure un'altra data</h3><div>${nav(-1, P.pag <= 0)}<span>${da ? gCorto(da) + (a !== da ? ' - ' + gCorto(a) : '') : 'Nessun giorno'}</span>${nav(1, P.pag >= PAGINE - 1)}</div></div><div class="griglia">${gg.map((x) => `<div><div class="gg">${GIORNI[new Date(x.g + 'T12:00:00Z').getUTCDay()].slice(0, 3)}<b>${+x.g.slice(8)}</b></div>${x.fasce.filter((f, i) => i < 3 || sera).map((f) => { const su = S.g === x.g && S.h === f.h; return `<button type="button" data-g="${x.g}" data-h="${f.h}" aria-pressed="${su}" class="${p.top.some((y) => y.g === x.g && y.h === f.h) ? 'cons' : ''}" aria-label="${gLungo(x.g)} ore ${f.h}${f.ok ? '' : ', non disponibile'}"${f.ok ? '' : ' disabled'}>${f.h}</button>`; }).join('')}</div>`).join('') || '<p>In questi giorni non si possono proporre appuntamenti.</p>'}</div>
-    <div class="leg"><span><i aria-hidden="true"></i>Consigliate: meno strada e giornata meno piena</span>${S.auto ? '' : '<button type="button" class="lk" data-torna>Torna alla data proposta</button>'}</div></div>`;
+  h += `<div class="date"><div class="dtit"><h3>Oppure un'altra data</h3><div>${nav(-1, P.pag <= 0)}<span>${da ? gCorto(da) + (a !== da ? ' - ' + gCorto(a) : '') : 'Nessun giorno'}</span>${nav(1, P.pag >= PAGINE - 1)}</div></div><div class="griglia" style="--n:${Math.max(gg.length, 5)}">${gg.map((x) => `<div><div class="gg">${GIORNI[new Date(x.g + 'T12:00:00Z').getUTCDay()].slice(0, 3)}<b>${+x.g.slice(8)}</b></div>${x.fasce.filter((f, i) => i < 3 || sera).map((f) => { const su = S.g === x.g && S.h === f.h; return `<button type="button" data-g="${x.g}" data-h="${f.h}" aria-pressed="${su}" class="${p.top.some((y) => y.g === x.g && y.h === f.h) ? 'cons' : ''}" aria-label="${gLungo(x.g)} ore ${f.h}${f.ok ? '' : ', non disponibile'}"${f.ok ? '' : ' disabled'}>${f.h}</button>`; }).join('')}</div>`).join('') || '<p>In questi giorni non si possono proporre appuntamenti.</p>'}</div>
+    <div class="leg"><span><i aria-hidden="true"></i>Consigliate<em>: meno strada e giornata meno piena</em></span>${S.auto ? '' : '<button type="button" class="lk" data-torna>Torna alla data proposta</button>'}</div></div>`;
   return h;
 }
 function tasti(e, ok) {
@@ -6360,13 +6417,11 @@ function riprendi(corpo, ix) {
     const e = { tipo, com: v('Comune'), cl: v('Cluster'), imp: v('Impresa'), quando: q, volte: v('Tentativi').split(' ').filter(Boolean) }; if (tipo === 'OK') Object.assign(e, { g: v('Data'), h: v('Fascia') }); if (v('Stato')) conferma(e); P.esiti[k] = e; c++; });
   return 'Registro (' + c + ' righe riprese)';
 }
-async function copia(t) { try { await navigator.clipboard.writeText(t); } catch (e) { const x = document.createElement('textarea'); x.value = t; document.body.append(x); x.select(); document.execCommand('copy'); x.remove(); } avviso('Copiato.'); }
 
 /* ---------- comandi ---------- */
 const testata = document.querySelector('.hdr[data-app=presa]');
 const comandi = (ev) => {
   const b = ev.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset; let nuovo = false;
-  if (d.copia !== undefined) return copia(d.copia);
   if ('carica' in d) return $('#paFile').click();
   if ('agg' in d) return collega(true);
   if (d.vista) { P.vista = d.vista; return disegna(true); }
@@ -6402,7 +6457,8 @@ async function registraEsito(tipo) {
 root.addEventListener('change', (ev) => { if (ev.target.id === 'paGcal') { if (ev.target.value) { P.gCal = ev.target.value; disegna(true); } return; } });
 $('#paCerca').addEventListener('input', (ev) => { P.q = ev.target.value; elenco(liste()); $('#paLista').scrollTop = 0; });
 $('#paCerca').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') $('#paLista .ol')?.click(); });
-root.addEventListener('toggle', (ev) => { if (ev.target.tagName === 'DETAILS') P.aperto = ev.target.open; }, true);
+addEventListener('resize', () => { if (!root.classList.contains('hide') && P.sel) adatta(); });
+root.addEventListener('toggle', (ev) => { if (ev.target.tagName === 'DETAILS') P.aperto = ev.target.open; if (P.aperto) ev.target.scrollIntoView({ block: 'nearest' }); }, true);
 $('#paFile').onchange = async (e) => { const f = [...e.target.files]; e.target.value = ''; await carica(f); };
 H('paCarica').onclick = () => $('#paFile').click(); H('paEsporta').onclick = esporta;
 H('paXme').onclick = () => { const u = prompt('Indirizzo del collegamento XME (termina con /exec). Lascia vuoto per usare solo il file.', P.url); if (u === null) return; const x = u.trim(); if (x && !/^https:\/\/script\.google\.com\/[\w./-]+\/exec$/.test(x)) return avviso('L\'indirizzo non è valido: deve iniziare con https://script.google.com/ e finire con /exec.', true); P.url = x; P.vivo = {}; P.xme = { stato: '', ora: '' }; salva(); disegna(); if (x) collega(true); };
