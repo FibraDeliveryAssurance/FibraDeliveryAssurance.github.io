@@ -6166,7 +6166,7 @@ function dettaglio() {
   if (e?.tipo === 'OK') {
     const x = rigaEsito(e);
     h += `<p class="nota ${x[0] === 'v' ? 'ver' : x[0] === 'r' ? 'err' : ''}"><b>${gBreve(e.g)} ore ${e.h}</b><br>${e.chiuso ? 'Confermato in XME.' : e.diversa ? 'In XME risulta una data diversa (' + esc(e.diversa) + '): controlla il portale Open Fiber.' : e.manca ? 'Dopo 30 minuti non è ancora in XME: controlla di averlo inserito sul portale Open Fiber.' : 'Posto occupato in agenda. Inseriscilo ora sul portale Open Fiber: arriva in XME in 5-10 minuti.'}</p>${e.chiuso ? '' : '<button type="button" data-annulla>Annulla l\'appuntamento</button>'}`;
-  } else if (e && e.tipo !== 'NR') h += `<p class="nota"><b>${NEG[e.tipo]}</b><br>${e.tipo === 'IRR' ? 'Sul portale Open Fiber chiudilo come Non Reperibile: Open Fiber certifica la chiusura. Se invece lo lasci scadere, passa alla loro coda.' : 'Sul portale Open Fiber chiudilo come Rinuncia: Open Fiber certifica la chiusura.'}</p><button type="button" data-annulla>Riapri</button>`;
+  } else if (e && e.tipo !== 'NR') h += `<p class="nota"><b>${NEG[e.tipo]}</b><br>${e.tipo === 'IRR' ? 'Sul portale Open Fiber chiudilo come Non Reperibile: Open Fiber certifica la chiusura.' : 'Sul portale Open Fiber chiudilo come Rinuncia: Open Fiber certifica la chiusura.'}</p><button type="button" data-annulla>Riapri</button>`;
   else if (A.gr === 'civico' || A.gr === 'fermo' || A.gr === 'verifica') h += `<button type="button" data-sblocca>${A.gr === 'verifica' ? 'Verificato: si può chiamare' : 'Metti tra gli OL da chiamare'}</button>`;
   else if (A.gr === 'pronto' && !R.dati) h += '<p class="nota">Manca l\'agenda: premi «Aggiorna da XME» oppure carica il file XME degli OL.</p>' + azioni(e, false);
   else if (A.gr === 'pronto') {
@@ -6185,8 +6185,8 @@ function dettaglio() {
 function ancora() { const D = $('#paDet'), s = $('.pa-scroll'); D.style.top = Math.min(0, s.clientHeight - D.offsetHeight) + 'px'; }
 addEventListener('resize', ancora);
 function azioni(e, ok) {
-  const n = e?.volte?.length || 0;
-  return `<div class="azioni"><button type="button" class="pri" data-esito="OK"${ok ? '' : ' disabled'}>Appuntamento preso${ok ? ': ' + gBreve(P.scelta.g) + ' ore ' + P.scelta.h : ''}</button><button type="button" data-esito="NR">Non risponde${n ? ' (' + n + ')' : ''}</button><button type="button" data-esito="NO">Rifiuta</button>${n >= P.reg.tentativi ? '<button type="button" class="lar" data-esito="IRR">Chiudi come irreperibile</button>' : ''}</div>`;
+  const n = e?.volte?.length || 0, s = trova(P.sel)?.scade, fine = s && minuti(adesso(), s) < 240;   // vicino alla scadenza si può chiudere anche con meno tentativi
+  return `<div class="azioni"><button type="button" class="pri" data-esito="OK"${ok ? '' : ' disabled'}>Appuntamento preso${ok ? ': ' + gBreve(P.scelta.g) + ' ore ' + P.scelta.h : ''}</button><button type="button" data-esito="NR">Non risponde${n ? ' (' + n + ')' : ''}</button><button type="button" data-esito="NO">Rifiuta</button>${n >= P.reg.tentativi || n && fine ? '<button type="button" class="lar" data-esito="IRR">Chiudi come irreperibile</button>' : ''}</div>`;
 }
 function note() {
   const l = [], s = P.scarti;
