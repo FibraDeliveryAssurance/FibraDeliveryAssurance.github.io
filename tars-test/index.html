@@ -5669,7 +5669,7 @@ function smista(righe, gFile, conf, colori, senzaStile) {
     if (/^SQ(UADRA)?\b/.test(x.sq)) { conta.sociali++; return; }
     const d2 = leggiDis2(x.dis2, x.a.g, x.a.h, gFile);
     const veloce = !!x.v || /MIGRAZIONE/i.test(x.lav) || /\bCI?VICO ATTIVO/i.test(x.dis);
-    const o = { olo: x.olo, g0: x.a.g, h0: x.a.h, g: x.a.g, h: x.a.h, rin: x.rin, com: conf.alias[x.com] || x.com, cl: x.cl, ind: x.ind, stato: x.stato, sqc: x.sqc, dis: x.dis, dis2: x.dis2, d2, veloce, previsto: false, imp: '' };
+    const o = { olo: x.olo, g0: x.a.g, h0: x.a.h, g: x.a.g, h: x.a.h, rin: x.rin, com: conf.alias[x.com] || x.com, cl: x.cl, ind: x.ind, stato: x.stato, sqc: x.sqc, dis: x.dis, dis2: x.dis2, d2, veloce, mig: !!x.v || /MIGRAZIONE/i.test(x.lav), previsto: false, imp: '' };
     if (x.sq) {
       const c = conf.imprese.filter((i) => x.sq === i.nome || x.sq.startsWith(i.nome + ' ')).sort((p, q) => q.nome.length - p.nome.length)[0];
       o.imp = c ? c.nome : x.sq; if (!c) extra[x.sq] = 1;
@@ -5891,7 +5891,7 @@ const PRESA = (function(){
 'use strict';
 const root = document.getElementById('mod-presa'), H = (id) => document.getElementById(id);
 const $ = (s) => root.querySelector(s);
-const { FASCE, norm, testo, piuGiorni, diffGiorni, gmese, gBreve, prossimoLav, lavorativo, dataOra, peso, perFascia, delGiorno, squadreDi, limiteDi, tit, num } = RIPRO.util;
+const { FASCE, norm, testo, piuGiorni, diffGiorni, gmese, gBreve, prossimoLav, lavorativo, dataOra, perFascia, delGiorno, squadreDi, limiteDi, tit, num } = RIPRO.util;
 let R = RIPRO.stato;   // agenda dal file XME, oppure letta da XME con il collegamento
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const CH = 'tarsTest.presa.v1', EPS = 1e-6;
@@ -6016,10 +6016,11 @@ function impresaDi(o) {
 const geo = (com) => CARICO_GEO[norm(com).replace(/-/g, ' ')];
 const km = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
 const aperti = () => Object.entries(P.esiti).filter(([, e]) => e.tipo === 'OK' && !e.chiuso);
+const pesoDi = (x) => x.mig ? R.regole.olSquadra / R.regole.olVeloci : 1;   // solo le migrazioni pesano meno, da Desc. Lavorazione
 const tardi = (A) => A.o.cl === 'C&D' || A.l.scavo > 0;   // alle 16:30 solo AGF senza scavo
 function giornata(A, g) {
   const i = A.imp, l = delGiorno(R, i, g, A.o.olo), pf = perFascia(l, R), nel = new Set(l.map((x) => x.olo));
-  let car = l.reduce((t, x) => t + peso(x, R), 0); const coms = l.map((x) => x.com);
+  let car = l.reduce((t, x) => t + pesoDi(x), 0); const coms = l.map((x) => x.com);
   const vivo = P.vivo[i]?.[g];
   if (vivo) { // XME adesso contro il file caricato: conta solo la differenza
     const f0 = FASCE.map((h) => l.filter((x) => !x.previsto && x.g === g && x.h === h).length);
