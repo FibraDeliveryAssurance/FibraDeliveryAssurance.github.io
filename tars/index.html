@@ -6013,7 +6013,7 @@ const { FASCE, norm, testo, piuGiorni, diffGiorni, gmese, gBreve, prossimoLav, l
 let R = RIPRO.stato;   // agenda dal file XME, oppure letta da XME con il collegamento
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const CH = 'tarsPresa.v1', EPS = 1e-6;
-const REG0 = { quota: 85, ore: 48, anticipo: 2, max: 30, km: 10, tentativi: 3, mh: 12.5 };
+const REG0 = { quota: 85, ore: 48, anticipo: 2, attesa: 3, max: 30, km: 10, tentativi: 3, mh: 12.5 };
 const ORE_POSTO = 3, ORE_BASE = 1;   // un posto dura circa 3 ore, di cui 1 per l'attivazione
 const P = { file: {}, dom: null, qlik: null, rom: null, geo: null, esiti: {}, sblocchi: {}, reg: { ...REG0 }, url: '', tab: 'chiama', sel: null, scelta: null, pag: null, fatto: null, q: '', vivo: {}, xme: { stato: '', ora: '' } };
 try { const s = JSON.parse(localStorage.getItem(CH) || '{}'); ['esiti', 'sblocchi'].forEach((k) => { if (s[k]) P[k] = s[k]; }); if (s.reg) P.reg = { ...REG0, ...s.reg }; P.url = s.url || ''; if (!localStorage.getItem(CH)) { const v = JSON.parse(localStorage.getItem('tarsTest.presa.v1') || '{}'); if (v.url) P.url = v.url; if (v.reg) P.reg = { ...REG0, ...v.reg }; } } catch (e) {}
@@ -6139,6 +6139,11 @@ function impresaDi(o) {
 /* ---------- posti e proposte ---------- */
 const geo = (com) => CARICO_GEO[norm(com).replace(/-/g, ' ')];
 const km = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+// il lago non si attraversa: due comuni divisi dall'asse del lago (ramo di Como, alto lago, ramo di Lecco) non sono vicini, anche se in linea d'aria lo sembrano
+const LAGO = [[[45.838, 9.083], [45.86, 9.112], [45.885, 9.145], [45.94, 9.135], [45.962, 9.17], [45.978, 9.225], [45.997, 9.257], [46.03, 9.265], [46.1, 9.285], [46.16, 9.345]], [[45.997, 9.257], [45.98, 9.285], [45.92, 9.3], [45.885, 9.345], [45.862, 9.385]]];
+const lato = (a, b, c) => Math.sign((b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]));
+const oltreLago = (a, b) => LAGO.some((l) => l.slice(1).some((q, i) => lato(a, b, l[i]) !== lato(a, b, q) && lato(l[i], q, a) !== lato(l[i], q, b)));
+const strada = (a, b) => oltreLago(a, b) ? 99 : km(a, b);
 const aperti = () => Object.entries(P.esiti).filter(([, e]) => e.tipo === 'OK' && !e.chiuso);
 // ore e posti di uno scavo: i lunghi occupano più fasce di seguito
 const oreDi = (l) => l.scavo ? ORE_BASE + l.scavo / P.reg.mh : 0;
@@ -6146,8 +6151,8 @@ const postiVeri = (l) => Math.max(1, Math.ceil(oreDi(l) / ORE_POSTO - 1e-9)), po
 const pesoDi = (x) => postiDi(x.olo) > 1 ? postiDi(x.olo) : x.mig || civico(x.olo) ? R.regole.olSquadra / R.regole.olVeloci : 1;   // pesano meno le migrazioni (Desc. Lavorazione di XME) e i civici attivi (Qlik Sense)
 const tardi = (A) => A.o.cl === 'C&D' || A.l.scavo > 0;   // alle 16:30 solo AGF senza scavo
 function giornata(A, g) {
-  const i = A.imp, l = delGiorno(R, i, g, A.o.olo), pf = FASCE.map(() => 0), occupa = (olo, h, n = postiDi(olo)) => { const s = FASCE.indexOf(h); for (let k = s; k < Math.min(4, s + n); k++) pf[k]++; }, w = postiDi(A.o.olo), nel = new Set(l.map((x) => x.olo));
-  l.forEach((x) => occupa(x.olo, dove(x, R).h)); let quanti = l.length;
+  const i = A.imp, l = delGiorno(R, i, g, A.o.olo), pf = FASCE.map(() => 0), occupa = (olo, h, n = postiDi(olo)) => { const s = FASCE.indexOf(h); for (let k = s; k < Math.min(4, s + n); k++) pf[k]++; }, w = postiDi(A.o.olo), pos = [], segnaPos = (olo, com, h) => { const s = FASCE.indexOf(h); if (s >= 0) pos.push({ com, s, f: Math.min(4, s + postiDi(olo)) }); }, nel = new Set(l.map((x) => x.olo));
+  l.forEach((x) => { const h = dove(x, R).h; occupa(x.olo, h); segnaPos(x.olo, x.com, h); }); let quanti = l.length;
   let car = l.reduce((t, x) => t + pesoDi(x), 0); const coms = l.map((x) => x.com);
   const vivo = P.vivo[i]?.[g];
   if (vivo) { // XME adesso contro il file caricato: conta solo la differenza
@@ -6155,12 +6160,16 @@ function giornata(A, g) {
     FASCE.forEach((h, f) => { if (!(h in vivo)) return; const d = vivo[h] - f0[f]; pf[f] = Math.max(0, pf[f] + d); car = Math.max(0, car + d); quanti = Math.max(0, quanti + d); });
   }
   const oraFile = P.file.xme?.ora || R.dati.gFile + 'T23:59';
-  Object.entries(P.esiti).forEach(([k, e]) => { if (e.tipo !== 'OK' || k === A.o.olo || e.imp !== i || e.g !== g || nel.has(k) || e.chiuso && oraFile > e.quando) return; coms.push(norm(e.com)); if (vivo && e.h in vivo && e.visto) return; occupa(k, e.h); car += postiDi(k); quanti++; });
+  Object.entries(P.esiti).forEach(([k, e]) => { if (e.tipo !== 'OK' || k === A.o.olo || e.imp !== i || e.g !== g || nel.has(k) || e.chiuso && oraFile > e.quando) return; coms.push(norm(e.com)); segnaPos(k, norm(e.com), e.h); if (vivo && e.h in vivo && e.visto) return; occupa(k, e.h); car += postiDi(k); quanti++; });
   const sq = squadreDi(R, i, g), lim = limiteDi(R, i, g) * P.reg.quota / 100, c = R.dati ? (RIPRO.conf().alias[norm(A.o.com)] || norm(A.o.com)) : '', p = geo(c);
   const stesso = coms.filter((x) => x === c).length; let vic = 0, dmin = 99;
-  if (p) coms.forEach((x) => { if (x === c) return; const q = geo(x); if (!q) return; const d = km(p, q); if (d <= P.reg.km) { vic++; if (d < dmin) dmin = d; } });
+  if (p) coms.forEach((x) => { if (x === c) return; const q = geo(x); if (!q) return; const d = strada(p, q); if (d <= P.reg.km) { vic++; if (d < dmin) dmin = d; } });
+  // OL in zona fascia per fascia: 1 = stesso comune, 2 = anche i comuni entro la distanza
+  const conta = (piu) => { const v = FASCE.map(() => 0); pos.forEach((x) => { const q = x.com !== c && piu && p && geo(x.com); if (x.com === c || q && strada(p, q) <= P.reg.km) for (let k = x.s; k < x.f; k++) v[k]++; }); return v; };
+  // continuità: nella fascia subito prima o subito dopo c'è un lavoro in zona che non ha già un seguito qui
+  const segue = (v, f) => { const qui = Math.max(...v.slice(f, f + w)); return Math.max(f ? v[f - 1] : 0, f + w < 4 ? v[f + w] : 0) > qui; }, z1 = conta(false), z2 = conta(true);
   const ok = car + w <= lim + EPS || w > 1 && !car && w <= limiteDi(R, i, g) + EPS;   // uno scavo lungo può prendersi una giornata vuota anche oltre la quota
-  return { g, w, n: quanti, car, lim, stesso, vic, dmin, vivo: vivo || {}, fasce: FASCE.map((h, f) => ({ h, n: pf[f], ok: ok && f + w <= (w > 1 ? 3 : 4) && pf.slice(f, f + w).every((n) => n < sq) && !(f === 3 && tardi(A)) })) };
+  return { g, w, n: quanti, car, lim, stesso, vic, dmin, vivo: vivo || {}, fasce: FASCE.map((h, f) => ({ h, n: pf[f], cont: segue(z1, f) ? 2 : segue(z2, f) ? 1 : 0, ok: ok && f + w <= (w > 1 ? 3 : 4) && pf.slice(f, f + w).every((n) => n < sq) && !(f === 3 && tardi(A)) })) };
 }
 function giorniUtili() {
   const out = []; let g = oggi(); for (let n = 0; n < P.reg.anticipo; n++) g = prossimoLav(g);
@@ -6168,12 +6177,14 @@ function giorniUtili() {
   while (g <= fine) { out.push(g); g = prossimoLav(g); } return out;
 }
 const fOk = (f) => f.ok;
-const migliore = (x) => x.fasce.filter(fOk).sort((a, b) => a.n - b.n)[0];
+const migliore = (x) => x.fasce.filter(fOk).sort((a, b) => b.cont - a.cont || a.n - b.n)[0];
 const liberi = (x) => { const n = Math.max(0, Math.floor(x.lim - x.car + EPS)); return n === 1 ? '1 posto' : n ? n + ' posti' : 'giornata vuota'; };
 function proposte(A) {
   if (!A.imp) return { tutti: [], top: [] };
   const tutti = giorniUtili().map((g) => giornata(A, g)), t0 = oggi();
-  const top = tutti.filter((x) => x.fasce.some(fOk)).map((x) => ({ x, v: (x.stesso ? 5 + Math.min(x.stesso, 3) : 0) + Math.min(x.vic, 3) * 1.2 - diffGiorni(t0, x.g) * 0.45 - 3 * x.car / Math.max(x.lim, 1) })).sort((a, b) => b.v - a.v || (a.x.g < b.x.g ? -1 : 1)).slice(0, 3)
+  // si aspetta al massimo P.reg.attesa giorni dal primo posto libero; in quei giorni vince chi fa fare meno strada, a parità la data prima
+  const ok = tutti.filter((x) => x.fasce.some(fOk)), primo = ok[0]?.g, voto = (x) => { const c = migliore(x).cont; return c === 2 ? 4 : c ? 3 : x.stesso ? 2 : x.vic ? 1 : 0; };
+  const top = ok.filter((x) => diffGiorni(primo, x.g) <= P.reg.attesa).map((x) => ({ x, v: voto(x) })).sort((a, b) => b.v - a.v || (a.x.g < b.x.g ? -1 : 1)).slice(0, 3)
     .map(({ x }) => ({ g: x.g, h: migliore(x).h, posti: liberi(x), vicini: x.stesso ? (x.stesso === 1 ? '1 OL già in questo comune' : x.stesso + ' OL già in questo comune') : x.vic ? x.vic + ' OL entro ' + P.reg.km + ' km' + (x.dmin < 99 ? ', il più vicino a ' + Math.max(1, Math.round(x.dmin)) + ' km' : '') : 'Nessun OL vicino' }));
   return { tutti, top };
 }
@@ -6353,7 +6364,7 @@ function schedaProposta(A, e) {
   const gg = p.tutti.filter((x) => pagDi(x.g) === P.pag), sera = p.tutti.some((x) => x.fasce[3].ok), da = gg.length ? gg[0].g : '', a = gg.length ? gg[gg.length - 1].g : '';
   const nav = (d, no) => `<button type="button" class="fr" data-pag="${P.pag + d}" aria-label="Dieci giorni ${d < 0 ? 'prima' : 'dopo'}"${no ? ' disabled' : ''}>${freccia(d)}</button>`;
   h += `<div class="date"><div class="dtit"><h3>Oppure un'altra data</h3><div>${nav(-1, P.pag <= 0)}<span>${da ? gCorto(da) + (a !== da ? ' - ' + gCorto(a) : '') : 'Nessun giorno'}</span>${nav(1, P.pag >= PAGINE - 1)}</div></div><div class="griglia" style="--n:${Math.max(gg.length, 5)}">${gg.map((x) => `<div><div class="gg">${GIORNI[new Date(x.g + 'T12:00:00Z').getUTCDay()].slice(0, 3)}<b>${+x.g.slice(8)}</b></div>${x.fasce.filter((f, i) => i < 3 || sera).map((f) => { const su = S.g === x.g && S.h === f.h; return `<button type="button" data-g="${x.g}" data-h="${f.h}" aria-pressed="${su}" class="${p.top.some((y) => y.g === x.g && y.h === f.h) ? 'cons' : ''}" aria-label="${gLungo(x.g)} ore ${f.h}${f.ok ? '' : ', non disponibile'}"${f.ok ? '' : ' disabled'}>${f.h}</button>`; }).join('')}</div>`).join('') || '<p>In questi giorni non si possono proporre appuntamenti.</p>'}</div>
-    <div class="leg"><span><i aria-hidden="true"></i>Consigliate<em>: meno strada e giornata meno piena</em></span>${S.auto ? '' : '<button type="button" class="lk" data-torna>Torna alla data proposta</button>'}</div></div>`;
+    <div class="leg"><span><i aria-hidden="true"></i>Consigliate<em>: vicino ad altri lavori, al massimo ${P.reg.attesa} giorni in più</em></span>${S.auto ? '' : '<button type="button" class="lk" data-torna>Torna alla data proposta</button>'}</div></div>`;
   return h;
 }
 function tasti(e, ok) {
@@ -6469,7 +6480,7 @@ H('paXme').onclick = () => { const u = prompt('Indirizzo del collegamento XME (t
 setInterval(() => { if (!root.classList.contains('hide') && P.dom) { if (P.url && P.xme.stato !== 'err' && vecchia() && aperti().length) collega(false); else barraXme(); } }, 300000);
 disegna();
 function regola(k, v) { const m = { mh: [1, 50], quota: [10, 100], ore: [12, 120], anticipo: [1, 10] }[k]; if (m && v >= m[0] && v <= m[1]) { P.reg[k] = k === 'mh' ? v : Math.round(v); salva(); } return P.reg[k]; }
-return { render: () => { if (P.lista) R = RIPRO.daXme(P.lista, oggi()); disegna(true); }, regola, _dbg: () => ({ postiDi, postiVeri, lavoro, civico, agendaDi, lavoroAgenda, stato: () => R, P, liste, proposte, analizza, trova, giornata, carica, collega }) };
+return { render: () => { if (P.lista) R = RIPRO.daXme(P.lista, oggi()); disegna(true); }, regola, _dbg: () => ({ postiDi, postiVeri, lavoro, civico, agendaDi, lavoroAgenda, stato: () => R, P, liste, proposte, analizza, trova, giornata, carica, collega, strada, km }) };
 })();
 CARTELLA.quandoPronta(()=>{CARICO.aggiornaStorico();RIPRO.render();PRESA.render();});
 
