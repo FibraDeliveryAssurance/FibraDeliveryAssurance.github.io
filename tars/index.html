@@ -2081,7 +2081,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="ptit"><small>Imprese, squadre, comuni · vale per Carico imprese e Riprogrammazione</small><h1>Impostazioni</h1></div>
   </div>
   <div class="hdr hide" data-app="presa">
-    <div class="ptit"><small>C&amp;D e AGF di Como e Lecco</small><h1>Presa appuntamento</h1></div>
+    <div class="ptit"><small>Pianificazione · Como e Lecco</small><h1>Presa appuntamento</h1></div>
     <nav id="paViste" aria-label="Viste" hidden><button type="button" data-vista="chiamate" aria-pressed="true">Chiamate</button><button type="button" data-vista="cal" aria-pressed="false">Calendario</button><button type="button" data-vista="ris" aria-pressed="false">Risultati</button></nav>
     <div id="paDati"></div>
     <details id="paAltro"><summary>Altro</summary><div><button type="button" id="paXme">Collegamento XME</button><button type="button" id="paEsporta" title="Esiti, note e disponibilità ad anticipare, senza nomi e telefoni. Lo stesso file si può ricaricare su un altro PC">Esporta registro</button></div></details>
@@ -6745,6 +6745,80 @@ return { render: () => { if (P.lista) R = conScelte(RIPRO.daXme(P.lista, oggi())
 })();
 CARTELLA.quandoPronta(()=>{CARICO.aggiornaStorico();RIPRO.render();PRESA.render();});
 
+</script>
+<style>
+/* Pagina iniziale: una sola scheda per tutte le pagine */
+#inizio{width:100%;max-width:600px;margin:44px auto 24px;box-sizing:border-box;padding:28px 32px 26px;background:#fff;border:1px solid #DDE3EB;border-radius:12px;box-shadow:0 1px 2px rgba(15,34,56,.04);color:#16202E;font-size:15px;line-height:1.4;flex:0 0 auto}
+#inizio h2{margin:0 0 14px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+#inizio ul{list-style:none;margin:0;padding:0;border-top:1px solid #E3E8EF}
+#inizio li{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #E3E8EF}
+#inizio li b{display:block;font-weight:600}
+#inizio li small{display:block;font-size:13.5px;color:#4A5768;overflow-wrap:anywhere}
+#inizio li>span:last-child{flex:none;font-size:13.5px;color:#4A5768}
+#inizio li.ok>span:last-child{color:#17663A;font-weight:600}
+#inizio .via{display:block;width:100%;min-height:50px;margin-top:22px;border:0;border-radius:8px;background:#1F4E8C;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+#inizio .via:hover{background:#163A69}
+#inizio .via:disabled{background:#A9B8CB;cursor:default}
+#inizio .sotto{margin:10px 0 0;min-height:20px;text-align:center;font-size:13.5px;color:#4A5768}
+#inizio .sotto:empty{display:none}
+#inizio .sotto button{border:0;background:none;padding:4px;font:inherit;color:#1F4E8C;text-decoration:underline;cursor:pointer}
+#inizio #gcBoxFoglio{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px}
+#inizio #gcMsg:empty{display:none}
+#inizio.sopra{border-color:#1F4E8C;box-shadow:0 0 0 3px #CFDDEF}
+#inizio :focus-visible{outline:3px solid #7FA6EA;outline-offset:2px}
+body.inizio main>.modulo{display:none!important}
+body.inizio .hdr>:not(.ptit):not(#paAltro){display:none!important}
+body.inizio header .hdr{min-height:48px;align-items:center!important}
+body.inizio .colonna>header{padding:22px 32px 6px!important;max-width:none}
+body.inizio .colonna>main{max-width:none;padding:14px 32px 18px;overflow:auto}
+body.inizio #paAltro{margin-left:auto}
+/* il nome di pagina più lungo sta su una riga anche in grassetto */
+@media (min-width:1101px){.side:not(.mini){padding-left:10px;padding-right:10px}.side:not(.mini) [data-app]{padding-right:4px}}
+</style>
+<script>
+/* Pagina iniziale: la stessa scheda per tutte le pagine. Dice cosa serve, cosa è già pronto e ha un solo tasto con il passo successivo */
+(() => {
+  const $ = (id) => document.getElementById(id), esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const box = document.createElement('section'); box.id = 'inizio'; box.setAttribute('aria-label', 'Cosa serve per iniziare'); document.querySelector('main').prepend(box);
+  const drive = () => document.querySelector('.side [data-cartella=carica]'), conf = () => CARICO.config().imprese.length > 0, vis = (id) => !$(id).classList.contains('hide') && !$(id).hidden;
+  const AUTO = 'In automatico', imprese = () => ['Imprese e squadre', 'Impostazione.xlsx, da Google Drive', conf() || (DB.recs.length ? 'Non trovato' : AUTO)], aperti = ['OL aperti', 'Excel originale esportato da XME'];
+  const gc = (k) => $('gcDrop' + k).classList.contains('ok') ? $('gcDrop' + k).querySelector('.fname').textContent : '';
+  const PAG = {
+    perf: { su: () => !DB.recs.length, serve: () => [['Export degli OL', 'Da Google Drive', AUTO], imprese()], drive: true },
+    qlik: { su: () => vis('qlikEmpty'), serve: () => [['Qlik Sense', 'Excel esportato da Qlik Sense']], file: 'qlikFile' },
+    giac: { su: () => !vis('gcRis'), serve: () => [['Giacenza del giorno prima', gc('G') || 'Giacenza Aladin - GG.MM.AAAA.xlsx', !!gc('G')], ['Nuova estrazione Aladin', gc('A') || 'Estrazione_Aladin.xlsx di oggi', !!gc('A')]], piu: true },
+    carico: { su: () => { const n = CARICO._dbg().OL.length; if (n && /^Nessuna/.test($('crFileinfo').textContent)) CARICO.render(); return !n && !document.querySelector('#crTabs [data-t=sto].on'); }, serve: () => [imprese(), aperti], conf: true, file: 'fOL' },
+    ripro: { su: () => vis('avvio'), serve: () => [imprese(), aperti], conf: true, file: 'fOL' },
+    presa: { su: () => { const P = PRESA._dbg().P; return !P.dom && !Object.keys(P.esiti).length; }, serve: () => [imprese(), ['DOM', 'OL da chiamare'], ['Qlik Sense', 'Sopralluogo, permessi e contatti'], ['Romolo', 'Metri di scavo e MLT'], PRESA._dbg().P.url ? ['Agenda delle imprese', 'Letta da XME', AUTO] : [...aperti, !!RIPRO.stato.dati]], conf: true, file: 'paFile', piu: true }
+  };
+  const app = () => document.querySelector('.side [data-app].on, .side [data-app][aria-current=page], .side [data-app].att')?.dataset.app || [...document.querySelectorAll('header .hdr')].find((h) => !h.classList.contains('hide'))?.dataset.app;
+  const dai = (inp, l) => { const d = new DataTransfer(); l.forEach((f) => d.items.add(f)); inp.files = d.files; inp.dispatchEvent(new Event('change')); };
+  const scelta = document.createElement('input'); scelta.type = 'file'; scelta.accept = '.xlsx'; scelta.multiple = true; scelta.hidden = true; document.body.append(scelta);
+  scelta.onchange = () => { giacenza([...scelta.files]); scelta.value = ''; };
+  function giacenza(l) { // i due file si riconoscono dal nome; se non basta, il file va nel posto ancora vuoto
+    l.forEach((f) => { const k = /estrazione/i.test(f.name) ? 'A' : /giacenza/i.test(f.name) ? 'G' : !gc('G') ? 'G' : 'A'; dai($('gcFile' + k), [f]); });
+  }
+  let prima = '';
+  function disegna() {
+    const a = app(), p = PAG[a], su = !!p && p.su(); document.body.classList.toggle('inizio', su); box.hidden = !su; box.style.display = su ? '' : 'none';
+    const casa = document.querySelector('#mod-giac .gc-row');   // scelta del foglio e messaggi della Giacenza seguono la scheda
+    if (!su || a !== 'giac') { if (box.contains($('gcMsg'))) { casa.prepend($('gcBoxFoglio')); casa.after($('gcMsg')); prima = ''; } }
+    if (!su) { prima = ''; return; }
+    const manca = p.conf && !conf(), dr = p.drive || manca, pronta = a === 'giac' && !$('gcGo').disabled, lav = drive().disabled;
+    const h = `<h2>Cosa serve per iniziare</h2><ul>${p.serve().map(([n, d, s]) => `<li class="${s === true || s === AUTO ? 'ok' : ''}"><span><b>${esc(n)}</b><small>${esc(d)}</small></span><span>${s === true ? 'Pronto' : s || 'Da caricare'}</span></li>`).join('')}</ul><div class="qui"></div><button type="button" class="via" data-passo="${dr ? 'drive' : pronta ? 'elabora' : 'file'}"${dr && lav ? ' disabled' : ''}>${dr ? esc(drive().textContent) : pronta ? 'Elabora' : 'Carica file'}</button><p class="sotto">${dr ? (p.drive ? '' : DB.recs.length ? 'Impostazione.xlsx non è nella cartella di Google Drive: aggiungilo, oppure importalo da Impostazioni.' : 'Poi caricherai ' + (p.piu ? 'gli altri file.' : 'il file degli OL.')) : pronta ? '' : p.piu ? 'Puoi selezionarli insieme o trascinarli qui.' : 'Puoi anche trascinarlo qui.'}</p>${a === 'carico' && DB.recs.length ? '<p class="sotto"><button type="button" data-passo="storico">Apri lo Storico gestiti</button></p>' : ''}`;
+    if (h === prima) return; if (box.contains($('gcMsg'))) { casa.prepend($('gcBoxFoglio')); casa.after($('gcMsg')); }
+    const fuoco = box.contains(document.activeElement); prima = h; box.innerHTML = h; if (a === 'giac') box.querySelector('.qui').append($('gcBoxFoglio'), $('gcMsg')); if (fuoco) box.querySelector('.via').focus();
+  }
+  const apri = (p, l) => { const a = app(); if (a === 'giac') return l ? giacenza(l) : scelta.click(); if (p.file) return l ? dai($(p.file), a === 'presa' ? l : l.slice(0, 1)) : $(p.file).click(); };
+  box.addEventListener('click', (e) => { const b = e.target.closest('[data-passo]'); if (!b) return; const s = b.dataset.passo; if (s === 'drive') drive().click(); else if (s === 'elabora') $('gcGo').click(); else if (s === 'storico') document.querySelector('#crTabs [data-t=sto]').click(); else apri(PAG[app()]); });
+  const pronto = () => { const p = PAG[app()]; return p && !p.drive && !(p.conf && !conf()); };
+  box.addEventListener('dragover', (e) => { if (!pronto()) return; e.preventDefault(); box.classList.add('sopra'); }); box.addEventListener('dragleave', () => box.classList.remove('sopra'));
+  box.addEventListener('drop', (e) => { e.preventDefault(); box.classList.remove('sopra'); if (pronto() && e.dataTransfer.files.length) apri(PAG[app()], [...e.dataTransfer.files]); });
+  let t = 0; const poi = () => { if (!t) t = setTimeout(() => { t = 0; disegna(); }, 0); };
+  new MutationObserver((l) => { if (l.some((m) => !box.contains(m.target))) poi(); }).observe(document.querySelector('.colonna'), { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'disabled'] });
+  new MutationObserver(poi).observe(document.querySelector('.side'), { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'disabled'] });
+  disegna();
+})();
 </script>
 </body>
 </html>
