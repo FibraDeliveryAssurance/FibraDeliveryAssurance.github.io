@@ -1756,7 +1756,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-presa .ol[aria-pressed=true]{background:#1F4E8C;color:#fff}
 #mod-presa .ol[aria-pressed=true] .t{color:#DCE7F5}
 #mod-presa .ol:focus-visible{outline-offset:-3px}
-#mod-presa .ctrl{display:block;width:100%;border:0;border-radius:0;background:#9A2A20;color:#fff;font-weight:600;text-align:left;padding:12px 20px}
 #mod-presa .altrove{padding:12px 20px;font-size:14px;color:#4A5768}
 #mod-presa .pie{border-top:1px solid #DDE3EB;padding:8px 16px 10px;font-size:12.5px;color:#4A5768}
 #mod-presa #paElenchi{display:flex;flex-wrap:wrap;gap:0 10px}
@@ -1926,6 +1925,55 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-presa .libero:hover{background:#D6EADD}
 #mod-presa .libero b{display:block;font-size:15px}
 #mod-presa .libero:focus-visible{outline-offset:-3px}
+#mod-presa .cl{display:inline-block;vertical-align:middle;padding:2px 9px;border-radius:6px;background:#DCE6F2;color:#1F3A5F;font-size:14px;font-weight:600;letter-spacing:0;line-height:1.4;white-space:nowrap}
+#mod-presa .testa .cl{margin-left:8px}
+#mod-presa .ol .cl{grid-column:auto;margin-left:5px;padding:0 7px;font-size:12.5px}
+#mod-presa .ol[aria-pressed=true] .cl{background:#fff;color:#1F4E8C}
+#mod-presa .fr3>*{display:inline-block;margin-right:14px}
+#mod-presa .fr3 mark{display:inline-block;padding:1px 10px;border-radius:6px;background:#FFC83D;color:#3D2600;font-weight:700}
+#mod-presa .pie:not(:has(button,li)){display:none}
+#mod-presa .chi{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+#mod-presa .chi button{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:56px;padding:8px 18px;border:1px solid #B8C3D1;border-radius:8px;background:#fff;text-align:left;color:#16202E}
+#mod-presa .chi button:hover{border-color:#1F4E8C;background:#F6F9FD}
+#mod-presa .chi b{font-weight:600;font-size:16px}
+#mod-presa .chi span{text-align:right}
+#mod-presa .chi small{display:block;font-size:13px;font-weight:400;color:#4A5768}
+#mod-presa .chi small.rosso{color:#9A2A20}
+#mod-presa .chifa{float:right;font-weight:400;color:#16202E}
+#mod-presa .chifa .lk{margin-left:8px;min-height:0;padding:0}
+#mod-presa .liv2 .chi{margin-top:8px;gap:6px}
+#mod-presa .liv2 .chi button{min-height:48px;padding:4px 16px}
+#mod-presa .liv3 .chi button{min-height:46px;padding:2px 16px}
+#mod-presa .pan .nochi{margin-top:12px}
+#mod-presa #paTit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#mod-presa #paSchede{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-6px 0 14px}
+#mod-presa #paSchede button{display:flex;flex-direction:column;align-items:flex-start;min-height:74px;padding:6px 0;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:#4A5768;text-align:left;line-height:1.3}
+#mod-presa #paSchede b{font-size:21px;font-weight:700;color:#16202E;font-variant-numeric:tabular-nums}
+#mod-presa #paSchede span{font-size:14px}
+#mod-presa #paSchede small{font-size:12.5px;font-weight:600;color:#9A2A20;white-space:nowrap}
+#mod-presa #paSchede button:hover span{color:#1F4E8C;text-decoration:underline}
+#mod-presa #paSchede [aria-pressed=true]{border-bottom-color:#1F4E8C}
+#mod-presa #paSchede [aria-pressed=true] b,#mod-presa #paSchede [aria-pressed=true] span{color:#1F4E8C}
+#mod-presa #paSchede [aria-pressed=true] span{font-weight:600}
+#mod-presa #paLista h3{padding:6px 20px;font-size:14px;font-weight:600}
+#mod-presa .ol .r{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+#mod-presa .ol .dx,#mod-presa .ol .cod{flex:none}
+#mod-presa .ol{gap:1px 12px;padding:9px 20px 10px;border-bottom-color:#EDF0F4}
+#mod-presa .ol .cl{background:none;padding:0;margin-left:7px;color:#4A5768;font-weight:400;font-size:13px}
+#mod-presa .ol .via,#mod-presa .ol .cod{grid-column:auto}
+#mod-presa .ol .via{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal}
+#mod-presa .ol .dx{text-align:right}
+#mod-presa .ol .cod{font-size:12.5px;line-height:1.5;color:#5A6778;text-align:right}
+#mod-presa .ol .nr{color:#7A4A00}
+#mod-presa .ol[aria-pressed=true]{background:#E4ECF7;color:#16202E;box-shadow:inset 4px 0 #1F4E8C}
+#mod-presa .ol[aria-pressed=true] .cl{background:none;color:#3A4656}
+#mod-presa .ol[aria-pressed=true] .t,#mod-presa .ol[aria-pressed=true] .cod{color:#3A4656}
+#mod-presa .cl,#mod-presa .ol .cl{vertical-align:baseline}
+.hdr[data-app=presa]{align-items:last baseline}
+.colonna:has(#mod-presa:not(.hide))>header{padding-bottom:0}
+#paViste button{min-height:38px}
+#mod-presa .libero{padding:8px 20px}
+#mod-presa .libero b{font-size:14px}
 @media (max-width:1400px){#mod-presa #paDue{grid-template-columns:320px minmax(0,1fr)}.hdr[data-app=presa]{gap:8px 12px}#paViste{gap:16px}#paDati{gap:0 12px;font-size:12.5px}.hdr[data-app=presa] #paDati:has(button){display:grid;grid-auto-flow:column;grid-template-rows:auto auto;justify-items:start}#paDati button{grid-row:1/3}}
 @media (max-width:1280px){#mod-presa{margin-inline:-20px}#mod-presa #paDue{padding-inline:20px;gap:16px;grid-template-columns:300px minmax(0,1fr)}#mod-presa :is(#paCal,#paRis){padding-inline:20px}#mod-presa .testa,#mod-presa .pan,#mod-presa .date,#mod-presa details{padding-inline:22px}}
 @media (max-width:920px){#mod-presa .griglia{grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}#mod-presa #paApp{overflow:auto}#mod-presa #paDue{flex:none;grid-template-columns:minmax(0,1fr)}#mod-presa #paCoda{margin:0;max-height:420px}#mod-presa #paDet{overflow:visible}#mod-presa :is(#paCal,#paRis){flex:none;overflow:visible}}
@@ -5821,8 +5869,9 @@ function leggiOL(wb, X, conf) {
 }
 function smista(righe, gFile, conf, colori, senzaStile) {
   const conta = { tot: righe.length, senzaData: 0, sertori: 0, sociali: 0, senzaImpresa: 0, previsti: 0, colori, senzaColori: senzaStile === righe.length };
-  const ol = [], extra = {}, vedi = [];
+  const ol = [], extra = {}, vedi = [], scartati = [];
   righe.forEach((x) => {
+    if (x.a && x.a.g && (!FASCE.includes(x.a.h) || /^SERTORI/.test(x.sq) || /^SQ(UADRA)?\b/.test(x.sq))) scartati.push({ olo: x.olo, g0: x.a.g, h0: x.a.h, sq: x.sq, com: conf.alias[x.com] || x.com, cl: x.cl, ind: x.ind, v: x.v, lav: x.lav });
     if (!x.a || !x.a.g || !FASCE.includes(x.a.h)) { conta.senzaData++; return; }
     if (/^SERTORI/.test(x.sq)) { conta.sertori++; return; }
     if (/^SQ(UADRA)?\b/.test(x.sq)) { conta.sociali++; return; }
@@ -5843,7 +5892,7 @@ function smista(righe, gFile, conf, colori, senzaStile) {
     if (!l.length) { conta.senzaImpresa++; return; }
     o.imp = l.find((i) => (n[i + o.g] || 0) < capOf[i]) || l[l.length - 1]; o.previsto = true; conta.previsti++; n[o.imp + o.g] = (n[o.imp + o.g] || 0) + 1;
   });
-  return { gFile, ol, conta, extra: Object.keys(extra), senza: ol.filter((o) => !o.imp).map((o) => ({ olo: o.olo, com: o.com, cl: o.cl, g: o.g })) };
+  return { gFile, ol, scartati, conta, extra: Object.keys(extra), senza: ol.filter((o) => !o.imp).map((o) => ({ olo: o.olo, com: o.com, cl: o.cl, g: o.g })) };
 }
 
 /* S = { dati, imprese:{nome:{cap,std}}, variazioni:{'IMPRESA|giorno':n}, esiti:{olo:{...}}, man:{'olo|giorno':true/false}, regole } */
@@ -6056,9 +6105,9 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const CH = 'tarsPresa.v1', EPS = 1e-6;
 const REG0 = { quota: 85, ore: 48, anticipo: 2, attesa: 3, max: 30, km: 10, tentativi: 3, mh: 12.5 };
 const ORE_POSTO = 3, ORE_BASE = 1;   // un posto dura circa 3 ore, di cui 1 per l'attivazione
-const P = { file: {}, dom: null, qlik: null, rom: null, geo: null, esiti: {}, sblocchi: {}, reg: { ...REG0 }, url: '', tab: 'chiama', sel: null, scelta: null, pag: null, fatto: null, q: '', note: {}, mod: false, pdf: new Map(), agenda: null, liberati: [], vivo: {}, xme: { stato: '', ora: '' } };
-try { const s = JSON.parse(localStorage.getItem(CH) || '{}'); ['esiti', 'sblocchi'].forEach((k) => { if (s[k]) P[k] = s[k]; }); if (s.reg) P.reg = { ...REG0, ...s.reg }; P.url = s.url || ''; P.note = s.note || {}; P.mod = !!s.mod; P.agenda = s.agenda || null; P.liberati = s.liberati || []; if (!localStorage.getItem(CH)) { const v = JSON.parse(localStorage.getItem('tarsTest.presa.v1') || '{}'); if (v.url) P.url = v.url; if (v.reg) P.reg = { ...REG0, ...v.reg }; } } catch (e) {}
-function salva() { try { localStorage.setItem(CH, JSON.stringify({ esiti: P.esiti, note: P.note, mod: P.mod, agenda: P.agenda, liberati: P.liberati, sblocchi: P.sblocchi, reg: P.reg, url: P.url })); } catch (e) { avviso('Il browser non permette di salvare: esporta il registro prima di chiudere.', true); } }
+const P = { file: {}, dom: null, qlik: null, rom: null, geo: null, esiti: {}, sblocchi: {}, chi: {}, reg: { ...REG0 }, url: '', tab: 'chiama', sel: null, scelta: null, pag: null, fatto: null, q: '', note: {}, mod: false, pdf: new Map(), agenda: null, liberati: [], vivo: {}, xme: { stato: '', ora: '' } };
+try { const s = JSON.parse(localStorage.getItem(CH) || '{}'); ['esiti', 'sblocchi', 'chi'].forEach((k) => { if (s[k]) P[k] = s[k]; }); if (s.reg) P.reg = { ...REG0, ...s.reg }; P.url = s.url || ''; P.note = s.note || {}; P.mod = !!s.mod; P.agenda = s.agenda || null; P.liberati = s.liberati || []; if (!localStorage.getItem(CH)) { const v = JSON.parse(localStorage.getItem('tarsTest.presa.v1') || '{}'); if (v.url) P.url = v.url; if (v.reg) P.reg = { ...REG0, ...v.reg }; } } catch (e) {}
+function salva() { try { localStorage.setItem(CH, JSON.stringify({ esiti: P.esiti, note: P.note, mod: P.mod, agenda: P.agenda, liberati: P.liberati, sblocchi: P.sblocchi, chi: P.chi, reg: P.reg, url: P.url })); } catch (e) { avviso('Il browser non permette di salvare: esporta il registro prima di chiudere.', true); } }
 function avviso(t, err) { const a = $('#paAvviso'); a.textContent = t; a.className = err ? 'err' : 'ok'; a.hidden = !t; clearTimeout(avviso.t); if (t && !err) avviso.t = setTimeout(() => { a.hidden = true; }, 7000); }
 const adesso = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
 const oggi = () => adesso().slice(0, 10);
@@ -6089,7 +6138,7 @@ async function leggi(f) {
   if (!tipo) throw new Error('«' + f.name + '» non è un file DOM, Qlik Sense, Romolo o XME.');
   const v = (r, c) => { const i = ix[c]; return i === undefined ? '' : r[i]; }, s = (r, c) => { const x = testo(v(r, c)); return /^(n\/a|nan|-)$/i.test(x) ? '' : x; };
   const corpo = righe.slice(1);
-  if (tipo === 'xme') { await RIPRO.riceviFile(f); if (!RIPRO.stato.dati) throw new Error('Il file XME non è stato letto: controlla che sia l\'Excel originale e che le impostazioni siano caricate.'); P.vivo = {}; R = RIPRO.stato; P.lista = null; }
+  if (tipo === 'xme') { await RIPRO.riceviFile(f); if (!RIPRO.stato.dati) throw new Error('Il file XME non è stato letto: controlla che sia l\'Excel originale e che le impostazioni siano caricate.'); P.vivo = {}; R = conScelte(RIPRO.stato); P.lista = null; }
   if (tipo === 'dom') {
     P.dom = []; P.scarti = { task: 0, zona: 0 };
     corpo.forEach((r) => {
@@ -6124,7 +6173,7 @@ async function carica(files) {
   if (P.dom && !P.fatto && !P.dom.some((o) => o.olo === P.sel)) { P.sel = null; P.scelta = null; }
   const c = allinea(); salva(); disegna();
   if (err.length) avviso(err.join(' '), true); else avviso('Letti: ' + fatti.join(', ') + '.' + (c ? ' Appuntamenti confermati in XME: ' + c + '.' : ''));
-  if (P.url) collega(false);
+  if (P.url) collega(false); else cercaPdf();
 }
 
 /* ---------- analisi del lavoro ---------- */
@@ -6144,6 +6193,17 @@ function lavoro(olo) {
 }
 const OTT = /^OTTENUTO/;
 const nomeLavoro = (l, opere) => l.scavo > 10 ? 'Scavo ' + num(l.scavo) + ' m' : l.scavo ? 'Scavo ' + (l.solo || num(l.scavo) + ' m') : l.mlt ? 'MLT ' + (l.mltSolo ? 'fino a ' : '') + num(l.mlt) + ' m' : l.secondo ? 'Secondo OL' : l.rete ? 'Lavori di rete' : opere ? 'Opere da verificare' : 'Senza opere';
+// chi fa i lavori con cestello: un'impresa abilitata in Impostazioni oppure la squadra sociale, che ha un'agenda sua e non conta in quella delle imprese
+const SOC = 'Sq. Sociale', NOCES = 'no';
+const scelto = (olo) => { const c = P.chi[olo]; return c === SOC || c === NOCES || c && R.imprese?.[c] ? c : ''; };
+const cestello = (olo) => !!siNo(P.pdf.get(olo)?.cestello) && P.chi[olo] !== NOCES;
+function chiPuo(A) { // dalla più comoda: meno strada, poi data prima. La squadra sociale è sempre l'ultima
+  const scala = !!siNo(P.pdf.get(A.o.olo)?.scala);
+  const l = R.dati ? (CARICO.config().imprese || []).filter((i) => i.attiva && i.cestello && (i.cluster || []).map((c) => norm(c).replace('/', '&')).includes(A.o.cl) && R.imprese[norm(i.nome)]).map((i) => {
+    const imp = norm(i.nome), p = proposte({ ...A, imp }).top[0], no = [scala && !i.scala && 'la scala alta', A.l.scavo > 0 && !i.scavo && 'lo scavo'].filter(Boolean);
+    return { imp, p, v: p ? p.v : -1, no: no.length ? 'Non fa ' + no.join(' e ') : '' }; }) : [];
+  return l.sort((a, b) => !!a.no - !!b.no || b.v - a.v || (a.p && b.p ? (a.p.g + a.p.h < b.p.g + b.p.h ? -1 : 1) : 0)).concat({ imp: SOC, soc: true });
+}
 function analizza(o) {
   const q = P.qlik?.get(o.olo), l = lavoro(o.olo), imp = impresaDi(o), via = !!P.sblocchi[o.olo], perche = [];
   let gr = 'pronto', tipo = '';
@@ -6162,19 +6222,36 @@ function analizza(o) {
       if (gr === 'pronto' && opere && !l.voci) { gr = 'verifica'; perche.push('Il sopralluogo prevede opere, ma in Romolo non c\'è il preventivo.'); }
     }
   }
+  // cestello (dal PDF del sopralluogo) e secondo OL (da Romolo): si verificano prima di chiamare
+  const ces = cestello(o.olo) && !scelto(o.olo), motivi = [ces && 'Serve il cestello', l.secondo && 'Secondo OL'].filter(Boolean);
+  if (gr === 'pronto' || gr === 'verifica') { if (motivi.length) gr = 'verifica'; if (ces) perche.push('Dal sopralluogo risulta che serve il cestello: scegli chi fa il lavoro.'); if (l.secondo) perche.push('È un secondo OL: verificalo prima di chiamare.'); }
   const fuori = imp ? '' : altroPresidio(o);
   if (fuori) { gr = 'presidio'; perche.length = 0; perche.push(fuori + ': non lo chiamiamo noi.'); }
-  else if (gr !== 'civico' && R.dati && !imp) { gr = 'zona'; perche.unshift('Comune senza impresa in Impostazioni: TARS non può proporre una data.'); }
-  if (via && gr !== 'zona' && gr !== 'presidio') gr = 'pronto';
-  return { o, q, l, tipo, gr, perche, imp, via, scade: o.dal ? piuMin(o.dal, P.reg.ore * 60) : '' };
+  else if (gr !== 'civico' && R.dati && !imp && !(ces && gr === 'verifica')) { gr = 'zona'; perche.unshift('Comune senza impresa in Impostazioni: TARS non può proporre una data.'); }
+  if (via && gr !== 'zona' && gr !== 'presidio') { gr = 'pronto'; if (ces) { gr = 'verifica'; perche.splice(0, perche.length, 'Dal sopralluogo risulta che serve il cestello: scegli chi fa il lavoro.'); } }
+  return { o, q, l, tipo, gr, perche, motivi, ces, imp, via, scade: o.dal ? piuMin(o.dal, P.reg.ore * 60) : '' };
 }
 function altroPresidio(o) {
   const f = (CARICO.config().fogliAltri || []).find((x) => norm(x.n).startsWith('FUORI PERIMETRO')); if (!f) return '';
   const c = norm(o.com), r = f.r.slice(1).find((x) => norm(x[0]) === c); return r ? testo(r[f.r[0].findIndex((h) => norm(h) === 'MOTIVO')]) || 'Fuori perimetro' : '';
 }
-function impresaDi(o) {
+function impresaDi(o) { const c = scelto(o.olo); return c && c !== NOCES ? c : impresaComune(o); }
+function impresaComune(o) {
   if (!R.dati) return ''; const c = RIPRO.conf(), com = c.alias[norm(o.com)] || norm(o.com), r = c.comuni.filter((x) => x.comune === com);
   const e = r.find((x) => x.cluster.includes(o.cl)) || r.find((x) => !x.cluster.includes('A&B')); return e ? e.imprese.find((i) => R.imprese[i]) || '' : '';
+}
+
+// l'agenda parte da XME, con due correzioni decise qui: l'impresa scelta al telefono, finché in XME l'OL non ha la squadra (la squadra sociale esce dall'agenda), e la data fissata qui, che vale sempre anche se in XME è diversa. Dopo che le due date hanno coinciso si segue XME, così si vedono gli spostamenti successivi
+function conScelte(S0) {
+  const S = S0?.base || S0; if (!S?.dati) return S; let c = false;
+  const ol = S.dati.ol.map((o) => { const e = P.esiti[o.olo]; if (e?.tipo !== 'OK') return o; let n = o;
+    if (o.previsto && e.imp && e.imp !== o.imp && (e.imp === SOC || S.imprese[e.imp])) { if (e.imp === SOC) { c = true; return null; } n = { ...n, imp: e.imp }; }
+    if ((!e.chiuso || e.tieni) && (o.g0 !== e.g || o.h0 !== e.h)) n = { ...n, g: e.g, h: e.h, g0: e.g, h0: e.h, gx: o.g0, hx: o.h0 };
+    if (n !== o) c = true; return n; }).filter(Boolean);
+  // OL fissati da noi che in XME sono ancora assegnati a Sertori Spa: il posto resta occupato per l'impresa scelta. Se un'impresa li aveva già avuti, sono sospesi e non contano
+  (S.dati.scartati || []).forEach((x) => { const e = P.esiti[x.olo]; if (e?.tipo !== 'OK' || !/^SERTORI/.test(x.sq) || e.data1 || !S.imprese[e.imp]) return; c = true;
+    ol.push({ olo: x.olo, g: e.g, h: e.h, g0: e.g, h0: e.h, com: x.com, cl: x.cl, ind: x.ind, imp: e.imp, previsto: true, veloce: false, mig: !!x.v, dis: '', dis2: '', d2: {}, stato: '', ...(x.g0 !== e.g || x.h0 !== e.h ? { gx: x.g0, hx: x.h0 } : {}) }); });
+  return c ? { ...S, dati: { ...S.dati, ol }, base: S } : S;
 }
 
 /* ---------- posti che si liberano ---------- */
@@ -6213,7 +6290,7 @@ function giornata(A, g) {
   let car = l.reduce((t, x) => t + pesoDi(x), 0); const coms = l.map((x) => x.com);
   const vivo = P.vivo[i]?.[g];
   if (vivo) { // XME adesso contro il file caricato: conta solo la differenza
-    const f0 = FASCE.map((h) => l.filter((x) => !x.previsto && x.g === g && x.h === h).length);
+    const f0 = FASCE.map((h) => R.dati.ol.filter((x) => x.imp === i && x.olo !== A.o.olo && !x.previsto && (x.gx || x.g) === g && (x.hx || x.h) === h).length);
     FASCE.forEach((h, f) => { if (!(h in vivo)) return; const d = vivo[h] - f0[f]; pf[f] = Math.max(0, pf[f] + d); car = Math.max(0, car + d); quanti = Math.max(0, quanti + d); });
   }
   const oraFile = P.file.xme?.ora || R.dati.gFile + 'T23:59';
@@ -6240,23 +6317,42 @@ function giorniUtili(imp) {
 const fOk = (f) => f.ok;
 const migliore = (x) => x.fasce.filter(fOk).sort((a, b) => b.lib - a.lib || b.cont - a.cont || a.n - b.n)[0];
 const liberi = (x) => { const n = Math.max(0, Math.floor(x.lim - x.car + EPS)); return n === 1 ? '1 posto' : n ? n + ' posti' : 'giornata vuota'; };
+function giorniSociale(A) { // TARS non conosce l'agenda della squadra sociale: tutte le date da domani, valgono solo i limiti delle fasce
+  const w = postiDi(A.o.olo), fine = piuGiorni(oggi(), P.reg.max), out = []; for (let g = prossimoLav(oggi()); g <= fine; g = prossimoLav(g)) out.push({ g, w, soc: true, fasce: FASCE.map((h, f) => ({ h, n: 0, cont: 0, lib: false, ok: f + w <= (w > 1 ? 3 : 4) && !(f === 3 && tardi(A)) })) }); return out;
+}
+const dataSociale = (g, olo) => Object.entries(P.esiti).filter(([k, e]) => k !== olo && e.tipo === 'OK' && e.imp === SOC && e.g === g).length;
 function proposte(A) {
   if (!A.imp) return { tutti: [], top: [] };
+  if (A.imp === SOC) return { tutti: giorniSociale(A), top: [] };
   const tutti = giorniUtili(A.imp).map((g) => giornata(A, g)), t0 = oggi();
   // si aspetta al massimo P.reg.attesa giorni dal primo posto libero; in quei giorni vince chi fa fare meno strada, a parità la data prima. Un posto appena liberato in zona passa davanti a tutti
   const ok = tutti.filter((x) => x.fasce.some(fOk)), min = primoGiorno(), primo = (ok.find((x) => x.g >= min) || ok[0])?.g, voto = (x) => { const m = migliore(x), c = m.cont; return m.lib ? 5 : c === 2 ? 4 : c ? 3 : x.stesso ? 2 : x.vic ? 1 : 0; };
   const top = ok.filter((x) => diffGiorni(primo, x.g) <= P.reg.attesa).map((x) => ({ x, v: voto(x) })).sort((a, b) => b.v - a.v || (a.x.g < b.x.g ? -1 : 1)).slice(0, 3)
-    .map(({ x }) => ({ g: x.g, h: migliore(x).h, posti: liberi(x), vicini: x.stesso ? (x.stesso === 1 ? '1 OL già in questo comune' : x.stesso + ' OL già in questo comune') : x.vic ? x.vic + ' OL entro ' + P.reg.km + ' km' + (x.dmin < 99 ? ', il più vicino a ' + Math.max(1, Math.round(x.dmin)) + ' km' : '') : 'Nessun OL vicino' }));
+    .map(({ x, v }) => ({ g: x.g, h: migliore(x).h, v, posti: liberi(x), vicini: x.stesso ? (x.stesso === 1 ? '1 OL già in questo comune' : x.stesso + ' OL già in questo comune') : x.vic ? x.vic + ' OL entro ' + P.reg.km + ' km' + (x.dmin < 99 ? ', il più vicino a ' + Math.max(1, Math.round(x.dmin)) + ' km' : '') : 'Nessun OL vicino' }));
   return { tutti, top };
 }
 
 /* ---------- riscontro con XME ---------- */
 function allinea() {
-  let n = 0; if (!R.dati) return 0; const per = new Map(R.dati.ol.map((o) => [o.olo, o])), ora = P.file.xme?.ora || '';
-  aperti().forEach(([k, e]) => { const o = per.get(k); if (!o) { e.manca = ora > piuMin(e.quando, 30); return; } if (ora && ora < e.quando) return; if (o.g0 === e.g && o.h0 === e.h) { conferma(e); n++; } else { e.diversa = gBreve(o.g0) + ' ' + o.h0; e.manca = false; } });
-  return n;
+  let n = 0; if (!R.dati) return 0; const D = (R.base || R).dati, per = new Map([...(D.scartati || []), ...D.ol].map((o) => [o.olo, o])), ora = P.file.xme?.ora || '';
+  D.ol.forEach((o) => { const e = P.esiti[o.olo]; if (e?.tipo === 'OK' && !o.previsto && (!ora || ora >= e.quando)) e.data1 = true; });   // data a un'impresa in XME
+  Object.entries(P.esiti).filter(([, e]) => e.tipo === 'OK' && (!e.chiuso || e.tieni)).forEach(([k, e]) => {
+    const o = per.get(k); if (o) { delete e.trovato; delete e.altra; }
+    if (!o) { if (!e.tieni && !e.trovato) e.manca = ora > piuMin(e.quando, 30); return; } if (ora && ora < e.quando) return;
+    if (o.g0 === e.g && o.h0 === e.h) { conferma(e); n++; } else if (e.tieni !== o.g0 + ' ' + o.h0) { delete e.tieni; delete e.chiuso; delete e.visto; e.diversa = gBreve(o.g0) + ' ' + o.h0; e.inXme = { g: o.g0, h: o.h0 }; e.manca = false; } });   // se in XME cambia ancora, la conferma data prima non vale più
+  R = conScelte(R); return n;
 }
-function conferma(e) { e.chiuso = 'Confermato in XME'; e.visto = true; delete e.diversa; delete e.manca; }
+// data diversa confermata da chi chiama: non viene più segnalata, finché in XME non cambia di nuovo
+function confermaData(e) { const x = e.inXme; if (!x) return; e.tieni = x.g + ' ' + x.h; e.chiuso = VALE + e.tieni; delete e.diversa; delete e.manca; }
+const VALE = 'Vale TARS, in XME ', xmeDi = (e) => gBreve(e.tieni.slice(0, 10)) + ' ore ' + e.tieni.slice(11);
+// chi non è nell'elenco letto da XME si cerca per codice OLO prima di segnalarlo: XME risponde solo se c'è, con quella data o con un'altra
+async function ricontrolla() {
+  const l = aperti().filter(([, e]) => e.manca || e.trovato).slice(0, 10); if (!P.url || !l.length) return;
+  const j = await chiama({ azione: 'verifica', ol: l.map(([olo, e]) => ({ olo, g: e.g, h: e.h })) }, false);
+  l.forEach(([k, e]) => { const v = j.esiti?.[k]; if (P.esiti[k] !== e || !v) return; if (v === 'OK') { e.trovato = true; delete e.manca; delete e.altra; } else if (e.trovato && v === 'NO') { delete e.trovato; conferma(e); } else { delete e.trovato; e.manca = true; e.altra = v === 'ALTRA'; } });
+}
+const inSertori = (olo) => /^SERTORI/.test(((R.base || R).dati?.scartati || []).find((x) => x.olo === olo)?.sq || '');
+function conferma(e) { e.chiuso = 'Confermato in XME'; e.visto = true; delete e.diversa; delete e.manca; delete e.tieni; delete e.inXme; }
 async function chiama(corpo, chiedi) {
   const token = await CARTELLA.token(chiedi); if (!token) throw Object.assign(new Error('Accesso Google scaduto.'), { token: 1 });
   const r = await fetch(P.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token, ...corpo }) });
@@ -6270,9 +6366,9 @@ async function collega(chiedi) {
   try {
     if (!RIPRO.conf().imprese.length) throw new Error('prima premi «Carica dati»');
     const j = await chiama({ azione: 'elenco' }, chiedi); if (!j.ol.length) throw new Error('XME non ha restituito OL');
-    P.lista = j.ol; R = RIPRO.daXme(j.ol, oggi()); P.vivo = {}; const ora = adesso(); P.file.xme = { nome: 'XME', ora, vivo: true }; allinea(); salva(); segnaLiberati(); salva(); P.xme = { stato: 'ok', ora: ora.slice(11, 16) };
+    P.lista = j.ol; R = conScelte(RIPRO.daXme(j.ol, oggi())); P.vivo = {}; const ora = adesso(); P.file.xme = { nome: 'XME', ora, vivo: true }; allinea(); try { await ricontrolla(); } catch (e) {} salva(); segnaLiberati(); salva(); P.xme = { stato: 'ok', ora: ora.slice(11, 16) };
   } catch (e) { P.xme = { stato: 'err', msg: e.token ? 'premi «Aggiorna da XME»' : /non riconosciuta\.$/.test(e.message) && /Richiesta/.test(e.message) ? 'aggiorna il deployment dello script' : e.message, ora: P.xme.ora }; }
-  collega.corso = false; disegna(true);
+  collega.corso = false; disegna(true); cercaPdf();
 }
 const vecchia = () => !P.file.xme?.vivo || minuti(P.file.xme.ora, adesso()) >= 10;
 
@@ -6299,7 +6395,7 @@ const ATTESA = 120;   // minuti prima di riproporre chi non ha risposto
 const daPoco = (e) => e?.tipo === 'NR' && minuti(e.quando, adesso()) < ATTESA;
 function gruppoDi(A) { // titolo, ordine e colore della fascia
   const e = P.esiti[A.o.olo], t = tabDi(A);
-  if (t === 'fissati') return e.chiuso ? ['Confermati in XME', 3, 'b'] : e.manca || e.diversa ? ['Da controllare', 0, 'r'] : ['Attendono XME', 1, 'a'];
+  if (t === 'fissati') return e.tieni ? ['Confermati con data diversa', 2, 'b'] : e.chiuso || e.trovato ? ['Confermati in XME', 3, 'b'] : e.manca || e.diversa ? ['Da controllare', 0, 'r'] : ['Attendono XME', 1, 'a'];
   if (t === 'chiusi') return e.tipo === 'NO' ? ['Rifiutano', 0, ''] : ['Irreperibili', 1, ''];
   if (t === 'altri') return A.gr === 'civico' ? ['Civici attivi, a Open Fiber', 1, ''] : A.gr === 'presidio' ? ['Altro presidio', 2, ''] : ['Fermi', 0, ''];
   if (daPoco(e)) return ['Non hanno risposto, da richiamare', 99, ''];
@@ -6310,28 +6406,32 @@ const TITOLI = { chiama: 'da chiamare', verifica: 'da verificare', fissati: 'con
 const via = (A) => A.o.ind ? tit(A.o.ind) : P.base?.get(A.o.olo)?.ind ? tit(P.base.get(A.o.olo).ind) : '';
 function trovato(A) {
   const q = norm(P.q); if (!q) return true; const n = q.replace(/\s/g, '');
-  return [A.o.com, via(A), A.imp, A.q?.nome, A.tipo, A.o.olo].some((x) => x && norm(x).includes(q)) || /^\d{3,}$/.test(n) && (A.q?.tel || []).some((x) => x.replace(/\D/g, '').includes(n));
+  return [A.o.com, via(A), A.imp, A.o.op, A.o.cl, mezzi(A.o.olo), A.q?.nome, A.tipo, A.o.olo].some((x) => x && norm(x).includes(q)) || /^\d{3,}$/.test(n) && (A.q?.tel || []).some((x) => x.replace(/\D/g, '').includes(n));
 }
 function riga(A) {
   const e = P.esiti[A.o.olo], n = e?.volte?.length || 0, ok = e?.tipo === 'OK';
   const dx = ok ? gBreve(e.g) + ' ' + e.h : e && e.tipo !== 'NR' ? gmese(e.quando) : A.scade ? A.scade.slice(11, 16) : '';
-  const nota = ok ? (e.diversa ? 'Altra data in XME' : e.manca ? 'Non risulta in XME' : '') : e?.tipo === 'NR' ? n + (n === 1 ? ' tentativo' : ' tentativi') + ', ultimo ' + quandoTxt(e.quando) : '';
-  return `<button type="button" class="ol" data-olo="${esc(A.o.olo)}" aria-pressed="${A.o.olo === P.sel}"><b>${esc(tit(A.o.com))}</b><span class="dx">${dx}</span>${[via(A) || (A.o.uscito ? '' : 'Indirizzo non presente'), A.o.uscito && !P.rom ? '' : A.tipo, A.o.olo, nota].map((x, i) => x ? `<span class="${i ? 't' : ''}">${esc(x)}</span>` : '').join('')}</button>`;
+  const nota = ok ? (e.tieni ? 'In XME: ' + xmeDi(e) : e.diversa ? 'Altra data in XME' : e.manca ? 'Non risulta in XME' : '') : A.gr === 'verifica' && !e ? (A.motivi.filter((x) => x !== 'Serve il cestello' && x !== A.tipo).join(', ') || (A.motivi.length ? '' : 'Dati da controllare')) : e?.tipo === 'NR' ? n + (n === 1 ? ' tentativo' : ' tentativi') + ', ultimo ' + quandoTxt(e.quando) : '';
+  const lav = A.o.uscito && !P.rom ? '' : [A.tipo, mezzi(A.o.olo).replace(/^serv\S+ (il |la )?/, '')].filter(Boolean).join(', ');
+  return `<button type="button" class="ol" data-olo="${esc(A.o.olo)}" aria-pressed="${A.o.olo === P.sel}"><span class="r"><b>${esc(tit(A.o.com))}${pillola(A.o)}</b><span class="dx">${dx}</span></span><span class="r"><span class="via">${esc(via(A) || (A.o.uscito ? '' : 'Indirizzo non presente'))}</span><span class="cod">${esc(A.o.olo)}</span></span>${lav ? `<span class="t">${esc(lav)}</span>` : ''}${nota ? `<span class="nr">${esc(nota)}</span>` : ''}</button>`;
 }
 function elenco(L) {
   const l = L[P.tab].filter(trovato), gr = new Map(); l.forEach((A) => { const [n, o, c] = gruppoDi(A); (gr.get(n) || gr.set(n, { o, c, l: [] }).get(n)).l.push(A); });
   $('#paTit').textContent = L[P.tab].length + ' OL ' + TITOLI[P.tab];
   const altrove = P.q ? TAB.filter(([k]) => k !== P.tab).map(([k, n]) => [k, n, L[k].filter(trovato).length]).filter((x) => x[2]) : [], qui = P.q && !l.length;
   const ctrl = aperti().filter(([, e]) => e.manca || e.diversa).length;
-  $('#paLista').innerHTML = (ctrl && P.tab !== 'fissati' ? `<button type="button" class="ctrl" data-tab="fissati">${ctrl} ${ctrl === 1 ? 'appuntamento' : 'appuntamenti'} da controllare in XME</button>` : '')
-    + (P.tab === 'chiama' && !P.q && !P.fatto ? daRiempire(L.chiama).slice(0, 3).map(([x, A]) => `<button type="button" class="libero" data-libero data-olo="${esc(A.o.olo)}"><b>Posto liberato: ${x.g === piuGiorni(oggi(), 1) ? 'domani' : gBreve(x.g)}, ${x.h}</b><span>${esc(x.imp)}. Proponilo a ${esc(tit(A.o.com))}${via(A) ? ', ' + esc(via(A)) : ''}</span></button>`).join('') : '')
+  const urg = (l) => { const n = l.filter((A) => A.scade && A.scade.slice(0, 10) <= piuGiorni(oggi(), 1)).length; return n ? n + ' entro domani' : ''; }, av = { chiama: urg(L.chiama), verifica: urg(L.verifica), fissati: ctrl ? ctrl + ' da controllare' : '' };
+  let N = $('#paSchede'); if (!N) { N = document.createElement('div'); N.id = 'paSchede'; N.setAttribute('role', 'group'); N.setAttribute('aria-label', 'Elenchi'); $('#paTit').after(N); }
+  N.innerHTML = TAB.slice(0, 3).map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${k === P.tab}"><b>${L[k].length}</b><span>${n}</span>${av[k] ? `<small>${av[k]}</small>` : ''}</button>`).join('');
+  $('#paLista').innerHTML = ''
+    + (P.tab === 'chiama' && !P.q && !P.fatto ? daRiempire(L.chiama).slice(0, 3).map(([x, A]) => `<button type="button" class="libero" data-libero data-olo="${esc(A.o.olo)}"><b>Posto liberato: ${x.g === piuGiorni(oggi(), 1) ? 'domani' : gBreve(x.g)}, ${x.h}</b><span>Proponilo a ${esc(tit(A.o.com))}${via(A) ? ', ' + esc(via(A)) : ''}</span></button>`).join('') : '')
     + [...gr].sort((a, b) => a[1].o - b[1].o).map(([n, x]) => `<h3 class="${x.c}"><span>${n}</span><span>${x.l.length}</span></h3>${x.l.map(riga).join('')}`).join('')
     + (l.length ? '' : `<p class="vuoto">${qui ? 'Nessun OL ' + TITOLI[P.tab] + ' con questa ricerca.' : 'Nessun OL in questo elenco.'}</p>`)
     + (altrove.length ? `<div class="altrove">Trovati anche in: ${altrove.map(([k, n, c]) => `<button type="button" class="lk" data-tab="${k}">${n} (${c})</button>`).join('')}</div>` : '');
-  $('#paElenchi').innerHTML = TAB.filter(([k]) => k !== P.tab && (L[k].length || k === 'chiama')).map(([k, n]) => `<button type="button" class="lk" data-tab="${k}">${n} (${L[k].length})</button>`).join('');
+  $('#paElenchi').innerHTML = TAB.slice(3).filter(([k]) => k !== P.tab && L[k].length).map(([k, n]) => `<button type="button" class="lk" data-tab="${k}">${n} (${L[k].length})</button>`).join('');
 }
 function mostra() { // porta in vista l'OL scelto, sotto la fascia che resta bloccata in alto
-  const l = $('#paLista'), b = l.querySelector('.ol[aria-pressed=true]'); if (!b) return; const y = b.offsetTop - l.offsetTop, f = 46;
+  const l = $('#paLista'), b = l.querySelector('.ol[aria-pressed=true]'); if (!b) return; const y = b.offsetTop - l.offsetTop, f = 32;
   if (y - f < l.scrollTop) l.scrollTop = y - f; else if (y + b.offsetHeight > l.scrollTop + l.clientHeight) l.scrollTop = y + b.offsetHeight - l.clientHeight;
 }
 function barraXme() {
@@ -6383,17 +6483,30 @@ function vociPdf(l) {
   const v = (n) => { const i = l.findIndex(([x, t]) => x < 150 && t.toLowerCase() === n); if (i < 0) return ''; const o = []; for (let k = i + 1; k < l.length && l[k][0] > 200; k++) o.push(l[k][1]); return o.join(' '); };
   return { cestello: v('cestello'), scala: v('scala alta'), cliente: v('lavori a carico del cliente'), vicini: v('permesso vicini'), descr: v('descrizione della soluzione') };
 }
-async function leggiPdf(olo) { // un PDF alla volta, solo per l'OL aperto; resta in memoria e non si salva
+async function leggiPdf(olo, noto) { // un PDF alla volta; resta in memoria e non si salva
   if (P.pdf.has(olo)) return; P.pdf.set(olo, null);
   try {
     const token = await CARTELLA.token(false); if (!token) { P.pdf.delete(olo); return; } const H = { headers: { Authorization: 'Bearer ' + token } }, k = olo.replace(/['\\]/g, '');
     const u = 'https://www.googleapis.com/drive/v3/files?pageSize=20&orderBy=createdTime desc&supportsAllDrives=true&includeItemsFromAllDrives=true&fields=files(id,name,createdTime)&q=' + encodeURIComponent(`(name contains '${k}' or fullText contains '"${k}"') and mimeType='application/pdf' and trashed=false`);
-    const f = ((await (await fetch(u, H)).json()).files || []).find((x) => x.name.includes(k) && /sopralluogo|nuova soluzione/i.test(x.name)); if (!f) return;
+    const f = noto || ((await (await fetch(u, H)).json()).files || []).find((x) => x.name.includes(k) && /sopralluogo|nuova soluzione/i.test(x.name)); if (!f) return;
     const v = vociPdf(await testoPdf(await (await fetch('https://www.googleapis.com/drive/v3/files/' + f.id + '?alt=media&supportsAllDrives=true', H)).arrayBuffer())); if (!v.cestello && !v.scala) return;
-    P.pdf.set(olo, { ...v, del: f.createdTime.slice(0, 10) }); if (P.sel === olo && P.vista !== 'cal') scheda();
+    P.pdf.set(olo, { ...v, del: f.createdTime.slice(0, 10) }); if (P.vista && P.vista !== 'chiamate') return; if (P.sel === olo) scheda(); if (P.dom?.some((o) => o.olo === olo)) { const l = $('#paLista'), y = l.scrollTop; elenco(liste()); l.scrollTop = y; }
   } catch (e) { P.pdf.delete(olo); }
 }
-const serve = (olo) => { const v = P.pdf.get(olo); return v ? [siNo(v.cestello) && 'serve il cestello', siNo(v.scala) && 'serve la scala alta'].filter(Boolean) : []; };
+// per l'elenco: una sola ricerca dei PDF di sopralluogo su Drive, poi si aprono solo quelli degli OL da chiamare
+async function cercaPdf() {
+  if (!P.dom || cercaPdf.corso) return; cercaPdf.corso = true;
+  try {
+    const token = await CARTELLA.token(false); if (!token) return; const H = { headers: { Authorization: 'Bearer ' + token } }, tutti = []; let pag = '';
+    do {
+      const x = await (await fetch('https://www.googleapis.com/drive/v3/files?pageSize=1000&orderBy=createdTime desc&supportsAllDrives=true&includeItemsFromAllDrives=true&fields=nextPageToken,files(id,name,createdTime)' + (pag ? '&pageToken=' + pag : '') + '&q=' + encodeURIComponent("(name contains 'Sopralluogo' or name contains 'Nuova soluzione') and mimeType='application/pdf' and trashed=false"), H)).json();
+      tutti.push(...(x.files || [])); pag = x.nextPageToken || '';
+    } while (pag && tutti.length < 10000);
+    for (const o of P.dom) { const f = tutti.find((x) => x.name.includes(o.olo)); if (!f) continue; if (!P.pdf.get(o.olo)) P.pdf.delete(o.olo); await leggiPdf(o.olo, f); }
+  } catch (e) { /* senza Drive l'elenco resta com'è */ } finally { cercaPdf.corso = false; const A = P.sel && trova(P.sel); if (A && !P.fatto && P.vista !== 'cal' && P.vista !== 'ris' && tabDi(A) !== P.tab && document.activeElement?.id !== 'paNota') disegna(); }
+}
+const mezzi = (olo) => { const v = P.pdf.get(olo), c = cestello(olo), s = v && siNo(v.scala); return c && s ? 'servono cestello e scala alta' : c ? 'serve il cestello' : s ? 'serve la scala alta' : ''; };
+const serve = (olo) => { const v = P.pdf.get(olo); return v ? [cestello(olo) && 'Serve il cestello', siNo(v.scala) && 'Serve la scala alta'].filter(Boolean) : []; };
 
 /* ---------- risultati: gli OL fissati da noi contro quelli simili fissati da Open Fiber ---------- */
 function risultati() {
@@ -6420,9 +6533,10 @@ function vistaRisultati() {
 }
 
 /* ---------- scheda del cliente ---------- */
-function frase(A) {
-  const { l, q } = A, n = postiVeri(l), en = q?.enti || [], ott = en.length && en.every((e) => OTT.test(norm(e.st)));
-  return [A.tipo, n > 3 ? 'oltre una giornata' : n === 3 ? 'tutta la giornata' : n === 2 ? 'occupa 2 fasce' : '', ott ? (en.length > 1 ? 'permessi ottenuti' : 'permesso ottenuto') : '', ...serve(A.o.olo), A.imp].filter(Boolean).join(', ');
+const pillola = (o) => o.cl ? ` <span class="cl">${esc(o.cl)}</span>` : '';
+function frase(A) { // tipo di lavoro, mezzi che servono, operatore
+  const n = postiVeri(A.l), lav = [A.tipo, n > 3 ? 'oltre una giornata' : n === 3 ? 'tutta la giornata' : n === 2 ? 'occupa 2 fasce' : ''].filter(Boolean).join(', ');
+  return `<span>${esc(lav)}</span>${serve(A.o.olo).map((x) => `<mark>${x}</mark>`).join('')}${A.o.op ? `<span>Operatore ${esc(A.o.op)}</span>` : ''}`;
 }
 function dettagli(A) {
   const { l, q } = A, out = [], M = (t) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -6430,7 +6544,7 @@ function dettagli(A) {
   if (l.scavo && l.mlt) out.push(['MLT', (l.mltSolo ? 'fino a ' : '') + num(l.mlt) + ' m']); if (l.mcr) out.push(['MCR', num(l.mcr) + ' m']); if (l.pav) out.push(['Pavimentazione pregiata', num(l.pav) + ' m']);
   if (q) out.push(['Permessi', q.enti.length ? [...new Set(q.enti.map((e) => tit(e.e) + ', ' + (e.st || 'stato mancante').toLowerCase()))].join('; ') : 'Nessuno'], ['Preventivo', q.prev ? M(q.prev.toLowerCase().replace(/^preventivo /, '')) : 'Nessuno'], ['Sopralluogo', q.esito || 'Non presente']);
   if (l.secondo) out.push(['Nota', 'Secondo OL']); if (l.altre.length) out.push(['Altre voci Romolo', l.altre.map((x) => x[0] + (x[1] > 1 ? ' × ' + num(x[1]) : '')).join(', ')]);
-  const pdf = P.pdf.get(A.o.olo); if (pdf) { const s = (x) => x || 'Non indicato'; out.push(['Cestello', s(pdf.cestello)], ['Scala alta', s(pdf.scala)]); if (siNo(pdf.cliente)) out.push(['Lavori del cliente', pdf.cliente.replace(/^s[iì]\s*\S\s*/i, '')]); if (pdf.descr) out.push(['Soluzione', pdf.descr]); out.push(['PDF sopralluogo', 'del ' + gmese(pdf.del)]); }
+  const pdf = P.pdf.get(A.o.olo); if (pdf) { const s = (x) => x || 'Non indicato'; out.push(['Cestello', s(pdf.cestello)], ['Scala alta', s(pdf.scala)]); if (siNo(pdf.cliente)) out.push(['Lavori del cliente', pdf.cliente.replace(/^s[iì]\s*\S\s*/i, '')]); if (pdf.descr) out.push(['Soluzione', pdf.descr]); out.push(['PDF sopralluogo', 'del ' + gmese(pdf.del)]); } else out.push(['Cestello e scala alta', 'Non si sa: manca il PDF del sopralluogo']);
   if (q?.easy) out.push(['Easy Delivery', 'Sì']); if (q?.sosp) out.push(['Sospensioni', String(q.sosp)]);
   if (A.o.prec) out.push(['Blocco precedente', A.o.prec.replace(/^[A-Z]\d+ - /, '')]); return out;
 }
@@ -6446,15 +6560,15 @@ function scheda() {
   if (!A) { D.innerHTML = `<div class="carta"><div class="testa"><h2>${P.tab === 'chiama' ? 'Nessun cliente da chiamare' : 'Nessun OL in questo elenco'}</h2></div>${P.tab === 'chiama' ? '<div class="pan"><p>Quando DOM si aggiorna, ricarica il file per vedere i nuovi OL.</p></div>' : ''}</div>`; return; }
   const { o, q } = A, e = P.esiti[o.olo], t = tabDi(A), n = e?.volte?.length || 0, finito = e && e.tipo !== 'NR';
   const m = A.scade ? minuti(adesso(), A.scade) : 0, sc = !A.scade || finito && !P.fatto ? '' : m <= 0 ? 'Tempo scaduto ' + quandoTxt(A.scade).replace(' ', ' alle ') : 'Entro ' + (A.scade.slice(0, 10) === oggi() ? 'oggi' : A.scade.slice(0, 10) === piuGiorni(oggi(), 1) ? 'domani' : gLungo(A.scade.slice(0, 10)).toLowerCase()) + ' alle ' + A.scade.slice(11, 16);
-  let h = `<div class="testa"><div><h2>${esc(tit(o.com))}</h2><p class="g">${esc(via(A) || 'Indirizzo non presente')}</p><p>${esc(o.uscito && !P.rom ? A.imp : frase(A))}</p><p class="codice">${esc(o.olo)} ${copiaB(o.olo)}</p></div>`;
+  let h = `<div class="testa"><div><h2>${esc(tit(o.com))}${pillola(o)}</h2><p class="g">${esc(via(A) || 'Indirizzo non presente')}</p><p class="fr3">${o.uscito && !P.rom ? '' : frase(A)}</p><p class="codice">${esc(o.olo)} ${copiaB(o.olo)}</p></div>`;
   if (t !== 'altri' && !o.uscito || q && t !== 'altri') h += `<div class="tel">${(q?.tel || []).map((x) => `<div><b>${esc(x)}</b></div>`).join('') || '<div class="g">Telefono non presente</div>'}<p class="g">${esc(q?.nome ? tit(q.nome) : 'Nome non presente')}</p>${sc ? `<p class="${m < 1440 && A.scade.slice(0, 10) <= oggi() ? 'rosso' : 'sc'}">${sc}</p>` : ''}${n && !finito ? `<p>${n} ${n === 1 ? 'tentativo' : 'tentativi'}, ultimo ${quandoTxt(e.quando)}</p>` : ''}</div>`;
   h += '</div>';
   if (e?.tipo === 'OK') h += schedaFissato(A, e);
   else if (finito) h += `<div class="pan"><div class="data">${NEG[e.tipo][0]}</div><p class="cosa">${P.fatto ? 'Ora chiudilo' : 'Va chiuso'} come ${NEG[e.tipo][1]} sul portale Open Fiber</p>${campi([['Codice OLO', o.olo, 1]])}<div class="tasti">${P.fatto ? '<button type="button" class="blu" data-avanti>Chiuso, prossimo cliente</button>' : ''}<button type="button" data-annulla>${P.fatto ? 'Annulla' : 'Riapri'}</button></div></div>`;
-  else if (A.gr !== 'pronto') h += `<div class="pan ${A.gr === 'fermo' ? 'err' : ''}"><div class="data">${{ verifica: 'Da verificare', zona: 'Da verificare', fermo: 'Per ora non si può chiamare' }[A.gr] || 'Non lo chiamiamo noi'}</div><p>${A.perche.map(esc).join('<br>')}</p>${['civico', 'fermo', 'verifica'].includes(A.gr) ? `<div class="tasti"><button type="button" data-sblocca>${A.gr === 'verifica' ? 'Verificato, si può chiamare' : 'Metti tra gli OL da chiamare'}</button></div>` : ''}</div>`;
+  else if (A.gr !== 'pronto') h += `<div class="pan ${A.gr === 'fermo' ? 'err' : ''}"><div class="data">${{ verifica: 'Da verificare', zona: 'Da verificare', fermo: 'Per ora non si può chiamare' }[A.gr] || 'Non lo chiamiamo noi'}</div><p>${A.perche.map(esc).join('<br>')}</p>${A.ces && A.gr === 'verifica' ? sceltaChi(A) : ['civico', 'fermo', 'verifica'].includes(A.gr) ? `<div class="tasti"><button type="button" data-sblocca>${A.gr === 'verifica' ? 'Verificato, si può chiamare' : 'Metti tra gli OL da chiamare'}</button></div>` : ''}</div>`;
   else if (!R.dati) h += `<div class="pan err"><div class="data">Manca l'agenda</div><p>Premi «Aggiorna da XME» in alto, oppure carica il file XME degli OL.</p>${tasti(e, false)}</div>`;
   else h += schedaProposta(A, e);
-  if (t !== 'altri' && t !== 'verifica') h += schedaNota(A);
+  if (t !== 'altri') h += schedaNota(A);
   if (!o.uscito) { const x = dettagli(A); if (x.length) h += `<details${P.aperto ? ' open' : ''}><summary>Dettagli del lavoro</summary><dl class="altri">${x.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>`; }
   const cn = $('#paNota'), cur = cn && cn === document.activeElement && scheda.nota === P.sel ? [cn.selectionStart, cn.selectionEnd] : null; scheda.nota = P.sel;
   D.innerHTML = `<div class="carta">${h}</div>`; adatta(); if (cur) { $('#paNota').focus({ preventScroll: true }); $('#paNota').setSelectionRange(...cur); }
@@ -6472,10 +6586,18 @@ function adatta() {
   if (b) { const G = b.closest('.griglia'), h = b.offsetHeight, x = (D.clientHeight - 20 - c.offsetHeight) / b.parentElement.querySelectorAll('button').length; if (x > 0) G.style.setProperty('--ora', Math.floor(Math.min(72, h + x)) + 'px'); }
   D.classList.remove('misura'); if (d) d.open = !!P.aperto;
 }
+function sceltaChi(A) {
+  return `<div class="chi" role="group" aria-label="Chi fa il lavoro">${chiPuo(A).map((x) => `<button type="button" data-chi="${esc(x.imp)}"><b>${esc(x.imp)}${x.imp === impresaComune(A.o) ? '<small>segue già questo comune</small>' : ''}</b><span>${x.soc ? 'Agenda a parte, la data si sceglie a mano' : !x.p ? 'Nessun posto libero' : gLungo(x.p.g) + ', ore ' + x.p.h + '<small>' + esc(x.p.vicini) + '</small>'}${x.no ? `<small class="rosso">${x.no}</small>` : ''}</span></button>`).join('')}</div><p class="nochi"><button type="button" class="lk" data-chi="${NOCES}">Il cestello non serve</button></p>`;
+}
+function rigaChi(A) { // chi è stato scelto, con la possibilità di ripensarci
+  const c = scelto(A.o.olo); if (!c) return ''; return `<span class="chifa">${c === NOCES ? 'Verificato: il cestello non serve.' : 'Lo fa <b>' + esc(c) + '</b>.'} <button type="button" class="lk" data-cambia>Cambia</button></span>`;
+}
 function schedaFissato(A, e) {
-  const n = postiDi(A.o.olo), et = e.chiuso ? 'Confermato in XME' : e.diversa || e.manca ? 'Da controllare' : 'Posto occupato in agenda', no = !e.chiuso && (e.diversa || e.manca);
-  return `<div class="pan ${no ? 'err' : 'ver'}"><div class="et">${et}</div><div class="data">${gLungo(e.g)}, ore ${e.h}</div>${e.diversa && !e.chiuso ? `<p>In XME risulta un'altra data (${esc(e.diversa)}): controlla il portale Open Fiber.</p>` : e.manca && !e.chiuso ? '<p>Dopo 30 minuti non è ancora in XME: controlla di averlo inserito sul portale Open Fiber.</p>' : ''}`
-    + (e.chiuso ? '' : `<p class="cosa">${P.fatto ? 'Ora inseriscilo sul portale Open Fiber' : 'Dati da inserire sul portale Open Fiber'}</p>${campi([['Codice OLO', A.o.olo, 1], ['Data', it(e.g)], ['Fascia', e.h + (n > 1 ? ', occupa ' + n + ' fasce' : '')]])}<div class="tasti">${P.fatto ? '<button type="button" class="blu" data-avanti>Inserito, prossimo cliente</button>' : ''}<button type="button" data-annulla>${P.fatto ? 'Annulla' : 'Annulla l\'appuntamento'}</button></div>`) + '</div>';
+  const n = postiDi(A.o.olo), et = e.tieni ? 'Confermato, vale la data di TARS' : e.chiuso || e.trovato ? 'Confermato in XME' : e.diversa || e.manca ? 'Da controllare' : e.imp === SOC ? 'Data da comunicare alla Sq. Sociale' : 'Posto occupato in agenda', no = !e.chiuso && (e.diversa || e.manca);
+  return `<div class="pan ${no ? 'err' : 'ver'}"><div class="et">${et}</div><div class="data">${gLungo(e.g)}, ore ${e.h}</div>${e.diversa && !e.chiuso ? `<p>In XME risulta <b>${esc(e.diversa.replace(/ (?=\d\d:)/, ' ore '))}</b>. In agenda vale questa data: se è giusta confermala e avvisa la squadra.</p>` : e.manca && !e.chiuso ? (e.altra ? '<p>In XME c\'è, ma con un\'altra data: controlla il portale Open Fiber.</p>' : '<p>Dopo 30 minuti non è ancora in XME: controlla di averlo inserito sul portale Open Fiber.</p>') : ''}`
+    + (inSertori(A.o.olo) && e.imp !== SOC ? `<p>In XME è ancora assegnato a Sertori Spa: va dato a ${esc(e.imp)}.</p>` : '')
+    + (e.tieni ? `<p>In XME risulta ${xmeDi(e)}: avvisa la squadra.</p><div class="tasti"><button type="button" data-ridata>Cambia</button></div>` : '')
+    + (e.chiuso || e.trovato && !P.fatto ? '' : `<p class="cosa">${P.fatto ? 'Ora inseriscilo sul portale Open Fiber' : e.diversa ? 'Se è un errore, correggilo sul portale Open Fiber con questi dati' : 'Dati da inserire sul portale Open Fiber'}</p>${campi([['Codice OLO', A.o.olo, 1], ['Data', it(e.g)], ['Fascia', e.h + (n > 1 ? ', occupa ' + n + ' fasce' : '')], ...(e.imp && e.imp !== impresaComune(A.o) ? [['Da assegnare in XME a', e.imp]] : [])])}<div class="tasti">${P.fatto ? '<button type="button" class="blu" data-avanti>Inserito, prossimo cliente</button>' : e.diversa ? '<button type="button" class="blu" data-vale>Confermo, vale questa data</button>' : ''}<button type="button" data-annulla>${P.fatto ? 'Annulla' : 'Annulla l\'appuntamento'}</button></div>`) + '</div>';
 }
 const pagDi = (g) => Math.min(PAGINE - 1, Math.max(0, Math.floor((diffGiorni(oggi(), g) - 1) / 10))), PAGINE = 3;
 function schedaProposta(A, e) {
@@ -6484,13 +6606,15 @@ function schedaProposta(A, e) {
   if (!P.scelta && p.top[0]) P.scelta = { g: p.top[0].g, h: p.top[0].h, auto: true };
   const S = P.scelta; let h = '';
   if (posti > 3) h += `<div class="pan err riga"><b>Oltre una giornata:</b> ${num(A.l.scavo)} m sono circa ${Math.round(oreDi(A.l))} ore. TARS riserva una giornata intera a una squadra: valuta con l'impresa due squadre o due giorni.</div>`;
-  if (!S) return h + `<div class="pan err"><div class="data">Nessun posto libero</div><p>L'agenda dell'impresa è piena per i prossimi ${P.reg.max} giorni.</p>${tasti(e, false)}</div>`;
-  h += `<div class="pan ver"><div class="et">${S.auto ? 'Proponi al cliente' : 'Data scelta dal cliente'}</div><div class="data">${gLungo(S.g)}, ore ${S.h}</div><p>${aus(S).fasce.some((f) => f.h === S.h && f.lib) ? '<b>Posto appena liberato.</b> ' : ''}${esc(motivo(aus(S)))}</p>${tasti(e, true)}</div>`;
-  if (P.pag == null) P.pag = pagDi(S.g);
+  const soc = A.imp === SOC;
+  if (!S && !soc) return h + `<div class="pan err"><div class="et">${rigaChi(A)}</div><div class="data">Nessun posto libero</div><p>L'agenda dell'impresa è piena per i prossimi ${P.reg.max} giorni.</p>${tasti(e, false)}</div>`;
+  if (soc) { const k = S ? dataSociale(S.g, A.o.olo) : 0; h += `<div class="pan ver"><div class="et">${S ? 'Data scelta' : 'Scegli la data qui sotto'}${rigaChi(A)}</div><div class="data">${S ? gLungo(S.g) + ', ore ' + S.h : 'Data da concordare'}</div><p>TARS non conosce la sua agenda: controlla che sia libera.${k ? ' Quel giorno le hai già dato ' + k + ' OL.' : ''}</p>${tasti(e, !!S)}</div>`; }
+  else h += `<div class="pan ver"><div class="et">${S.auto ? 'Proponi al cliente' : 'Data scelta dal cliente'}${rigaChi(A)}</div><div class="data">${gLungo(S.g)}, ore ${S.h}</div><p>${aus(S).fasce.some((f) => f.h === S.h && f.lib) ? '<b>Posto appena liberato.</b> ' : ''}${esc(motivo(aus(S)))}</p>${tasti(e, true)}</div>`;
+  if (P.pag == null) P.pag = S ? pagDi(S.g) : 0;
   const gg = p.tutti.filter((x) => pagDi(x.g) === P.pag), sera = p.tutti.some((x) => x.fasce[3].ok), da = gg.length ? gg[0].g : '', a = gg.length ? gg[gg.length - 1].g : '';
   const nav = (d, no) => `<button type="button" class="fr" data-pag="${P.pag + d}" aria-label="Dieci giorni ${d < 0 ? 'prima' : 'dopo'}"${no ? ' disabled' : ''}>${freccia(d)}</button>`;
-  h += `<div class="date"><div class="dtit"><h3>Oppure un'altra data</h3><div>${nav(-1, P.pag <= 0)}<span>${da ? gCorto(da) + (a !== da ? ' - ' + gCorto(a) : '') : 'Nessun giorno'}</span>${nav(1, P.pag >= PAGINE - 1)}</div></div><div class="griglia" style="--n:${Math.max(gg.length, 5)}">${gg.map((x) => `<div><div class="gg">${GIORNI[new Date(x.g + 'T12:00:00Z').getUTCDay()].slice(0, 3)}<b>${+x.g.slice(8)}</b></div>${x.fasce.filter((f, i) => i < 3 || sera).map((f) => { const su = S.g === x.g && S.h === f.h; return `<button type="button" data-g="${x.g}" data-h="${f.h}" aria-pressed="${su}" class="${p.top.some((y) => y.g === x.g && y.h === f.h) ? 'cons' : ''}" aria-label="${gLungo(x.g)} ore ${f.h}${f.ok ? '' : ', non disponibile'}"${f.ok ? '' : ' disabled'}>${f.h}</button>`; }).join('')}</div>`).join('') || '<p>In questi giorni non si possono proporre appuntamenti.</p>'}</div>
-    <div class="leg"><span><i aria-hidden="true"></i>Consigliate<em>: vicino ad altri lavori, al massimo ${P.reg.attesa} giorni in più</em></span>${S.auto ? '' : '<button type="button" class="lk" data-torna>Torna alla data proposta</button>'}</div></div>`;
+  h += `<div class="date"><div class="dtit"><h3>${soc ? 'Date' : 'Oppure un\'altra data'}</h3><div>${nav(-1, P.pag <= 0)}<span>${da ? gCorto(da) + (a !== da ? ' - ' + gCorto(a) : '') : 'Nessun giorno'}</span>${nav(1, P.pag >= PAGINE - 1)}</div></div><div class="griglia" style="--n:${Math.max(gg.length, 5)}">${gg.map((x) => `<div><div class="gg">${GIORNI[new Date(x.g + 'T12:00:00Z').getUTCDay()].slice(0, 3)}<b>${+x.g.slice(8)}</b></div>${x.fasce.filter((f, i) => i < 3 || sera).map((f) => { const su = !!S && S.g === x.g && S.h === f.h; return `<button type="button" data-g="${x.g}" data-h="${f.h}" aria-pressed="${su}" class="${p.top.some((y) => y.g === x.g && y.h === f.h) ? 'cons' : ''}" aria-label="${gLungo(x.g)} ore ${f.h}${f.ok ? '' : ', non disponibile'}"${f.ok ? '' : ' disabled'}>${f.h}</button>`; }).join('')}</div>`).join('') || '<p>In questi giorni non si possono proporre appuntamenti.</p>'}</div>
+    ${soc ? '' : `<div class="leg"><span><i aria-hidden="true"></i>Consigliate<em>: vicino ad altri lavori, al massimo ${P.reg.attesa} giorni in più</em></span>${S.auto ? '' : '<button type="button" class="lk" data-torna>Torna alla data proposta</button>'}</div>`}</div>`;
   return h;
 }
 function tasti(e, ok) {
@@ -6506,8 +6630,8 @@ function note() {
 
 /* ---------- calendario: gli OL in appuntamento, giorno per giorno ---------- */
 function agendaDi(g) { // OL in agenda più quelli fissati da noi e non ancora arrivati in XME
-  const l = R.dati.ol.filter((o) => o.g0 === g).map((o) => ({ olo: o.olo, com: o.com, cl: o.cl, h: o.h0, imp: o.imp, mig: o.mig, previsto: o.previsto, ind: o.ind })), c = new Set(R.dati.ol.map((o) => o.olo));
-  aperti().forEach(([k, e]) => { if (e.g === g && !c.has(k)) l.push({ olo: k, com: e.com, cl: e.cl, h: e.h, imp: e.imp, nostro: true }); });
+  const l = R.dati.ol.filter((o) => o.g0 === g).map((o) => ({ olo: o.olo, com: o.com, cl: o.cl, h: o.h0, imp: o.imp, mig: o.mig, previsto: o.previsto, ind: o.ind, xme: o.gx ? gBreve(o.gx) + ' ore ' + o.hx : '' })), c = new Set(R.dati.ol.map((o) => o.olo));
+  aperti().forEach(([k, e]) => { if (e.g === g && e.imp !== SOC && !c.has(k)) l.push({ olo: k, com: e.com, cl: e.cl, h: e.h, imp: e.imp, nostro: true }); });
   return l;
 }
 function lavoroAgenda(x) {
@@ -6528,7 +6652,7 @@ function calendario() { // un giorno alla volta, fascia per fascia
   const sosp = P.iCal || !P.lista ? 0 : P.lista.filter((x) => x.a.slice(0, 10) === P.gCal && /^SERTORI/.test(norm(x.ns))).length;
   let prima = piuGiorni(P.gCal, -1); while (prima > min && !lavorativo(prima)) prima = piuGiorni(prima, -1); const ok = prima >= min && lavorativo(prima);
   const fr = (d, g, si) => `<button type="button" class="fr" data-gcal="${g}" data-verso="${d}" aria-label="Giorno ${d < 0 ? 'precedente' : 'successivo'}"${si ? '' : ' disabled'}>${freccia(d)}</button>`;
-  C.innerHTML = `<div class="ctit">${fr(-1, prima, ok)}${fr(1, prossimoLav(P.gCal), true)}<h2>${gLungo(P.gCal)}</h2><span>${l.length} OL${sosp ? `, esclusi ${sosp} assegnati a Sertori Spa` : ''}</span><label>Vai al giorno <input type="date" id="paGcal" value="${P.gCal}" min="${min}"></label></div>
+  C.innerHTML = `<div class="ctit">${fr(-1, prima, ok)}${fr(1, prossimoLav(P.gCal), true)}<h2>${gLungo(P.gCal)}</h2><span>${l.length} OL${sosp ? `, esclusi ${sosp} assegnati a Sertori Spa` : ''}${!P.iCal && dataSociale(P.gCal) ? `, a parte ${dataSociale(P.gCal)} della Sq. Sociale` : ''}</span><label>Vai al giorno <input type="date" id="paGcal" value="${P.gCal}" min="${min}"></label></div>
     <div class="pa-chip" role="group" aria-label="Impresa">${['', ...nomi].map((n) => `<button type="button" data-ical="${esc(n)}" aria-pressed="${(P.iCal || '') === n}">${esc(n === '-' ? 'Senza impresa' : n || 'Tutte')} <span>${tutti.filter((x) => !n || x.imp === n).length}</span></button>`).join('')}</div>`
     + FASCE.map((h, i) => {
       const f = l.filter((x) => x.h === h).sort((a, b) => a.com.localeCompare(b.com) || a.imp.localeCompare(b.imp)), cont = l.filter((x) => x.h !== h && segui(x.h, postiDi(x.olo)).includes(h)), occ = f.length + cont.length; if (i === 3 && !occ) return '';
@@ -6538,7 +6662,7 @@ function calendario() { // un giorno alla volta, fascia per fascia
 }
 function vocaAgenda(x, segue) {
   const ind = P.base?.get(x.olo)?.ind || P.dom?.find((o) => o.olo === x.olo)?.ind || x.ind, n = postiDi(x.olo), k = catDi(x.lav), pro = typeof segue === 'string' ? segue : '';
-  return `<tr class="${x.nostro ? 'nostro' : ''}${pro ? ' tenue' : ''}"><th scope="row">${esc(tit(x.com))}</th><td>${ind ? esc(tit(ind)) : 'Indirizzo non disponibile'}</td><td class="${k === 'Scavo' || k === 'MLT' || /, (scavo|mlt)/.test(x.lav) ? 'op' : ''}">${esc(x.lav)}${pro ? ', ' + pro : n > 1 ? ', ' + n + ' fasce' : ''}${x.nostro ? '<small>Fissato da noi, attende XME</small>' : ''}</td><td>${esc(x.imp === '-' ? '' : x.imp)}${x.previsto && x.imp !== '-' ? '<small>prevista, non ancora assegnata</small>' : ''}</td><td>${esc(x.olo)}</td></tr>`;
+  return `<tr class="${x.nostro ? 'nostro' : ''}${pro ? ' tenue' : ''}"><th scope="row">${esc(tit(x.com))}</th><td>${ind ? esc(tit(ind)) : 'Indirizzo non disponibile'}</td><td class="${k === 'Scavo' || k === 'MLT' || /, (scavo|mlt)/.test(x.lav) ? 'op' : ''}">${esc(x.lav)}${pro ? ', ' + pro : n > 1 ? ', ' + n + ' fasce' : ''}${x.nostro ? '<small>Fissato da noi, attende XME</small>' : ''}${x.xme ? `<small>In XME: ${x.xme}</small>` : ''}</td><td>${esc(x.imp === '-' ? '' : x.imp)}${x.previsto && x.imp !== '-' ? '<small>prevista, non ancora assegnata</small>' : ''}</td><td>${esc(x.olo)}</td></tr>`;
 }
 
 /* ---------- registro ---------- */
@@ -6554,7 +6678,7 @@ function riprendi(corpo, ix) {
   corpo.forEach((r) => { const k = testo(r[0]), v = (x) => testo(r[ix[chiave(x)]]); if (k && !P.note[k] && v('Note')) P.note[k] = { com: norm(v('Comune')), cl: v('Cluster'), imp: v('Impresa'), t: v('Note'), q: v('Registrato') };
     const tipo = n[v('Esito')], q = v('Registrato'); if (!k || !tipo || !/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(q) || (P.esiti[k] && P.esiti[k].quando >= q)) return;
     if (tipo === 'OK' && !(/^\d{4}-\d\d-\d\d$/.test(v('Data')) && FASCE.includes(v('Fascia')))) return;
-    const e = { tipo, com: v('Comune'), cl: v('Cluster'), imp: v('Impresa'), quando: q, volte: v('Tentativi').split(' ').filter(Boolean) }; if (tipo === 'OK') Object.assign(e, { g: v('Data'), h: v('Fascia') }); if (v('Stato')) conferma(e); P.esiti[k] = e; c++; });
+    const e = { tipo, com: v('Comune'), cl: v('Cluster'), imp: v('Impresa'), quando: q, volte: v('Tentativi').split(' ').filter(Boolean) }; if (tipo === 'OK') Object.assign(e, { g: v('Data'), h: v('Fascia') }); const st = v('Stato'); if (st.startsWith(VALE)) { e.chiuso = st; e.tieni = st.slice(VALE.length); } else if (st) conferma(e); P.esiti[k] = e; c++; });
   return 'Registro (' + c + ' righe riprese)';
 }
 
@@ -6577,7 +6701,11 @@ const comandi = (ev) => {
   else if (d.olo) { if (d.olo === P.sel && !('libero' in d)) return; P.fatto = null; P.sel = d.olo; P.scelta = null; P.pag = null; nuovo = true; }
   else if (d.g) P.scelta = { g: d.g, h: d.h };
   else if ('sblocca' in d) { P.sblocchi[P.sel] = adesso(); P.tab = 'chiama'; }
-  else if ('annulla' in d) { P.mod = true; P.fatto = null; const e = P.esiti[P.sel]; if (e.volte?.length) P.esiti[P.sel] = { tipo: 'NR', com: e.com, cl: e.cl, imp: e.imp, volte: e.volte, quando: e.volte[e.volte.length - 1] }; else delete P.esiti[P.sel]; P.scelta = null; P.tab = tabDi(trova(P.sel) || { o: { olo: '' }, gr: 'pronto' }); }
+  else if ('vale' in d) { confermaData(P.esiti[P.sel]); P.fatto = null; P.mod = true; P.tab = 'fissati'; }
+  else if ('ridata' in d) { const e = P.esiti[P.sel]; delete e.tieni; delete e.chiuso; P.mod = true; allinea(); }
+  else if (d.chi) { P.chi[P.sel] = d.chi; P.scelta = null; P.pag = null; P.tab = tabDi(trova(P.sel)); }
+  else if ('cambia' in d) { delete P.chi[P.sel]; P.scelta = null; P.pag = null; P.tab = tabDi(trova(P.sel)); }
+  else if ('annulla' in d) { P.mod = true; P.fatto = null; const e = P.esiti[P.sel]; if (e.volte?.length) P.esiti[P.sel] = { tipo: 'NR', com: e.com, cl: e.cl, imp: e.imp, volte: e.volte, quando: e.volte[e.volte.length - 1] }; else delete P.esiti[P.sel]; R = conScelte(R); P.scelta = null; P.tab = tabDi(trova(P.sel) || { o: { olo: '' }, gr: 'pronto' }); }
   else if (d.esito) return registra(d.esito);
   else return;
   salva(); disegna(); if (nuovo && P.url && P.xme.stato !== 'err' && vecchia()) collega(false);
@@ -6589,12 +6717,12 @@ async function registra(tipo) {
 }
 async function registraEsito(tipo) {
   const A = trova(P.sel), v = P.esiti[P.sel]?.volte || [], q = adesso(), olo = P.sel, S = P.scelta && { g: P.scelta.g, h: P.scelta.h }; if (tipo === 'OK' && !S) return;
-  if (tipo === 'OK' && P.url) { // un ultimo sguardo a XME prima di occupare il posto
+  if (tipo === 'OK' && P.url && A.imp !== SOC) { // un ultimo sguardo a XME prima di occupare il posto
     try { avviso('Controllo il posto in XME…'); const j = await chiama({ azione: 'posti', squadre: codici(A.imp), caselle: [S], subito: true }, false); segna(A.imp, j); P.xme = { stato: 'ok', ora: j.ora.slice(11, 16) };
       if (!giornata(A, S.g).fasce.find((f) => f.h === S.h).ok) { P.scelta = null; disegna(true); return avviso('Il posto del ' + gBreve(S.g) + ' ore ' + S.h + ' è appena stato occupato: proponi un\'altra data.', true); } } catch (e) { P.xme = { stato: 'err', msg: e.token ? 'premi «Aggiorna da XME»' : e.message, ora: P.xme.ora }; }
   }
   const e = { tipo, com: norm(A.o.com), cl: A.o.cl, imp: A.imp, quando: q, volte: tipo === 'NR' ? [...v, q] : v }; if (tipo === 'OK') Object.assign(e, S);
-  P.esiti[olo] = e; P.scelta = null; P.pag = null; if (tipo === 'NR') { P.sel = null; P.q = $('#paCerca').value = ''; } else P.fatto = olo; P.mod = true; salva(); disegna(tipo !== 'NR');
+  P.esiti[olo] = e; R = conScelte(R); P.scelta = null; P.pag = null; if (tipo === 'NR') { P.sel = null; P.q = $('#paCerca').value = ''; } else P.fatto = olo; P.mod = true; salva(); disegna(tipo !== 'NR');
   avviso(tipo === 'NR' ? tit(A.o.com) + ': non risponde. È in fondo all\'elenco, da richiamare.' : '');
 }
 root.addEventListener('change', (ev) => { if (ev.target.id === 'paGcal') { if (ev.target.value) { P.gCal = ev.target.value; disegna(true); } return; } });
@@ -6613,7 +6741,7 @@ addEventListener('beforeunload', (ev) => { if (!P.mod) return; ev.preventDefault
 esci.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; if ('esporta' in b.dataset) esporta(); esci.close(); });
 disegna();
 function regola(k, v) { const m = { mh: [1, 50], quota: [10, 100], ore: [12, 120], anticipo: [1, 10] }[k]; if (m && v >= m[0] && v <= m[1]) { P.reg[k] = k === 'mh' ? v : Math.round(v); salva(); } return P.reg[k]; }
-return { render: () => { if (P.lista) R = RIPRO.daXme(P.lista, oggi()); disegna(true); }, regola, _dbg: () => ({ postiDi, postiVeri, lavoro, civico, agendaDi, lavoroAgenda, stato: () => R, P, liste, proposte, analizza, trova, giornata, carica, collega, strada, km, risultati, testoPdf, vociPdf, daRiempire }) };
+return { render: () => { if (P.lista) R = conScelte(RIPRO.daXme(P.lista, oggi())); disegna(true); }, regola, _dbg: () => ({ postiDi, postiVeri, lavoro, civico, agendaDi, lavoroAgenda, stato: () => R, P, liste, proposte, analizza, trova, giornata, carica, collega, strada, km, risultati, testoPdf, vociPdf, daRiempire }) };
 })();
 CARTELLA.quandoPronta(()=>{CARICO.aggiornaStorico();RIPRO.render();PRESA.render();});
 
