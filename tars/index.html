@@ -3021,7 +3021,8 @@ const APPX = (()=>{
   function collega(pref, carica, esporta){
     $(pref+'File').onchange = e=>{
       const f = e.target.files[0]; if(!f) return;
-      const fr = new FileReader();
+      return new Promise(fine=>{ const fr = new FileReader();
+      fr.onerror = ()=>{ alert('Non riesco a leggere il file.'); fine(); };
       fr.onload = ev=>{
         try{
           carica(new Uint8Array(ev.target.result), f.name);
@@ -3030,9 +3031,9 @@ const APPX = (()=>{
           $(pref+'Export').disabled = false;
           $(pref+'Stat').innerHTML = '<b>'+esc(f.name)+'</b>';
         }catch(err){ alert('Non riesco a leggere il file.\n\n'+err.message); }
-        e.target.value = '';
+        e.target.value = ''; fine();
       };
-      fr.readAsArrayBuffer(f);
+      fr.readAsArrayBuffer(f); });
     };
     $(pref+'Export').onclick = ()=>{
       try{ esporta(); }catch(err){ alert('Esportazione non riuscita.\n\n'+err.message); }
@@ -5188,10 +5189,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function setupDrop(k){
     const d = $('gcDrop'+k), inp = $('gcFile'+k);
     d.onclick = () => inp.click();
-    inp.onchange = () => { inp.files[0] && carica(k, inp.files[0]); inp.value = ''; };
+    inp.onchange = () => { const f = inp.files[0]; inp.value = ''; return f && carica(k, f); };
     d.ondragover = e => { e.preventDefault(); d.classList.add('over'); };
     d.ondragleave = () => d.classList.remove('over');
-    d.ondrop = e => { e.preventDefault(); d.classList.remove('over'); e.dataTransfer.files[0] && carica(k, e.dataTransfer.files[0]); };
+    d.ondrop = e => { e.preventDefault(); d.classList.remove('over'); const f = e.dataTransfer.files[0]; f && POPUP.durante('Caricamento in corso', 'Lettura di ' + f.name, () => carica(k, f)); };
   }
   async function carica(k, f){
     files[k] = f;
@@ -5774,7 +5775,7 @@ function exportCfg(){
 /* ---------- file ---------- */
 function pickFiles(multi,cb){
   const i=document.createElement('input');i.type='file';i.accept='.xlsx,.xls';i.multiple=multi;
-  i.onchange=async()=>{const wbs=[];for(const f of i.files){const b=await f.arrayBuffer();wbs.push(XLSX.read(b,{type:'array',cellDates:true}));}if(wbs.length)cb(wbs,i.files);};
+  i.onchange=()=>i.files.length&&POPUP.durante('Caricamento in corso','Lettura di '+i.files[0].name,async()=>{const wbs=[];for(const f of i.files){const b=await f.arrayBuffer();wbs.push(XLSX.read(b,{type:'array',cellDates:true}));}if(wbs.length)await cb(wbs,i.files);});
   i.click();
 }
 function loadExport(){
@@ -5782,7 +5783,7 @@ function loadExport(){
     try{OL=readExport(wbs[0]);}catch(e){alert('Errore nella lettura: '+e.message);return;}
     if(!OL.length){alert('Nessun OL trovato: è l\'estrazione corretta?');return;}
     fileName=files[0].name; view.sel=null; recompute();
-    if(typeof RIPRO!=='undefined')RIPRO.riceviFile(files[0]);   // lo stesso file serve anche a Riprogrammazione
+    if(typeof RIPRO!=='undefined')return RIPRO.riceviFile(files[0]);   // lo stesso file serve anche a Riprogrammazione
   });
 }
 function init(){
@@ -6076,7 +6077,7 @@ root.addEventListener('click', (ev) => {
   salva(); disegna();
 });
 const H = (id) => document.getElementById(id);
-$('#fOL').onchange = (e) => { if (e.target.files[0]) apriOL(e.target.files[0]); e.target.value = ''; };
+$('#fOL').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; return f && apriOL(f); };
 H('rpLoad').onclick = () => $('#fOL').click(); H('rpEsp').onclick = esporta;
 $('#giorno').onchange = (e) => { S.g = e.target.value; S.sel = S.scelta = null; disegna(); };
 function configCambiata() { if (S.wb) { try { elabora(); S.sel = S.scelta = null; } catch (e) { S.dati = null; } } disegna(); }
@@ -6173,7 +6174,17 @@ async function carica(files) {
   if (P.dom && !P.fatto && !P.dom.some((o) => o.olo === P.sel)) { P.sel = null; P.scelta = null; }
   const c = allinea(); salva(); disegna();
   if (err.length) avviso(err.join(' '), true); else avviso('Letti: ' + fatti.join(', ') + '.' + (c ? ' Appuntamenti confermati in XME: ' + c + '.' : ''));
-  if (P.url) collega(false); else cercaPdf();
+  if (P.url && P.dom && !fatti.includes(NOMI.xme) && [NOMI.dom, NOMI.qlik, NOMI.rom].some((x) => fatti.includes(x))) POPUP.poi(() => ricorda()); else cercaPdf();
+}
+// dopo il caricamento dei file: ricorda di leggere l'agenda da XME prima di chiamare
+function ricorda(errore) {
+  let d = document.getElementById('ricorda'); if (!d) { d = document.createElement('dialog'); d.id = 'ricorda'; d.className = 'attesa'; d.setAttribute('aria-labelledby', 'ricordaT'); document.body.append(d); }
+  const u = P.file.xme;
+  d.innerHTML = `<h2 id="ricordaT">${errore ? 'Agenda non aggiornata' : 'Aggiorna l\'agenda da XME'}</h2><p>${errore ? 'XME non ha risposto: ' + esc(errore) + '.' : 'I file sono caricati. Prima di chiamare, leggi da XME i posti già occupati.'}</p><p>${u ? 'Ultima lettura: ' + esc(quandoTxt(u.ora)) + '.' : 'L\'agenda non è ancora stata letta: senza, TARS non può proporre le date.'}</p><div class="tasti"><button type="button" class="via" autofocus>${errore ? 'Riprova' : 'Aggiorna da XME'}</button><button type="button" class="dopo">Più tardi</button></div>`;
+  let scelto = false; d.onclose = () => { if (!scelto) cercaPdf(); };
+  d.querySelector('.dopo').onclick = () => d.close();
+  d.querySelector('.via').onclick = async () => { scelto = true; d.close(); await POPUP.durante('Lettura dell\'agenda da XME', 'Può richiedere qualche secondo.', () => collega(true)); if (P.xme.stato === 'err') ricorda(P.xme.msg.replace(/\.$/, '')); };
+  if (!d.open) d.showModal();
 }
 
 /* ---------- analisi del lavoro ---------- */
@@ -6774,14 +6785,40 @@ body.inizio .colonna>main{max-width:none;padding:14px 32px 18px;overflow:auto}
 body.inizio #paAltro{margin-left:auto}
 /* il nome di pagina più lungo sta su una riga anche in grassetto */
 @media (min-width:1101px){.side:not(.mini){padding-left:10px;padding-right:10px}.side:not(.mini) [data-app]{padding-right:4px}}
+#inizio .errore{margin:14px 0 0;padding:10px 14px;border-radius:8px;background:#FBE9E7;color:#8C1D18}
+dialog.attesa{width:min(460px,calc(100vw - 32px));box-sizing:border-box;padding:28px 32px;border:0;border-radius:12px;background:#fff;color:#16202E;font:15px/1.45 inherit;font-family:inherit;box-shadow:0 18px 50px rgba(15,34,56,.28)}
+dialog.attesa::backdrop{background:rgba(15,34,56,.45)}
+dialog.attesa h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em;outline:0}
+dialog.attesa p{margin:8px 0 0;font-size:15px;color:#4A5768;overflow-wrap:anywhere}
+#attesa{text-align:center}
+#attesa .gira{width:40px;height:40px;margin:0 auto 18px;box-sizing:border-box;border:4px solid #DCE5F0;border-top-color:#1F4E8C;border-radius:50%;animation:attesaGira 1s linear infinite;will-change:transform}
+@keyframes attesaGira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#attesa .gira{animation-duration:4s}}
+#ricorda .tasti{display:flex;gap:12px;margin-top:22px}
+#ricorda button{flex:1;min-height:50px;border:1px solid #B8C3D1;border-radius:8px;background:#fff;color:#16202E;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+#ricorda .via{flex:1.5;border-color:#1F4E8C;background:#1F4E8C;color:#fff}
+#ricorda .via:hover{background:#163A69}
+#ricorda .dopo:hover{border-color:#1F4E8C;background:#F6F9FD}
+#ricorda button:focus-visible{outline:3px solid #7FA6EA;outline-offset:2px}
+#attesa button{margin-top:18px;min-height:44px;padding:0 20px;border:1px solid #B8C3D1;border-radius:8px;background:#fff;color:#16202E;font:inherit;font-weight:600;cursor:pointer}
 </style>
 <script>
+/* Pop-up di attesa: resta aperto finché i dati non sono pronti e la pagina non è stata disegnata */
+const POPUP = (() => {
+  const d = document.createElement('dialog'); d.id = 'attesa'; d.className = 'attesa'; d.setAttribute('aria-labelledby', 'attesaT'); d.innerHTML = '<div class="gira" aria-hidden="true"></div><h2 id="attesaT" tabindex="-1" autofocus></h2><p role="status"></p><button type="button" hidden>Nascondi e continua</button>'; document.body.append(d);
+  let n = 0, coda = [], dal = 0; const pausa = (ms) => new Promise((r) => setTimeout(r, ms)), T = d.querySelector('h2'), S = d.querySelector('p'), N = d.querySelector('button'); let lungo = 0;
+  N.onclick = () => d.close();   // se una lettura si blocca, dopo 45 secondi si può tornare alla pagina
+  d.addEventListener('cancel', (e) => e.preventDefault()); d.addEventListener('keydown', (e) => { if (e.key === 'Escape') e.preventDefault(); });
+  function apri(titolo, testo) { n++; T.textContent = titolo; S.textContent = testo || ''; if (!d.open) { d.showModal(); dal = Date.now(); N.hidden = true; clearTimeout(lungo); lungo = setTimeout(() => { N.hidden = false; }, 45000); } }
+  async function chiudi() { await pausa(Math.max(60, 500 - (Date.now() - dal))); if (--n) return; clearTimeout(lungo); if (d.open) d.close(); const c = coda; coda = []; c.forEach((f) => f()); }
+  return { apri, chiudi, testo: (x) => { S.textContent = x || ''; }, poi: (f) => { if (n) coda.push(f); else f(); }, async durante(titolo, testo, fn) { apri(titolo, testo); await pausa(60); try { return await fn(); } finally { await chiudi(); } } };
+})();
 /* Pagina iniziale: la stessa scheda per tutte le pagine. Dice cosa serve, cosa è già pronto e ha un solo tasto con il passo successivo */
 (() => {
   const $ = (id) => document.getElementById(id), esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const box = document.createElement('section'); box.id = 'inizio'; box.setAttribute('aria-label', 'Cosa serve per iniziare'); document.querySelector('main').prepend(box);
   const drive = () => document.querySelector('.side [data-cartella=carica]'), conf = () => CARICO.config().imprese.length > 0, vis = (id) => !$(id).classList.contains('hide') && !$(id).hidden;
-  const AUTO = 'In automatico', imprese = () => ['Imprese e squadre', 'Impostazione.xlsx, da Google Drive', conf() || (DB.recs.length ? 'Non trovato' : AUTO)], aperti = ['OL aperti', 'Excel originale esportato da XME'];
+  const AUTO = 'In automatico', imprese = () => ['Imprese e squadre', 'Impostazione.xlsx, da Google Drive', conf() || !DB.recs.length ? AUTO : 'Non trovato'], aperti = ['OL aperti', 'Excel originale esportato da XME'];
   const gc = (k) => $('gcDrop' + k).classList.contains('ok') ? $('gcDrop' + k).querySelector('.fname').textContent : '';
   const PAG = {
     perf: { su: () => !DB.recs.length, serve: () => [['Export degli OL', 'Da Google Drive', AUTO], imprese()], drive: true },
@@ -6789,8 +6826,15 @@ body.inizio #paAltro{margin-left:auto}
     giac: { su: () => !vis('gcRis'), serve: () => [['Giacenza del giorno prima', gc('G') || 'Giacenza Aladin - GG.MM.AAAA.xlsx', !!gc('G')], ['Nuova estrazione Aladin', gc('A') || 'Estrazione_Aladin.xlsx di oggi', !!gc('A')]], piu: true },
     carico: { su: () => { const n = CARICO._dbg().OL.length; if (n && /^Nessuna/.test($('crFileinfo').textContent)) CARICO.render(); return !n && !document.querySelector('#crTabs [data-t=sto].on'); }, serve: () => [imprese(), aperti], conf: true, file: 'fOL' },
     ripro: { su: () => vis('avvio'), serve: () => [imprese(), aperti], conf: true, file: 'fOL' },
-    presa: { su: () => { const P = PRESA._dbg().P; return !P.dom && !Object.keys(P.esiti).length; }, serve: () => [imprese(), ['DOM', 'OL da chiamare'], ['Qlik Sense', 'Sopralluogo, permessi e contatti'], ['Romolo', 'Metri di scavo e MLT'], PRESA._dbg().P.url ? ['Agenda delle imprese', 'Letta da XME', AUTO] : [...aperti, !!RIPRO.stato.dati]], conf: true, file: 'paFile', piu: true }
+    presa: { su: () => { const P = PRESA._dbg().P; return !P.dom && !Object.keys(P.esiti).length; }, serve: () => [imprese(), ['DOM', 'OL da chiamare', !!PRESA._dbg().P.dom], ['Qlik Sense', 'Sopralluogo, permessi e contatti', !!PRESA._dbg().P.qlik], ['Romolo', 'Metri di scavo e MLT', !!PRESA._dbg().P.rom], PRESA._dbg().P.url ? ['Agenda delle imprese', 'Letta da XME', AUTO] : [...aperti, !!RIPRO.stato.dati]], conf: true, file: 'paFile', piu: true }
   };
+  // ogni file scelto o trascinato passa di qui: prima compare il pop-up, poi parte la lettura
+  const FILE = ['qlikFile', 'fOL', 'paFile', 'gcFileG', 'gcFileA'];
+  document.addEventListener('change', (e) => { const i = e.target; if (i.type !== 'file' || !FILE.includes(i.id) || !i.files.length) return; e.stopImmediatePropagation(); const f = [...i.files]; POPUP.durante('Caricamento in corso', f.length > 1 ? 'Lettura di ' + f.length + ' file.' : 'Lettura di ' + f[0].name, () => i.onchange({ target: i })); }, true);
+  const elabora = $('gcGo').onclick; $('gcGo').onclick = () => POPUP.durante('Elaborazione in corso', 'Confronto tra giacenza ed estrazione Aladin.', elabora);
+  let leggo = false; new MutationObserver(() => { const l = drive().disabled; if (l === leggo) return; leggo = l; if (l) POPUP.apri('Caricamento in corso', 'Accesso a Google Drive…'); else POPUP.chiudi(); }).observe(drive(), { attributes: true, attributeFilter: ['disabled'] });
+  const riga = document.querySelector('.empty .msg'); new MutationObserver(() => { if (leggo && riga.textContent) POPUP.testo(riga.textContent); }).observe(riga, { childList: true, characterData: true, subtree: true });
+  const errore = (a) => { const e = a === 'presa' ? $('paAvviso') : a === 'ripro' || a === 'carico' ? $('avviso') : null; return e && !e.hidden && e.classList.contains('err') ? e.textContent : ''; };
   const app = () => document.querySelector('.side [data-app].on, .side [data-app][aria-current=page], .side [data-app].att')?.dataset.app || [...document.querySelectorAll('header .hdr')].find((h) => !h.classList.contains('hide'))?.dataset.app;
   const dai = (inp, l) => { const d = new DataTransfer(); l.forEach((f) => d.items.add(f)); inp.files = d.files; inp.dispatchEvent(new Event('change')); };
   const scelta = document.createElement('input'); scelta.type = 'file'; scelta.accept = '.xlsx'; scelta.multiple = true; scelta.hidden = true; document.body.append(scelta);
@@ -6805,15 +6849,18 @@ body.inizio #paAltro{margin-left:auto}
     if (!su || a !== 'giac') { if (box.contains($('gcMsg'))) { casa.prepend($('gcBoxFoglio')); casa.after($('gcMsg')); prima = ''; } }
     if (!su) { prima = ''; return; }
     const manca = p.conf && !conf(), dr = p.drive || manca, pronta = a === 'giac' && !$('gcGo').disabled, lav = drive().disabled;
-    const h = `<h2>Cosa serve per iniziare</h2><ul>${p.serve().map(([n, d, s]) => `<li class="${s === true || s === AUTO ? 'ok' : ''}"><span><b>${esc(n)}</b><small>${esc(d)}</small></span><span>${s === true ? 'Pronto' : s || 'Da caricare'}</span></li>`).join('')}</ul><div class="qui"></div><button type="button" class="via" data-passo="${dr ? 'drive' : pronta ? 'elabora' : 'file'}"${dr && lav ? ' disabled' : ''}>${dr ? esc(drive().textContent) : pronta ? 'Elabora' : 'Carica file'}</button><p class="sotto">${dr ? (p.drive ? '' : DB.recs.length ? 'Impostazione.xlsx non è nella cartella di Google Drive: aggiungilo, oppure importalo da Impostazioni.' : 'Poi caricherai ' + (p.piu ? 'gli altri file.' : 'il file degli OL.')) : pronta ? '' : p.piu ? 'Puoi selezionarli insieme o trascinarli qui.' : 'Puoi anche trascinarlo qui.'}</p>${a === 'carico' && DB.recs.length ? '<p class="sotto"><button type="button" data-passo="storico">Apri lo Storico gestiti</button></p>' : ''}`;
+    const h = `<h2>Cosa serve per iniziare</h2><ul>${p.serve().map(([n, d, s]) => `<li class="${s === true || s === AUTO ? 'ok' : ''}"><span><b>${esc(n)}</b><small>${esc(d)}</small></span><span>${s === true ? 'Caricato' : s || 'Da caricare'}</span></li>`).join('')}</ul>${errore(a) ? `<p class="errore" role="alert">${esc(errore(a))}</p>` : ''}<div class="qui"></div><button type="button" class="via" data-passo="${dr ? 'drive' : pronta ? 'elabora' : 'file'}"${dr && lav ? ' disabled' : ''}>${dr ? esc(drive().textContent) : pronta ? 'Elabora' : 'Carica file'}</button><p class="sotto">${dr ? (p.drive ? '' : DB.recs.length ? 'Impostazione.xlsx non è nella cartella di Google Drive: aggiungilo, oppure importalo da Impostazioni.' : 'Poi caricherai ' + (p.piu ? 'gli altri file.' : 'il file degli OL.')) : pronta ? '' : p.piu ? 'Puoi selezionarli insieme o trascinarli qui.' : 'Puoi anche trascinarlo qui.'}</p>${a === 'carico' && DB.recs.length ? '<p class="sotto"><button type="button" data-passo="storico">Apri lo Storico gestiti</button></p>' : ''}`;
     if (h === prima) return; if (box.contains($('gcMsg'))) { casa.prepend($('gcBoxFoglio')); casa.after($('gcMsg')); }
     const fuoco = box.contains(document.activeElement); prima = h; box.innerHTML = h; if (a === 'giac') box.querySelector('.qui').append($('gcBoxFoglio'), $('gcMsg')); if (fuoco) box.querySelector('.via').focus();
   }
   const apri = (p, l) => { const a = app(); if (a === 'giac') return l ? giacenza(l) : scelta.click(); if (p.file) return l ? dai($(p.file), a === 'presa' ? l : l.slice(0, 1)) : $(p.file).click(); };
   box.addEventListener('click', (e) => { const b = e.target.closest('[data-passo]'); if (!b) return; const s = b.dataset.passo; if (s === 'drive') drive().click(); else if (s === 'elabora') $('gcGo').click(); else if (s === 'storico') document.querySelector('#crTabs [data-t=sto]').click(); else apri(PAG[app()]); });
   const pronto = () => { const p = PAG[app()]; return p && !p.drive && !(p.conf && !conf()); };
-  box.addEventListener('dragover', (e) => { if (!pronto()) return; e.preventDefault(); box.classList.add('sopra'); }); box.addEventListener('dragleave', () => box.classList.remove('sopra'));
-  box.addEventListener('drop', (e) => { e.preventDefault(); box.classList.remove('sopra'); if (pronto() && e.dataTransfer.files.length) apri(PAG[app()], [...e.dataTransfer.files]); });
+  // i file si possono lasciare in qualunque punto della pagina, anche quando la scheda iniziale non c'è più: senza questo il browser uscirebbe da TARS
+  const conFile = (e) => [...(e.dataTransfer?.types || [])].includes('Files'), altrove = (e) => !!e.target.closest?.('#gcDropG, #gcDropA');
+  document.addEventListener('dragover', (e) => { if (!conFile(e)) return; e.preventDefault(); if (pronto()) box.classList.add('sopra'); });
+  document.addEventListener('dragleave', (e) => { if (!e.relatedTarget) box.classList.remove('sopra'); });
+  document.addEventListener('drop', (e) => { if (!conFile(e)) return; e.preventDefault(); box.classList.remove('sopra'); const l = [...e.dataTransfer.files], p = PAG[app()]; if (altrove(e) || !l.length || document.querySelector('dialog[open]')) return; if (pronto()) apri(p, l); else if (p && p.conf) alert('Prima premi «Carica dati», poi carica i file.'); });
   let t = 0; const poi = () => { if (!t) t = setTimeout(() => { t = 0; disegna(); }, 0); };
   new MutationObserver((l) => { if (l.some((m) => !box.contains(m.target))) poi(); }).observe(document.querySelector('.colonna'), { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'disabled'] });
   new MutationObserver(poi).observe(document.querySelector('.side'), { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'disabled'] });
