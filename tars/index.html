@@ -6172,7 +6172,7 @@ async function carica(files) {
   avviso('Lettura dei file in corso…'); clearTimeout(avviso.t); await new Promise((r) => setTimeout(r, 40));
   for (const f of l) { try { fatti.push(await leggi(f)); } catch (e) { console.error(e); err.push(e.message); } }
   if (P.dom && !P.fatto && !P.dom.some((o) => o.olo === P.sel)) { P.sel = null; P.scelta = null; }
-  const c = allinea(); salva(); disegna();
+  let c = 0; try { c = allinea(); salva(); disegna(); } catch (e) { console.error(e); err.push('Errore nella pagina: ' + e.message + '.'); }
   if (err.length) avviso(err.join(' '), true); else avviso('Letti: ' + fatti.join(', ') + '.' + (c ? ' Appuntamenti confermati in XME: ' + c + '.' : ''));
   if (P.url && P.dom && !fatti.includes(NOMI.xme) && [NOMI.dom, NOMI.qlik, NOMI.rom].some((x) => fatti.includes(x))) POPUP.poi(() => ricorda()); else cercaPdf();
 }
@@ -6277,6 +6277,7 @@ function segnaLiberati() {
 // resta segnalato finché nessun altro lo occupa
 const liberato = (i, g, h) => P.liberati.some((x) => x.imp === i && x.g === g && x.h === h && quantiIn(i, g, h) <= x.n);
 function daRiempire(l) { // per ogni posto liberato, il primo OL in scadenza a cui conviene proporlo
+  if (!R.dati) return [];   // i posti liberati si ricordano tra una sessione e l'altra, ma senza agenda non si possono proporre
   const out = [], v = P.liberati.filter((x) => liberato(x.imp, x.g, x.h)).sort((a, b) => a.g + a.h < b.g + b.h ? -1 : 1); if (!v.length) return out; const usati = new Set();
   v.forEach((x) => { const A = l.find((A) => A.imp === x.imp && !usati.has(A.o.olo) && !daPoco(P.esiti[A.o.olo]) && (() => { const p = proposte(A).top[0]; return p && p.g === x.g && p.h === x.h; })()); if (A) { usati.add(A.o.olo); out.push([x, A]); } }); return out;
 }
@@ -6641,6 +6642,7 @@ function note() {
 
 /* ---------- calendario: gli OL in appuntamento, giorno per giorno ---------- */
 function agendaDi(g) { // OL in agenda più quelli fissati da noi e non ancora arrivati in XME
+  if (!R.dati) return [];
   const l = R.dati.ol.filter((o) => o.g0 === g).map((o) => ({ olo: o.olo, com: o.com, cl: o.cl, h: o.h0, imp: o.imp, mig: o.mig, previsto: o.previsto, ind: o.ind, xme: o.gx ? gBreve(o.gx) + ' ore ' + o.hx : '' })), c = new Set(R.dati.ol.map((o) => o.olo));
   aperti().forEach(([k, e]) => { if (e.g === g && e.imp !== SOC && !c.has(k)) l.push({ olo: k, com: e.com, cl: e.cl, h: e.h, imp: e.imp, nostro: true }); });
   return l;
