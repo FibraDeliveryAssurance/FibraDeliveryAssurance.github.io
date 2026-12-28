@@ -2045,7 +2045,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <div class="cartella">
     <div class="ct">Dati da Google Drive</div>
     <div class="stat-side" data-cartella="stat">Dati non ancora caricati</div>
-    <button class="sidebtn pri" data-cartella="carica">Carica dati</button>
+    <button class="sidebtn pri" data-cartella="carica">Leggi dati Google Drive</button>
     <button class="sidebtn" id="btnImpo">Impostazioni</button>
   </div>
 </aside>
@@ -2100,8 +2100,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
  <div class="modulo" id="mod-perf">
   <div class="empty" data-vuoto>
     <h2>Resa e Performance imprese</h2>
-    <p>Premi <b>Carica dati</b>: TARS legge da Google Drive gli export OL e Impostazione.xlsx</p>
-    <p style="margin-top:16px"><button class="filebtn" data-cartella="carica">Carica dati</button></p>
+    <p>Premi <b>Leggi dati Google Drive</b>: TARS legge da Google Drive gli export OL e Impostazione.xlsx</p>
+    <p style="margin-top:16px"><button class="filebtn" data-cartella="carica">Leggi dati Google Drive</button></p>
     <p class="msg" style="margin-top:12px;font-size:12px"></p>
   </div>
   <div class="pf-scroll hide" id="pfApp">
@@ -2444,7 +2444,7 @@ const CARTELLA = (()=>{
       await elabora(files, info.name); if(DB.recs.length) fonte('Aggiornato il '+quandoTxt(Date.now()));
       if(!utente()) api('about?fields=user(emailAddress)').then(a=>localStorage.setItem('tarsDriveUtente', a.user.emailAddress)).catch(()=>{});   // evita la scelta dell'account le volte successive
     }catch(e){ console.error(e); messaggio(e.message); stato('Google Drive: '+esc(e.message)); alert('Lettura da Google Drive non riuscita.\n\n'+e.message); }
-    finally{ tasti(DB.recs.length ? 'Aggiorna dati' : 'Carica dati', false); }
+    finally{ tasti(DB.recs.length ? 'Aggiorna dati Google Drive' : 'Leggi dati Google Drive', false); }
   }
   const stato = h => { if(!DB.recs.length) document.querySelectorAll('[data-cartella=stat]').forEach(s=>s.innerHTML = h); };
   const messaggio = t => document.querySelectorAll('.empty .msg').forEach(p=>p.textContent = t);
@@ -5467,12 +5467,12 @@ function aggiornaStorico(){
 /* ---------- pagina storico ---------- */
 const isoWeek=k=>{const [y,m,d]=k.split('-');const t=new Date(Date.UTC(+y,m-1,+d));const g=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-g+3);const f=new Date(Date.UTC(t.getUTCFullYear(),0,4));return 1+Math.round(((t-f)/864e5-3+((f.getUTCDay()+6)%7))/7);};
 function renderStorico(){
-  const apri=`<div class="cr-bar"><button class="ghost2" data-cr-apri>Carica dati</button><span class="cr-hint" style="margin:0">È lo stesso tasto in basso a sinistra: legge gli export e la configurazione per tutto TARS.</span></div>`;
-  if(!obs||!obs.sett)return `<div class="cr-empty"><h2>Storico non ancora caricato</h2><p>Lo storico si legge dalla stessa cartella degli export usata da TARS per la pagina Resa e Performance imprese : premi <b>Carica dati</b> in basso a sinistra. Vengono considerati solo i comuni della tabella Comuni (Como e Lecco).</p></div>`+apri;
+  const apri=`<div class="cr-bar"><button class="ghost2" data-cr-apri>Leggi dati Google Drive</button><span class="cr-hint" style="margin:0">È lo stesso tasto in basso a sinistra: legge gli export e la configurazione per tutto TARS.</span></div>`;
+  if(!obs||!obs.sett)return `<div class="cr-empty"><h2>Storico non ancora caricato</h2><p>Lo storico si legge dalla stessa cartella degli export usata da TARS per la pagina Resa e Performance imprese : premi <b>Leggi dati Google Drive</b> in basso a sinistra. Vengono considerati solo i comuni della tabella Comuni (Como e Lecco).</p></div>`+apri;
   const imps=[...new Set([...cfg.imprese.filter(i=>i.attiva).map(i=>i.nome),...Object.keys(obs.sett)])].filter(i=>obs.sett[i]);
   const weeks=[...new Set(imps.flatMap(i=>Object.keys(obs.sett[i])))].sort().slice(-view.nSett);
   const lab=w=>{const [y,m,d]=w.split('-');const e=new Date(+y,m-1,+d+5);return d+'/'+m+'–'+pad(e.getDate())+'/'+pad(e.getMonth()+1);};
-  const cl=view.cl; if(cl&&!obs.settCl)return `<div class="cr-empty"><h2>Dati da rileggere</h2><p>Per filtrare lo storico per cluster premi <b>Carica dati</b> in basso a sinistra.</p></div>`;
+  const cl=view.cl; if(cl&&!obs.settCl)return `<div class="cr-empty"><h2>Dati da rileggere</h2><p>Per filtrare lo storico per cluster premi <b>Leggi dati Google Drive</b> in basso a sinistra.</p></div>`;
   // con un cluster scelto si contano i suoi OL, ma sui giorni lavorati dall'impresa: così le medie dei cluster sommano al totale
   const cella=(i,w)=>{const x=obs.sett[i][w];if(!x||!cl)return x;const y=((obs.settCl[cl]||{})[i]||{})[w]||{gest:0,att:0};return {gest:y.gest,att:y.att,giorni:x.giorni,tot:x.gest};};
   const n1=v=>v.toFixed(1).replace('.',','), pct=v=>Math.round(v*100)+'%', no='<span class="cr-mut">—</span>';
@@ -5527,7 +5527,7 @@ function render(){
   const fi=document.getElementById('crFileinfo');if(fi)fi.textContent=OL.length?(fileName+' · '+OL.length+' OL'):'Nessuna estrazione caricata';
   const k=$('#crKpi'),m=$('#crMain');
   if(view.tab==='sto'){k.innerHTML='';m.innerHTML=barraCl('Impianti al giorno e squadre valgono per l\'impresa intera: con un cluster scelto il confronto con la capacità non si mostra.')+renderStorico();bindStorico();bindCl();return;}
-  if(cfgVuota()){k.innerHTML='';m.innerHTML=`<div class="cr-empty"><h2>Manca la configurazione delle imprese</h2><p>Metti il file <b>Impostazione.xlsx</b> nella sottocartella <b>${esc(CFG_DIR)}</b> della cartella degli export e premi <b>Carica dati</b> in basso a sinistra. In alternativa importalo da <b>Impostazioni</b>: resterà salvato in questo browser.</p></div>`;return;}
+  if(cfgVuota()){k.innerHTML='';m.innerHTML=`<div class="cr-empty"><h2>Manca la configurazione delle imprese</h2><p>Metti il file <b>Impostazione.xlsx</b> nella sottocartella <b>${esc(CFG_DIR)}</b> della cartella degli export e premi <b>Leggi dati Google Drive</b> in basso a sinistra. In alternativa importalo da <b>Impostazioni</b>: resterà salvato in questo browser.</p></div>`;return;}
   if(!OL.length){k.innerHTML='';m.innerHTML=`<div class="cr-empty"><h2>Carica l'estrazione degli OL</h2><p>Usa <b>Carica estrazione OL</b> in alto (Estrazione_OL.xlsx esportata da XME). Capacità e zone delle imprese si gestiscono in <b>Impostazioni</b>.</p></div>`;return;}
   const over=[];Object.keys(plan.load).forEach(i=>{if(!impByName(i))return;Object.keys(plan.load[i]).forEach(d=>{if(plan.load[i][d]>capOf(i,d))over.push(1);});});
   const senza=OL.filter(o=>o.riga===SENZA).length, sosp=OL.filter(o=>o.sosp).length, pass=OL.filter(o=>!o.sosp&&o.day&&o.day<OGGI).length;
@@ -5667,7 +5667,7 @@ function renderImpostazioni(){
   const avv=(cfg.avvisi||[]).length?`<div class="cr-giud">${cfg.avvisi.map(esc).join('<br>')}</div>`:'';
   const fonte=cfgFonte?`Configurazione letta da <b>${esc(cfgFonte.nome)}</b>${cfgFonte.data?' (file del '+esc(new Date(cfgFonte.data).toLocaleDateString('it-IT'))+')':''} il ${esc(cfgFonte.letta)}.`:'Configurazione importata a mano o non ancora caricata.';
   return `<div class="cr-bar"><button class="primary" id="crImpCfg">Importa Impostazione.xlsx</button><button id="crExpCfg" class="ghost2">Esporta Impostazione.xlsx</button>${DB.cfgFile?'<button id="crResetCfg" class="ghost2">Ricarica dalla cartella</button>':''}</div>
-  ${avv}<p class="cr-hint">${fonte} La configurazione vale per tutti se sta nella sottocartella <b>${esc(CFG_DIR)}</b> della cartella degli export: TARS la rilegge ogni volta che premi Carica dati o Aggiorna dati. Le modifiche fatte qui si salvano subito in questo browser ma <b>vengono sostituite alla lettura successiva</b>: per renderle valide per tutti usa <b>Esporta Impostazione.xlsx</b> e sostituisci il file in quella sottocartella.</p>
+  ${avv}<p class="cr-hint">${fonte} La configurazione vale per tutti se sta nella sottocartella <b>${esc(CFG_DIR)}</b> della cartella degli export: TARS la rilegge ogni volta che premi Leggi o Aggiorna dati Google Drive. Le modifiche fatte qui si salvano subito in questo browser ma <b>vengono sostituite alla lettura successiva</b>: per renderle valide per tutti usa <b>Esporta Impostazione.xlsx</b> e sostituisci il file in quella sottocartella.</p>
   <section class="cr-av"><h3>Imprese</h3>
   <p class="cr-hint">Le modifiche si salvano subito in questo browser. La capacità osservata si calcola dalla pagina <button class="lnk" id="crLoadSto">Storico gestiti</button>${obs?` · ultimo calcolo ${esc(obs.quando)} su ${obs.files} file`:''}. Lo scarto viene evidenziato quando supera il 25%.</p>
   <div class="cr-tw"><table class="cr-t ed"><thead><tr><th>Impresa</th><th>Attiva</th><th>Squadre</th><th>Impianti / giorno</th><th>Osservata (mediana · giornata piena)</th><th>C&D</th><th>AGF</th><th>A&B</th><th>Cestello</th><th>Scala alta</th><th>Note</th></tr></thead><tbody>
@@ -5975,7 +5975,7 @@ function componi(conf, T = S) {
 function elabora() { const conf = confDa(CARICO.config()); S.dati = leggiOL(S.wb, XLSX, conf); componi(conf); if (!S.imprese[S.imp]) S.imp = Object.keys(S.imprese)[0]; }
 async function apriOL(f, daCarico) {
   try {
-    if (!confDa(CARICO.config()).imprese.length) throw new Error('Manca la configurazione delle imprese: premi prima «Carica dati» in basso a sinistra.');
+    if (!confDa(CARICO.config()).imprese.length) throw new Error('Manca la configurazione delle imprese: premi prima «Leggi dati Google Drive» in basso a sinistra.');
     const buf = await f.arrayBuffer(); S.wb = XLSX.read(new Uint8Array(buf), { type: 'array', cellStyles: true }); elabora();
     const r = allinea(S); S.esitoFile = r; salva(); S.nome = f.name;
     S.g = prossimoLav(S.dati.gFile); S.sel = S.scelta = null;
@@ -5990,7 +5990,7 @@ async function copia(t) { try { await navigator.clipboard.writeText(t); } catch 
 function disegna() {
   $('#avvio').hidden = !!S.dati; $('#app').hidden = !S.dati;
   document.getElementById('rpInfo').textContent = S.dati ? 'Dati del ' + gmese(S.dati.gFile) + ' · ' + S.dati.conta.tot + ' OL' : '';
-  $('#stConf').textContent = confDa(CARICO.config()).imprese.length ? 'Configurazione delle imprese pronta. Usa «Carica file OL» in alto: serve l\'Excel originale di XME, con gli appuntamenti dei prossimi giorni.' : 'Premi prima «Carica dati» in basso a sinistra: TARS legge anche Impostazione.xlsx. Poi usa «Carica file OL» in alto.';
+  $('#stConf').textContent = confDa(CARICO.config()).imprese.length ? 'Configurazione delle imprese pronta. Usa «Carica file OL» in alto: serve l\'Excel originale di XME, con gli appuntamenti dei prossimi giorni.' : 'Premi prima «Leggi dati Google Drive» in basso a sinistra: TARS legge anche Impostazione.xlsx. Poi usa «Carica file OL» in alto.';
   if (!S.dati) return;
   const giorni = [...new Set([prossimoLav(S.dati.gFile), ...S.dati.ol.map((o) => dove(o, S).g)])].filter((g) => g > S.dati.gFile).sort();
   if (!giorni.includes(S.g)) giorni.push(S.g);
@@ -6041,7 +6041,7 @@ addEventListener('resize', ancora);
 const testoDis = (e) => `<div class="dis2"><span>Testo per Dis. 2 su XME</span><b>${testoEsito(e)}</b><button type="button" data-copia="${testoEsito(e)}">Copia</button></div>`;
 function segnalazioni() {
   const c = S.dati.conta, l = [], stim = Object.entries(S.imprese).filter((x) => x[1].stimata).length, all = S.dati.ol.filter((o) => o.d2.tipo === 'G');
-  if (!DB.recs.length) l.push('<b>Squadre e impianti sono quelli dell\'ultima lettura:</b> premi «Carica dati» in basso a sinistra per usare quelli attuali.');
+  if (!DB.recs.length) l.push('<b>Squadre e impianti sono quelli dell\'ultima lettura:</b> premi «Leggi dati Google Drive» in basso a sinistra per usare quelli attuali.');
   if (stim) l.push(`<b>${stim} imprese con squadre stimate</b> (impianti al giorno diviso ${S.regole.olSquadra}): manca il valore nella colonna Squadre di Impostazione.xlsx.`);
   if (S.dati.extra.length) l.push(`<b>Non presenti in Impostazione:</b> ${S.dati.extra.map(esc).join(', ')}. Capacità provvisoria.`);
   if (all.length) l.push(`<b>${all.length} OL già attivati o spostati secondo Dis. 2</b>, ma con la vecchia data in XME: sono contati e non vengono proposti per la chiamata. ${all.map((o) => esc(o.olo)).join(', ')}.`);
@@ -6174,7 +6174,7 @@ async function carica(files) {
   if (P.dom && !P.fatto && !P.dom.some((o) => o.olo === P.sel)) { P.sel = null; P.scelta = null; }
   let c = 0; try { c = allinea(); salva(); disegna(); } catch (e) { console.error(e); err.push('Errore nella pagina: ' + e.message + '.'); }
   if (err.length) avviso(err.join(' '), true); else avviso('Letti: ' + fatti.join(', ') + '.' + (c ? ' Appuntamenti confermati in XME: ' + c + '.' : ''));
-  if (P.url && P.dom && !fatti.includes(NOMI.xme) && [NOMI.dom, NOMI.qlik, NOMI.rom].some((x) => fatti.includes(x))) POPUP.poi(() => ricorda()); else cercaPdf();
+  if (P.url && P.dom && !fatti.includes(NOMI.xme) && [NOMI.dom, NOMI.qlik, NOMI.rom].some((x) => fatti.includes(x))) INIZIO.quandoAperta(() => ricorda()); else cercaPdf();
 }
 // dopo il caricamento dei file: ricorda di leggere l'agenda da XME prima di chiamare
 function ricorda(errore) {
@@ -6376,7 +6376,7 @@ const segna = (i, j) => { const v = P.vivo[i] || (P.vivo[i] = {}); j.caselle.for
 async function collega(chiedi) {
   if (!P.url) return; if (collega.corso) return; collega.corso = true; P.xme.stato = 'lettura'; barraXme();
   try {
-    if (!RIPRO.conf().imprese.length) throw new Error('prima premi «Carica dati»');
+    if (!RIPRO.conf().imprese.length) throw new Error('prima premi «Leggi dati Google Drive»');
     const j = await chiama({ azione: 'elenco' }, chiedi); if (!j.ol.length) throw new Error('XME non ha restituito OL');
     P.lista = j.ol; R = conScelte(RIPRO.daXme(j.ol, oggi())); P.vivo = {}; const ora = adesso(); P.file.xme = { nome: 'XME', ora, vivo: true }; allinea(); try { await ricontrolla(); } catch (e) {} salva(); segnaLiberati(); salva(); P.xme = { stato: 'ok', ora: ora.slice(11, 16) };
   } catch (e) { P.xme = { stato: 'err', msg: e.token ? 'premi «Aggiorna da XME»' : /non riconosciuta\.$/.test(e.message) && /Richiesta/.test(e.message) ? 'aggiorna il deployment dello script' : e.message, ora: P.xme.ora }; }
@@ -6460,7 +6460,7 @@ function barraXme() {
 function disegna(tieni) {
   const att = document.activeElement, fuoco = root.contains(att) && !att.id && Object.entries(att.dataset || {}).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`).join('');
   barraXme(); const pronto = !!P.dom || !!R.dati; $('#paVuoto').hidden = pronto || Object.keys(P.esiti).length > 0; $('#paApp').hidden = !$('#paVuoto').hidden;
-  $('#paVuotoTxt').textContent = RIPRO.conf().imprese.length ? (P.url ? 'Seleziona insieme DOM, Qlik Sense e Romolo. L\'agenda viene letta da XME.' : 'Seleziona insieme DOM, Qlik Sense, Romolo e il file XME degli OL: TARS li riconosce da solo. Con «Collegamento XME» il quarto file non serve.') : 'Premi prima «Carica dati» in basso a sinistra, per leggere imprese e squadre. Poi carica DOM, Qlik Sense e Romolo.';
+  $('#paVuotoTxt').textContent = RIPRO.conf().imprese.length ? (P.url ? 'Seleziona insieme DOM, Qlik Sense e Romolo. L\'agenda viene letta da XME.' : 'Seleziona insieme DOM, Qlik Sense, Romolo e il file XME degli OL: TARS li riconosce da solo. Con «Collegamento XME» il quarto file non serve.') : 'Premi prima «Leggi dati Google Drive» in basso a sinistra, per leggere imprese e squadre. Poi carica DOM, Qlik Sense e Romolo.';
   H('paViste').hidden = $('#paApp').hidden; if ($('#paApp').hidden) return;
   const cal = P.vista === 'cal', ris = P.vista === 'ris'; H('paViste').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.vista === (cal ? 'cal' : ris ? 'ris' : 'chiamate')));
   $('#paDue').hidden = cal || ris; $('#paCal').hidden = !cal; $('#paRis').hidden = !ris; if (cal) calendario(); else if (ris) vistaRisultati();
@@ -6532,7 +6532,7 @@ function risultati() {
 }
 function vistaRisultati() {
   const C = $('#paRis'), x = risultati(), pc = (v) => Math.round(v * 100) + '%';
-  if (!x.io.n) { C.innerHTML = `<div class="ctit"><h2>Risultati</h2></div><section><p>${!x.ultimo ? 'Premi «Carica dati» in basso a sinistra: gli esiti degli OL vengono dagli export già usati da TARS.' : x.attesa ? x.attesa + ' appuntamenti fissati, nessuno ancora lavorato negli export caricati.' : 'Qui compare la resa degli OL fissati da voi, quando i primi saranno lavorati.'}</p></section>`; return; }
+  if (!x.io.n) { C.innerHTML = `<div class="ctit"><h2>Risultati</h2></div><section><p>${!x.ultimo ? 'Premi «Leggi dati Google Drive» in basso a sinistra: gli esiti degli OL vengono dagli export già usati da TARS.' : x.attesa ? x.attesa + ' appuntamenti fissati, nessuno ancora lavorato negli export caricati.' : 'Qui compare la resa degli OL fissati da voi, quando i primi saranno lavorati.'}</p></section>`; return; }
   const d = x.io.p - x.of.p, m = x.of.n ? 1.96 * Math.sqrt(x.io.p * (1 - x.io.p) / x.io.n + x.of.p * (1 - x.of.p) / x.of.n) : 1, pt = Math.round(Math.abs(d) * 100);
   const frase = !x.of.n ? 'Mancano OL simili con cui confrontarsi.' : x.io.n < 50 ? `${pt} punti ${d >= 0 ? 'in più' : 'in meno'}, ma gli OL sono ancora pochi: il confronto diventa affidabile da circa 50 in su.` : Math.abs(d) < m ? `${pt} punti ${d >= 0 ? 'in più' : 'in meno'}: con questi numeri la differenza può essere casuale.` : `${pt} punti ${d >= 0 ? 'in più' : 'in meno'}: è una differenza reale, non casuale.`;
   const barra = (n, s, v, k) => `<div class="rb ${k}"><div><b>${n}</b><small>${s}</small></div><div class="rt"><i style="width:${v.p * 100}%"></i></div><strong>${v.n ? pc(v.p) : '-'}</strong><span>${v.a} su ${v.n}</span></div>`;
@@ -6803,6 +6803,13 @@ dialog.attesa p{margin:8px 0 0;font-size:15px;color:#4A5768;overflow-wrap:anywhe
 #ricorda .dopo:hover{border-color:#1F4E8C;background:#F6F9FD}
 #ricorda button:focus-visible{outline:3px solid #7FA6EA;outline-offset:2px}
 #attesa button{margin-top:18px;min-height:44px;padding:0 20px;border:1px solid #B8C3D1;border-radius:8px;background:#fff;color:#16202E;font:inherit;font-weight:600;cursor:pointer}
+#inizio .via+.via{margin-top:12px}
+#inizio .via.fatto{background:#E4F2E9;color:#17663A;box-shadow:inset 0 0 0 1px #9CCBAF}
+#inizio .via.fatto::before{content:'';display:inline-block;width:7px;height:13px;margin-right:11px;border:solid #17663A;border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+#inizio .via.fatto:hover{background:#D3EADC}
+/* nel menu il tasto di Google Drive serve solo a rileggere, quando la pagina è già aperta */
+body.inizio .side .sidebtn[data-cartella=carica]{display:none}
+body.senzaDrive .side .cartella>:not(#btnImpo){display:none}
 </style>
 <script>
 /* Pop-up di attesa: resta aperto finché i dati non sono pronti e la pagina non è stata disegnata */
@@ -6816,25 +6823,28 @@ const POPUP = (() => {
   return { apri, chiudi, testo: (x) => { S.textContent = x || ''; }, poi: (f) => { if (n) coda.push(f); else f(); }, async durante(titolo, testo, fn) { apri(titolo, testo); await pausa(60); try { return await fn(); } finally { await chiudi(); } } };
 })();
 /* Pagina iniziale: la stessa scheda per tutte le pagine. Dice cosa serve, cosa è già pronto e ha un solo tasto con il passo successivo */
-(() => {
+const INIZIO = (() => {
   const $ = (id) => document.getElementById(id), esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const box = document.createElement('section'); box.id = 'inizio'; box.setAttribute('aria-label', 'Cosa serve per iniziare'); document.querySelector('main').prepend(box);
   const drive = () => document.querySelector('.side [data-cartella=carica]'), conf = () => CARICO.config().imprese.length > 0, vis = (id) => !$(id).classList.contains('hide') && !$(id).hidden;
   const AUTO = 'In automatico', imprese = () => ['Imprese e squadre', 'Impostazione.xlsx, da Google Drive', conf() || !DB.recs.length ? AUTO : 'Non trovato'], aperti = ['OL aperti', 'Excel originale esportato da XME'];
   const gc = (k) => $('gcDrop' + k).classList.contains('ok') ? $('gcDrop' + k).querySelector('.fname').textContent : '';
+  // file degli OL scelto prima di avere le imprese: si tiene da parte e si legge appena arriva Impostazione.xlsx
+  let sospeso = null; const saltate = new Set(), letto = () => DB.recs.length > 0, olPronti = () => !!sospeso || !!RIPRO.stato.dati || CARICO._dbg().OL.length > 0;
   const PAG = {
     perf: { su: () => !DB.recs.length, serve: () => [['Export degli OL', 'Da Google Drive', AUTO], imprese()], drive: true },
     qlik: { su: () => vis('qlikEmpty'), serve: () => [['Qlik Sense', 'Excel esportato da Qlik Sense']], file: 'qlikFile' },
     giac: { su: () => !vis('gcRis'), serve: () => [['Giacenza del giorno prima', gc('G') || 'Giacenza Aladin - GG.MM.AAAA.xlsx', !!gc('G')], ['Nuova estrazione Aladin', gc('A') || 'Estrazione_Aladin.xlsx di oggi', !!gc('A')]], piu: true },
-    carico: { su: () => { const n = CARICO._dbg().OL.length; if (n && /^Nessuna/.test($('crFileinfo').textContent)) CARICO.render(); return !n && !document.querySelector('#crTabs [data-t=sto].on'); }, serve: () => [imprese(), aperti], conf: true, file: 'fOL' },
-    ripro: { su: () => vis('avvio'), serve: () => [imprese(), aperti], conf: true, file: 'fOL' },
-    presa: { su: () => { const P = PRESA._dbg().P; return !P.dom && !Object.keys(P.esiti).length; }, serve: () => [imprese(), ['DOM', 'OL da chiamare', !!PRESA._dbg().P.dom], ['Qlik Sense', 'Sopralluogo, permessi e contatti', !!PRESA._dbg().P.qlik], ['Romolo', 'Metri di scavo e MLT', !!PRESA._dbg().P.rom], PRESA._dbg().P.url ? ['Agenda delle imprese', 'Letta da XME', AUTO] : [...aperti, !!RIPRO.stato.dati]], conf: true, file: 'paFile', piu: true }
+    carico: { su: () => { const n = CARICO._dbg().OL.length; if (n && /^Nessuna/.test($('crFileinfo').textContent)) CARICO.render(); return !(n && (letto() || saltate.has('carico'))) && !document.querySelector('#crTabs [data-t=sto].on'); }, serve: () => [[...aperti, olPronti()], imprese()], due: true, pieno: () => olPronti(), basta: () => CARICO._dbg().OL.length > 0, file: 'fOL' },
+    ripro: { su: () => !(RIPRO.stato.dati && (letto() || saltate.has('ripro'))), serve: () => [[...aperti, olPronti()], imprese()], due: true, pieno: () => olPronti(), basta: () => !!RIPRO.stato.dati, file: 'fOL' },
+    presa: { su: () => { const P = PRESA._dbg().P; return !saltate.has('presa') && !(P.dom && P.qlik && P.rom && letto()); }, serve: () => { const P = PRESA._dbg().P; return [['DOM', 'OL da chiamare', !!P.dom], ['Qlik Sense', 'Sopralluogo, permessi e contatti', !!P.qlik], ['Romolo', 'Metri di scavo e MLT', !!P.rom], ...(P.url ? [] : [[...aperti, !!RIPRO.stato.dati]]), imprese(), ...(P.url ? [['Agenda delle imprese', 'Letta da XME', AUTO]] : [])]; }, due: true, pieno: () => { const P = PRESA._dbg().P; return !!(P.dom && P.qlik && P.rom && (P.url || RIPRO.stato.dati)); }, basta: () => { const P = PRESA._dbg().P; return !!P.dom || Object.keys(P.esiti).length > 0; }, file: 'paFile', piu: true }
   };
   // ogni file scelto o trascinato passa di qui: prima compare il pop-up, poi parte la lettura
   const FILE = ['qlikFile', 'fOL', 'paFile', 'gcFileG', 'gcFileA'];
-  document.addEventListener('change', (e) => { const i = e.target; if (i.type !== 'file' || !FILE.includes(i.id) || !i.files.length) return; e.stopImmediatePropagation(); const f = [...i.files]; POPUP.durante('Caricamento in corso', f.length > 1 ? 'Lettura di ' + f.length + ' file.' : 'Lettura di ' + f[0].name, () => i.onchange({ target: i })); }, true);
+  document.addEventListener('change', (e) => { const i = e.target; if (i.type !== 'file' || !FILE.includes(i.id) || !i.files.length) return; e.stopImmediatePropagation(); const f = [...i.files]; if (i.id === 'fOL' && !conf()) { sospeso = f[0]; i.value = ''; return disegna(); } POPUP.durante('Caricamento in corso', f.length > 1 ? 'Lettura di ' + f.length + ' file.' : 'Lettura di ' + f[0].name, () => i.onchange({ target: i })); }, true);
   const elabora = $('gcGo').onclick; $('gcGo').onclick = () => POPUP.durante('Elaborazione in corso', 'Confronto tra giacenza ed estrazione Aladin.', elabora);
-  let leggo = false; new MutationObserver(() => { const l = drive().disabled; if (l === leggo) return; leggo = l; if (l) POPUP.apri('Caricamento in corso', 'Accesso a Google Drive…'); else POPUP.chiudi(); }).observe(drive(), { attributes: true, attributeFilter: ['disabled'] });
+  async function fineDrive() { if (sospeso && conf()) { const f = sospeso; sospeso = null; POPUP.testo('Lettura di ' + f.name); await new Promise((r) => setTimeout(r, 60)); await $('fOL').onchange({ target: { files: [f], value: '' } }); } await POPUP.chiudi(); poi(); }
+  let leggo = false; new MutationObserver(() => { const l = drive().disabled; if (l === leggo) return; leggo = l; if (l) POPUP.apri('Lettura di Google Drive', 'Accesso a Google Drive…'); else fineDrive(); }).observe(drive(), { attributes: true, attributeFilter: ['disabled'] });
   const riga = document.querySelector('.empty .msg'); new MutationObserver(() => { if (leggo && riga.textContent) POPUP.testo(riga.textContent); }).observe(riga, { childList: true, characterData: true, subtree: true });
   const errore = (a) => { const e = a === 'presa' ? $('paAvviso') : a === 'ripro' || a === 'carico' ? $('avviso') : null; return e && !e.hidden && e.classList.contains('err') ? e.textContent : ''; };
   const app = () => document.querySelector('.side [data-app].on, .side [data-app][aria-current=page], .side [data-app].att')?.dataset.app || [...document.querySelectorAll('header .hdr')].find((h) => !h.classList.contains('hide'))?.dataset.app;
@@ -6844,29 +6854,35 @@ const POPUP = (() => {
   function giacenza(l) { // i due file si riconoscono dal nome; se non basta, il file va nel posto ancora vuoto
     l.forEach((f) => { const k = /estrazione/i.test(f.name) ? 'A' : /giacenza/i.test(f.name) ? 'G' : !gc('G') ? 'G' : 'A'; dai($('gcFile' + k), [f]); });
   }
-  let prima = '';
+  let prima = '', quando = null;
+  const PAG_aperti = (a) => a === 'presa' ? !!PRESA._dbg().P.dom : olPronti();
   function disegna() {
     const a = app(), p = PAG[a], su = !!p && p.su(); document.body.classList.toggle('inizio', su); box.hidden = !su; box.style.display = su ? '' : 'none';
     const casa = document.querySelector('#mod-giac .gc-row');   // scelta del foglio e messaggi della Giacenza seguono la scheda
     if (!su || a !== 'giac') { if (box.contains($('gcMsg'))) { casa.prepend($('gcBoxFoglio')); casa.after($('gcMsg')); prima = ''; } }
-    if (!su) { prima = ''; return; }
-    const manca = p.conf && !conf(), dr = p.drive || manca, pronta = a === 'giac' && !$('gcGo').disabled, lav = drive().disabled;
-    const h = `<h2>Cosa serve per iniziare</h2><ul>${p.serve().map(([n, d, s]) => `<li class="${s === true || s === AUTO ? 'ok' : ''}"><span><b>${esc(n)}</b><small>${esc(d)}</small></span><span>${s === true ? 'Caricato' : s || 'Da caricare'}</span></li>`).join('')}</ul>${errore(a) ? `<p class="errore" role="alert">${esc(errore(a))}</p>` : ''}<div class="qui"></div><button type="button" class="via" data-passo="${dr ? 'drive' : pronta ? 'elabora' : 'file'}"${dr && lav ? ' disabled' : ''}>${dr ? esc(drive().textContent) : pronta ? 'Elabora' : 'Carica file'}</button><p class="sotto">${dr ? (p.drive ? '' : DB.recs.length ? 'Impostazione.xlsx non è nella cartella di Google Drive: aggiungilo, oppure importalo da Impostazioni.' : 'Poi caricherai ' + (p.piu ? 'gli altri file.' : 'il file degli OL.')) : pronta ? '' : p.piu ? 'Puoi selezionarli insieme o trascinarli qui.' : 'Puoi anche trascinarlo qui.'}</p>${a === 'carico' && DB.recs.length ? '<p class="sotto"><button type="button" data-passo="storico">Apri lo Storico gestiti</button></p>' : ''}`;
+    document.body.classList.toggle('senzaDrive', !p || a === 'qlik' || a === 'giac');
+    if (!su) { prima = ''; if (quando && a === 'presa') { const f = quando; quando = null; POPUP.poi(f); } return; }
+    const pronta = a === 'giac' && !$('gcGo').disabled, lav = drive().disabled, fatto = p.due && p.pieno(), manca = letto() && !conf(), n = a === 'presa' ? Object.keys(PRESA._dbg().P.esiti).length : 0;
+    const tDrive = (b) => `<button type="button" class="via${b ? ' fatto' : ''}" data-passo="drive"${lav ? ' disabled' : ''}>${b ? 'Dati Google Drive letti' : 'Leggi dati Google Drive'}</button>`;
+    const tFile = `<button type="button" class="via${fatto ? ' fatto' : ''}" data-passo="${pronta ? 'elabora' : 'file'}">${pronta ? 'Elabora' : fatto ? (p.piu ? 'File caricati' : 'File caricato') : 'Carica file'}</button>`;
+    const salta = !p.due || !p.basta() || !conf() ? '' : !PAG_aperti(a) && n ? `Apri le chiamate già registrate (${n})` : fatto ? 'Apri senza rileggere Google Drive' : 'Apri con i file già caricati';
+    const h = `<h2>Cosa serve per iniziare</h2><ul>${p.serve().map(([n, d, s]) => `<li class="${s === true || s === AUTO ? 'ok' : ''}"><span><b>${esc(n)}</b><small>${esc(d)}</small></span><span>${s === true ? 'Caricato' : s || 'Da caricare'}</span></li>`).join('')}</ul>${errore(a) ? `<p class="errore" role="alert">${esc(errore(a))}</p>` : manca && !p.drive && p.due ? '<p class="errore" role="alert">Impostazione.xlsx non è nella cartella di Google Drive: aggiungilo e rileggi, oppure importalo da Impostazioni.</p>' : ''}<div class="qui"></div>${p.drive ? tDrive(false) : tFile + (p.due ? tDrive(letto() && conf()) : '')}<p class="sotto">${p.drive || pronta || fatto ? '' : p.piu ? 'Puoi selezionare i file insieme o trascinarli qui.' : 'Puoi anche trascinare qui il file.'}</p>${salta ? `<p class="sotto"><button type="button" data-passo="salta">${salta}</button></p>` : ''}${a === 'carico' && letto() && !fatto ? '<p class="sotto"><button type="button" data-passo="storico">Apri lo Storico gestiti</button></p>' : ''}`;
     if (h === prima) return; if (box.contains($('gcMsg'))) { casa.prepend($('gcBoxFoglio')); casa.after($('gcMsg')); }
     const fuoco = box.contains(document.activeElement); prima = h; box.innerHTML = h; if (a === 'giac') box.querySelector('.qui').append($('gcBoxFoglio'), $('gcMsg')); if (fuoco) box.querySelector('.via').focus();
   }
   const apri = (p, l) => { const a = app(); if (a === 'giac') return l ? giacenza(l) : scelta.click(); if (p.file) return l ? dai($(p.file), a === 'presa' ? l : l.slice(0, 1)) : $(p.file).click(); };
-  box.addEventListener('click', (e) => { const b = e.target.closest('[data-passo]'); if (!b) return; const s = b.dataset.passo; if (s === 'drive') drive().click(); else if (s === 'elabora') $('gcGo').click(); else if (s === 'storico') document.querySelector('#crTabs [data-t=sto]').click(); else apri(PAG[app()]); });
-  const pronto = () => { const p = PAG[app()]; return p && !p.drive && !(p.conf && !conf()); };
+  box.addEventListener('click', (e) => { const b = e.target.closest('[data-passo]'); if (!b) return; const s = b.dataset.passo; if (s === 'drive') drive().click(); else if (s === 'salta') { saltate.add(app()); disegna(); } else if (s === 'elabora') $('gcGo').click(); else if (s === 'storico') document.querySelector('#crTabs [data-t=sto]').click(); else apri(PAG[app()]); });
+  const pronto = () => { const p = PAG[app()]; return !!p && !p.drive; };
   // i file si possono lasciare in qualunque punto della pagina, anche quando la scheda iniziale non c'è più: senza questo il browser uscirebbe da TARS
   const conFile = (e) => [...(e.dataTransfer?.types || [])].includes('Files'), altrove = (e) => !!e.target.closest?.('#gcDropG, #gcDropA');
   document.addEventListener('dragover', (e) => { if (!conFile(e)) return; e.preventDefault(); if (pronto()) box.classList.add('sopra'); });
   document.addEventListener('dragleave', (e) => { if (!e.relatedTarget) box.classList.remove('sopra'); });
-  document.addEventListener('drop', (e) => { if (!conFile(e)) return; e.preventDefault(); box.classList.remove('sopra'); const l = [...e.dataTransfer.files], p = PAG[app()]; if (altrove(e) || !l.length || document.querySelector('dialog[open]')) return; if (pronto()) apri(p, l); else if (p && p.conf) alert('Prima premi «Carica dati», poi carica i file.'); });
+  document.addEventListener('drop', (e) => { if (!conFile(e)) return; e.preventDefault(); box.classList.remove('sopra'); const l = [...e.dataTransfer.files], p = PAG[app()]; if (altrove(e) || !l.length || document.querySelector('dialog[open]')) return; if (pronto()) apri(p, l); });
   let t = 0; const poi = () => { if (!t) t = setTimeout(() => { t = 0; disegna(); }, 0); };
   new MutationObserver((l) => { if (l.some((m) => !box.contains(m.target))) poi(); }).observe(document.querySelector('.colonna'), { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'disabled'] });
   new MutationObserver(poi).observe(document.querySelector('.side'), { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'disabled'] });
   disegna();
+  return { quandoAperta: (f) => { quando = f; poi(); } };
 })();
 </script>
 </body>
