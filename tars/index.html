@@ -6156,7 +6156,7 @@ async function leggi(f) {
     corpo.forEach((r) => {
       const olo = s(r, 'codice ordine olo'); if (!olo) return; const att = s(r, 'flg cliente attivato').toUpperCase() === 'S';
       if (att) P.att.set(olo, s(r, 'esito sopralluogo'));
-      if (['COMO', 'LECCO'].includes(norm(v(r, 'provincia')))) P.base.set(olo, { ind: [s(r, 'particella toponomastica'), s(r, 'indirizzo')].filter(Boolean).join(' ') + (s(r, 'numero civico') ? ', ' + s(r, 'numero civico') : ''), esito: s(r, 'esito sopralluogo') });
+      if (['COMO', 'LECCO'].includes(norm(v(r, 'provincia')))) P.base.set(olo, { ind: [s(r, 'particella toponomastica'), s(r, 'indirizzo')].filter(Boolean).join(' ') + (s(r, 'numero civico') ? ', ' + s(r, 'numero civico') : ''), esito: s(r, 'esito sopralluogo'), easy: s(r, 'building in deliveryfacile').toUpperCase() === 'Y' });
       if (!/PRESA APPUNTAMENTO|COMPLETAMENTO RETE|RESERVATION|VERIFICA|COMPLETION|INVENTORY|PRECONF|SOSPESO|BLOCCO|ATTESA/.test(norm(v(r, 'stato dom')))) return;
       const enti = [1, 2, 3].map((n) => ({ e: s(r, 'ente permesso ' + n), st: s(r, 'stato permesso ' + n) })).filter((x) => x.e);
       P.qlik.set(olo, { att, esito: s(r, 'esito sopralluogo'), prev: s(r, 'stato preventivo'), enti, nome: [s(r, 'nome cliente'), s(r, 'cognome cliente')].filter(Boolean).join(' '), tel: [s(r, 'recapito telefonico cliente 1'), s(r, 'recapito telefonico cliente 2')].filter((x, i, a) => x && a.indexOf(x) === i), sosp: numero(v(r, 'n sosp tot')), easy: s(r, 'building in deliveryfacile').toUpperCase() === 'Y' });
@@ -6203,7 +6203,9 @@ function lavoro(olo) {
   return l;
 }
 const OTT = /^OTTENUTO/;
-const nomeLavoro = (l, opere) => l.scavo > 10 ? 'Scavo ' + num(l.scavo) + ' m' : l.scavo ? 'Scavo ' + (l.solo || num(l.scavo) + ' m') : l.mlt ? 'MLT ' + (l.mltSolo ? 'fino a ' : '') + num(l.mlt) + ' m' : l.secondo ? 'Secondo OL' : l.rete ? 'Lavori di rete' : opere ? 'Opere da verificare' : 'Senza opere';
+const nomeLavoro = (l, opere) => l.scavo > 10 ? 'Scavo ' + num(l.scavo) + ' m' : l.scavo ? 'Scavo ' + (l.solo || num(l.scavo) + ' m') : l.mlt ? 'MLT ' + (l.mltSolo ? 'fino a ' : '') + num(l.mlt) + ' m' : l.secondo ? 'Secondo OL' : l.rete ? 'Lavori di rete' : opere ? 'Opere da verificare' : '';
+// nessun lavoro in nessun file: Espletabile se lo dice il sopralluogo, Easy Delivery se lo dice Qlik Sense, altrimenti nessuna opera rilevata. Se manca un file non si può dire
+const senzaLavori = (q) => !P.qlik ? 'Carica Qlik Sense' : !q ? 'Non ancora in Qlik Sense' : /NON ESPLETABILE/.test(norm(q.esito)) ? 'Non espletabile' : !P.rom ? 'Carica Romolo' : /^(OL )?ESPLETABILE/.test(norm(q.esito)) ? 'Espletabile' : q.easy ? 'Easy Delivery' : 'Nessuna opera rilevata';
 // chi fa i lavori con cestello: un'impresa abilitata in Impostazioni oppure la squadra sociale, che ha un'agenda sua e non conta in quella delle imprese
 const SOC = 'Sq. Sociale', NOCES = 'no';
 const scelto = (olo) => { const c = P.chi[olo]; return c === SOC || c === NOCES || c && R.imprese?.[c] ? c : ''; };
@@ -6219,10 +6221,10 @@ function analizza(o) {
   const q = P.qlik?.get(o.olo), l = lavoro(o.olo), imp = impresaDi(o), via = !!P.sblocchi[o.olo], perche = [];
   let gr = 'pronto', tipo = '';
   const opere = opereDi(l, q?.esito);
-  tipo = nomeLavoro(l, opere);
+  tipo = nomeLavoro(l, opere) || senzaLavori(q);
   if (!q) { gr = 'verifica'; perche.push(P.qlik ? 'Non è ancora in Qlik Sense: controlla il tipo di lavoro prima di chiamare.' : 'Manca il file Qlik Sense.'); }
   else {
-    if (q.att && !opere) { gr = 'civico'; tipo = 'Civico attivo'; perche.push('Cliente già attivato sul civico e nessuna opera: resta a Open Fiber.'); }
+    if (q.att && !opere) tipo = 'Civico attivo';   // se è in DOM lo chiamiamo noi: quelli che chiama Open Fiber in DOM non ci sono
     const neg = q.enti.filter((e) => /^RIFIUTATO/.test(norm(e.st))), att = q.enti.filter((e) => /^(RICHIESTO|IN ATTESA)/.test(norm(e.st))), sen = q.enti.filter((e) => !e.st);
     if (gr === 'pronto') {
       if (/NON ESPLETABILE/.test(norm(q.esito))) { gr = 'fermo'; perche.push('Il sopralluogo dice «non espletabile».'); }
@@ -6230,6 +6232,7 @@ function analizza(o) {
       if (att.length) { gr = 'fermo'; perche.push('Permesso non ancora ottenuto: ' + att.map((e) => tit(e.e)).join(', ') + '.'); }
       if (/DA (PRE )?APPROVARE|DA INSERIRE|DA MODIFICARE|RIFIUTATO/.test(norm(q.prev).replace(/-/g, ' '))) { gr = 'fermo'; perche.push('Preventivo: ' + q.prev.toLowerCase() + '.'); }
       if (gr === 'pronto' && sen.length) { gr = 'verifica'; perche.push('Manca lo stato del permesso: ' + sen.map((e) => tit(e.e)).join(', ') + '.'); }
+      if (gr === 'pronto' && !q.enti.length && /IRU|PERMESSI/.test(norm(q.esito)) && !/SENZA PERMESSI/.test(norm(q.esito))) { gr = 'verifica'; perche.push('Il sopralluogo segnala IRU o permessi, ma in Qlik Sense non è indicato nessun ente: controllali prima di chiamare.'); }
       if (gr === 'pronto' && opere && !l.voci) { gr = 'verifica'; perche.push('Il sopralluogo prevede opere, ma in Romolo non c\'è il preventivo.'); }
     }
   }
@@ -6238,7 +6241,7 @@ function analizza(o) {
   if (gr === 'pronto' || gr === 'verifica') { if (motivi.length) gr = 'verifica'; if (ces) perche.push('Dal sopralluogo risulta che serve il cestello: scegli chi fa il lavoro.'); if (l.secondo) perche.push('È un secondo OL: verificalo prima di chiamare.'); }
   const fuori = imp ? '' : altroPresidio(o);
   if (fuori) { gr = 'presidio'; perche.length = 0; perche.push(fuori + ': non lo chiamiamo noi.'); }
-  else if (gr !== 'civico' && R.dati && !imp && !(ces && gr === 'verifica')) { gr = 'zona'; perche.unshift('Comune senza impresa in Impostazioni: TARS non può proporre una data.'); }
+  else if (R.dati && !imp && !(ces && gr === 'verifica')) { gr = 'zona'; perche.unshift('Comune senza impresa in Impostazioni: TARS non può proporre una data.'); }
   if (via && gr !== 'zona' && gr !== 'presidio') { gr = 'pronto'; if (ces) { gr = 'verifica'; perche.splice(0, perche.length, 'Dal sopralluogo risulta che serve il cestello: scegli chi fa il lavoro.'); } }
   return { o, q, l, tipo, gr, perche, motivi, ces, imp, via, scade: o.dal ? piuMin(o.dal, P.reg.ore * 60) : '' };
 }
@@ -6295,7 +6298,7 @@ const aperti = () => Object.entries(P.esiti).filter(([, e]) => e.tipo === 'OK' &
 const oreDi = (l) => l.scavo ? ORE_BASE + l.scavo / P.reg.mh : 0;
 const postiVeri = (l) => Math.max(1, Math.ceil(oreDi(l) / ORE_POSTO - 1e-9)), postiDi = (olo) => Math.min(3, postiVeri(lavoro(olo)));
 const pesoDi = (x) => postiDi(x.olo) > 1 ? postiDi(x.olo) : x.mig || civico(x.olo) ? R.regole.olSquadra / R.regole.olVeloci : 1;   // pesano meno le migrazioni (Desc. Lavorazione di XME) e i civici attivi (Qlik Sense)
-const tardi = (A) => A.o.cl === 'C&D' || A.l.scavo > 0;   // alle 16:30 solo AGF senza scavo
+const tardi = (A) => A.l.scavo > 0 || A.o.cl === 'C&D' && !civico(A.o.olo);   // alle 16:30 solo AGF senza scavo e civici attivi
 function giornata(A, g) {
   const i = A.imp, l = delGiorno(R, i, g, A.o.olo), pf = FASCE.map(() => 0), occupa = (olo, h, n = postiDi(olo)) => { const s = FASCE.indexOf(h); for (let k = s; k < Math.min(4, s + n); k++) pf[k]++; }, w = postiDi(A.o.olo), pos = [], segnaPos = (olo, com, h) => { const s = FASCE.indexOf(h); if (s >= 0) pos.push({ com, s, f: Math.min(4, s + postiDi(olo)) }); }, nel = new Set(l.map((x) => x.olo));
   l.forEach((x) => { const h = dove(x, R).h; occupa(x.olo, h); segnaPos(x.olo, x.com, h); }); let quanti = l.length;
@@ -6306,7 +6309,7 @@ function giornata(A, g) {
     FASCE.forEach((h, f) => { if (!(h in vivo)) return; const d = vivo[h] - f0[f]; pf[f] = Math.max(0, pf[f] + d); car = Math.max(0, car + d); quanti = Math.max(0, quanti + d); });
   }
   const oraFile = P.file.xme?.ora || R.dati.gFile + 'T23:59';
-  Object.entries(P.esiti).forEach(([k, e]) => { if (e.tipo !== 'OK' || k === A.o.olo || e.imp !== i || e.g !== g || nel.has(k) || e.chiuso && oraFile > e.quando) return; coms.push(norm(e.com)); segnaPos(k, norm(e.com), e.h); if (vivo && e.h in vivo && e.visto) return; occupa(k, e.h); car += postiDi(k); quanti++; });
+  Object.entries(P.esiti).forEach(([k, e]) => { if (e.tipo !== 'OK' || k === A.o.olo || e.imp !== i || e.g !== g || nel.has(k) || e.chiuso && oraFile > e.quando) return; coms.push(norm(e.com)); segnaPos(k, norm(e.com), e.h); if (vivo && e.h in vivo && e.visto) return; occupa(k, e.h); car += pesoDi({ olo: k }); quanti++; });
   const sq = squadreDi(R, i, g), lim = limiteDi(R, i, g) * P.reg.quota / 100, c = R.dati ? (RIPRO.conf().alias[norm(A.o.com)] || norm(A.o.com)) : '', p = geo(c);
   const stesso = coms.filter((x) => x === c).length; let vic = 0, dmin = 99;
   if (p) coms.forEach((x) => { if (x === c) return; const q = geo(x); if (!q) return; const d = strada(p, q); if (d <= P.reg.km) { vic++; if (d < dmin) dmin = d; } });
@@ -6314,9 +6317,9 @@ function giornata(A, g) {
   const conta = (piu) => { const v = FASCE.map(() => 0); pos.forEach((x) => { const q = x.com !== c && piu && p && geo(x.com); if (x.com === c || q && strada(p, q) <= P.reg.km) for (let k = x.s; k < x.f; k++) v[k]++; }); return v; };
   // continuità: nella fascia subito prima o subito dopo c'è un lavoro in zona che non ha già un seguito qui
   const segue = (v, f) => { const qui = Math.max(...v.slice(f, f + w)); return Math.max(f ? v[f - 1] : 0, f + w < 4 ? v[f + w] : 0) > qui; }, z1 = conta(false), z2 = conta(true);
-  const ok = car + w <= lim + EPS || w > 1 && !car && w <= limiteDi(R, i, g) + EPS;   // uno scavo lungo può prendersi una giornata vuota anche oltre la quota
+  const peso = pesoDi(A.o), ok = car + peso <= lim + EPS || w > 1 && !car && w <= limiteDi(R, i, g) + EPS;   // uno scavo lungo può prendersi una giornata vuota anche oltre la quota
   // un posto appena liberato si può riempire anche sotto il preavviso minimo e oltre la quota (il giorno era già così pieno), se in zona c'è un altro lavoro e l'impresa ha impianti e squadre
-  const presto = g < primoGiorno(), pieno = car + w <= limiteDi(R, i, g) + EPS;
+  const presto = g < primoGiorno(), pieno = car + peso <= limiteDi(R, i, g) + EPS;
   return { g, w, n: quanti, car, lim, stesso, vic, dmin, vivo: vivo || {}, fasce: FASCE.map((h, f) => {
     const ci = f + w <= (w > 1 ? 3 : 4) && pf.slice(f, f + w).every((n) => n < sq) && !(f === 3 && tardi(A)), lib = ci && pieno && !!(stesso || vic) && liberato(i, g, h);
     return { h, n: pf[f], cont: segue(z1, f) ? 2 : segue(z2, f) ? 1 : 0, lib, ok: lib || ci && ok && !presto }; }) };
@@ -6327,7 +6330,9 @@ function giorniUtili(imp) {
   while (g <= fine) { if (g >= min || P.liberati.some((x) => x.imp === imp && x.g === g)) out.push(g); g = prossimoLav(g); } return out;
 }
 const fOk = (f) => f.ok;
-const migliore = (x) => x.fasce.filter(fOk).sort((a, b) => b.lib - a.lib || b.cont - a.cont || a.n - b.n)[0];
+// le 16:30 si propongono solo ai civici attivi e solo se negli stessi giorni non c'è altro; a mano si possono sempre scegliere
+const diGiorno = (x) => x.fasce.slice(0, 3).some(fOk);
+const migliore = (x) => (diGiorno(x) ? x.fasce.slice(0, 3) : x.fasce).filter(fOk).sort((a, b) => b.lib - a.lib || b.cont - a.cont || a.n - b.n)[0];
 const liberi = (x) => { const n = Math.max(0, Math.floor(x.lim - x.car + EPS)); return n === 1 ? '1 posto' : n ? n + ' posti' : 'giornata vuota'; };
 function giorniSociale(A) { // TARS non conosce l'agenda della squadra sociale: tutte le date da domani, valgono solo i limiti delle fasce
   const w = postiDi(A.o.olo), fine = piuGiorni(oggi(), P.reg.max), out = []; for (let g = prossimoLav(oggi()); g <= fine; g = prossimoLav(g)) out.push({ g, w, soc: true, fasce: FASCE.map((h, f) => ({ h, n: 0, cont: 0, lib: false, ok: f + w <= (w > 1 ? 3 : 4) && !(f === 3 && tardi(A)) })) }); return out;
@@ -6338,8 +6343,8 @@ function proposte(A) {
   if (A.imp === SOC) return { tutti: giorniSociale(A), top: [] };
   const tutti = giorniUtili(A.imp).map((g) => giornata(A, g)), t0 = oggi();
   // si aspetta al massimo P.reg.attesa giorni dal primo posto libero; in quei giorni vince chi fa fare meno strada, a parità la data prima. Un posto appena liberato in zona passa davanti a tutti
-  const ok = tutti.filter((x) => x.fasce.some(fOk)), min = primoGiorno(), primo = (ok.find((x) => x.g >= min) || ok[0])?.g, voto = (x) => { const m = migliore(x), c = m.cont; return m.lib ? 5 : c === 2 ? 4 : c ? 3 : x.stesso ? 2 : x.vic ? 1 : 0; };
-  const top = ok.filter((x) => diffGiorni(primo, x.g) <= P.reg.attesa).map((x) => ({ x, v: voto(x) })).sort((a, b) => b.v - a.v || (a.x.g < b.x.g ? -1 : 1)).slice(0, 3)
+  const ok = tutti.filter((x) => diGiorno(x) || civico(A.o.olo) && fOk(x.fasce[3])), min = primoGiorno(), primo = (ok.find((x) => x.g >= min) || ok[0])?.g, voto = (x) => { const m = migliore(x), c = m.cont; return m.lib ? 5 : c === 2 ? 4 : c ? 3 : x.stesso ? 2 : x.vic ? 1 : 0; };
+  const top = ok.filter((x) => diffGiorni(primo, x.g) <= P.reg.attesa).map((x) => ({ x, v: voto(x) })).sort((a, b) => diGiorno(b.x) - diGiorno(a.x) || b.v - a.v || (a.x.g < b.x.g ? -1 : 1)).slice(0, 3)
     .map(({ x, v }) => ({ g: x.g, h: migliore(x).h, v, posti: liberi(x), vicini: x.stesso ? (x.stesso === 1 ? '1 OL già in questo comune' : x.stesso + ' OL già in questo comune') : x.vic ? x.vic + ' OL entro ' + P.reg.km + ' km' + (x.dmin < 99 ? ', il più vicino a ' + Math.max(1, Math.round(x.dmin)) + ' km' : '') : 'Nessun OL vicino' }));
   return { tutti, top };
 }
@@ -6409,7 +6414,7 @@ function gruppoDi(A) { // titolo, ordine e colore della fascia
   const e = P.esiti[A.o.olo], t = tabDi(A);
   if (t === 'fissati') return e.tieni ? ['Confermati con data diversa', 2, 'b'] : e.chiuso || e.trovato ? ['Confermati in XME', 3, 'b'] : e.manca || e.diversa ? ['Da controllare', 0, 'r'] : ['Attendono XME', 1, 'a'];
   if (t === 'chiusi') return e.tipo === 'NO' ? ['Rifiutano', 0, ''] : ['Irreperibili', 1, ''];
-  if (t === 'altri') return A.gr === 'civico' ? ['Civici attivi, a Open Fiber', 1, ''] : A.gr === 'presidio' ? ['Altro presidio', 2, ''] : ['Fermi', 0, ''];
+  if (t === 'altri') return A.gr === 'presidio' ? ['Altro presidio', 2, ''] : ['Fermi', 0, ''];
   if (daPoco(e)) return ['Non hanno risposto, da richiamare', 99, ''];
   if (!A.scade) return ['Senza scadenza', 98, '']; const g = A.scade.slice(0, 10);
   return minuti(adesso(), A.scade) <= 0 ? ['Tempo scaduto', 0, 'r'] : g === oggi() ? ['Entro oggi', 1, 'r'] : g === piuGiorni(oggi(), 1) ? ['Entro domani', 2, 'a'] : ['Entro ' + gLungo(g).toLowerCase(), 2 + diffGiorni(oggi(), g), 'b'];
@@ -6577,7 +6582,7 @@ function scheda() {
   h += '</div>';
   if (e?.tipo === 'OK') h += schedaFissato(A, e);
   else if (finito) h += `<div class="pan"><div class="data">${NEG[e.tipo][0]}</div><p class="cosa">${P.fatto ? 'Ora chiudilo' : 'Va chiuso'} come ${NEG[e.tipo][1]} sul portale Open Fiber</p>${campi([['Codice OLO', o.olo, 1]])}<div class="tasti">${P.fatto ? '<button type="button" class="blu" data-avanti>Chiuso, prossimo cliente</button>' : ''}<button type="button" data-annulla>${P.fatto ? 'Annulla' : 'Riapri'}</button></div></div>`;
-  else if (A.gr !== 'pronto') h += `<div class="pan ${A.gr === 'fermo' ? 'err' : ''}"><div class="data">${{ verifica: 'Da verificare', zona: 'Da verificare', fermo: 'Per ora non si può chiamare' }[A.gr] || 'Non lo chiamiamo noi'}</div><p>${A.perche.map(esc).join('<br>')}</p>${A.ces && A.gr === 'verifica' ? sceltaChi(A) : ['civico', 'fermo', 'verifica'].includes(A.gr) ? `<div class="tasti"><button type="button" data-sblocca>${A.gr === 'verifica' ? 'Verificato, si può chiamare' : 'Metti tra gli OL da chiamare'}</button></div>` : ''}</div>`;
+  else if (A.gr !== 'pronto') h += `<div class="pan ${A.gr === 'fermo' ? 'err' : ''}"><div class="data">${{ verifica: 'Da verificare', zona: 'Da verificare', fermo: 'Per ora non si può chiamare' }[A.gr] || 'Non lo chiamiamo noi'}</div><p>${A.perche.map(esc).join('<br>')}</p>${A.ces && A.gr === 'verifica' ? sceltaChi(A) : ['fermo', 'verifica'].includes(A.gr) ? `<div class="tasti"><button type="button" data-sblocca>${A.gr === 'verifica' ? 'Verificato, si può chiamare' : 'Metti tra gli OL da chiamare'}</button></div>` : ''}</div>`;
   else if (!R.dati) h += `<div class="pan err"><div class="data">Manca l'agenda</div><p>Premi «Aggiorna da XME» in alto, oppure carica il file XME degli OL.</p>${tasti(e, false)}</div>`;
   else h += schedaProposta(A, e);
   if (t !== 'altri') h += schedaNota(A);
@@ -6650,11 +6655,10 @@ function agendaDi(g) { // OL in agenda più quelli fissati da noi e non ancora a
 function lavoroAgenda(x) {
   const b = P.base?.get(x.olo), l = lavoro(x.olo), op = opereDi(l, b?.esito), t = nomeLavoro(l, op);
   if (x.mig) return op ? 'Migrazione, ' + t.toLowerCase() : 'Migrazione'; if (civico(x.olo)) return 'Civico attivo';
-  if (op || l.secondo) return t; if (!P.qlik) return 'Carica Qlik Sense'; if (!b) return 'Non ancora in Qlik Sense';
-  return /NON ESPLETABILE/.test(norm(b.esito)) ? 'Non espletabile' : 'Senza opere';
+  return t || senzaLavori(b);
 }
-const CAT = ['Scavo', 'MLT', 'Civico attivo', 'Migrazione', 'Senza opere', 'Altro'];
-const catDi = (t) => /^Migrazione/.test(t) ? 'Migrazione' : /^Scavo/.test(t) ? 'Scavo' : /^MLT/.test(t) ? 'MLT' : /^Civico/.test(t) ? 'Civico attivo' : /senza opere$/i.test(t) ? 'Senza opere' : 'Altro';
+const CAT = ['Scavo', 'MLT', 'Civico attivo', 'Migrazione', 'Espletabile', 'Easy Delivery', 'Nessuna opera', 'Altro'];
+const catDi = (t) => /^Migrazione/.test(t) ? 'Migrazione' : /^Scavo/.test(t) ? 'Scavo' : /^MLT/.test(t) ? 'MLT' : /^Civico/.test(t) ? 'Civico attivo' : /^Espletabile/.test(t) ? 'Espletabile' : /^Easy/.test(t) ? 'Easy Delivery' : /^Nessuna opera/.test(t) ? 'Nessuna opera' : 'Altro';
 const segui = (h, n) => { const s = FASCE.indexOf(h); return FASCE.slice(s, s + n); };
 function calendario() { // un giorno alla volta, fascia per fascia
   const C = $('#paCal'); if (!R.dati) { C.innerHTML = '<p class="vuoto">Manca l\'agenda: premi «Aggiorna da XME» oppure carica il file XME degli OL.</p>'; return; }
