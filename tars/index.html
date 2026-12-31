@@ -2016,6 +2016,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #mod-carico .sto thead th small{display:block; font-weight:400; font-size:11px; color:var(--muted); white-space:normal; max-width:150px; text-transform:none; letter-spacing:0; margin:2px auto 0; line-height:1.3}
 #mod-carico .sto thead th{vertical-align:top} #mod-carico .sto td small{display:block; font-size:11px}
 @media (max-width:900px){ #mod-carico .sg-t{grid-template-columns:1fr} #mod-carico .sg-m li{grid-template-columns:56px 1fr 1fr} }
+#crTotImp tr.tot td{border-top:2px solid var(--line,#ccc);background:rgba(0,0,0,.035);line-height:1.3;vertical-align:middle;white-space:nowrap}#crTotImp tr.tot td small{color:#667;font-weight:400}
 </style>
 <script>
 /* @preserve
@@ -5189,11 +5190,24 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function setupDrop(k){
     const d = $('gcDrop'+k), inp = $('gcFile'+k);
     d.onclick = () => inp.click();
-    inp.onchange = () => { const f = inp.files[0]; inp.value = ''; return f && carica(k, f); };
+    inp.multiple = true;   // se nella finestra si scelgono due file, vanno ognuno al suo posto
+    inp.onchange = () => { const l = [...inp.files]; inp.value = ''; return l.length > 1 ? caricaMolti(l) : l[0] && carica(k, l[0]); };
     d.ondragover = e => { e.preventDefault(); d.classList.add('over'); };
     d.ondragleave = () => d.classList.remove('over');
-    d.ondrop = e => { e.preventDefault(); d.classList.remove('over'); const f = e.dataTransfer.files[0]; f && POPUP.durante('Caricamento in corso', 'Lettura di ' + f.name, () => carica(k, f)); };
+    d.ondrop = e => { e.preventDefault(); d.classList.remove('over'); const l = [...e.dataTransfer.files]; if (l.length > 1) return POPUP.durante('Caricamento in corso', 'Lettura di ' + l.length + ' file.', () => caricaMolti(l)); const f = l[0]; f && POPUP.durante('Caricamento in corso', 'Lettura di ' + f.name, () => carica(k, f)); };
   }
+  // più file insieme: ognuno al suo posto. Prima il nome (giacenza / estrazione); i file con un nome che non lo dice
+  // riempiono i posti rimasti liberi, il più vecchio come giacenza del giorno prima e il più recente come estrazione di oggi
+  function assegna(l){
+    const out = {}, resto = [];
+    l.forEach(f => { const k = /estrazione/i.test(f.name) ? 'A' : /giacenza/i.test(f.name) ? 'G' : null; if (k && !out[k]) out[k] = f; else resto.push(f); });
+    resto.sort((a, b) => (a.lastModified || 0) - (b.lastModified || 0));
+    if (l.length === 1 && resto.length) out[files.G ? 'A' : 'G'] = resto[0];
+    else for (const f of resto) { const k = !out.G ? 'G' : !out.A ? 'A' : null; if (k) out[k] = f; }
+    return out;
+  }
+  async function caricaMolti(l){ const a = assegna(l); for (const k of ['G', 'A']) if (a[k]) await carica(k, a[k]); }
+  window.GC_CARICA = caricaMolti;
   async function carica(k, f){
     files[k] = f;
     const d = $('gcDrop'+k); d.classList.add('ok'); d.querySelector('.fname').textContent = f.name;
@@ -5661,6 +5675,17 @@ function bindSugg(){
 }
 
 /* ---------- impostazioni ---------- */
+// riga dei totali sotto la tabella Imprese: conta solo le imprese attive
+function totImprese(o){
+  const a=cfg.imprese.filter(i=>i.attiva), cap=a.reduce((t,i)=>t+(+i.cap||0),0), sq=a.reduce((t,i)=>t+(+i.squadre||0),0), senza=a.filter(i=>!+i.squadre).length;
+  const ob=a.filter(i=>o[i.nome]), med=ob.reduce((t,i)=>t+(+o[i.nome].mediana||0),0), pie=ob.reduce((t,i)=>t+(+o[i.nome].piena||0),0);
+  const per=f=>{const l=a.filter(f);return `<b>${l.reduce((t,i)=>t+(+i.cap||0),0)}</b><br><small>${l.length} imprese</small>`;};
+  return `<tr class="tot"><td><b>Totale</b><br><small>imprese attive</small></td><td><b>${a.length}</b><br><small>su ${cfg.imprese.length}</small></td>
+   <td><b>${sq||'—'}</b>${senza?`<br><small>${senza} senza valore</small>`:''}</td><td><b>${cap}</b><small> al giorno</small></td>
+   <td>${ob.length?`${med} · ${pie}<small> (${ob.length} imprese)</small>`:'<span class="cr-mut">—</span>'}</td>
+   ${['C&D','AGF','A&B'].map(c=>`<td>${per(i=>(i.cluster||[]).includes(c))}</td>`).join('')}
+   <td>${per(i=>i.cestello)}</td><td>${per(i=>i.scala)}</td><td></td></tr>`;
+}
 function renderImpostazioni(){
   const o=obs&&obs.res||{};
   const today=dkey(new Date());
@@ -5679,7 +5704,8 @@ function renderImpostazioni(){
    ${['C&D','AGF','A&B'].map(c=>`<td><input type="checkbox" data-i="${n}" data-c="${c}" ${(i.cluster||[]).includes(c)?'checked':''}></td>`).join('')}
    <td><input type="checkbox" data-i="${n}" data-f="cestello" ${i.cestello?'checked':''}></td><td><input type="checkbox" data-i="${n}" data-f="scala" ${i.scala?'checked':''}></td>
    <td><input data-i="${n}" data-f="nota" value="${esc(i.nota||'')}"></td></tr>`;}).join('')}
-  </tbody></table></div>
+  </tbody><tfoot id="crTotImp">${totImprese(o)}</tfoot></table></div>
+  <p class="cr-hint">Riga Totale: somma delle sole imprese attive. Nelle colonne C&amp;D, AGF, A&amp;B, Cestello e Scala alta: impianti al giorno delle imprese che lo fanno; un'impresa che segue più cluster è contata in ognuno.</p>
   <p><button class="ghost2" id="crAddImp">+ Aggiungi impresa</button></p></section>
   <section class="cr-av"><h3>Suggerimenti di spostamento</h3><p class="cr-hint">Per i suggerimenti di spostamento: solo verso imprese che seguono un comune della stessa zona (vedi tabella Comuni) ed entro questa distanza in linea d'aria. </p>
   Distanza massima: <input type="number" min="1" max="100" id="crMaxKm" value="${cfg.maxKm||10}" style="width:70px"> km</section>
@@ -5704,14 +5730,15 @@ function renderImpostazioni(){
   ${cfg.alias.map((a,n)=>`<tr><td><input data-a="${n}" data-f="da" value="${esc(a.da)}"></td><td><input data-a="${n}" data-f="a" value="${esc(a.a)}"></td><td><button class="lnk" data-dela="${n}">elimina</button></td></tr>`).join('')}
   </tbody></table><p><button class="ghost2" id="crAddAl">+ Aggiungi alias</button></p></section>`;
 }
-function saveCfg(rerender){lsSet(LS_CFG,cfg);if(OL.length)plan=buildPlan();if(DB.sto&&DB.sto.length){obs=readStorico(DB.sto,DB.nFile||0);stoLive=true;lsSet(LS_OBS,obs);}if(rerender)renderImp();}
+let cfgVer=0;   // cresce a ogni modifica della configurazione: chi la elabora può tenerla in memoria
+function saveCfg(rerender){cfgVer++;lsSet(LS_CFG,cfg);if(OL.length)plan=buildPlan();if(DB.sto&&DB.sto.length){obs=readStorico(DB.sto,DB.nFile||0);stoLive=true;lsSet(LS_OBS,obs);}if(rerender)renderImp();}
 const impo=document.getElementById('impoMain');
 function renderImp(){impo.innerHTML=renderImpostazioni();bindImp();}
 function bindImp(){
   const $=s=>impo.querySelector(s), $$=s=>impo.querySelectorAll(s);
   $$('[data-i]').forEach(el=>el.onchange=()=>{const i=cfg.imprese[+el.dataset.i];
     if(el.dataset.c){const s=new Set(i.cluster||[]);el.checked?s.add(el.dataset.c):s.delete(el.dataset.c);i.cluster=['C&D','AGF','A&B'].filter(x=>s.has(x));}
-    else{const f=el.dataset.f;i[f]=el.type==='checkbox'?el.checked:f==='cap'||f==='squadre'?+el.value:el.value;}saveCfg(false);});
+    else{const f=el.dataset.f;i[f]=el.type==='checkbox'?el.checked:f==='cap'||f==='squadre'?+el.value:el.value;}saveCfg(false);const t=impo.querySelector('#crTotImp');if(t)t.innerHTML=totImprese(obs&&obs.res||{});});
   $$('[data-v]').forEach(el=>el.onchange=()=>{const v=cfg.variazioni[+el.dataset.v];v[el.dataset.f]=el.dataset.f==='cap'?+el.value:el.value;saveCfg(false);});
   $$('[data-c2]').forEach(el=>el.onchange=()=>{cfg.comuni[+el.dataset.c2][el.dataset.f]=el.value;saveCfg(false);});
   $$('[data-a]').forEach(el=>el.onchange=()=>{cfg.alias[+el.dataset.a][el.dataset.f]=el.value;saveCfg(false);});
@@ -5794,7 +5821,7 @@ function init(){
 init();
 // usate dalla pagina Riprogrammazione: stessa configurazione e stesso file degli OL
 function riceviOL(bytes,nome){try{const l=readExport(XLSX.read(bytes,{type:'array',cellDates:true}));if(!l.length)return;OL=l;fileName=nome;view.sel=null;plan=buildPlan();}catch(e){console.error(e);}}
-return {render, aggiornaStorico, config:()=>cfg, capOf, riceviOL, renderImp, _dbg:()=>({OL,plan,obs,cfg})};
+return {render, aggiornaStorico, config:()=>cfg, versione:()=>cfgVer, capOf, riceviOL, renderImp, _dbg:()=>({OL,plan,obs,cfg})};
 })();
 /* ============ RIPROGRAMMAZIONE (Pianificazione · Como e Lecco) ============
    Calendario per impresa e giorno: gli OL che non rientrano nelle squadre o negli impianti al giorno e i posti liberi dove spostarli.
@@ -5804,7 +5831,7 @@ const RIPRO = (function(){
 /* Logica: lettura dei file, carico, proposte */
 const FASCE = ['08:30', '11:30', '14:30', '16:30'];
 const REGOLE0 = { vicino: 85, lontano: 50, giorni: 6, olSquadra: 3, olVeloci: 4, sollecito: 2 };
-const norm = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/['’`.]/g, ' ').replace(/\s+/g, ' ').trim();
+const NORM = new Map(), norm = (s) => { const k = String(s ?? ''); let v = NORM.get(k); if (v === undefined) { v = k.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/['’`.]/g, ' ').replace(/\s+/g, ' ').trim(); if (NORM.size > 50000) NORM.clear(); NORM.set(k, v); } return v; };   // con memoria: viene chiamata migliaia di volte con gli stessi nomi
 const testo = (v) => String(v ?? '').trim();
 const isoDaSeriale = (n) => new Date(Math.round((n - 25569) * 86400000 / 60000) * 60000).toISOString();
 function dataOra(v) {
@@ -5813,7 +5840,7 @@ function dataOra(v) {
   m = /^(\d\d?)\/(\d\d?)\/(\d{4})\s*(\d\d?:\d\d)?/.exec(testo(v)); if (m) return { g: m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0'), h: (m[4] || '').padStart(m[4] ? 5 : 0, '0') };
   return null;
 }
-const piuGiorni = (g, n) => new Date(Date.parse(g + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+const PIU = new Map(), piuGiorni = (g, n) => { const k = g + '|' + n; let v = PIU.get(k); if (v === undefined) { v = new Date(Date.parse(g + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); if (PIU.size > 20000) PIU.clear(); PIU.set(k, v); } return v; };
 const diffGiorni = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 const gmese = (g) => g.slice(8, 10) + '/' + g.slice(5, 7);
 const GG = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
@@ -5823,6 +5850,8 @@ const FESTE = ['01-01', '01-06', '04-25', '05-01', '06-02', '08-15', '11-01', '1
 const lavorativo = (g) => new Date(g + 'T00:00:00Z').getUTCDay() !== 0 && !FESTE.includes(g.slice(5)) && g !== pasquetta(+g.slice(0, 4));
 function prossimoLav(g) { do g = piuGiorni(g, 1); while (!lavorativo(g)); return g; }
 
+// confDa costa (normalizza tutti i comuni): si rifà solo se la configurazione è cambiata
+let confC = null; const confMem = () => { const c = CARICO.config(), v = CARICO.versione ? CARICO.versione() : 0; if (!confC || confC.c !== c || confC.v !== v) confC = { c, v, r: confDa(c) }; return confC.r; };
 function confDa(cfg) {
   return { imprese: cfg.imprese.filter((i) => i.attiva && +i.cap > 0).map((i) => ({ nome: norm(i.nome), cap: +i.cap, squadre: +i.squadre > 0 ? +i.squadre : null })),
     comuni: cfg.comuni.filter((c) => norm(c.comune)).map((c) => ({ comune: norm(c.comune), cluster: norm(c.cluster).replace(/\s/g, '').split('+'), imprese: String(c.assegnazione || '').split('+').map(norm).filter(Boolean) })),
@@ -6090,7 +6119,7 @@ function daXme(l, oggi) {
   T.capDi = (i, g) => { const v = T.imprese[i].orig ? CARICO.capOf(T.imprese[i].orig, g) : 0; return v > 0 ? v : T.imprese[i].cap; };
   componi(conf, T); return T;
 }
-return { daXme, render: configCambiata, regola, riceviFile: (f) => apriOL(f, true), stato: S, conf: () => confDa(CARICO.config()),
+return { daXme, render: configCambiata, regola, riceviFile: (f) => apriOL(f, true), stato: S, conf: confMem,
   util: { FASCE, norm, testo, piuGiorni, diffGiorni, gmese, gBreve, prossimoLav, lavorativo, dataOra, peso, perFascia, delGiorno, squadreDi, limiteDi, dove, tit, num }, _dbg: () => S };
 })();
 /* ============ PRESA APPUNTAMENTO (Pianificazione · Como e Lecco) ============
@@ -6338,7 +6367,8 @@ function giorniSociale(A) { // TARS non conosce l'agenda della squadra sociale: 
   const w = postiDi(A.o.olo), fine = piuGiorni(oggi(), P.reg.max), out = []; for (let g = prossimoLav(oggi()); g <= fine; g = prossimoLav(g)) out.push({ g, w, soc: true, fasce: FASCE.map((h, f) => ({ h, n: 0, cont: 0, lib: false, ok: f + w <= (w > 1 ? 3 : 4) && !(f === 3 && tardi(A)) })) }); return out;
 }
 const dataSociale = (g, olo) => Object.entries(P.esiti).filter(([k, e]) => k !== olo && e.tipo === 'OK' && e.imp === SOC && e.g === g).length;
-function proposte(A) {
+function proposte(A) { const m = proposte.mem, k = A.o.olo + '|' + A.imp; if (m && m.has(k)) return m.get(k); const r = proposte0(A); if (m) m.set(k, r); return r; }
+function proposte0(A) {
   if (!A.imp) return { tutti: [], top: [] };
   if (A.imp === SOC) return { tutti: giorniSociale(A), top: [] };
   const tutti = giorniUtili(A.imp).map((g) => giornata(A, g)), t0 = oggi();
@@ -6462,7 +6492,8 @@ function barraXme() {
   H('paDati').title = ['dom', 'qlik', 'rom'].map((k) => NOMI[k] + ': ' + (f[k] ? quandoTxt(f[k].ora) : 'da caricare')).concat(P.lista ? ['XME: ' + P.lista.length + ' OL'] : []).join('\n');
   H('paDati').innerHTML = out.join('') + (P.url ? '<button type="button" data-agg>Aggiorna da XME</button>' : '');
 }
-function disegna(tieni) {
+function disegna(tieni) { proposte.mem = new Map(); try { return disegna0(tieni); } finally { proposte.mem = null; } }
+function disegna0(tieni) {
   const att = document.activeElement, fuoco = root.contains(att) && !att.id && Object.entries(att.dataset || {}).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`).join('');
   barraXme(); const pronto = !!P.dom || !!R.dati; $('#paVuoto').hidden = pronto || Object.keys(P.esiti).length > 0; $('#paApp').hidden = !$('#paVuoto').hidden;
   $('#paVuotoTxt').textContent = RIPRO.conf().imprese.length ? (P.url ? 'Seleziona insieme DOM, Qlik Sense e Romolo. L\'agenda viene letta da XME.' : 'Seleziona insieme DOM, Qlik Sense, Romolo e il file XME degli OL: TARS li riconosce da solo. Con «Collegamento XME» il quarto file non serve.') : 'Premi prima «Leggi dati Google Drive» in basso a sinistra, per leggere imprese e squadre. Poi carica DOM, Qlik Sense e Romolo.';
@@ -6814,6 +6845,8 @@ dialog.attesa p{margin:8px 0 0;font-size:15px;color:#4A5768;overflow-wrap:anywhe
 /* nel menu il tasto di Google Drive serve solo a rileggere, quando la pagina è già aperta */
 body.inizio .side .sidebtn[data-cartella=carica]{display:none}
 body.senzaDrive .side .cartella>:not(#btnImpo){display:none}
+#notaFile{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);max-width:min(640px,92vw);padding:12px 18px;border-radius:10px;background:#16202E;color:#fff;font-size:14px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:1000}
+#notaFile.su{opacity:1;transform:translate(-50%,0)}
 </style>
 <script>
 /* Pop-up di attesa: resta aperto finché i dati non sono pronti e la pagina non è stata disegnata */
@@ -6855,7 +6888,8 @@ const INIZIO = (() => {
   const dai = (inp, l) => { const d = new DataTransfer(); l.forEach((f) => d.items.add(f)); inp.files = d.files; inp.dispatchEvent(new Event('change')); };
   const scelta = document.createElement('input'); scelta.type = 'file'; scelta.accept = '.xlsx'; scelta.multiple = true; scelta.hidden = true; document.body.append(scelta);
   scelta.onchange = () => { giacenza([...scelta.files]); scelta.value = ''; };
-  function giacenza(l) { // i due file si riconoscono dal nome; se non basta, il file va nel posto ancora vuoto
+  function giacenza(l) { // i due file vanno ognuno al suo posto (vedi assegna nella Giacenza): un solo caricamento per tutti
+    if (window.GC_CARICA) return POPUP.durante('Caricamento in corso', l.length > 1 ? 'Lettura di ' + l.length + ' file.' : 'Lettura di ' + l[0].name, () => window.GC_CARICA(l));
     l.forEach((f) => { const k = /estrazione/i.test(f.name) ? 'A' : /giacenza/i.test(f.name) ? 'G' : !gc('G') ? 'G' : 'A'; dai($('gcFile' + k), [f]); });
   }
   let prima = '', quando = null;
@@ -6874,7 +6908,11 @@ const INIZIO = (() => {
     if (h === prima) return; if (box.contains($('gcMsg'))) { casa.prepend($('gcBoxFoglio')); casa.after($('gcMsg')); }
     const fuoco = box.contains(document.activeElement); prima = h; box.innerHTML = h; if (a === 'giac') box.querySelector('.qui').append($('gcBoxFoglio'), $('gcMsg')); if (fuoco) box.querySelector('.via').focus();
   }
-  const apri = (p, l) => { const a = app(); if (a === 'giac') return l ? giacenza(l) : scelta.click(); if (p.file) return l ? dai($(p.file), a === 'presa' ? l : l.slice(0, 1)) : $(p.file).click(); };
+  // breve messaggio in basso, per dire cosa è stato fatto con i file trascinati
+  const nota = (t) => { let n = $('notaFile'); if (!n) { n = document.createElement('div'); n.id = 'notaFile'; n.setAttribute('role', 'status'); document.body.append(n); } n.textContent = t; n.classList.add('su'); clearTimeout(nota.t); nota.t = setTimeout(() => n.classList.remove('su'), 9000); };
+  // pagine che usano un solo file: se ne arrivano più di uno si legge il più recente e lo si dice
+  const uno = (l) => { if (l.length < 2) return l; const f = l.slice().sort((a, b) => (b.lastModified || 0) - (a.lastModified || 0))[0]; nota('Hai trascinato ' + l.length + ' file, ma questa pagina ne usa uno solo: ho letto il più recente, «' + f.name + '».'); return [f]; };
+  const apri = (p, l) => { const a = app(); if (a === 'giac') return l ? giacenza(l) : scelta.click(); if (p.file) return l ? dai($(p.file), a === 'presa' ? l : uno(l)) : $(p.file).click(); };
   box.addEventListener('click', (e) => { const b = e.target.closest('[data-passo]'); if (!b) return; const s = b.dataset.passo; if (s === 'drive') drive().click(); else if (s === 'salta') { saltate.add(app()); disegna(); } else if (s === 'elabora') $('gcGo').click(); else if (s === 'storico') document.querySelector('#crTabs [data-t=sto]').click(); else apri(PAG[app()]); });
   const pronto = () => { const p = PAG[app()]; return !!p && !p.drive; };
   // i file si possono lasciare in qualunque punto della pagina, anche quando la scheda iniziale non c'è più: senza questo il browser uscirebbe da TARS
